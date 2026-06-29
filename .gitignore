@@ -1,0 +1,32 @@
+# Virtual environments
+backend/venv/
+venv/
+.venv/
+env/
+
+# Node dependencies and build output
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+
+# Local configuration files
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Python caches and compiles
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Development / system logs and temporary files
+*.log
+brain/
+backend/nuxt_print_payload.txt
+backend/nuxt_state_raw.txt
+backend/DSniF5Gz.js
+.DS_Store
+Thumbs.db
