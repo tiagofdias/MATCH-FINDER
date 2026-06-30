@@ -43,8 +43,8 @@
   --ch-sporttv-bg: rgba(249, 115, 22, 0.12);
   --ch-rtp: #3b82f6;
   --ch-rtp-bg: rgba(59, 130, 246, 0.12);
-  --ch-sic: #ef4444;
-  --ch-sic-bg: rgba(239, 68, 68, 0.12);
+  --ch-sic: #ec4899;
+  --ch-sic-bg: rgba(236, 72, 153, 0.12);
   --ch-tvi: #a855f7;
   --ch-tvi-bg: rgba(168, 85, 247, 0.12);
   --ch-dazn: #fde047;
@@ -565,7 +565,7 @@ body {
 
 .channel-badge--sporttv { color: var(--ch-sporttv); background: var(--ch-sporttv-bg); border: 1px solid rgba(249, 115, 22, 0.15); }
 .channel-badge--rtp     { color: var(--ch-rtp);     background: var(--ch-rtp-bg);     border: 1px solid rgba(59, 130, 246, 0.15); }
-.channel-badge--sic     { color: var(--ch-sic);     background: var(--ch-sic-bg);     border: 1px solid rgba(239, 68, 68, 0.15); }
+.channel-badge--sic     { color: var(--ch-sic);     background: var(--ch-sic-bg);     border: 1px solid rgba(236, 72, 153, 0.15); }
 .channel-badge--tvi     { color: var(--ch-tvi);     background: var(--ch-tvi-bg);     border: 1px solid rgba(168, 85, 247, 0.15); }
 .channel-badge--dazn    { color: var(--ch-dazn);    background: var(--ch-dazn-bg);    border: 1px solid rgba(253, 224, 71, 0.15); }
 .channel-badge--canal11 { color: var(--ch-canal11); background: var(--ch-canal11-bg); border: 1px solid rgba(34, 197, 94, 0.15); }
