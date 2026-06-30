@@ -119,7 +119,24 @@ def parse_teams_from_title(title: str) -> tuple[str, str] | None:
     if not title:
         return None
 
-    # 1. Strip trailing metadata block (after | )
+    # 1. Check parenthesized block containing x/vs
+    parenthesized_match = re.search(r"\(([^)]+?\s+(?:x|vs\.?|versus)\s+[^)]+?)\)", title, re.IGNORECASE)
+    if parenthesized_match:
+        matchup_segment = parenthesized_match.group(1)
+        # Strip stage/phase suffixes from inside the matchup block just in case
+        matchup_segment = re.sub(
+            r"(?i)\s+(16\s*avos|oitavos|quartos|meias|meia|finais|final|grupo|fase|jornada|eliminatória|eliminatoria|amigável|amigavel|particular).*$",
+            "",
+            matchup_segment,
+        ).strip()
+        match = re.search(r"(.+?)\s+(?:x|vs\.?|versus)\s+(.+)$", matchup_segment, re.IGNORECASE)
+        if match:
+            home = match.group(1).strip().rstrip("-–—: ").strip()
+            away = match.group(2).strip().rstrip("-–—: ").strip()
+            if len(home) >= 2 and len(away) >= 2:
+                return (home, away)
+
+    # 2. Strip trailing metadata block (after | )
     cleaned = re.sub(r"\s*[|].*$", "", title).strip()
 
     # 2. Strip parenthesized metadata blocks (e.g. (Direto), (Rep), (1/4 Final))
@@ -429,6 +446,7 @@ def is_unresolved_team(name: str) -> bool:
     placeholders = [
         "definir", "confirmar", "tbd", "vencedor", "perdedor",
         "vencedora", "perdedora", "winner", "loser", "to be decided",
-        "grupo", "group", "a decidir", "por decidir"
+        "grupo", "group", "a decidir", "por decidir", "designar",
+        "adversario", "adversário"
     ]
     return any(p in lower for p in placeholders)

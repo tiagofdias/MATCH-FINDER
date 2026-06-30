@@ -93,6 +93,12 @@ EXCLUDE_KEYWORDS: list[str] = [
     "NOITE INFORMATIVA",
     "ÚLTIMAS NOTÍCIAS",
     "ULTIMAS NOTICIAS",
+    "NOTÍCIAS",
+    "NOTICIAS",
+    "DIÁRIO",
+    "DIARIO",
+    "ESPECIAL INFORMAÇÃO",
+    "ESPECIAL INFORMACAO",
     "JORNAL",
     "RODA DE IMPRENSA",
     "O MEU CLUBE",
@@ -100,6 +106,7 @@ EXCLUDE_KEYWORDS: list[str] = [
     "QUADRA MAGICA",
     "11 NO MUNDIAL",
     # Non-football sports exclusions
+    "GOLFE",
     "TÉNIS",
     "TENIS",
     "CICLISMO",
@@ -237,7 +244,12 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     # Exception: YouTube / LivemodeTV streams are inherently live.
     source = extra.get("source", "")
     if source != "youtube":
-        has_live_indicator = False
+        # Generalist channels (RTP, SIC, TVI) broadcast sports almost exclusively live.
+        # We can bypass the live indicator requirement for them.
+        channel = extra.get("channel", "")
+        is_generalist = any(g in channel.upper() for g in ["RTP", "SIC", "TVI"]) if channel else False
+        
+        has_live_indicator = is_generalist
         live_patterns = [r"\bdireto\b", r"\bem direto\b", r"\bao vivo\b", r"\blive\b", r"\bdirecto\b"]
         
         title_lower = title.lower()

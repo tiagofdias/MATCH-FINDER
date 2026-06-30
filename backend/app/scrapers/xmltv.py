@@ -14,6 +14,8 @@ which is updated daily and contains guides for:
 
 import gzip
 import logging
+import lzma
+import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -23,7 +25,14 @@ from app.scrapers.base import BaseScraper, RawEvent
 
 logger = logging.getLogger(__name__)
 
-URL = "https://m3upt.com/epg"
+EPG_FEEDS = [
+    {"url": "https://m3upt.com/epg", "format": "gzip"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sic-pt.xml.xz", "format": "xz"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-tvi-pt.xml.xz", "format": "xz"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-rtp-pt.xml.xz", "format": "xz"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sporttv-pt.xml.xz", "format": "xz"},
+]
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
@@ -58,95 +67,124 @@ class XMLTVScraper(BaseScraper):
     name = "xmltv"
 
     async def fetch_schedule(self, target_date: datetime | None = None) -> list[RawEvent]:
-        """Fetch and parse the Portuguese XMLTV EPG feed."""
-        logger.info(f"XMLTV: Fetching compressed EPG feed from {URL}")
+        """Fetch and parse the Portuguese XMLTV EPG feeds."""
         events = []
 
         try:
             async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
-                response = await client.get(URL, headers=HEADERS)
-                if response.status_code != 200:
-                    logger.error(f"XMLTV: Failed to fetch EPG: {response.status_code}")
-                    return []
-
-                # Decompress GZIP payload
-                xml_data = gzip.decompress(response.content).decode("utf-8", errors="ignore")
-                logger.info(f"XMLTV: Decompressed guide size: {len(xml_data) / (1024 * 1024):.2f} MB")
-
-                # Parse XML using ElementTree
-                root = ET.fromstring(xml_data)
-                logger.debug("XMLTV: Successfully parsed XML tree structure")
-
-                # Parse programme items
-                for prog in root.findall("programme"):
-                    channel_id = prog.get("channel")
-                    if channel_id not in CHANNEL_MAPPING:
-                        continue
-
-                    # Extract title
-                    title_el = prog.find("title")
-                    title = title_el.text if title_el is not None else ""
-                    if not title:
-                        continue
-
-                    # Extract sub-title and description
-                    sub_el = prog.find("sub-title")
-                    sub = sub_el.text if sub_el is not None else ""
-                    desc_el = prog.find("desc")
-                    desc = desc_el.text if desc_el is not None else ""
-
-                    # Extract start and stop times
-                    start_str = prog.get("start")
-                    stop_str = prog.get("stop")
-                    if not start_str:
-                        continue
+                for feed in EPG_FEEDS:
+                    url = feed["url"]
+                    fmt = feed["format"]
+                    logger.info(f"XMLTV: Fetching EPG feed from {url}")
 
                     try:
-                        dt_aware = datetime.strptime(start_str, "%Y%m%d%H%M%S %z")
-                        start_time = dt_aware.astimezone(timezone.utc).replace(tzinfo=None)
-                    except Exception as e:
-                        logger.debug(f"XMLTV: Failed to parse start time '{start_str}': {e}")
-                        continue
+                        response = await client.get(url, headers=HEADERS)
+                        if response.status_code != 200:
+                            logger.error(f"XMLTV: Failed to fetch EPG from {url}: {response.status_code}")
+                            continue
 
-                    # Parse end time for duration-based replay detection
-                    end_time = None
-                    duration_minutes = 0
-                    if stop_str:
-                        try:
-                            stop_aware = datetime.strptime(stop_str, "%Y%m%d%H%M%S %z")
-                            end_time = stop_aware.astimezone(timezone.utc).replace(tzinfo=None)
-                            duration_minutes = (end_time - start_time).total_seconds() / 60
-                        except Exception:
-                            pass
+                        # Decompress payload
+                        if fmt == "gzip":
+                            xml_data = gzip.decompress(response.content).decode("utf-8", errors="ignore")
+                        elif fmt == "xz":
+                            xml_data = lzma.decompress(response.content).decode("utf-8", errors="ignore")
+                        else:
+                            xml_data = response.text
 
-                    # Extract competition from title structure
-                    # Titles follow patterns like:
-                    #   "Mundial 2026 - Brasil x Japão - 16-Avos Final (Direto)"
-                    #   "La Liga EA Sports 2025-26 - At. Madrid x Barcelona - Md30"
-                    #   "UEFA Champions League 2025-26 - Chelsea x Benfica"
-                    competition = self._extract_competition_from_title(title, sub, desc)
+                        logger.info(f"XMLTV: Decompressed feed size: {len(xml_data) / (1024 * 1024):.2f} MB")
 
-                    channel = CHANNEL_MAPPING[channel_id]
+                        # Parse XML using ElementTree
+                        root = ET.fromstring(xml_data)
+                        logger.debug("XMLTV: Successfully parsed XML tree structure")
 
-                    events.append(
-                        RawEvent(
-                            title=title,
-                            start_time=start_time,
-                            end_time=end_time,
-                            channel=channel,
-                            competition=competition,
-                            extra={
-                                "sub_title": sub,
-                                "description": desc,
-                                "duration_minutes": duration_minutes,
-                                "channel": channel,
-                                "source": "xmltv",
-                            },
-                        )
-                    )
+                        # Parse programme items
+                        for prog in root.findall("programme"):
+                            channel_id = prog.get("channel")
+                            if not channel_id:
+                                continue
 
-                logger.info(f"XMLTV: Parsed {len(events)} events for target channels")
-                return events
+                            # Normalize channel ID (strip suffix like @SD, @HD)
+                            normalized_channel_id = channel_id.split("@")[0]
+
+                            if normalized_channel_id not in CHANNEL_MAPPING:
+                                continue
+
+                            # Extract title
+                            title_el = prog.find("title")
+                            title = title_el.text if title_el is not None else ""
+                            if not title:
+                                continue
+
+                            # Extract sub-title and description
+                            sub_el = prog.find("sub-title")
+                            sub = sub_el.text if sub_el is not None else ""
+                            desc_el = prog.find("desc")
+                            desc = desc_el.text if desc_el is not None else ""
+
+                            # Extract start and stop times
+                            start_str = prog.get("start")
+                            stop_str = prog.get("stop")
+                            if not start_str:
+                                continue
+
+                            try:
+                                dt_aware = datetime.strptime(start_str, "%Y%m%d%H%M%S %z")
+                                start_time = dt_aware.astimezone(timezone.utc).replace(tzinfo=None)
+                            except Exception as e:
+                                logger.debug(f"XMLTV: Failed to parse start time '{start_str}': {e}")
+                                continue
+
+                            # Parse end time for duration-based replay detection
+                            end_time = None
+                            duration_minutes = 0
+                            if stop_str:
+                                try:
+                                    stop_aware = datetime.strptime(stop_str, "%Y%m%d%H%M%S %z")
+                                    end_time = stop_aware.astimezone(timezone.utc).replace(tzinfo=None)
+                                    duration_minutes = (end_time - start_time).total_seconds() / 60
+                                except Exception:
+                                    pass
+
+                            # Preprocess title to expose parenthesized matchups as standard segments for competition extraction
+                            processed_title = title
+                            parenthesized_match = re.search(
+                                r"\(([^)]+?\s+(?:x|vs\.?|versus)\s+[^)]+?)\)", title, re.IGNORECASE
+                            )
+                            if parenthesized_match:
+                                matchup = parenthesized_match.group(1)
+                                # Replace the entire parenthesized block with " - Matchup - "
+                                processed_title = title.replace(parenthesized_match.group(0), f" - {matchup} - ")
+                                # Collapse multiple spaces and dashes
+                                processed_title = re.sub(r"\s*-\s*-\s*", " - ", processed_title)
+                                processed_title = re.sub(r"\s+", " ", processed_title).strip()
+
+                            # Extract competition from preprocessed title structure
+                            competition = self._extract_competition_from_title(processed_title, sub, desc)
+
+                            channel = CHANNEL_MAPPING[normalized_channel_id]
+
+                            events.append(
+                                RawEvent(
+                                    title=title,
+                                    start_time=start_time,
+                                    end_time=end_time,
+                                    channel=channel,
+                                    competition=competition,
+                                    extra={
+                                        "sub_title": sub,
+                                        "description": desc,
+                                        "duration_minutes": duration_minutes,
+                                        "channel": channel,
+                                        "source": "xmltv",
+                                    },
+                                )
+                            )
+
+                    except Exception as fe:
+                        logger.error(f"XMLTV: Error parsing feed {url}: {fe}")
+
+            logger.info(f"XMLTV: Parsed {len(events)} events for target channels")
+            return events
 
         except Exception as e:
             logger.error(f"XMLTV: Error fetching or parsing XMLTV guide: {e}")
