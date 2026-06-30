@@ -16,6 +16,7 @@ class Settings:
     # YouTube
     YOUTUBE_API_KEY: str = os.getenv("YOUTUBE_API_KEY", "")
     LIVEMODE_CHANNEL_ID: str = os.getenv("LIVEMODE_CHANNEL_ID", "")
+    YOUTUBE_REGION_CODE: str = os.getenv("YOUTUBE_REGION_CODE", "PT")
 
     # Scheduler hours (24h format)
     SCRAPE_HOUR_1: int = int(os.getenv("SCRAPE_HOUR_1", "6"))

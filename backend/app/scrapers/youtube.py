@@ -56,17 +56,21 @@ class YouTubeScraper(BaseScraper):
     async def _search_upcoming(self, client: httpx.AsyncClient) -> list[RawEvent]:
         """Search for upcoming live streams on the channel."""
         try:
+            params = {
+                "key": settings.YOUTUBE_API_KEY,
+                "channelId": settings.LIVEMODE_CHANNEL_ID,
+                "part": "snippet",
+                "type": "video",
+                "eventType": "upcoming",
+                "maxResults": 25,
+                "order": "date",
+            }
+            if settings.YOUTUBE_REGION_CODE:
+                params["regionCode"] = settings.YOUTUBE_REGION_CODE
+
             response = await client.get(
                 YOUTUBE_SEARCH_URL,
-                params={
-                    "key": settings.YOUTUBE_API_KEY,
-                    "channelId": settings.LIVEMODE_CHANNEL_ID,
-                    "part": "snippet",
-                    "type": "video",
-                    "eventType": "upcoming",
-                    "maxResults": 25,
-                    "order": "date",
-                },
+                params=params,
             )
 
             if response.status_code != 200:
@@ -83,16 +87,20 @@ class YouTubeScraper(BaseScraper):
     async def _search_live(self, client: httpx.AsyncClient) -> list[RawEvent]:
         """Search for currently live streams."""
         try:
+            params = {
+                "key": settings.YOUTUBE_API_KEY,
+                "channelId": settings.LIVEMODE_CHANNEL_ID,
+                "part": "snippet",
+                "type": "video",
+                "eventType": "live",
+                "maxResults": 10,
+            }
+            if settings.YOUTUBE_REGION_CODE:
+                params["regionCode"] = settings.YOUTUBE_REGION_CODE
+
             response = await client.get(
                 YOUTUBE_SEARCH_URL,
-                params={
-                    "key": settings.YOUTUBE_API_KEY,
-                    "channelId": settings.LIVEMODE_CHANNEL_ID,
-                    "part": "snippet",
-                    "type": "video",
-                    "eventType": "live",
-                    "maxResults": 10,
-                },
+                params=params,
             )
 
             if response.status_code != 200:
