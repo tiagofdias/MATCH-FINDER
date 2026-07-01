@@ -65,8 +65,9 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
         </span>
       </div>
 
-      {/* Column 3: Actions (Star & Calendar) */}
+      {/* Column 3: Actions (Star & Calendar or Live Badge) */}
       <div className="match-row__actions">
+        {isLive && <StatusBadge status="live" lang={lang} />}
         {isUpcoming && (
           <button 
             className={`match-row__star-btn ${isStarred ? 'match-row__star-btn--active' : ''}`}
@@ -102,7 +103,6 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
 
       {/* Column 4: Channel Badges */}
       <div className="match-row__channels">
-        {isLive && <StatusBadge status="live" lang={lang} />}
         {match.channels.map((ch) => (
           <ChannelBadge key={ch} channel={ch} streamUrl={match.stream_url} />
         ))}
