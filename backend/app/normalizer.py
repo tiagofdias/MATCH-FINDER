@@ -10,6 +10,7 @@ Handles:
 import hashlib
 import json
 import logging
+import os
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -279,6 +280,7 @@ async def upsert_match(
     sport: str = "Futebol",
     gender: str = "Masculino",
     stream_url: str | None = None,
+    description: str | None = None,
 ) -> Match | None:
     """
     Insert a match or merge the channel into an existing record.
@@ -363,6 +365,9 @@ async def upsert_match(
         if stream_url:
             existing.stream_url = stream_url
 
+        # Enrich match details (stadium, scores, and status) from API
+        enrich_match_from_api(existing, competition, description)
+
         existing.updated_at = datetime.utcnow()
         return existing
     else:
@@ -381,6 +386,7 @@ async def upsert_match(
             gender=gender,
             stream_url=stream_url,
         )
+        enrich_match_from_api(match, competition, description)
         MATCHES[match_hash] = match
         return match
 
@@ -445,3 +451,196 @@ def is_unresolved_team(name: str) -> bool:
         "adversario", "adversário"
     ]
     return any(p in lower for p in placeholders)
+
+
+# --- Universal Stadium Resolver ---
+import urllib.request
+
+_FIFA_CALENDAR_CACHE = None
+
+def get_fifa_calendar() -> list:
+    global _FIFA_CALENDAR_CACHE
+    if _FIFA_CALENDAR_CACHE is not None:
+        return _FIFA_CALENDAR_CACHE
+    try:
+        logger.info("Normalizer: Fetching FIFA World Cup 2026 calendar matches...")
+        url = "https://api.fifa.com/api/v3/calendar/matches?idSeason=285023&language=en&count=200"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=5) as response:
+            data = json.loads(response.read().decode("utf-8"))
+            _FIFA_CALENDAR_CACHE = data.get("Results", [])
+            logger.info(f"Normalizer: Cached {len(_FIFA_CALENDAR_CACHE)} FIFA matches.")
+    except Exception as e:
+        logger.error(f"Normalizer: Failed to fetch FIFA calendar: {e}")
+        _FIFA_CALENDAR_CACHE = []
+    return _FIFA_CALENDAR_CACHE
+
+
+TEAM_MAP_PT_TO_EN = {
+    "inglaterra": "england",
+    "rd do congo": "congo dr",
+    "congo dr": "congo dr",
+    "dinamarca": "denmark",
+    "espanha": "spain",
+    "bélgica": "belgium",
+    "belgica": "belgium",
+    "senegal": "senegal",
+    "portugal": "portugal",
+    "croácia": "croatia",
+    "croacia": "croatia",
+    "suíça": "switzerland",
+    "suica": "switzerland",
+    "argélia": "algeria",
+    "argelia": "algeria",
+    "austrália": "australia",
+    "australia": "australia",
+    "egito": "egypt",
+    "eua": "usa",
+    "bósnia-herzegovina": "bosnia and herzegovina",
+    "bosnia-herzegovina": "bosnia and herzegovina",
+    "itália": "italy",
+    "italia": "italy",
+    "méxico": "mexico",
+    "mexico": "mexico",
+    "áfrica do sul": "south africa",
+    "africa do sul": "south africa",
+    "brasil": "brazil",
+    "marrocos": "morocco"
+}
+
+def clean_team_name_for_matching(name: str) -> str:
+    n = name.lower().strip()
+    n = re.sub(r"\s+", " ", n)
+    return TEAM_MAP_PT_TO_EN.get(n, n)
+
+
+# --- API-Football Client ---
+API_KEY = "f3f371573f358a71c5f6b4dd54b1f07b"
+API_HOST = "v3.football.api-sports.io"
+
+_API_FOOTBALL_FIXTURES_CACHE = {}
+
+COUNTRY_MAP = {
+    "belgica": "belgium",
+    "alemanha": "germany",
+    "espanha": "spain",
+    "eua": "usa",
+    "bosnia-herzegovina": "bosnia and herzegovina",
+    "bosnia herzegovina": "bosnia and herzegovina",
+    "bosnia e herzegovina": "bosnia and herzegovina",
+    "franca": "france",
+    "suica": "switzerland",
+    "italia": "italy",
+    "croacia": "croatia",
+    "turquia": "turkey",
+    "escocia": "scotland",
+    "grecia": "greece",
+    "republica checa": "czech republic",
+    "servia": "serbia",
+    "polonia": "poland",
+    "holanda": "netherlands",
+    "paises baixos": "netherlands",
+    "austria": "austria",
+    "dinamarca": "denmark",
+    "inglaterra": "england",
+    "marrocos": "morocco",
+    "argelia": "algeria",
+    "egito": "egypt",
+    "rd do congo": "congo dr",
+    "congo dr": "congo dr",
+    "argentina": "argentina",
+    "brasil": "brazil",
+    "japao": "japan",
+    "australia": "australia",
+}
+
+def fetch_api_football_fixtures(date_str: str) -> list:
+    global _API_FOOTBALL_FIXTURES_CACHE
+    if date_str in _API_FOOTBALL_FIXTURES_CACHE:
+        return _API_FOOTBALL_FIXTURES_CACHE[date_str]
+        
+    try:
+        logger.info(f"Normalizer: Fetching API-Football fixtures for {date_str}...")
+        url = f"https://{API_HOST}/fixtures?date={date_str}"
+        req = urllib.request.Request(url)
+        req.add_header("x-rapidapi-key", API_KEY)
+        req.add_header("x-apisports-key", API_KEY)
+        req.add_header("User-Agent", "Mozilla/5.0")
+        
+        with urllib.request.urlopen(req, timeout=8) as response:
+            res_data = response.read().decode("utf-8")
+            data = json.loads(res_data)
+            
+            errors = data.get("errors")
+            if errors:
+                logger.error(f"Normalizer: API-Football returned errors: {errors}")
+                return []
+                
+            fixtures = data.get("response", [])
+            _API_FOOTBALL_FIXTURES_CACHE[date_str] = fixtures
+            logger.info(f"Normalizer: Cached {len(fixtures)} fixtures from API-Football for {date_str}.")
+            return fixtures
+    except Exception as e:
+        logger.error(f"Normalizer: Failed to fetch API-Football fixtures for {date_str}: {e}")
+        return []
+
+def normalize_team_for_api(name: str) -> str:
+    n = name.lower().strip()
+    n = re.sub(r"\s+", " ", n)
+    nfkd = unicodedata.normalize("NFKD", n)
+    n = "".join(c for c in nfkd if not unicodedata.combining(c))
+    n = re.sub(r"\b(fc|sc|sl|slb|fcp|scp|cf|rc|ud|cd|sd|real|athletic|atlético|atletico|de|do|da|e)\b", "", n)
+    n = re.sub(r"\s+", " ", n).strip()
+    return n
+
+def get_clean_name(name: str) -> str:
+    norm = normalize_team_for_api(name)
+    return COUNTRY_MAP.get(norm, norm)
+
+def match_teams_api(scraped_home: str, scraped_away: str, api_home: str, api_away: str) -> bool:
+    sh = get_clean_name(scraped_home)
+    sa = get_clean_name(scraped_away)
+    ah = get_clean_name(api_home)
+    aa = get_clean_name(api_away)
+    
+    if (sh == ah and sa == aa) or (ah == sh and aa == sa):
+        return True
+    if (sh in ah or ah in sh) and (sa in aa or aa in sa):
+        return True
+    return False
+
+def enrich_match_from_api(match: Match, competition: str | None = None, description: str | None = None):
+    # 1. API-Football query (using Provided x-apisports-key)
+    if match.kickoff_time:
+        date_str = match.kickoff_time.strftime("%Y-%m-%d")
+        fixtures = fetch_api_football_fixtures(date_str)
+        for f in fixtures:
+            api_home = f.get("teams", {}).get("home", {}).get("name")
+            api_away = f.get("teams", {}).get("away", {}).get("name")
+            venue = f.get("fixture", {}).get("venue", {}).get("name")
+            
+            if api_home and api_away:
+                if match_teams_api(match.home_team, match.away_team, api_home, api_away):
+                    # Set stadium
+                    if venue:
+                        match.stadium = venue
+                    break
+
+    # 2. Fallback: FIFA tournament calendar API lookup for World Cup 2026 matches (only for stadium)
+    if not getattr(match, "stadium", None) and competition and ("mundial" in competition.lower() or "world cup" in competition.lower()):
+        calendar = get_fifa_calendar()
+        if calendar:
+            home_clean = clean_team_name_for_matching(match.home_team)
+            away_clean = clean_team_name_for_matching(match.away_team)
+            for m in calendar:
+                fifa_home_list = m.get("Home", {}).get("TeamName", [])
+                fifa_away_list = m.get("Away", {}).get("TeamName", [])
+                if not fifa_home_list or not fifa_away_list:
+                    continue
+                fifa_home = fifa_home_list[0].get("Description", "").lower()
+                fifa_away = fifa_away_list[0].get("Description", "").lower()
+                if (fifa_home == home_clean and fifa_away == away_clean) or (fifa_home == away_clean and fifa_away == home_clean):
+                    stadium_names = m.get("Stadium", {}).get("Name", [])
+                    if stadium_names:
+                        match.stadium = stadium_names[0].get("Description")
+                        break

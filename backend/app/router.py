@@ -30,6 +30,7 @@ def _match_to_response(match: Match) -> MatchResponse:
         sport=match.sport,
         gender=match.gender,
         stream_url=getattr(match, 'stream_url', None),
+        stadium=getattr(match, 'stadium', None),
     )
 
 
@@ -181,6 +182,7 @@ async def manual_scrape():
                         sport=sport,
                         gender=gender,
                         stream_url=stream_url,
+                        description=event.extra.get("description") if event.extra else None,
                     )
                     processed += 1
                 except Exception as e:

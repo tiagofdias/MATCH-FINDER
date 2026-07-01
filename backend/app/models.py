@@ -25,6 +25,7 @@ class Match:
         sport: str = "Futebol",
         gender: str = "Masculino",
         stream_url: str | None = None,
+        stadium: str | None = None,
     ):
         self.id = uuid.uuid4().int & ((1 << 31) - 1)  # 32-bit positive integer
         self.home_team = home_team
@@ -38,6 +39,7 @@ class Match:
         self.sport = sport
         self.gender = gender
         self.stream_url = stream_url
+        self.stadium = stadium
         self.created_at = datetime.utcnow()
         self.updated_at = datetime.utcnow()
 
@@ -69,4 +71,5 @@ class Match:
             "sport": self.sport,
             "gender": self.gender,
             "stream_url": self.stream_url,
+            "stadium": self.stadium,
         }

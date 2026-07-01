@@ -699,20 +699,29 @@ body {
   color: var(--accent-danger);
 }
 
-/* Column 3: Competition Name */
 .match-row__competition-col {
   grid-area: competition;
   min-width: 0;
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
 }
 
 .match-row__competition {
   font-size: 0.75rem;
   color: var(--text-muted);
   font-weight: 600;
-  white-space: nowrap; /* Keep it always in one line */
+  white-space: nowrap;
+}
+
+.match-row__stadium {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /* Action Buttons Container (Star & Calendar) */
@@ -1148,9 +1157,12 @@ body {
 
   .match-row__time {
     grid-area: time;
+    display: flex !important;
     flex-direction: row;
-    align-items: center;
+    align-items: baseline !important;
     gap: 6px;
+    min-width: auto !important;
+    padding: 0 !important;
   }
 
   .match-row__kickoff {
@@ -1164,11 +1176,15 @@ body {
   .match-row__competition-col {
     grid-area: competition;
     display: flex !important; /* overrides display: none */
-    align-items: center;
+    align-items: baseline !important;
     justify-content: flex-start;
-    padding-left: var(--space-xs);
+    padding-left: 6px !important;
     text-align: left;
     min-width: 0;
+  }
+
+  .match-row__stadium {
+    display: none !important;
   }
 
   .match-row__competition {
@@ -1189,7 +1205,7 @@ body {
     gap: var(--space-xs);
   }
 
-  .match-row__matchup-col {
+  .match-row__teams-col {
     grid-area: matchup;
     display: flex;
     flex-direction: row;
@@ -1212,9 +1228,8 @@ body {
     justify-content: flex-start !important;
     flex-wrap: wrap;
     gap: var(--space-xs);
-    padding-top: var(--space-sm);
-    border-top: 1px dashed var(--border-light);
-    margin-top: 4px;
+    padding-top: 2px;
+    margin-top: 2px;
     width: 100%;
   }
 

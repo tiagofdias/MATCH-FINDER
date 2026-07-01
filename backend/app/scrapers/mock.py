@@ -32,6 +32,9 @@ class MockScraper(BaseScraper):
                 start_time=today.replace(hour=18, minute=0),
                 channel="SPORT TV2",
                 competition="Liga Portugal Betclic",
+                extra={
+                    "description": "Estádio: Estádio Municipal de Braga. Jogo da jornada."
+                }
             ),
             RawEvent(
                 title="Futebol: Sporting x SC Braga (Em Direto)",
@@ -40,13 +43,13 @@ class MockScraper(BaseScraper):
                 competition="Liga Portugal Betclic",
             ),
             RawEvent(
-                title="Futebol: Brasil x Japão - Mundial 2026 (Direto)",
+                title="Futebol: Portugal x Rd Do Congo - Mundial 2026 (Direto)",
                 start_time=today.replace(hour=16, minute=0),
                 channel="RTP1",
                 competition="FIFA World Cup 2026",
             ),
             RawEvent(
-                title="Futebol: Brasil x Japão - Direto",
+                title="Futebol: Portugal x Rd Do Congo - Direto",
                 start_time=today.replace(hour=16, minute=0),
                 channel="SPORT TV1",
                 competition="FIFA World Cup 2026",

@@ -63,6 +63,11 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
             ? translateCompetition(match.competition, lang) 
             : (lang === 'pt' ? 'Jogo Particular' : 'Friendly Match')}
         </span>
+        {match.stadium && (
+          <span className="match-row__stadium" title={match.stadium}>
+            📍 {match.stadium}
+          </span>
+        )}
       </div>
 
       {/* Column 3: Actions (Star & Calendar or Live Badge) */}
@@ -90,14 +95,14 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
         )}
       </div>
 
-      {/* Column 4: Matchup Details */}
-      <div className="match-row__matchup-col">
-        <span className="match-row__team match-row__team--home">
-          {translateTeam(match.home_team, lang)}
+      {/* Column 2: Teams */}
+      <div className="match-row__teams-col">
+        <span className="match-row__team match-row__team--home" title={match.home_team}>
+          {match.home_team}
         </span>
         <span className="match-row__vs">vs</span>
-        <span className="match-row__team match-row__team--away">
-          {translateTeam(match.away_team, lang)}
+        <span className="match-row__team match-row__team--away" title={match.away_team}>
+          {match.away_team}
         </span>
       </div>
 

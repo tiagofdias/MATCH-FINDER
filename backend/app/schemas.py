@@ -17,6 +17,7 @@ class MatchResponse(BaseModel):
     sport: str
     gender: str
     stream_url: str | None = None
+    stadium: str | None = None
 
     class Config:
         from_attributes = True
