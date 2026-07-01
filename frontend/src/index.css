@@ -696,7 +696,7 @@ body {
 }
 
 .match-row--live .match-row__kickoff {
-  color: var(--accent-success);
+  color: var(--accent-danger);
 }
 
 /* Column 3: Competition Name */
