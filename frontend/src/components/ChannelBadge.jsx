@@ -37,6 +37,15 @@ function getVariant(ch) {
   return 'default';
 }
 
+function getChannelUrl(ch) {
+  const u = ch.toUpperCase().replace(/\s+/g, '').trim();
+  if (u === 'RTP1') return 'https://www.rtp.pt/play/direto/rtp1';
+  if (u === 'RTP2') return 'https://www.rtp.pt/play/direto/rtp2';
+  if (u === 'SIC') return 'https://sic.pt/direto';
+  if (u === 'TVI') return 'https://tviplayer.iol.pt/direto';
+  return null;
+}
+
 function ChannelBadge({ channel, streamUrl }) {
   const v = getVariant(channel);
 
@@ -49,6 +58,21 @@ function ChannelBadge({ channel, streamUrl }) {
         target="_blank"
         rel="noopener noreferrer"
         title="Assistir Transmissão em Direto (CazéTV)"
+      >
+        {channel}
+      </a>
+    );
+  }
+
+  const directUrl = getChannelUrl(channel);
+  if (directUrl) {
+    return (
+      <a
+        className={`channel-badge channel-badge--${v}`}
+        href={directUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={`Assistir ${channel} em Direto`}
       >
         {channel}
       </a>

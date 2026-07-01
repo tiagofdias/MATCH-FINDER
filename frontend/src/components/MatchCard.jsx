@@ -68,13 +68,15 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
 
       {/* Column 3: Actions (Star & Calendar) */}
       <div className="match-row__actions">
-        <button 
-          className={`match-row__star-btn ${isStarred ? 'match-row__star-btn--active' : ''}`}
-          onClick={() => onToggleStar(match.id)}
-          title={isStarred ? (lang === 'pt' ? 'Remover dos favoritos' : 'Remove from favorites') : (lang === 'pt' ? 'Adicionar aos favoritos' : 'Add to favorites')}
-        >
-          ★
-        </button>
+        {isUpcoming && (
+          <button 
+            className={`match-row__star-btn ${isStarred ? 'match-row__star-btn--active' : ''}`}
+            onClick={() => onToggleStar(match.id)}
+            title={isStarred ? (lang === 'pt' ? 'Remover dos favoritos' : 'Remove from favorites') : (lang === 'pt' ? 'Adicionar aos favoritos' : 'Add to favorites')}
+          >
+            ★
+          </button>
+        )}
         {isUpcoming && (
           <a 
             className="match-row__calendar-btn"

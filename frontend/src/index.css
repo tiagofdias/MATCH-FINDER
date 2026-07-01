@@ -1274,14 +1274,14 @@ body {
   background-color: var(--accent-gold-dim);
 }
 
-/* --- Clickable Livemode Badge --- */
-a.channel-badge--livemode {
+/* --- Clickable Channel Badges --- */
+a.channel-badge {
   text-decoration: none;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 
-a.channel-badge--livemode:hover {
+a.channel-badge:hover {
   border-color: var(--accent-gold);
   box-shadow: 0 0 8px var(--accent-gold-glow);
   transform: translateY(-1px);
