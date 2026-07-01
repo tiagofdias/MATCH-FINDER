@@ -54,7 +54,6 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
       {/* Column 1: Time Block */}
       <div className="match-row__time">
         <span className="match-row__kickoff">{timeStr}</span>
-        {isLive && <StatusBadge status="live" lang={lang} />}
       </div>
 
       {/* Column 2: Competition */}
@@ -103,6 +102,7 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
 
       {/* Column 4: Channel Badges */}
       <div className="match-row__channels">
+        {isLive && <StatusBadge status="live" lang={lang} />}
         {match.channels.map((ch) => (
           <ChannelBadge key={ch} channel={ch} streamUrl={match.stream_url} />
         ))}
