@@ -8,7 +8,6 @@ function StatusBadge({ status, lang = 'pt' }) {
     const liveText = lang === 'pt' ? 'AO VIVO' : 'LIVE';
     return (
       <span className="status-badge status-badge--live">
-        <span className="status-badge__dot" />
         {liveText}
       </span>
     );

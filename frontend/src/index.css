@@ -662,13 +662,13 @@ body {
 }
 
 .match-row--live {
-  border-color: rgba(16, 185, 129, 0.2);
-  background-color: rgba(16, 185, 129, 0.01);
+  border-color: rgba(239, 68, 68, 0.25);
+  background-color: rgba(239, 68, 68, 0.012);
 }
 
 .match-row--live::before {
-  background-color: var(--accent-success);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  background-color: var(--accent-danger);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
   animation: pulse-border 2s ease-in-out infinite;
 }
 
@@ -806,26 +806,7 @@ body {
 }
 
 .status-badge--live {
-  color: var(--accent-success);
-}
-
-.status-badge__dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: var(--accent-success);
-  animation: pulse-dot 1.6s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.3;
-    transform: scale(0.7);
-  }
+  color: var(--accent-danger);
 }
 
 /* --- Loader / Skeleton Shimmer --- */
@@ -1178,13 +1159,6 @@ body {
 
   .status-badge {
     font-size: 0.58rem !important;
-    gap: 4px;
-  }
-
-  .status-badge__dot {
-    width: 5px;
-    height: 5px;
-    margin: 0;
   }
 
   .match-row__competition-col {
