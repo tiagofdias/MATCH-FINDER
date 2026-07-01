@@ -50,8 +50,23 @@ const COMP_REPLACEMENTS = {
 };
 
 export function translateTeam(name, lang = 'pt') {
-  if (lang === 'pt' || !name) return name;
+  if (!name) return name;
   const lower = name.trim().toLowerCase();
+  
+  // Smart mapping for placeholder / unresolved teams
+  const isPlaceholder = 
+    lower === 'a definir' || 
+    lower === 'tbd' || 
+    lower === 'confirmar' || 
+    lower === 'a confirmar' || 
+    lower === 'por definir' || 
+    lower === 'a decidir';
+    
+  if (isPlaceholder) {
+    return lang === 'pt' ? 'A definir' : 'TBD';
+  }
+
+  if (lang === 'pt') return name;
   return TEAM_TRANSLATIONS[lower] || name;
 }
 
@@ -81,4 +96,34 @@ export function translateCompetition(name, lang = 'pt') {
     translated = translated.replace(regex, en);
   }
   return translated;
+}
+
+export function normalizeText(str) {
+  if (!str) return '';
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+export function matchMatchesQuery(match, query, lang = 'pt') {
+  if (!query) return true;
+  const qClean = normalizeText(query);
+  const tokens = qClean.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+
+  const home = normalizeText(translateTeam(match.home_team, lang));
+  const away = normalizeText(translateTeam(match.away_team, lang));
+  const comp = normalizeText(match.competition 
+    ? translateCompetition(match.competition, lang) 
+    : (lang === 'pt' ? 'Jogo Particular' : 'Friendly Match'));
+  const channels = match.channels.map(ch => normalizeText(ch));
+
+  return tokens.every(token => 
+    home.includes(token) || 
+    away.includes(token) || 
+    comp.includes(token) || 
+    channels.some(ch => ch.includes(token))
+  );
 }

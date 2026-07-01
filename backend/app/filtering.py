@@ -234,6 +234,11 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
         return False
 
     normalized_title = _normalize_text(title)
+    
+    # Discard matches with undecided opponents / placeholders
+    placeholders = ["DEFINIR", "CONFIRMAR", "TBD", "VENCEDOR", "PERDEDOR", "VENCEDORA", "PERDEDORA", "TO BE DECIDED", "A DECIDIR", "POR DECIDIR", "A DEFINIR"]
+    if any(p in normalized_title for p in placeholders):
+        return False
     normalized_comp = _normalize_text(competition) if competition else ""
     extra = extra or {}
 

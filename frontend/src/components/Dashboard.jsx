@@ -2,11 +2,13 @@
  * Dashboard — Main scoreboard layout.
  * Supports bilingual EN/PT switching, grouped sport sidebars, and timezone display.
  */
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useMatches } from '../hooks/useMatches';
 import DateGroup from './DateGroup';
 import FilterBar, { isChannelCanalAberto } from './FilterBar';
 import Loader from './Loader';
+import { translateTeam, translateCompetition, matchMatchesQuery } from '../utils/translate';
+import FilterBottomSheet from './FilterBottomSheet';
 
 const SPORT_ICONS = {
   Futebol: '⚽',
@@ -61,13 +63,64 @@ export default function Dashboard() {
   const [isLocalhost, setIsLocalhost] = useState(false);
   const [scraping, setScraping] = useState(false);
 
+  // Redesign states
+  const [searchQuery, setSearchQuery] = useState('');
+  const [expandedSports, setExpandedSports] = useState({ Futebol: true });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
+  const searchInputRef = useRef(null);
+
+  // Starred matches state
+  const [starredMatches, setStarredMatches] = useState(() => {
+    try {
+      const saved = localStorage.getItem('starred_matches');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleStar = useCallback((matchId) => {
+    setStarredMatches((prev) => {
+      const updated = prev.includes(matchId) 
+        ? prev.filter(id => id !== matchId) 
+        : [...prev, matchId];
+      localStorage.setItem('starred_matches', JSON.stringify(updated));
+      return updated;
+    });
+  }, []);
+
+  // Toggle accordion sports categories
+  const toggleSport = useCallback((sportName) => {
+    setExpandedSports((prev) => ({
+      ...prev,
+      [sportName]: !prev[sportName],
+    }));
+  }, []);
+
   useEffect(() => {
     try {
       const host = window.location.hostname;
-      setIsLocalhost(host === 'localhost' || host === '127.0.0.1');
+      const isLocal = host === 'localhost' || host === '127.0.0.1';
+      setIsLocalhost(isLocal && !import.meta.env.PROD);
     } catch {
       setIsLocalhost(false);
     }
+  }, []);
+
+  // Search Ctrl+K / Cmd+K and Escape listeners
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (e.key === 'Escape') {
+        searchInputRef.current?.blur();
+        setSearchQuery('');
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   const handleScrape = useCallback(async () => {
@@ -197,29 +250,92 @@ export default function Dashboard() {
     return { total, groups };
   }, [data, activeTab]);
 
-  // Client-side channel/category filtering for instant response
+  // Client-side search, channel filtering, and timezone-based date regrouping
   const filteredGroups = useMemo(() => {
     if (!sportMatchesData.groups) return [];
-    if (!activeChannel) return sportMatchesData.groups;
 
-    if (activeChannel === 'CanalAberto') {
-      return sportMatchesData.groups
-        .map((group) => ({
-          ...group,
-          matches: group.matches.filter((m) =>
-            m.channels.some((ch) => isChannelCanalAberto(ch))
-          ),
-        }))
-        .filter((group) => group.matches.length > 0);
+    // Flatten all matches first to re-group them cleanly by local timezone
+    let matches = [];
+    for (const group of sportMatchesData.groups) {
+      for (const m of group.matches) {
+        matches.push(m);
+      }
     }
 
-    return sportMatchesData.groups
-      .map((group) => ({
-        ...group,
-        matches: group.matches.filter((m) => m.competition === activeChannel),
-      }))
-      .filter((group) => group.matches.length > 0);
-  }, [sportMatchesData, activeChannel]);
+    // 1. Channel / Category Filter
+    if (activeChannel) {
+      if (activeChannel === 'CanalAberto') {
+        matches = matches.filter((m) =>
+          m.channels.some((ch) => isChannelCanalAberto(ch))
+        );
+      } else {
+        matches = matches.filter((m) => m.competition === activeChannel);
+      }
+    }
+
+    // 2. Search Query Filter
+    if (searchQuery.trim()) {
+      matches = matches.filter((m) => matchMatchesQuery(m, searchQuery, lang));
+    }
+
+    // 3. Regroup matches by local date in selected timezone
+    const groupsMap = {};
+    for (const m of matches) {
+      const dateStr = new Date(m.kickoff_time).toLocaleDateString('en-CA', {
+        timeZone: timezone,
+      });
+      if (!groupsMap[dateStr]) {
+        groupsMap[dateStr] = [];
+      }
+      groupsMap[dateStr].push(m);
+    }
+
+    const sortedDates = Object.keys(groupsMap).sort();
+    return sortedDates.map((date) => ({
+      date,
+      matches: groupsMap[date].sort((a, b) => new Date(a.kickoff_time) - new Date(b.kickoff_time)),
+    }));
+  }, [sportMatchesData, activeChannel, searchQuery, lang, timezone]);
+
+  // Pinned/Favorites Priority Group
+  const starredGroup = useMemo(() => {
+    if (!data?.groups || starredMatches.length === 0) return null;
+
+    let matches = [];
+    for (const group of data.groups) {
+      for (const m of group.matches) {
+        if (starredMatches.includes(m.id)) {
+          if (m.sport === activeTab.sport && m.gender === activeTab.gender) {
+            matches.push(m);
+          }
+        }
+      }
+    }
+
+    // Apply Active Channel Filter
+    if (activeChannel) {
+      if (activeChannel === 'CanalAberto') {
+        matches = matches.filter((m) =>
+          m.channels.some((ch) => isChannelCanalAberto(ch))
+        );
+      } else {
+        matches = matches.filter((m) => m.competition === activeChannel);
+      }
+    }
+
+    // Apply Search Query Filter
+    if (searchQuery.trim()) {
+      matches = matches.filter((m) => matchMatchesQuery(m, searchQuery, lang));
+    }
+
+    if (matches.length === 0) return null;
+    return {
+      date: 'starred',
+      matches: matches
+    };
+  }, [data, starredMatches, activeTab, activeChannel, searchQuery, lang]);
+
+
 
   // Extract unique competition names dynamically
   const competitions = useMemo(() => {
@@ -263,6 +379,7 @@ export default function Dashboard() {
   const handleTabSwitch = useCallback((tab) => {
     setActiveTab({ sport: tab.sport, gender: tab.gender });
     setActiveChannel(null); // Reset filters
+    setSidebarOpen(false); // Close sidebar on mobile drawer selection
   }, []);
 
   // Display title text
@@ -289,59 +406,93 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="layout-container">
+    <div className={`layout-container ${sidebarOpen ? 'sidebar--open' : ''}`}>
+      {sidebarOpen && (
+        <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
+      )}
       {/* Sidebar Navigation Panel */}
       <aside className="sidebar">
         <div className="sidebar__header">
+          <button 
+            className="sidebar__hamburger" 
+            aria-label="Menu"
+            onClick={() => setSidebarOpen(prev => !prev)}
+          >
+            ☰
+          </button>
           <span className="sidebar__logo">MATCH FINDER</span>
           
-          {/* Mobile-only header actions (Top-Right on Mobile) */}
+          {/* Mobile-only header actions */}
           <div className="sidebar__header-actions">
             <a 
-              className="sidebar__header-donate-btn"
+              className="sidebar__header-donate-btn-text"
               href="https://buymeacoffee.com/match_finder"
               target="_blank"
               rel="noopener noreferrer"
-              title={lang === 'pt' ? 'Apoiar o projeto' : 'Support the project'}
             >
-              ☕
+              APOIAR 💛
             </a>
-            <button 
-              className="sidebar__header-lang-btn" 
-              onClick={() => setLang((l) => (l === 'pt' ? 'en' : 'pt'))}
-            >
-              {lang === 'pt' ? 'EN' : 'PT'}
-            </button>
           </div>
         </div>
         
-        {/* Desktop Sidebar: Grouped display with subcategories */}
+        {/* Desktop Sidebar: Grouped display with subcategories (Accordions) */}
         <div className="sidebar__desktop-content">
           <div className="sidebar__section-title">{t('sports')}</div>
-          {Object.entries(sportGroups).map(([sportName, items]) => (
-            <div key={sportName} className="sidebar__group">
-              <div className="sidebar__group-title">
-                <span>{SPORT_ICONS[sportName] || '🏆'}</span>
-                {sportName === 'Futebol' && lang === 'en' ? 'Football' : 
-                 sportName === 'Futebol de Praia' && lang === 'en' ? 'Beach Soccer' : 
-                 sportName}
+          {Object.entries(sportGroups).map(([sportName, items]) => {
+            const isExpanded = !!expandedSports[sportName];
+            return (
+              <div key={sportName} className="sidebar__group">
+                <button 
+                  className="sidebar__group-title-btn" 
+                  onClick={() => toggleSport(sportName)}
+                >
+                  <span className="sidebar__group-icon">{SPORT_ICONS[sportName] || '🏆'}</span>
+                  <span className="sidebar__group-name">
+                    {sportName === 'Futebol' && lang === 'en' ? 'Football' : 
+                     sportName === 'Futebol de Praia' && lang === 'en' ? 'Beach Soccer' : 
+                     sportName}
+                  </span>
+                  <span className={`sidebar__group-chevron ${isExpanded ? 'sidebar__group-chevron--expanded' : ''}`}>
+                    ▼
+                  </span>
+                </button>
+                {isExpanded && (
+                  <div className="sidebar__group-items">
+                    {items.map((tab) => {
+                      const isActive = activeTab.sport === tab.sport && activeTab.gender === tab.gender;
+                      return (
+                        <button
+                          key={`${tab.sport}-${tab.gender}`}
+                          className={`sidebar__sub-btn ${isActive ? 'sidebar__sub-btn--active' : ''}`}
+                          onClick={() => handleTabSwitch(tab)}
+                        >
+                          {tab.gender === 'Masculino' ? t('menLabel') : t('womenLabel')}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-              <div className="sidebar__group-items">
-                {items.map((tab) => {
-                  const isActive = activeTab.sport === tab.sport && activeTab.gender === tab.gender;
-                  return (
-                    <button
-                      key={`${tab.sport}-${tab.gender}`}
-                      className={`sidebar__sub-btn ${isActive ? 'sidebar__sub-btn--active' : ''}`}
-                      onClick={() => handleTabSwitch(tab)}
-                    >
-                      {tab.gender === 'Masculino' ? t('menLabel') : t('womenLabel')}
-                    </button>
-                  );
-                })}
-              </div>
+            );
+          })}
+
+          {/* Donation Box inside Sidebar */}
+          <div className="sidebar__donate-box">
+            <div className="sidebar__donate-box-title">
+              <span>💛</span> {lang === 'pt' ? 'Apoia o Match Finder' : 'Support Match Finder'}
             </div>
-          ))}
+            <p className="sidebar__donate-box-desc">
+              {lang === 'pt' ? 'Ajuda-nos a manter este projeto gratuito para todos.' : 'Help us keep this project free for everyone.'}
+            </p>
+            <a 
+              className="sidebar__donate-box-btn"
+              href="https://buymeacoffee.com/match_finder"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {lang === 'pt' ? 'APOIAR' : 'DONATE'}
+            </a>
+          </div>
         </div>
 
         {/* Mobile/Tablet: Flat horizontal list scroll display */}
@@ -369,6 +520,26 @@ export default function Dashboard() {
       <div className="main-panel">
         <header className="navbar">
           <div className="navbar__title">{navTitle}</div>
+
+          {/* Search bar in the center */}
+          <div className="navbar__search-container">
+            <span className="navbar__search-icon">🔍</span>
+            <input 
+              ref={searchInputRef}
+              type="text" 
+              className="navbar__search-input" 
+              placeholder={lang === 'pt' ? "Procurar competições, equipas ou canais..." : "Search leagues, teams or channels..."}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button className="navbar__search-clear" onClick={() => setSearchQuery('')} aria-label="Clear search">
+                ✕
+              </button>
+            )}
+            <span className="navbar__search-shortcut">⌘ K</span>
+          </div>
+
           <div className="navbar__meta">
             {isLocalhost && (
               <button 
@@ -379,38 +550,49 @@ export default function Dashboard() {
                 {scraping ? (lang === 'pt' ? 'A Atualizar...' : 'Updating...') : (lang === 'pt' ? 'Atualizar' : 'Update')}
               </button>
             )}
-            <a 
-              className="navbar__donate-btn"
-              href="https://buymeacoffee.com/match_finder"
-              target="_blank"
-              rel="noopener noreferrer"
-              title={lang === 'pt' ? 'Apoiar o projeto' : 'Support the project'}
-            >
-              <span>☕</span>
-              <span>{lang === 'pt' ? 'Apoiar' : 'Donate'}</span>
-            </a>
             <button 
               className="navbar__lang-btn" 
               onClick={() => setLang((l) => (l === 'pt' ? 'en' : 'pt'))}
             >
               {lang === 'pt' ? 'EN' : 'PT'}
             </button>
-            <span className="navbar__date">{dateStr}</span>
           </div>
         </header>
 
         <main className="main" id="dashboard">
-          {/* Timezone only summary row */}
+          {/* Main header row with timezone */}
           {data && (
-            <div className="meta-summary">
-              <div className="meta-summary__item" title="Fuso horário local">
-                <span className="meta-summary__label">{t('timezone')}:</span>
-                <span className="meta-summary__value">
-                  {timezone.replace(/_/g, ' ')}
-                </span>
-              </div>
+            <div className="main-panel__header-row">
+              <h1 className="main-panel__title">{navTitle}</h1>
+              <span className="main-panel__timezone">
+                {lang === 'pt' ? 'Fuso horário' : 'Timezone'}: {timezone.replace(/_/g, ' ')}
+              </span>
             </div>
           )}
+
+          {/* Mobile-only Search Input */}
+          <div className="mobile-search">
+            <span className="mobile-search__icon">🔍</span>
+            <input 
+              type="text" 
+              className="mobile-search__input" 
+              placeholder={lang === 'pt' ? "Procurar equipas, ligas, canais..." : "Search teams, leagues, channels..."}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button className="mobile-search__clear" onClick={() => setSearchQuery('')} aria-label="Clear search">
+                ✕
+              </button>
+            )}
+            <button 
+              className={`mobile-search__filter-btn ${activeChannel ? 'mobile-search__filter-btn--active' : ''}`}
+              onClick={() => setIsFilterSheetOpen(true)}
+              aria-label="Toggle filters"
+            >
+              🎛️
+            </button>
+          </div>
 
           {/* Filter Bar */}
           <FilterBar
@@ -426,6 +608,17 @@ export default function Dashboard() {
           {/* Skeletons Loader */}
           {loading && !data && <Loader />}
 
+          {/* Priority Starred Matches Group */}
+          {starredGroup && (
+            <DateGroup 
+              group={starredGroup} 
+              timezone={timezone} 
+              lang={lang}
+              starredMatches={starredMatches}
+              onToggleStar={toggleStar}
+            />
+          )}
+
           {/* Lists groups by date */}
           {filteredGroups.length > 0 ? (
             filteredGroups.map((group) => (
@@ -434,10 +627,12 @@ export default function Dashboard() {
                 group={group} 
                 timezone={timezone} 
                 lang={lang}
+                starredMatches={starredMatches}
+                onToggleStar={toggleStar}
               />
             ))
           ) : (
-            !loading && (
+            !loading && !starredGroup && (
               <div className="empty-state">
                 <span className="empty-state__icon">📺</span>
                 <h2 className="empty-state__title">
@@ -453,6 +648,19 @@ export default function Dashboard() {
           )}
         </main>
       </div>
+
+      <FilterBottomSheet
+        isOpen={isFilterSheetOpen}
+        onClose={() => setIsFilterSheetOpen(false)}
+        activeChannel={activeChannel}
+        onChannelFilter={setActiveChannel}
+        matchCount={sportMatchesData.total}
+        canalAbertoCount={canalAbertoCount}
+        competitions={competitions}
+        competitionCounts={competitionCounts}
+        lang={lang}
+      />
+
     </div>
   );
 }

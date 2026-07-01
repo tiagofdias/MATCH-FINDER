@@ -26,17 +26,24 @@ function formatShort(dateStr, lang) {
   return d.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
 }
 
-export default function DateGroup({ group, timezone, lang = 'pt' }) {
-  const label = formatLabel(group.date, lang);
-  const short = formatShort(group.date, lang);
+export default function DateGroup({ group, timezone, lang = 'pt', starredMatches = [], onToggleStar }) {
+  const isStarredGroup = group.date === 'starred';
+  const label = isStarredGroup ? (lang === 'pt' ? 'Favoritos' : 'Favorites') : formatLabel(group.date, lang);
+  const short = isStarredGroup ? '' : formatShort(group.date, lang);
   const n = group.matches.length;
   const matchesText = lang === 'pt' ? (n === 1 ? 'jogo' : 'jogos') : (n === 1 ? 'match' : 'matches');
 
   return (
-    <section className="date-group" id={`date-${group.date}`}>
+    <section 
+      className={`date-group ${isStarredGroup ? 'date-group--starred' : ''}`} 
+      id={isStarredGroup ? 'date-starred' : `date-${group.date}`}
+    >
       <div className="date-group__header">
-        <span className="date-group__label">{label}</span>
-        <span className="date-group__full-date">{short}</span>
+        <div className="date-group__header-left">
+          <span className="date-group__label">{label}</span>
+          {isStarredGroup && <span className="date-group__icon">⭐</span>}
+          {!isStarredGroup && <span className="date-group__full-date">{short}</span>}
+        </div>
         <span className="date-group__count">{n} {matchesText}</span>
       </div>
       <div className="date-group__list">
@@ -46,6 +53,8 @@ export default function DateGroup({ group, timezone, lang = 'pt' }) {
             match={m} 
             timezone={timezone} 
             lang={lang}
+            isStarred={starredMatches.includes(m.id)}
+            onToggleStar={onToggleStar}
           />
         ))}
       </div>

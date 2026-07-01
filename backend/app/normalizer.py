@@ -279,23 +279,18 @@ async def upsert_match(
     sport: str = "Futebol",
     gender: str = "Masculino",
     stream_url: str | None = None,
-) -> Match:
+) -> Match | None:
     """
     Insert a match or merge the channel into an existing record.
-
-    This is the core deduplication logic:
-    - Round kickoff time up to the nearest actual kickoff boundary
-    - Compute hash from normalized teams + date
-    - If match exists:
-      - Add channel to its channels array
-      - Overwrite kickoff_time if the new source has higher reliability priority
-      - Update competition and metadata
-    - If new: create record with this channel
     """
     # Format display names to avoid completely uppercase strings
     home_team = format_display_name(home_team)
     away_team = format_display_name(away_team)
     competition = normalize_competition_name(competition)
+
+    # Discard matches with undecided opponents / placeholders
+    if is_unresolved_team(home_team) or is_unresolved_team(away_team):
+        return None
 
     # Convert kickoff_time to offset-naive UTC if it is offset-aware
     if kickoff_time.tzinfo is not None:

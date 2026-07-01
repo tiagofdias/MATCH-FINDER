@@ -7,8 +7,9 @@ import { memo, useMemo } from 'react';
 import ChannelBadge from './ChannelBadge';
 import StatusBadge from './StatusBadge';
 import { translateTeam, translateCompetition } from '../utils/translate';
+import { getCountdownText, getGoogleCalendarLink } from '../utils/matchUtils';
 
-function MatchCard({ match, timezone, lang = 'pt' }) {
+function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
   const kickoff = new Date(match.kickoff_time);
   
   // Format kickoff time string
@@ -36,10 +37,18 @@ function MatchCard({ match, timezone, lang = 'pt' }) {
   }, [kickoff, match.status]);
 
   const isLive = currentStatus === 'live';
+  const isUpcoming = currentStatus !== 'finished' && currentStatus !== 'live';
+
+  const countdown = useMemo(() => getCountdownText(match.kickoff_time, lang), [match.kickoff_time, lang]);
+  const hasMultipleChannels = match.channels.length > 1;
 
   return (
     <article 
-      className={`match-row ${isLive ? 'match-row--live' : ''}`} 
+      className={`match-row ${isLive ? 'match-row--live' : ''} ${
+        isStarred ? 'match-row--starred' : ''
+      } ${
+        hasMultipleChannels ? 'match-row--multiple-channels' : 'match-row--single-channel'
+      }`} 
       id={`match-${match.id}`}
     >
       {/* Column 1: Time Block */}
@@ -48,13 +57,8 @@ function MatchCard({ match, timezone, lang = 'pt' }) {
         {isLive && <StatusBadge status="live" lang={lang} />}
       </div>
 
-      {/* Column 2: Matchup Details */}
-      <div className="match-row__matchup">
-        <div className="match-row__teams">
-          <span>{translateTeam(match.home_team, lang)}</span>
-          <span className="match-row__vs">vs</span>
-          <span>{translateTeam(match.away_team, lang)}</span>
-        </div>
+      {/* Column 2: Competition */}
+      <div className="match-row__competition-col">
         <span className="match-row__competition" title={match.competition}>
           {match.competition 
             ? translateCompetition(match.competition, lang) 
@@ -62,7 +66,40 @@ function MatchCard({ match, timezone, lang = 'pt' }) {
         </span>
       </div>
 
-      {/* Column 3: Channel Badges */}
+      {/* Column 3: Actions (Star & Calendar) */}
+      <div className="match-row__actions">
+        <button 
+          className={`match-row__star-btn ${isStarred ? 'match-row__star-btn--active' : ''}`}
+          onClick={() => onToggleStar(match.id)}
+          title={isStarred ? (lang === 'pt' ? 'Remover dos favoritos' : 'Remove from favorites') : (lang === 'pt' ? 'Adicionar aos favoritos' : 'Add to favorites')}
+        >
+          ★
+        </button>
+        {isUpcoming && (
+          <a 
+            className="match-row__calendar-btn"
+            href={getGoogleCalendarLink(match)}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={lang === 'pt' ? 'Adicionar ao Google Agenda' : 'Add to Google Calendar'}
+          >
+            📅
+          </a>
+        )}
+      </div>
+
+      {/* Column 4: Matchup Details */}
+      <div className="match-row__matchup-col">
+        <span className="match-row__team match-row__team--home">
+          {translateTeam(match.home_team, lang)}
+        </span>
+        <span className="match-row__vs">vs</span>
+        <span className="match-row__team match-row__team--away">
+          {translateTeam(match.away_team, lang)}
+        </span>
+      </div>
+
+      {/* Column 4: Channel Badges */}
       <div className="match-row__channels">
         {match.channels.map((ch) => (
           <ChannelBadge key={ch} channel={ch} streamUrl={match.stream_url} />
