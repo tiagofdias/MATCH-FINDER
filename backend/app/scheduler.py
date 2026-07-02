@@ -54,6 +54,14 @@ async def _run_scrape_cycle():
                     continue
 
                 teams = parse_teams_from_title(event.title)
+                if not teams and event.extra:
+                    desc = event.extra.get("description", "")
+                    sub = event.extra.get("sub_title", "")
+                    if desc:
+                        teams = parse_teams_from_title(desc)
+                    if not teams and sub:
+                        teams = parse_teams_from_title(sub)
+
                 if not teams:
                     total_filtered += 1
                     continue

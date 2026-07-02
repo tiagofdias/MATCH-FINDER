@@ -180,6 +180,13 @@ def parse_teams_from_title(title: str) -> tuple[str, str] | None:
         if len(home) >= 2 and len(away) >= 2:
             return (home, away)
 
+    # Fallback for generic World Cup stage matches (e.g. "Mundial 2026 - Oitavos-de-Final")
+    title_upper = title.upper()
+    if any(kw in title_upper for kw in ["MUNDIAL", "WORLD CUP"]):
+        if any(kw in title_upper for kw in ["OITAVOS", "QUARTOS", "MEIAS", "FINAL", "FINAIS", "STAGE", "ROUND"]):
+            if not any(kw in title_upper for kw in ["PRÉ-JOGO", "PRE-JOGO", "ANTEVISÃO", "ESTÚDIO", "STUDIO", "DIÁRIO", "DIARIO", "JORNAL", "RESCALDO"]):
+                return ("A Definir", "A Definir")
+
     return None
 
 
@@ -290,16 +297,37 @@ async def upsert_match(
     away_team = format_display_name(away_team)
     competition = normalize_competition_name(competition)
 
-    # Discard matches with undecided opponents / placeholders
-    if is_unresolved_team(home_team) or is_unresolved_team(away_team):
-        return None
-
     # Convert kickoff_time to offset-naive UTC if it is offset-aware
     if kickoff_time.tzinfo is not None:
         kickoff_time = kickoff_time.astimezone(timezone.utc).replace(tzinfo=None)
 
     # Adjust early broadcast times to actual kickoff times
     kickoff_time = round_to_next_kickoff(kickoff_time)
+
+    # If the match belongs to the World Cup and has unresolved teams, try to resolve them using the FIFA calendar
+    is_world_cup = competition and ("mundial" in competition.lower() or "world cup" in competition.lower())
+    if is_world_cup and (is_unresolved_team(home_team) or is_unresolved_team(away_team)):
+        calendar = get_fifa_calendar()
+        if calendar:
+            target_date_str = kickoff_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+            for m in calendar:
+                if m.get("Date") == target_date_str:
+                    home_data = m.get("Home") or {}
+                    away_data = m.get("Away") or {}
+                    fifa_home_list = home_data.get("TeamName", [])
+                    fifa_away_list = away_data.get("TeamName", [])
+                    if fifa_home_list and fifa_away_list:
+                        fifa_home = fifa_home_list[0].get("Description")
+                        fifa_away = fifa_away_list[0].get("Description")
+                        if fifa_home and fifa_away and not is_unresolved_team(fifa_home) and not is_unresolved_team(fifa_away):
+                            home_team = format_display_name(fifa_home)
+                            away_team = format_display_name(fifa_away)
+                            logger.info(f"Resolved placeholder teams to {home_team} vs {away_team} using FIFA calendar kickoff time {target_date_str}")
+                            break
+
+    # Discard matches with undecided opponents / placeholders
+    if is_unresolved_team(home_team) or is_unresolved_team(away_team):
+        return None
     existing = None
     h_norm = normalize_team_name(home_team)
     a_norm = normalize_team_name(away_team)
@@ -615,9 +643,15 @@ def enrich_match_from_api(match: Match, competition: str | None = None, descript
         date_str = match.kickoff_time.strftime("%Y-%m-%d")
         fixtures = fetch_api_football_fixtures(date_str)
         for f in fixtures:
-            api_home = f.get("teams", {}).get("home", {}).get("name")
-            api_away = f.get("teams", {}).get("away", {}).get("name")
-            venue = f.get("fixture", {}).get("venue", {}).get("name")
+            teams_data = f.get("teams") or {}
+            home_data = teams_data.get("home") or {}
+            away_data = teams_data.get("away") or {}
+            api_home = home_data.get("name")
+            api_away = away_data.get("name")
+            
+            fixture_data = f.get("fixture") or {}
+            venue_data = fixture_data.get("venue") or {}
+            venue = venue_data.get("name")
             
             if api_home and api_away:
                 if match_teams_api(match.home_team, match.away_team, api_home, api_away):
@@ -633,14 +667,17 @@ def enrich_match_from_api(match: Match, competition: str | None = None, descript
             home_clean = clean_team_name_for_matching(match.home_team)
             away_clean = clean_team_name_for_matching(match.away_team)
             for m in calendar:
-                fifa_home_list = m.get("Home", {}).get("TeamName", [])
-                fifa_away_list = m.get("Away", {}).get("TeamName", [])
+                home_data = m.get("Home") or {}
+                away_data = m.get("Away") or {}
+                fifa_home_list = home_data.get("TeamName", [])
+                fifa_away_list = away_data.get("TeamName", [])
                 if not fifa_home_list or not fifa_away_list:
                     continue
                 fifa_home = fifa_home_list[0].get("Description", "").lower()
                 fifa_away = fifa_away_list[0].get("Description", "").lower()
                 if (fifa_home == home_clean and fifa_away == away_clean) or (fifa_home == away_clean and fifa_away == home_clean):
-                    stadium_names = m.get("Stadium", {}).get("Name", [])
+                    stadium_data = m.get("Stadium") or {}
+                    stadium_names = stadium_data.get("Name", [])
                     if stadium_names:
                         match.stadium = stadium_names[0].get("Description")
                         break
