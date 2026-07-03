@@ -176,6 +176,7 @@ class XMLTVScraper(BaseScraper):
                                         "duration_minutes": duration_minutes,
                                         "channel": channel,
                                         "source": "xmltv",
+                                        "start_time": start_time,
                                     },
                                 )
                             )

@@ -242,6 +242,26 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     normalized_comp = _normalize_text(competition) if competition else ""
     extra = extra or {}
 
+    # Check against FIFA calendar kickoff times
+    matches_fifa_kickoff = False
+    start_time = extra.get("start_time")
+    comp_lower = competition.lower() if competition else ""
+    is_wc_comp = any(kw in comp_lower for kw in ["mundial", "world cup", "campeonato do mundo", "fifa"])
+    
+    if start_time and is_wc_comp:
+        try:
+            from app.normalizer import get_fifa_calendar, round_to_next_kickoff
+            calendar = get_fifa_calendar()
+            if calendar:
+                rounded_time = round_to_next_kickoff(start_time)
+                target_date_str = rounded_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+                for m in calendar:
+                    if m.get("Date") == target_date_str:
+                        matches_fifa_kickoff = True
+                        break
+        except Exception:
+            pass
+
     # --- Pass 0: Replay / Recap detection ---
     
     # TV broadcasts (XMLTV) must contain a live indicator (e.g. 'Direto', 'Ao Vivo', 'Live')
@@ -254,7 +274,7 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
         channel = extra.get("channel", "")
         is_generalist = any(g in channel.upper() for g in ["RTP", "SIC", "TVI"]) if channel else False
         
-        has_live_indicator = is_generalist
+        has_live_indicator = is_generalist or matches_fifa_kickoff
         live_patterns = [r"\bdireto\b", r"\bem direto\b", r"\bao vivo\b", r"\blive\b", r"\bdirecto\b"]
         
         title_lower = title.lower()
@@ -318,7 +338,7 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     is_sport_tv = "SPORT TV" in channel.upper() if channel else False
     is_mundial = bool(re.search(r"(?i)\bmundial\b", title))
     
-    if has_matchup and not has_direto:
+    if has_matchup and not has_direto and not matches_fifa_kickoff:
         if is_sport_tv and is_mundial:
             # Sport TV Mundial games without (Direto) are replays
             return False
@@ -333,6 +353,10 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
             return False
         if normalized_comp and kw_norm in normalized_comp:
             return False
+
+    # If it matches a FIFA calendar kickoff time and passed exclusion, it's a live match
+    if matches_fifa_kickoff:
+        return True
 
     # --- Pass 2: Inclusion ---
     for keyword in INCLUDE_KEYWORDS:

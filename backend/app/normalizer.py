@@ -182,7 +182,7 @@ def parse_teams_from_title(title: str) -> tuple[str, str] | None:
 
     # Fallback for generic World Cup stage matches (e.g. "Mundial 2026 - Oitavos-de-Final")
     title_upper = title.upper()
-    if any(kw in title_upper for kw in ["MUNDIAL", "WORLD CUP"]):
+    if any(kw in title_upper for kw in ["MUNDIAL", "WORLD CUP", "CAMPEONATO DO MUNDO", "FIFA", "OITAVOS DE FINAL", "16-AVOS", "16 AVOS", "OITAVOS-DE-FINAL", "QUARTOS-DE-FINAL", "MEIAS-FINAIS"]):
         if any(kw in title_upper for kw in ["OITAVOS", "QUARTOS", "MEIAS", "FINAL", "FINAIS", "STAGE", "ROUND"]):
             if not any(kw in title_upper for kw in ["PRÉ-JOGO", "PRE-JOGO", "ANTEVISÃO", "ESTÚDIO", "STUDIO", "DIÁRIO", "DIARIO", "JORNAL", "RESCALDO"]):
                 return ("A Definir", "A Definir")
@@ -305,7 +305,7 @@ async def upsert_match(
     kickoff_time = round_to_next_kickoff(kickoff_time)
 
     # If the match belongs to the World Cup and has unresolved teams, try to resolve them using the FIFA calendar
-    is_world_cup = competition and ("mundial" in competition.lower() or "world cup" in competition.lower())
+    is_world_cup = competition and any(kw in competition.lower() for kw in ["mundial", "world cup", "campeonato do mundo", "fifa"])
     if is_world_cup and (is_unresolved_team(home_team) or is_unresolved_team(away_team)):
         calendar = get_fifa_calendar()
         if calendar:
@@ -427,8 +427,8 @@ def normalize_competition_name(name: str | None) -> str | None:
     cleaned = " ".join(name.split()).strip()
     lower = cleaned.lower()
 
-    # Mundial / World Cup
-    if "mundial" in lower or "world cup" in lower:
+    # Mundial / World Cup / Campeonato do Mundo / FIFA
+    if any(kw in lower for kw in ["mundial", "world cup", "campeonato do mundo", "fifa"]):
         year_match = re.search(r"\b(20\d{2})\b", lower)
         if year_match:
             year = year_match.group(1)
@@ -589,7 +589,7 @@ def clean_team_name_for_matching(name: str) -> str:
 
 def enrich_match_from_api(match: Match, competition: str | None = None, description: str | None = None):
     # Fallback: FIFA tournament calendar API lookup for World Cup 2026 matches (only for stadium)
-    if not getattr(match, "stadium", None) and competition and ("mundial" in competition.lower() or "world cup" in competition.lower()):
+    if not getattr(match, "stadium", None) and competition and any(kw in competition.lower() for kw in ["mundial", "world cup", "campeonato do mundo", "fifa"]):
         calendar = get_fifa_calendar()
         if calendar:
             home_clean = clean_team_name_for_matching(match.home_team)
