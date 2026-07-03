@@ -128,6 +128,7 @@ async def health_check():
 
 
 @router.post("/scrape")
+@router.get("/scrape")
 async def manual_scrape():
     """
     Manually trigger a scrape cycle using the real scrapers in priority order.

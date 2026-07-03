@@ -10,7 +10,7 @@ ONDEBOLA is a premium Portuguese Football Broadcast Aggregator web application. 
 * **FastAPI**: High-performance Python web framework.
 * **Uvicorn**: Asynchronous ASGI server.
 * **APScheduler**: Periodic task scheduler executing EPG scrape cycles.
-* **Integrations**: FIFA Tournament Calendars and API-Football.
+* **Integrations**: FIFA Tournament Calendars.
 
 ### Frontend
 * **Vite + React**: Quick and modern JavaScript bundler and rendering library.
@@ -100,7 +100,7 @@ To isolate actual **live** broadcasts from studio debates, news, highlights, and
 * **Alias Resolver**: Matches team acronym variants (e.g., `SLB`, `SL Benfica` ➔ `Benfica`).
 * **Kickoff Rounding**: Rounds EPG broadcast start times to the nearest 15-minute scheduled kickoff boundary.
 * **Channel Merger**: Deduplicates matchups found across different channels and merges them into a single score card showing all broadcasters.
-* **Defensive Resolution**: Handles edge cases where external API responses (FIFA and API-Football) contain null objects (`None`) for team listings.
+* **Defensive Resolution**: Handles edge cases where external API responses (FIFA) contain null objects (`None`) for team listings.
 
 ### 3. Fallback Parsing & EPG Resolution
 * **EPG Description Scanning**: If the title of an EPG event is generic (e.g., TVI's listing for `Mundial 2026`), the parser automatically falls back to scanning the **description** and **sub-title** text for matchup patterns (e.g., `Argentina X Cabo Verde`) and maps it correctly.
