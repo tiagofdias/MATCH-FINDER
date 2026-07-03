@@ -343,21 +343,20 @@ async def upsert_match(
     h_clean = clean_team_name_for_matching(home_team)
     a_clean = clean_team_name_for_matching(away_team)
 
-    # Search in-memory matches for same day + same/partial teams
+    # Search in-memory matches for same/partial teams within 3 hours (to support early stream starts)
     for m in MATCHES.values():
         if m.sport != sport or m.gender != gender:
             continue
 
-        if m.kickoff_time.date() == kickoff_time.date():
+        time_diff = abs((m.kickoff_time - kickoff_time).total_seconds())
+        if time_diff <= 3 * 60 * 60:
             m_h_clean = clean_team_name_for_matching(m.home_team)
             m_a_clean = clean_team_name_for_matching(m.away_team)
 
             # Scenario 1: Exact matchup match
             if {h_clean, a_clean} == {m_h_clean, m_a_clean}:
-                time_diff = abs((m.kickoff_time - kickoff_time).total_seconds())
-                if time_diff <= 2 * 60 * 60:  # Allow up to 2h difference (EPG start difference)
-                    existing = m
-                    break
+                existing = m
+                break
 
             # Scenario 2: Smart merge for placeholder team names (e.g. "Bélgica vs Senegal" & "Bélgica vs A Definir")
             h_unres = is_unresolved_team(home_team)
@@ -371,15 +370,13 @@ async def upsert_match(
             if len(shared_resolved) >= 1:
                 # If one of the comparisons has an unresolved placeholder
                 if (h_unres or a_unres) or (m_h_unres or m_a_unres):
-                    time_diff = abs((m.kickoff_time - kickoff_time).total_seconds())
-                    if time_diff <= 2 * 60 * 60:
-                        existing = m
-                        # Update placeholder team with the actual resolved team name
-                        if m_h_unres and not h_unres:
-                            m.home_team = home_team
-                        if m_a_unres and not a_unres:
-                            m.away_team = away_team
-                        break
+                    existing = m
+                    # Update placeholder team with the actual resolved team name
+                    if m_h_unres and not h_unres:
+                        m.home_team = home_team
+                    if m_a_unres and not a_unres:
+                        m.away_team = away_team
+                    break
 
     if existing:
         # Merge channel
