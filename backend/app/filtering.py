@@ -273,8 +273,15 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
         # We can bypass the live indicator requirement for them.
         channel = extra.get("channel", "")
         is_generalist = any(g in channel.upper() for g in ["RTP", "SIC", "TVI"]) if channel else False
+        is_sport_tv = any(s in channel.upper() for s in ["SPORT TV", "SPORTTV"]) if channel else False
         
-        has_live_indicator = is_generalist or matches_fifa_kickoff
+        # Generic placeholders (no matchup pattern) on Sport TV channels must not bypass the live indicator
+        # check using matches_fifa_kickoff, as they are likely generic replay slots.
+        has_matchup = _has_match_pattern(title)
+        if is_sport_tv and not has_matchup:
+            has_live_indicator = is_generalist
+        else:
+            has_live_indicator = is_generalist or matches_fifa_kickoff
         live_patterns = [r"\bdireto\b", r"\bem direto\b", r"\bao vivo\b", r"\blive\b", r"\bdirecto\b"]
         
         title_lower = title.lower()
@@ -336,7 +343,13 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     # Detect if this is a Mundial game on Sport TV
     channel = extra.get("channel", "")
     is_sport_tv = "SPORT TV" in channel.upper() if channel else False
-    is_mundial = bool(re.search(r"(?i)\bmundial\b", title))
+    
+    comp_lower = competition.lower() if competition else ""
+    desc_lower = extra.get("description", "").lower() if extra else ""
+    wc_keywords = ["mundial", "world cup", "campeonato do mundo", "fifa"]
+    is_mundial = any(kw in title.lower() for kw in wc_keywords) or \
+                 any(kw in comp_lower for kw in wc_keywords) or \
+                 any(kw in desc_lower for kw in wc_keywords)
     
     if has_matchup and not has_direto and not matches_fifa_kickoff:
         if is_sport_tv and is_mundial:

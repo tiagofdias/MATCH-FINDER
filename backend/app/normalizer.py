@@ -310,6 +310,7 @@ async def upsert_match(
         calendar = get_fifa_calendar()
         if calendar:
             target_date_str = kickoff_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+            candidates = []
             for m in calendar:
                 if m.get("Date") == target_date_str:
                     home_data = m.get("Home") or {}
@@ -320,12 +321,20 @@ async def upsert_match(
                         fifa_home = fifa_home_list[0].get("Description")
                         fifa_away = fifa_away_list[0].get("Description")
                         if fifa_home and fifa_away and not is_unresolved_team(fifa_home) and not is_unresolved_team(fifa_away):
-                            fifa_home_pt = TEAM_MAP_EN_TO_PT.get(fifa_home.lower(), fifa_home)
-                            fifa_away_pt = TEAM_MAP_EN_TO_PT.get(fifa_away.lower(), fifa_away)
-                            home_team = format_display_name(fifa_home_pt)
-                            away_team = format_display_name(fifa_away_pt)
-                            logger.info(f"Resolved placeholder teams to {home_team} vs {away_team} using FIFA calendar kickoff time {target_date_str}")
-                            break
+                            candidates.append((fifa_home, fifa_away))
+
+            if len(candidates) == 1:
+                fifa_home, fifa_away = candidates[0]
+                fifa_home_pt = TEAM_MAP_EN_TO_PT.get(fifa_home.lower(), fifa_home)
+                fifa_away_pt = TEAM_MAP_EN_TO_PT.get(fifa_away.lower(), fifa_away)
+                home_team = format_display_name(fifa_home_pt)
+                away_team = format_display_name(fifa_away_pt)
+                logger.info(f"Resolved placeholder teams to {home_team} vs {away_team} using FIFA calendar kickoff time {target_date_str}")
+            elif len(candidates) > 1:
+                logger.warning(
+                    f"Ambiguous placeholder resolution for {target_date_str}: "
+                    f"{len(candidates)} simultaneous FIFA matches scheduled. Leaving as unresolved placeholder."
+                )
 
     # Discard matches with undecided opponents / placeholders
     if is_unresolved_team(home_team) or is_unresolved_team(away_team):
