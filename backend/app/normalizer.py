@@ -506,90 +506,62 @@ def get_fifa_calendar() -> list:
     return _FIFA_CALENDAR_CACHE
 
 
-TEAM_MAP_PT_TO_EN = {
-    "inglaterra": "england",
-    "rd do congo": "congo dr",
-    "congo dr": "congo dr",
-    "dinamarca": "denmark",
-    "espanha": "spain",
-    "bélgica": "belgium",
-    "belgica": "belgium",
-    "senegal": "senegal",
-    "portugal": "portugal",
-    "croácia": "croatia",
-    "croacia": "croatia",
-    "suíça": "switzerland",
-    "suica": "switzerland",
-    "argélia": "algeria",
-    "argelia": "algeria",
-    "austrália": "australia",
-    "australia": "australia",
-    "egito": "egypt",
-    "eua": "usa",
-    "bósnia-herzegovina": "bosnia and herzegovina",
-    "bosnia-herzegovina": "bosnia and herzegovina",
-    "itália": "italy",
-    "italia": "italy",
-    "méxico": "mexico",
-    "mexico": "mexico",
-    "áfrica do sul": "south africa",
-    "africa do sul": "south africa",
-    "brasil": "brazil",
-    "marrocos": "morocco",
-    "colômbia": "colombia",
-    "colombia": "colombia",
-    "canadá": "canada",
-    "canada": "canada",
-    "gana": "ghana",
-    "frança": "france",
-    "franca": "france",
-    "japão": "japan",
-    "japao": "japan",
-    "alemanha": "germany",
-    "equador": "ecuador",
-    "haiti": "haiti",
-    "iraque": "iraq",
-    "jordânia": "jordan",
-    "jordania": "jordan",
-    "catar": "qatar",
-    "qatar": "qatar",
-    "suécia": "sweden",
-    "suecia": "sweden",
-    "tunísia": "tunisia",
-    "tunisia": "tunisia",
-    "turquia": "türkiye",
-    "uruguai": "uruguay",
-    "usbequistão": "uzbekistan",
-    "uzbequistao": "uzbekistan",
-    "coreia do sul": "korea republic",
-    "estados unidos": "usa",
-    "holanda": "netherlands",
-    "países baixos": "netherlands",
-    "paises baixos": "netherlands",
-    "nova zelândia": "new zealand",
-    "nova zelandia": "new zealand",
-    "panamá": "panama",
-    "panama": "panama",
-    "paraguai": "paraguay",
-    "arábia saudita": "saudi arabia",
-    "arabia saudita": "saudi arabia",
-    "escócia": "scotland",
-    "escocia": "scotland",
-    "áustria": "austria",
-    "austria": "austria",
-    "chéquia": "czechia",
-    "república checa": "czechia",
-    "costa do marfim": "côte d'ivoire",
-    "curaçau": "curaçao",
-    "noruega": "norway"
+TEAM_MAP_EN_TO_PT = {
+    "england": "Inglaterra",
+    "congo dr": "RD do Congo",
+    "denmark": "Dinamarca",
+    "spain": "Espanha",
+    "belgium": "Bélgica",
+    "senegal": "Senegal",
+    "portugal": "Portugal",
+    "croatia": "Croácia",
+    "switzerland": "Suíça",
+    "algeria": "Argélia",
+    "australia": "Austrália",
+    "egypt": "Egito",
+    "usa": "Estados Unidos",
+    "bosnia and herzegovina": "Bósnia-Herzegovina",
+    "italy": "Itália",
+    "mexico": "México",
+    "south africa": "África do Sul",
+    "brazil": "Brasil",
+    "morocco": "Marrocos",
+    "colombia": "Colômbia",
+    "canada": "Canadá",
+    "ghana": "Gana",
+    "france": "França",
+    "japan": "Japão",
+    "germany": "Alemanha",
+    "ecuador": "Equador",
+    "haiti": "Haiti",
+    "iraq": "Iraque",
+    "jordan": "Jordânia",
+    "qatar": "Catar",
+    "sweden": "Suécia",
+    "tunisia": "Tunísia",
+    "türkiye": "Turquia",
+    "uruguay": "Uruguai",
+    "uzbekistan": "Usbequistão",
+    "korea republic": "Coreia do Sul",
+    "netherlands": "Holanda",
+    "new zealand": "Nova Zelândia",
+    "panama": "Panamá",
+    "paraguay": "Paraguai",
+    "saudi arabia": "Arábia Saudita",
+    "scotland": "Escócia",
+    "austria": "Áustria",
+    "czechia": "República Checa",
+    "czech republic": "República Checa",
+    "côte d'ivoire": "Costa do Marfim",
+    "curaçao": "Curaçau",
+    "norway": "Noruega"
 }
-
-TEAM_MAP_EN_TO_PT = {v.lower(): " ".join(w.capitalize() if w.lower() not in ["de", "do", "da"] else w.lower() for w in k.split()) for k, v in TEAM_MAP_PT_TO_EN.items()}
 
 def clean_team_name_for_matching(name: str) -> str:
     n = name.lower().strip()
     n = re.sub(r"\s+", " ", n)
-    return TEAM_MAP_PT_TO_EN.get(n, n)
+    pt_name = TEAM_MAP_EN_TO_PT.get(n, n)
+    return normalize_team_name(pt_name).lower()
 
 
 def enrich_match_from_api(match: Match, competition: str | None = None, description: str | None = None):
@@ -606,9 +578,13 @@ def enrich_match_from_api(match: Match, competition: str | None = None, descript
                 fifa_away_list = away_data.get("TeamName", [])
                 if not fifa_home_list or not fifa_away_list:
                     continue
-                fifa_home = fifa_home_list[0].get("Description", "").lower()
-                fifa_away = fifa_away_list[0].get("Description", "").lower()
-                if (fifa_home == home_clean and fifa_away == away_clean) or (fifa_home == away_clean and fifa_away == home_clean):
+                fifa_home = fifa_home_list[0].get("Description", "")
+                fifa_away = fifa_away_list[0].get("Description", "")
+                
+                fifa_home_clean = clean_team_name_for_matching(fifa_home)
+                fifa_away_clean = clean_team_name_for_matching(fifa_away)
+                
+                if (fifa_home_clean == home_clean and fifa_away_clean == away_clean) or (fifa_home_clean == away_clean and fifa_away_clean == home_clean):
                     stadium_data = m.get("Stadium") or {}
                     stadium_names = stadium_data.get("Name", [])
                     if stadium_names:
