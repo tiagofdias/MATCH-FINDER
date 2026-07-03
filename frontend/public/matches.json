@@ -1,41 +1,11 @@
 {
-  "total": 18,
+  "total": 17,
   "groups": [
     {
       "date": "2026-07-03",
       "matches": [
         {
-          "id": 1353103079,
-          "home_team": "Austrália",
-          "away_team": "Egito",
-          "kickoff_time": "2026-07-03T18:00:00+00:00",
-          "channels": [
-            "SPORT TV5"
-          ],
-          "competition": "Mundial 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": "Dallas Stadium"
-        },
-        {
-          "id": 2139733837,
-          "home_team": "Flamengo",
-          "away_team": "River Plate",
-          "kickoff_time": "2026-07-03T18:30:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "Jogo Particular",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 383784434,
+          "id": 263890400,
           "home_team": "Argentina",
           "away_team": "Cabo Verde",
           "kickoff_time": "2026-07-03T22:00:00+00:00",
@@ -58,7 +28,7 @@
       "date": "2026-07-04",
       "matches": [
         {
-          "id": 952634984,
+          "id": 2121100141,
           "home_team": "Colômbia",
           "away_team": "Gana",
           "kickoff_time": "2026-07-04T01:30:00+00:00",
@@ -73,7 +43,7 @@
           "stadium": "Kansas City Stadium"
         },
         {
-          "id": 110774751,
+          "id": 1828670419,
           "home_team": "Nova Zelândia",
           "away_team": "França",
           "kickoff_time": "2026-07-04T07:00:00+00:00",
@@ -88,7 +58,7 @@
           "stadium": null
         },
         {
-          "id": 828499164,
+          "id": 1593043858,
           "home_team": "Japão",
           "away_team": "Itália",
           "kickoff_time": "2026-07-04T08:30:00+00:00",
@@ -103,7 +73,7 @@
           "stadium": null
         },
         {
-          "id": 826254079,
+          "id": 1856941694,
           "home_team": "Austrália",
           "away_team": "Irlanda",
           "kickoff_time": "2026-07-04T10:00:00+00:00",
@@ -118,7 +88,7 @@
           "stadium": null
         },
         {
-          "id": 526767448,
+          "id": 1285871752,
           "home_team": "Espanha",
           "away_team": "Alemanha",
           "kickoff_time": "2026-07-04T13:00:00+00:00",
@@ -133,7 +103,7 @@
           "stadium": null
         },
         {
-          "id": 492412082,
+          "id": 1679952598,
           "home_team": "Fiji",
           "away_team": "País De Gales",
           "kickoff_time": "2026-07-04T13:00:00+00:00",
@@ -148,7 +118,7 @@
           "stadium": null
         },
         {
-          "id": 2050634299,
+          "id": 799480939,
           "home_team": "Vila Flor SC",
           "away_team": "Leixões SC",
           "kickoff_time": "2026-07-04T15:30:00+00:00",
@@ -163,7 +133,7 @@
           "stadium": null
         },
         {
-          "id": 223090922,
+          "id": 80449495,
           "home_team": "África Do Sul",
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-04T15:30:00+00:00",
@@ -178,7 +148,7 @@
           "stadium": null
         },
         {
-          "id": 1021980763,
+          "id": 1083384907,
           "home_team": "ACD O Sótão",
           "away_team": "GDU Ericeirense",
           "kickoff_time": "2026-07-04T16:45:00+00:00",
@@ -193,7 +163,7 @@
           "stadium": null
         },
         {
-          "id": 911544580,
+          "id": 1439222400,
           "home_team": "Canadá",
           "away_team": "Marrocos",
           "kickoff_time": "2026-07-04T17:00:00+00:00",
@@ -208,7 +178,7 @@
           "stadium": "Houston Stadium"
         },
         {
-          "id": 619867251,
+          "id": 1718649980,
           "home_team": "Paraguai",
           "away_team": "França",
           "kickoff_time": "2026-07-04T21:00:00+00:00",
@@ -228,7 +198,7 @@
       "date": "2026-07-05",
       "matches": [
         {
-          "id": 1502963479,
+          "id": 686545106,
           "home_team": "Grécia",
           "away_team": "Portugal",
           "kickoff_time": "2026-07-05T16:30:00+00:00",
@@ -243,7 +213,7 @@
           "stadium": null
         },
         {
-          "id": 355224014,
+          "id": 630081849,
           "home_team": "Brasil",
           "away_team": "Noruega",
           "kickoff_time": "2026-07-05T20:00:00+00:00",
@@ -263,7 +233,7 @@
       "date": "2026-07-06",
       "matches": [
         {
-          "id": 1246345780,
+          "id": 252501023,
           "home_team": "México",
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-06T00:00:00+00:00",
@@ -276,6 +246,21 @@
           "gender": "Masculino",
           "stream_url": null,
           "stadium": "Mexico City Stadium"
+        },
+        {
+          "id": 1530774183,
+          "home_team": "Portugal",
+          "away_team": "Espanha",
+          "kickoff_time": "2026-07-06T19:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Dallas Stadium"
         }
       ]
     },
@@ -283,7 +268,7 @@
       "date": "2026-07-07",
       "matches": [
         {
-          "id": 1867063994,
+          "id": 1903651488,
           "home_team": "Estados Unidos",
           "away_team": "Bélgica",
           "kickoff_time": "2026-07-07T00:00:00+00:00",
@@ -300,5 +285,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-03T20:38:27.402770+00:00"
+  "last_update": "2026-07-03T22:49:05.150181+00:00"
 }

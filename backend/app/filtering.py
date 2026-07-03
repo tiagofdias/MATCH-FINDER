@@ -250,7 +250,7 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     
     if start_time and is_wc_comp:
         try:
-            from app.normalizer import get_fifa_calendar, round_to_next_kickoff, clean_team_name_for_matching, parse_teams_from_title
+            from app.normalizer import get_fifa_calendar, round_to_next_kickoff, clean_team_name_for_matching, parse_teams_from_title, is_unresolved_team
             calendar = get_fifa_calendar()
             if calendar:
                 rounded_time = round_to_next_kickoff(start_time)
@@ -268,7 +268,10 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
                 
                 for m in calendar:
                     if m.get("Date") == target_date_str:
-                        if epg_teams:
+                        # Check if we have resolved teams (not placeholders like 'A Definir')
+                        has_resolved_teams = epg_teams and not (is_unresolved_team(epg_teams[0]) or is_unresolved_team(epg_teams[1]))
+                        
+                        if has_resolved_teams:
                             # Verify that the parsed teams match the teams playing at this kickoff time
                             home_data = m.get("Home") or {}
                             away_data = m.get("Away") or {}
@@ -306,10 +309,12 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
         is_generalist = any(g in channel.upper() for g in ["RTP", "SIC", "TVI"]) if channel else False
         is_sport_tv = any(s in channel.upper() for s in ["SPORT TV", "SPORTTV"]) if channel else False
         
-        # Generic placeholders (no matchup pattern) on Sport TV channels must not bypass the live indicator
-        # check using matches_fifa_kickoff, as they are likely generic replay slots.
-        has_matchup = _has_match_pattern(title)
-        if is_sport_tv and not has_matchup:
+        # SPORT TV+ is a basic sports news/highlights channel. It never broadcasts live premium matches
+        # (like the World Cup). Therefore, EPG items on SPORT TV+ must never bypass the live indicator
+        # check using matches_fifa_kickoff, as they are always replays or studio shows.
+        is_sport_tv_plus = any(sp in channel.upper() for sp in ["SPORT TV+", "SPORTTV+"]) if channel else False
+        
+        if is_sport_tv_plus:
             has_live_indicator = is_generalist
         else:
             has_live_indicator = is_generalist or matches_fifa_kickoff
