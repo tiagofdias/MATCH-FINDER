@@ -320,8 +320,10 @@ async def upsert_match(
                         fifa_home = fifa_home_list[0].get("Description")
                         fifa_away = fifa_away_list[0].get("Description")
                         if fifa_home and fifa_away and not is_unresolved_team(fifa_home) and not is_unresolved_team(fifa_away):
-                            home_team = format_display_name(fifa_home)
-                            away_team = format_display_name(fifa_away)
+                            fifa_home_pt = TEAM_MAP_EN_TO_PT.get(fifa_home.lower(), fifa_home)
+                            fifa_away_pt = TEAM_MAP_EN_TO_PT.get(fifa_away.lower(), fifa_away)
+                            home_team = format_display_name(fifa_home_pt)
+                            away_team = format_display_name(fifa_away_pt)
                             logger.info(f"Resolved placeholder teams to {home_team} vs {away_team} using FIFA calendar kickoff time {target_date_str}")
                             break
 
@@ -329,8 +331,8 @@ async def upsert_match(
     if is_unresolved_team(home_team) or is_unresolved_team(away_team):
         return None
     existing = None
-    h_norm = normalize_team_name(home_team)
-    a_norm = normalize_team_name(away_team)
+    h_clean = clean_team_name_for_matching(home_team)
+    a_clean = clean_team_name_for_matching(away_team)
 
     # Search in-memory matches for same day + same/partial teams
     for m in MATCHES.values():
@@ -338,11 +340,11 @@ async def upsert_match(
             continue
 
         if m.kickoff_time.date() == kickoff_time.date():
-            m_h_norm = normalize_team_name(m.home_team)
-            m_a_norm = normalize_team_name(m.away_team)
+            m_h_clean = clean_team_name_for_matching(m.home_team)
+            m_a_clean = clean_team_name_for_matching(m.away_team)
 
             # Scenario 1: Exact matchup match
-            if {h_norm, a_norm} == {m_h_norm, m_a_norm}:
+            if {h_clean, a_clean} == {m_h_clean, m_a_clean}:
                 time_diff = abs((m.kickoff_time - kickoff_time).total_seconds())
                 if time_diff <= 2 * 60 * 60:  # Allow up to 2h difference (EPG start difference)
                     existing = m
@@ -354,7 +356,7 @@ async def upsert_match(
             m_h_unres = is_unresolved_team(m.home_team)
             m_a_unres = is_unresolved_team(m.away_team)
 
-            shared_teams = {h_norm, a_norm} & {m_h_norm, m_a_norm}
+            shared_teams = {h_clean, a_clean} & {m_h_clean, m_a_clean}
             shared_resolved = {t for t in shared_teams if not is_unresolved_team(t)}
 
             if len(shared_resolved) >= 1:
@@ -578,8 +580,11 @@ TEAM_MAP_PT_TO_EN = {
     "chéquia": "czechia",
     "república checa": "czechia",
     "costa do marfim": "côte d'ivoire",
-    "curaçau": "curaçao"
+    "curaçau": "curaçao",
+    "noruega": "norway"
 }
+
+TEAM_MAP_EN_TO_PT = {v.lower(): " ".join(w.capitalize() if w.lower() not in ["de", "do", "da"] else w.lower() for w in k.split()) for k, v in TEAM_MAP_PT_TO_EN.items()}
 
 def clean_team_name_for_matching(name: str) -> str:
     n = name.lower().strip()
