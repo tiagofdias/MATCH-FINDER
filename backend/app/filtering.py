@@ -250,15 +250,46 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     
     if start_time and is_wc_comp:
         try:
-            from app.normalizer import get_fifa_calendar, round_to_next_kickoff
+            from app.normalizer import get_fifa_calendar, round_to_next_kickoff, clean_team_name_for_matching, parse_teams_from_title
             calendar = get_fifa_calendar()
             if calendar:
                 rounded_time = round_to_next_kickoff(start_time)
                 target_date_str = rounded_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+                
+                # Parse teams from title/description to ensure we verify the correct matchup
+                epg_teams = parse_teams_from_title(title)
+                if not epg_teams and extra:
+                    desc = extra.get("description", "")
+                    sub = extra.get("sub_title", "")
+                    if desc:
+                        epg_teams = parse_teams_from_title(desc)
+                    if not epg_teams and sub:
+                        epg_teams = parse_teams_from_title(sub)
+                
                 for m in calendar:
                     if m.get("Date") == target_date_str:
-                        matches_fifa_kickoff = True
-                        break
+                        if epg_teams:
+                            # Verify that the parsed teams match the teams playing at this kickoff time
+                            home_data = m.get("Home") or {}
+                            away_data = m.get("Away") or {}
+                            fifa_home_list = home_data.get("TeamName", [])
+                            fifa_away_list = away_data.get("TeamName", [])
+                            if fifa_home_list and fifa_away_list:
+                                fifa_home = fifa_home_list[0].get("Description", "")
+                                fifa_away = fifa_away_list[0].get("Description", "")
+                                
+                                h_clean = clean_team_name_for_matching(epg_teams[0])
+                                a_clean = clean_team_name_for_matching(epg_teams[1])
+                                fh_clean = clean_team_name_for_matching(fifa_home)
+                                fa_clean = clean_team_name_for_matching(fifa_away)
+                                
+                                if {h_clean, a_clean} == {fh_clean, fa_clean}:
+                                    matches_fifa_kickoff = True
+                                    break
+                        else:
+                            # Generic placeholder at a kickoff time
+                            matches_fifa_kickoff = True
+                            break
         except Exception:
             pass
 
