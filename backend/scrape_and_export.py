@@ -1,0 +1,112 @@
+"""
+ONDEBOLA — CLI Scraper & JSON Exporter.
+Runs a full scrape cycle and writes the matches database to a static JSON file
+for decoupled/Jamstack deployment.
+"""
+
+import os
+import sys
+import asyncio
+import json
+import logging
+from datetime import datetime, timedelta, timezone
+from collections import defaultdict
+
+# Add backend directory to path so imports work correctly
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+
+from app.scheduler import _run_scrape_cycle
+from app.models import MATCHES
+from app.config import settings
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(name)s] %(levelname)s: %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+logger = logging.getLogger("ondebola.exporter")
+
+
+def group_by_date(matches: list) -> list:
+    """Group matches by date and sort chronologically."""
+    groups = defaultdict(list)
+
+    for match in matches:
+        # Sort match channels to be consistent
+        match["channels"] = list(dict.fromkeys(match["channels"]))
+        
+        # Parse kickoff_time back to datetime to get date key in UTC
+        # The kickoff_time is stored in isoformat (e.g. 2026-07-03T19:00:00+00:00)
+        dt = datetime.fromisoformat(match["kickoff_time"])
+        date_key = dt.strftime("%Y-%m-%d")
+        groups[date_key].append(match)
+
+    # Sort each group's matches by kickoff time
+    result = []
+    for date_key in sorted(groups.keys()):
+        group_matches = sorted(groups[date_key], key=lambda m: m["kickoff_time"])
+        result.append({
+            "date": date_key,
+            "matches": group_matches
+        })
+
+    return result
+
+
+async def main():
+    logger.info("Starting scrape and export cycle...")
+    
+    # Run EPG and YouTube scrapers
+    await _run_scrape_cycle()
+    
+    now = datetime.utcnow()
+    # Export matches starting from 3 hours ago, up to 14 days in advance
+    cutoff = now + timedelta(days=14)
+    
+    exported_matches = []
+    for m in MATCHES.values():
+        # Convert offset-naive datetime to UTC-aware datetime
+        kickoff_utc = m.kickoff_time.replace(tzinfo=timezone.utc) if m.kickoff_time.tzinfo is None else m.kickoff_time
+        
+        if (m.kickoff_time >= now - timedelta(hours=3)) and (m.kickoff_time <= cutoff):
+            match_dict = {
+                "id": m.id,
+                "home_team": m.home_team,
+                "away_team": m.away_team,
+                "kickoff_time": kickoff_utc.isoformat(),
+                "channels": m.get_channels(),
+                "competition": m.competition,
+                "status": m.status,
+                "sport": m.sport,
+                "gender": m.gender,
+                "stream_url": getattr(m, 'stream_url', None),
+                "stadium": getattr(m, 'stadium', None),
+            }
+            exported_matches.append(match_dict)
+            
+    # Sort matches chronologically before grouping
+    exported_matches.sort(key=lambda x: x["kickoff_time"])
+    
+    groups = group_by_date(exported_matches)
+    total = sum(len(g["matches"]) for g in groups)
+    
+    payload = {
+        "total": total,
+        "groups": groups,
+        "last_update": datetime.now(timezone.utc).isoformat(),
+    }
+    
+    # Write to frontend/public/matches.json
+    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend/public"))
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "matches.json")
+    
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        
+    logger.info(f"Successfully exported {total} matches in {len(groups)} date groups to: {output_path}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

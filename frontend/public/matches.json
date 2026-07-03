@@ -1,0 +1,350 @@
+{
+  "total": 21,
+  "groups": [
+    {
+      "date": "2026-07-03",
+      "matches": [
+        {
+          "id": 532331167,
+          "home_team": "Austrália",
+          "away_team": "Egito",
+          "kickoff_time": "2026-07-03T18:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Dallas Stadium"
+        },
+        {
+          "id": 644916209,
+          "home_team": "Flamengo",
+          "away_team": "River Plate",
+          "kickoff_time": "2026-07-03T18:30:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Jogo Particular",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 941208127,
+          "home_team": "Argentina",
+          "away_team": "Cabo Verde",
+          "kickoff_time": "2026-07-03T22:00:00+00:00",
+          "channels": [
+            "LivemodeTV",
+            "SPORT TV1",
+            "SPORT TV5",
+            "TVI"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": "https://www.youtube.com/watch?v=FvhqohP9_TA",
+          "stadium": "Miami Stadium"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "matches": [
+        {
+          "id": 130448594,
+          "home_team": "Colômbia",
+          "away_team": "Gana",
+          "kickoff_time": "2026-07-04T01:30:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Kansas City Stadium"
+        },
+        {
+          "id": 943367021,
+          "home_team": "Argentina",
+          "away_team": "Cabo Verde",
+          "kickoff_time": "2026-07-04T01:30:00+00:00",
+          "channels": [
+            "SPORT TV+"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Miami Stadium"
+        },
+        {
+          "id": 155802684,
+          "home_team": "Nova Zelândia",
+          "away_team": "França",
+          "kickoff_time": "2026-07-04T07:00:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "Rugby - Nations Championship 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 2126430580,
+          "home_team": "Japão",
+          "away_team": "Itália",
+          "kickoff_time": "2026-07-04T08:30:00+00:00",
+          "channels": [
+            "SPORT TV4"
+          ],
+          "competition": "Rugby - Nations Championship 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1593964173,
+          "home_team": "Austrália",
+          "away_team": "Irlanda",
+          "kickoff_time": "2026-07-04T10:00:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "Rugby - Nations Championship 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1963794978,
+          "home_team": "Espanha",
+          "away_team": "Alemanha",
+          "kickoff_time": "2026-07-04T13:00:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "UEFA Euro Sub-19",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 83562579,
+          "home_team": "Fiji",
+          "away_team": "País De Gales",
+          "kickoff_time": "2026-07-04T13:00:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "Rugby - Nations Championship 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 869810911,
+          "home_team": "Vila Flor SC",
+          "away_team": "Leixões SC",
+          "kickoff_time": "2026-07-04T15:30:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Campeonato de Elite Futebol de Praia",
+          "status": "scheduled",
+          "sport": "Futebol de Praia",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 194607623,
+          "home_team": "África Do Sul",
+          "away_team": "Inglaterra",
+          "kickoff_time": "2026-07-04T15:30:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "Rugby - Nations Championship 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1486528971,
+          "home_team": "ACD O Sótão",
+          "away_team": "GDU Ericeirense",
+          "kickoff_time": "2026-07-04T16:45:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Campeonato de Elite Futebol de Praia",
+          "status": "scheduled",
+          "sport": "Futebol de Praia",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1110843751,
+          "home_team": "Canadá",
+          "away_team": "Marrocos",
+          "kickoff_time": "2026-07-04T17:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Houston Stadium"
+        },
+        {
+          "id": 1861212749,
+          "home_team": "Paraguai",
+          "away_team": "França",
+          "kickoff_time": "2026-07-04T21:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Philadelphia Stadium"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-05",
+      "matches": [
+        {
+          "id": 181840733,
+          "home_team": "Grécia",
+          "away_team": "Portugal",
+          "kickoff_time": "2026-07-05T16:30:00+00:00",
+          "channels": [
+            "RTP2"
+          ],
+          "competition": "Mundial 2027",
+          "status": "scheduled",
+          "sport": "Basquetebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1389232000,
+          "home_team": "Brasil",
+          "away_team": "Noruega",
+          "kickoff_time": "2026-07-05T20:00:00+00:00",
+          "channels": [
+            "SPORT TV5",
+            "SPORT TV+"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "New York/New Jersey Stadium"
+        },
+        {
+          "id": 1952209686,
+          "home_team": "Canadá",
+          "away_team": "Marrocos",
+          "kickoff_time": "2026-07-05T20:00:00+00:00",
+          "channels": [
+            "SPORT TV+"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Houston Stadium"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "matches": [
+        {
+          "id": 810751502,
+          "home_team": "México",
+          "away_team": "Inglaterra",
+          "kickoff_time": "2026-07-06T00:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Mexico City Stadium"
+        },
+        {
+          "id": 2007836862,
+          "home_team": "Portugal",
+          "away_team": "Espanha",
+          "kickoff_time": "2026-07-06T19:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Dallas Stadium"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-07",
+      "matches": [
+        {
+          "id": 351691150,
+          "home_team": "Estados Unidos",
+          "away_team": "Bélgica",
+          "kickoff_time": "2026-07-07T00:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Seattle Stadium"
+        }
+      ]
+    }
+  ],
+  "last_update": "2026-07-03T19:13:52.103895+00:00"
+}

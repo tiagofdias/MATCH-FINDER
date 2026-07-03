@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 const API_BASE = '/api';
 
 /**
- * Custom hook for fetching matches from the ONDEBOLA API.
+ * Custom hook for fetching matches from the ONDEBOLA API / static JSON database.
  * Handles loading, error states, and filtering.
  */
 export function useMatches() {
@@ -20,11 +20,17 @@ export function useMatches() {
     setError(null);
 
     try {
-      const params = new URLSearchParams({ days: '7' });
-      if (filters.channel) params.set('channel', filters.channel);
-      if (filters.competition) params.set('competition', filters.competition);
-
-      const response = await fetch(`${API_BASE}/matches?${params}`);
+      let response;
+      if (import.meta.env.PROD) {
+        // In production, load the compiled static JSON file from the CDN root
+        response = await fetch('/matches.json');
+      } else {
+        // In local development, query the live FastAPI dev backend
+        const params = new URLSearchParams({ days: '7' });
+        if (filters.channel) params.set('channel', filters.channel);
+        if (filters.competition) params.set('competition', filters.competition);
+        response = await fetch(`${API_BASE}/matches?${params}`);
+      }
 
       if (!response.ok) {
         throw new Error(`API error: ${response.status}`);
@@ -63,6 +69,10 @@ export function useMatches() {
   };
 
   const triggerScrape = async () => {
+    if (import.meta.env.PROD) {
+      console.warn('Scrape manual is not supported in production.');
+      return null;
+    }
     try {
       const res = await fetch(`${API_BASE}/scrape`, { method: 'POST' });
       if (res.ok) {
