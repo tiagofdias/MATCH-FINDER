@@ -26,7 +26,6 @@ async def _run_scrape_cycle():
     """
     from app.filtering import should_include
     from app.normalizer import parse_teams_from_title, upsert_match
-    from app.scrapers.mock import MockScraper
     from app.scrapers.xmltv import XMLTVScraper
     from app.scrapers.youtube import YouTubeScraper
 
