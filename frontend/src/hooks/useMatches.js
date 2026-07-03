@@ -22,8 +22,8 @@ export function useMatches() {
     try {
       let response;
       if (import.meta.env.PROD) {
-        // In production, load the compiled static JSON file from the CDN root
-        response = await fetch('/matches.json');
+        // In production, load the compiled static JSON file relative to the base URL
+        response = await fetch(`${import.meta.env.BASE_URL}matches.json`);
       } else {
         // In local development, query the live FastAPI dev backend
         const params = new URLSearchParams({ days: '7' });
