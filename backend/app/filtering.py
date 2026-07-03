@@ -303,21 +303,19 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     # Exception: YouTube / LivemodeTV streams are inherently live.
     source = extra.get("source", "")
     if source != "youtube":
-        # Generalist channels (RTP, SIC, TVI) broadcast sports almost exclusively live.
-        # We can bypass the live indicator requirement for them.
+        # Generalist channels (RTP, SIC, TVI) and premium sports networks (Sport TV 1-5, DAZN, BTV, Canal 11)
+        # broadcast sports almost exclusively live. For premium sports networks, they also broadcast replays,
+        # but we will filter those out chronologically in the second pass. We require explicit live indicators
+        # only for basic news/highlights channels like SPORT TV+.
         channel = extra.get("channel", "")
         is_generalist = any(g in channel.upper() for g in ["RTP", "SIC", "TVI"]) if channel else False
-        is_sport_tv = any(s in channel.upper() for s in ["SPORT TV", "SPORTTV"]) if channel else False
-        
-        # SPORT TV+ is a basic sports news/highlights channel. It never broadcasts live premium matches
-        # (like the World Cup). Therefore, EPG items on SPORT TV+ must never bypass the live indicator
-        # check using matches_fifa_kickoff, as they are always replays or studio shows.
         is_sport_tv_plus = any(sp in channel.upper() for sp in ["SPORT TV+", "SPORTTV+"]) if channel else False
         
-        if is_sport_tv_plus:
-            has_live_indicator = is_generalist
-        else:
-            has_live_indicator = is_generalist or matches_fifa_kickoff
+        is_premium_sports = not is_sport_tv_plus and any(
+            ch in channel.upper() for ch in ["SPORT TV", "SPORTTV", "DAZN", "BTV", "CANAL 11", "ELEVEN SPORTS"]
+        ) if channel else False
+        
+        has_live_indicator = is_generalist or is_premium_sports or matches_fifa_kickoff
         live_patterns = [r"\bdireto\b", r"\bem direto\b", r"\bao vivo\b", r"\blive\b", r"\bdirecto\b"]
         
         title_lower = title.lower()

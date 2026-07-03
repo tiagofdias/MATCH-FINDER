@@ -1,18 +1,31 @@
 {
-  "total": 17,
+  "total": 31,
   "groups": [
     {
       "date": "2026-07-03",
       "matches": [
         {
-          "id": 263890400,
+          "id": 1365825826,
+          "home_team": "África Do Sul",
+          "away_team": "Geórgia",
+          "kickoff_time": "2026-07-03T20:30:00+00:00",
+          "channels": [
+            "SPORT TV3"
+          ],
+          "competition": "World Rugby U20 Trophy 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1002755269,
           "home_team": "Argentina",
           "away_team": "Cabo Verde",
-          "kickoff_time": "2026-07-03T22:00:00+00:00",
+          "kickoff_time": "2026-07-03T21:00:00+00:00",
           "channels": [
             "LivemodeTV",
-            "SPORT TV1",
-            "SPORT TV5",
             "TVI"
           ],
           "competition": "Mundial 2026",
@@ -28,7 +41,22 @@
       "date": "2026-07-04",
       "matches": [
         {
-          "id": 2121100141,
+          "id": 2067346426,
+          "home_team": "Leinster Rugby",
+          "away_team": "Union Bordeaux Bègles",
+          "kickoff_time": "2026-07-04T01:30:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "Rugby - Final Taça dos Campeões",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 375328199,
           "home_team": "Colômbia",
           "away_team": "Gana",
           "kickoff_time": "2026-07-04T01:30:00+00:00",
@@ -43,7 +71,7 @@
           "stadium": "Kansas City Stadium"
         },
         {
-          "id": 1828670419,
+          "id": 626941386,
           "home_team": "Nova Zelândia",
           "away_team": "França",
           "kickoff_time": "2026-07-04T07:00:00+00:00",
@@ -58,7 +86,7 @@
           "stadium": null
         },
         {
-          "id": 1593043858,
+          "id": 1269388844,
           "home_team": "Japão",
           "away_team": "Itália",
           "kickoff_time": "2026-07-04T08:30:00+00:00",
@@ -73,7 +101,7 @@
           "stadium": null
         },
         {
-          "id": 1856941694,
+          "id": 1510169307,
           "home_team": "Austrália",
           "away_team": "Irlanda",
           "kickoff_time": "2026-07-04T10:00:00+00:00",
@@ -88,7 +116,7 @@
           "stadium": null
         },
         {
-          "id": 1285871752,
+          "id": 442498130,
           "home_team": "Espanha",
           "away_team": "Alemanha",
           "kickoff_time": "2026-07-04T13:00:00+00:00",
@@ -103,7 +131,22 @@
           "stadium": null
         },
         {
-          "id": 1679952598,
+          "id": 1199203473,
+          "home_team": "OC Barcelos",
+          "away_team": "Benfica",
+          "kickoff_time": "2026-07-04T13:00:00+00:00",
+          "channels": [
+            "DAZN 3"
+          ],
+          "competition": "Taça de Portugal de Hóquei Masculina",
+          "status": "scheduled",
+          "sport": "Hóquei",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1584047056,
           "home_team": "Fiji",
           "away_team": "País De Gales",
           "kickoff_time": "2026-07-04T13:00:00+00:00",
@@ -118,7 +161,7 @@
           "stadium": null
         },
         {
-          "id": 799480939,
+          "id": 975502419,
           "home_team": "Vila Flor SC",
           "away_team": "Leixões SC",
           "kickoff_time": "2026-07-04T15:30:00+00:00",
@@ -133,7 +176,7 @@
           "stadium": null
         },
         {
-          "id": 80449495,
+          "id": 400650149,
           "home_team": "África Do Sul",
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-04T15:30:00+00:00",
@@ -148,7 +191,7 @@
           "stadium": null
         },
         {
-          "id": 1083384907,
+          "id": 1442607052,
           "home_team": "ACD O Sótão",
           "away_team": "GDU Ericeirense",
           "kickoff_time": "2026-07-04T16:45:00+00:00",
@@ -163,7 +206,7 @@
           "stadium": null
         },
         {
-          "id": 1439222400,
+          "id": 20525560,
           "home_team": "Canadá",
           "away_team": "Marrocos",
           "kickoff_time": "2026-07-04T17:00:00+00:00",
@@ -178,7 +221,7 @@
           "stadium": "Houston Stadium"
         },
         {
-          "id": 1718649980,
+          "id": 1991105593,
           "home_team": "Paraguai",
           "away_team": "França",
           "kickoff_time": "2026-07-04T21:00:00+00:00",
@@ -191,6 +234,21 @@
           "gender": "Masculino",
           "stream_url": null,
           "stadium": "Philadelphia Stadium"
+        },
+        {
+          "id": 1021569006,
+          "home_team": "Argentina",
+          "away_team": "Escócia",
+          "kickoff_time": "2026-07-04T22:00:00+00:00",
+          "channels": [
+            "SPORT TV3"
+          ],
+          "competition": "Rugby - Nations Championship 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
         }
       ]
     },
@@ -198,7 +256,37 @@
       "date": "2026-07-05",
       "matches": [
         {
-          "id": 686545106,
+          "id": 1836375909,
+          "home_team": "Portugal",
+          "away_team": "Islândia",
+          "kickoff_time": "2026-07-05T04:00:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Seleção Sub - 18",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 696391693,
+          "home_team": "Cd Póvoa",
+          "away_team": "Sporting",
+          "kickoff_time": "2026-07-05T13:30:00+00:00",
+          "channels": [
+            "DAZN 3"
+          ],
+          "competition": "Taça de Portugal de Hóquei Masculina",
+          "status": "scheduled",
+          "sport": "Hóquei",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1830716843,
           "home_team": "Grécia",
           "away_team": "Portugal",
           "kickoff_time": "2026-07-05T16:30:00+00:00",
@@ -213,12 +301,28 @@
           "stadium": null
         },
         {
-          "id": 630081849,
+          "id": 1718201667,
+          "home_team": "Portugal",
+          "away_team": "Brasil",
+          "kickoff_time": "2026-07-05T16:30:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Seleção Sub - 20 Fem",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 161462903,
           "home_team": "Brasil",
           "away_team": "Noruega",
           "kickoff_time": "2026-07-05T20:00:00+00:00",
           "channels": [
-            "SPORT TV5"
+            "SPORT TV5",
+            "SPORT TV+"
           ],
           "competition": "Mundial 2026",
           "status": "scheduled",
@@ -233,7 +337,7 @@
       "date": "2026-07-06",
       "matches": [
         {
-          "id": 252501023,
+          "id": 2145518579,
           "home_team": "México",
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-06T00:00:00+00:00",
@@ -248,7 +352,22 @@
           "stadium": "Mexico City Stadium"
         },
         {
-          "id": 1530774183,
+          "id": 1081529128,
+          "home_team": "Sporting",
+          "away_team": "OC Barcelos",
+          "kickoff_time": "2026-07-06T13:00:00+00:00",
+          "channels": [
+            "DAZN 3"
+          ],
+          "competition": "Taça de Portugal de Hóquei Masculina",
+          "status": "scheduled",
+          "sport": "Hóquei",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 28597016,
           "home_team": "Portugal",
           "away_team": "Espanha",
           "kickoff_time": "2026-07-06T19:00:00+00:00",
@@ -268,7 +387,7 @@
       "date": "2026-07-07",
       "matches": [
         {
-          "id": 1903651488,
+          "id": 71721191,
           "home_team": "Estados Unidos",
           "away_team": "Bélgica",
           "kickoff_time": "2026-07-07T00:00:00+00:00",
@@ -281,9 +400,104 @@
           "gender": "Masculino",
           "stream_url": null,
           "stadium": "Seattle Stadium"
+        },
+        {
+          "id": 410535978,
+          "home_team": "França",
+          "away_team": "Austrália",
+          "kickoff_time": "2026-07-07T14:00:00+00:00",
+          "channels": [
+            "SPORT TV4"
+          ],
+          "competition": "World Rugby U20 Trophy",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 137971853,
+          "home_team": "Espanha",
+          "away_team": "Fiji",
+          "kickoff_time": "2026-07-07T16:30:00+00:00",
+          "channels": [
+            "SPORT TV4"
+          ],
+          "competition": "World Rugby U20 Trophy",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1944395780,
+          "home_team": "Vegas Golden Knights",
+          "away_team": "Carolina Hurricanes J.6",
+          "kickoff_time": "2026-07-07T20:00:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "NHL - HOQUEI NO GELO",
+          "status": "scheduled",
+          "sport": "Hóquei",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1077487371,
+          "home_team": "Olympiacos",
+          "away_team": "Real Madrid",
+          "kickoff_time": "2026-07-07T22:15:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "FINAL",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "matches": [
+        {
+          "id": 1986709841,
+          "home_team": "Finlândia",
+          "away_team": "Países Baixos",
+          "kickoff_time": "2026-07-08T15:15:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "UEFA Euro",
+          "status": "scheduled",
+          "sport": "Voleibol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 506577630,
+          "home_team": "Suécia",
+          "away_team": "Eslovénia",
+          "kickoff_time": "2026-07-08T16:00:00+00:00",
+          "channels": [
+            "SPORT TV6"
+          ],
+          "competition": "UEFA Euro",
+          "status": "scheduled",
+          "sport": "Voleibol",
+          "gender": "Feminino",
+          "stream_url": null,
+          "stadium": null
         }
       ]
     }
   ],
-  "last_update": "2026-07-03T22:49:05.150181+00:00"
+  "last_update": "2026-07-03T23:10:52.234282+00:00"
 }
