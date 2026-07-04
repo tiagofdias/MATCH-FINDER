@@ -1,49 +1,11 @@
 {
-  "total": 17,
+  "total": 21,
   "groups": [
-    {
-      "date": "2026-07-03",
-      "matches": [
-        {
-          "id": 263890400,
-          "home_team": "Argentina",
-          "away_team": "Cabo Verde",
-          "kickoff_time": "2026-07-03T22:00:00+00:00",
-          "channels": [
-            "LivemodeTV",
-            "SPORT TV1",
-            "SPORT TV5",
-            "TVI"
-          ],
-          "competition": "Mundial 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": "https://www.youtube.com/watch?v=FvhqohP9_TA",
-          "stadium": "Miami Stadium"
-        }
-      ]
-    },
     {
       "date": "2026-07-04",
       "matches": [
         {
-          "id": 2121100141,
-          "home_team": "Colômbia",
-          "away_team": "Gana",
-          "kickoff_time": "2026-07-04T01:30:00+00:00",
-          "channels": [
-            "SPORT TV5"
-          ],
-          "competition": "Mundial 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": "Kansas City Stadium"
-        },
-        {
-          "id": 1828670419,
+          "id": 1991377207,
           "home_team": "Nova Zelândia",
           "away_team": "França",
           "kickoff_time": "2026-07-04T07:00:00+00:00",
@@ -58,7 +20,7 @@
           "stadium": null
         },
         {
-          "id": 1593043858,
+          "id": 2017313489,
           "home_team": "Japão",
           "away_team": "Itália",
           "kickoff_time": "2026-07-04T08:30:00+00:00",
@@ -73,7 +35,7 @@
           "stadium": null
         },
         {
-          "id": 1856941694,
+          "id": 1088521033,
           "home_team": "Austrália",
           "away_team": "Irlanda",
           "kickoff_time": "2026-07-04T10:00:00+00:00",
@@ -88,7 +50,7 @@
           "stadium": null
         },
         {
-          "id": 1285871752,
+          "id": 263156086,
           "home_team": "Espanha",
           "away_team": "Alemanha",
           "kickoff_time": "2026-07-04T13:00:00+00:00",
@@ -103,7 +65,7 @@
           "stadium": null
         },
         {
-          "id": 1679952598,
+          "id": 2001708370,
           "home_team": "Fiji",
           "away_team": "País De Gales",
           "kickoff_time": "2026-07-04T13:00:00+00:00",
@@ -118,7 +80,7 @@
           "stadium": null
         },
         {
-          "id": 799480939,
+          "id": 1039973643,
           "home_team": "Vila Flor SC",
           "away_team": "Leixões SC",
           "kickoff_time": "2026-07-04T15:30:00+00:00",
@@ -133,7 +95,7 @@
           "stadium": null
         },
         {
-          "id": 80449495,
+          "id": 477639126,
           "home_team": "África Do Sul",
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-04T15:30:00+00:00",
@@ -148,7 +110,7 @@
           "stadium": null
         },
         {
-          "id": 1083384907,
+          "id": 373363100,
           "home_team": "ACD O Sótão",
           "away_team": "GDU Ericeirense",
           "kickoff_time": "2026-07-04T16:45:00+00:00",
@@ -163,7 +125,7 @@
           "stadium": null
         },
         {
-          "id": 1439222400,
+          "id": 1557691931,
           "home_team": "Canadá",
           "away_team": "Marrocos",
           "kickoff_time": "2026-07-04T17:00:00+00:00",
@@ -178,18 +140,20 @@
           "stadium": "Houston Stadium"
         },
         {
-          "id": 1718649980,
+          "id": 197545807,
           "home_team": "Paraguai",
           "away_team": "França",
           "kickoff_time": "2026-07-04T21:00:00+00:00",
           "channels": [
-            "SPORT TV5"
+            "LivemodeTV",
+            "SPORT TV5",
+            "SIC"
           ],
           "competition": "Mundial 2026",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.youtube.com/watch?v=E-V7SRcYmV4",
           "stadium": "Philadelphia Stadium"
         }
       ]
@@ -198,7 +162,7 @@
       "date": "2026-07-05",
       "matches": [
         {
-          "id": 686545106,
+          "id": 1260626735,
           "home_team": "Grécia",
           "away_team": "Portugal",
           "kickoff_time": "2026-07-05T16:30:00+00:00",
@@ -213,18 +177,19 @@
           "stadium": null
         },
         {
-          "id": 630081849,
+          "id": 949232852,
           "home_team": "Brasil",
           "away_team": "Noruega",
           "kickoff_time": "2026-07-05T20:00:00+00:00",
           "channels": [
+            "LivemodeTV",
             "SPORT TV5"
           ],
           "competition": "Mundial 2026",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.youtube.com/watch?v=Um5tm9My0Aw",
           "stadium": "New York/New Jersey Stadium"
         }
       ]
@@ -233,7 +198,7 @@
       "date": "2026-07-06",
       "matches": [
         {
-          "id": 252501023,
+          "id": 972158677,
           "home_team": "México",
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-06T00:00:00+00:00",
@@ -248,18 +213,21 @@
           "stadium": "Mexico City Stadium"
         },
         {
-          "id": 1530774183,
+          "id": 776675989,
           "home_team": "Portugal",
           "away_team": "Espanha",
           "kickoff_time": "2026-07-06T19:00:00+00:00",
           "channels": [
-            "SPORT TV5"
+            "LivemodeTV",
+            "SPORT TV5",
+            "RTP1",
+            "SPORT TV1"
           ],
           "competition": "Mundial 2026",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.youtube.com/watch?v=oFzMCVoqUeQ",
           "stadium": "Dallas Stadium"
         }
       ]
@@ -268,7 +236,22 @@
       "date": "2026-07-07",
       "matches": [
         {
-          "id": 1903651488,
+          "id": 1260030389,
+          "home_team": "Eua",
+          "away_team": "Bélgica",
+          "kickoff_time": "2026-07-07T00:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 328716475,
           "home_team": "Estados Unidos",
           "away_team": "Bélgica",
           "kickoff_time": "2026-07-07T00:00:00+00:00",
@@ -281,9 +264,89 @@
           "gender": "Masculino",
           "stream_url": null,
           "stadium": "Seattle Stadium"
+        },
+        {
+          "id": 1391640233,
+          "home_team": "França",
+          "away_team": "Austrália",
+          "kickoff_time": "2026-07-07T14:00:00+00:00",
+          "channels": [
+            "SPORT TV4"
+          ],
+          "competition": "World Rugby U20 Trophy 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1624858035,
+          "home_team": "Argentina",
+          "away_team": "Egito",
+          "kickoff_time": "2026-07-07T16:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Atlanta Stadium"
+        },
+        {
+          "id": 198140915,
+          "home_team": "Espanha",
+          "away_team": "Fiji",
+          "kickoff_time": "2026-07-07T16:30:00+00:00",
+          "channels": [
+            "SPORT TV4"
+          ],
+          "competition": "World Rugby U20 Trophy 2026",
+          "status": "scheduled",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 336900965,
+          "home_team": "Suíça",
+          "away_team": "Colômbia",
+          "kickoff_time": "2026-07-07T20:00:00+00:00",
+          "channels": [
+            "SPORT TV5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "BC Place Vancouver"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "matches": [
+        {
+          "id": 16256807,
+          "home_team": "Finlândia",
+          "away_team": "Países Baixos",
+          "kickoff_time": "2026-07-08T15:15:00+00:00",
+          "channels": [
+            "SPORT TV1"
+          ],
+          "competition": "UEFA Euro 2026",
+          "status": "scheduled",
+          "sport": "Voleibol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
         }
       ]
     }
   ],
-  "last_update": "2026-07-03T22:49:05.150181+00:00"
+  "last_update": "2026-07-04T09:01:50.015041+00:00"
 }
