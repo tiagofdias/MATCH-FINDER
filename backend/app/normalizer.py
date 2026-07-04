@@ -43,6 +43,9 @@ TEAM_ALIASES: dict[str, str] = {
     "HOLANDA": "HOLANDA",
     "INGLATERRA": "INGLATERRA",
     "ITÁLIA": "ITÁLIA",
+    "EUA": "ESTADOS UNIDOS",
+    "E.U.A.": "ESTADOS UNIDOS",
+    "USA": "ESTADOS UNIDOS",
 }
 
 
@@ -74,10 +77,32 @@ def normalize_team_name(name: str) -> str:
     return TEAM_ALIASES.get(result, result)
 
 
+STANDARDIZED_DISPLAY_NAMES: dict[str, str] = {
+    "SPORTING": "Sporting",
+    "BENFICA": "Benfica",
+    "FC PORTO": "FC Porto",
+    "SC BRAGA": "SC Braga",
+    "VITÓRIA DE GUIMARÃES": "Vitória de Guimarães",
+    "ESTADOS UNIDOS": "Estados Unidos",
+    "ALEMANHA": "Alemanha",
+    "FRANÇA": "França",
+    "ESPANHA": "Espanha",
+    "HOLANDA": "Holanda",
+    "INGLATERRA": "Inglaterra",
+    "ITÁLIA": "Itália",
+}
+
+
 def format_display_name(name: str) -> str:
-    """Format team name to Title Case if it is completely in uppercase."""
+    """Format team name to Title Case if it is completely in uppercase or standardizes known teams."""
     if not name:
         return ""
+
+    # Check if there is a standardized display name
+    normalized = normalize_team_name(name)
+    if normalized in STANDARDIZED_DISPLAY_NAMES:
+        return STANDARDIZED_DISPLAY_NAMES[normalized]
+
     if name.isupper():
         words = name.split()
         formatted_words = []
