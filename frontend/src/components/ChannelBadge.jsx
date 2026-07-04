@@ -50,12 +50,21 @@ function ChannelBadge({ channel, streamUrl }) {
   const v = getVariant(channel);
 
   if (v === 'livemode') {
-    const url = streamUrl || "https://www.youtube.com/channel/UCrYhacSar0c5Oq_Qdl3SH-g/live";
+    let url = streamUrl || "https://www.youtube.com/channel/UCrYhacSar0c5Oq_Qdl3SH-g/live";
+    const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+    const isYouTube = /youtube\.com|youtu\.be/i.test(url);
+    const useIntent = isAndroid && isYouTube;
+
+    if (useIntent) {
+      const strippedUrl = url.replace(/^https?:\/\//, '');
+      url = `intent://${strippedUrl}#Intent;package=com.google.android.youtube;scheme=https;end;`;
+    }
+
     return (
       <a
         className="channel-badge channel-badge--livemode"
         href={url}
-        target="_blank"
+        target={useIntent ? "_self" : "_blank"}
         rel="noopener noreferrer"
         title="Assistir Transmissão em Direto (CazéTV)"
       >
