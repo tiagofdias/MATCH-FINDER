@@ -1,0 +1,8 @@
+{
+  "appId": "com.tiagofdias.matchfinder",
+  "appName": "Match Finder",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

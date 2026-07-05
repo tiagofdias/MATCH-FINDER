@@ -10,6 +10,13 @@ node_modules/
 frontend/dist/
 dist/
 
+# Capacitor / Android build artifacts
+frontend/android/app/build/
+frontend/android/.gradle/
+*.apk
+*.aab
+*.keystore
+
 # Local configuration files
 .env
 backend/.env

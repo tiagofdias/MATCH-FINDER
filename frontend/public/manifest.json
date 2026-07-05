@@ -2,7 +2,7 @@
   "name": "ONDEBOLA",
   "short_name": "Ondebola",
   "description": "MATCH FINDER — Descobre onde dá a bola hoje. Programação de futebol na TV portuguesa.",
-  "start_url": "/MATCH-FINDER/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0a0e17",
   "theme_color": "#0a0e17",
