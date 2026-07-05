@@ -1,8 +1,7 @@
-/**
- * ChannelBadge — Sleek badge with brand styling.
- * If the channel is LivemodeTV, it renders as a clickable link pointing to CazéTV's stream.
- */
 import { memo } from 'react';
+import { registerPlugin, Capacitor } from '@capacitor/core';
+
+const AppLauncher = registerPlugin('AppLauncher');
 
 const VARIANTS = {
   'SPORT TV': 'sporttv',
@@ -49,39 +48,36 @@ function getChannelUrl(ch) {
 function ChannelBadge({ channel, streamUrl }) {
   const v = getVariant(channel);
 
+  let targetUrl = null;
+  let title = '';
+
   if (v === 'livemode') {
-    let url = streamUrl || "https://www.youtube.com/channel/UCrYhacSar0c5Oq_Qdl3SH-g/live";
-    const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
-    const isYouTube = /youtube\.com|youtu\.be/i.test(url);
-    const useIntent = isAndroid && isYouTube;
-
-    if (useIntent) {
-      const strippedUrl = url.replace(/^https?:\/\//, '');
-      url = `intent://${strippedUrl}#Intent;package=com.google.android.youtube;scheme=https;end;`;
-    }
-
-    return (
-      <a
-        className="channel-badge channel-badge--livemode"
-        href={url}
-        target={useIntent ? "_self" : "_blank"}
-        rel="noopener noreferrer"
-        title="Assistir Transmissão em Direto (CazéTV)"
-      >
-        {channel}
-      </a>
-    );
+    targetUrl = streamUrl || "https://www.youtube.com/channel/UCrYhacSar0c5Oq_Qdl3SH-g/live";
+    title = "Assistir Transmissão em Direto (CazéTV)";
+  } else {
+    targetUrl = getChannelUrl(channel);
+    title = `Assistir ${channel} em Direto`;
   }
 
-  const directUrl = getChannelUrl(channel);
-  if (directUrl) {
+  const handleClick = (e) => {
+    if (Capacitor.isNativePlatform() && targetUrl) {
+      e.preventDefault();
+      AppLauncher.openChooser({ url: targetUrl }).catch((err) => {
+        console.error("Failed to open custom app chooser:", err);
+        window.open(targetUrl, '_blank');
+      });
+    }
+  };
+
+  if (targetUrl) {
     return (
       <a
         className={`channel-badge channel-badge--${v}`}
-        href={directUrl}
+        href={targetUrl}
         target="_blank"
         rel="noopener noreferrer"
-        title={`Assistir ${channel} em Direto`}
+        title={title}
+        onClick={handleClick}
       >
         {channel}
       </a>
