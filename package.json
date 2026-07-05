@@ -1,0 +1,13 @@
+{
+  "name": "ondebola-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "preview": "npm run preview --prefix frontend",
+    "cap:sync": "npm run cap:sync --prefix frontend",
+    "apk:debug": "npm run apk:debug --prefix frontend",
+    "apk:release": "npm run apk:release --prefix frontend"
+  }
+}
