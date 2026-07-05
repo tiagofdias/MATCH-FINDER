@@ -21,15 +21,24 @@ export function useMatches() {
 
     try {
       let response;
-      if (import.meta.env.PROD) {
-        // In production, load the compiled static JSON file relative to the base URL
-        response = await fetch(`${import.meta.env.BASE_URL}matches.json`);
-      } else {
+      if (!import.meta.env.PROD) {
         // In local development, query the live FastAPI dev backend
         const params = new URLSearchParams({ days: '7' });
         if (filters.channel) params.set('channel', filters.channel);
         if (filters.competition) params.set('competition', filters.competition);
         response = await fetch(`${API_BASE}/matches?${params}`);
+      } else if (window.Capacitor?.isNativePlatform()) {
+        // Inside the native APK, fetch live data from GitHub Pages
+        // so the app always has fresh match schedules (updated every 4h).
+        // Falls back to the locally bundled copy if the device is offline.
+        try {
+          response = await fetch('https://tiagofdias.github.io/MATCH-FINDER/matches.json');
+        } catch {
+          response = await fetch(`${import.meta.env.BASE_URL}matches.json`);
+        }
+      } else {
+        // On the web (GitHub Pages), load the co-deployed static JSON file
+        response = await fetch(`${import.meta.env.BASE_URL}matches.json`);
       }
 
       if (!response.ok) {
