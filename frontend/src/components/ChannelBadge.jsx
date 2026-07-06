@@ -59,17 +59,37 @@ function ChannelBadge({ channel, streamUrl }) {
     title = `Assistir ${channel} em Direto`;
   }
 
+  const isNative = Capacitor.isNativePlatform();
+
   const handleClick = (e) => {
-    if (Capacitor.isNativePlatform() && targetUrl) {
+    if (isNative && targetUrl) {
       e.preventDefault();
+      e.stopPropagation();
       AppLauncher.openChooser({ url: targetUrl }).catch((err) => {
         console.error("Failed to open custom app chooser:", err);
-        window.open(targetUrl, '_blank');
       });
     }
   };
 
   if (targetUrl) {
+    // On native: render as a clickable span (no href) so the WebView
+    // doesn't intercept the URL and open it in the default browser.
+    // On web: render as a normal <a> tag with href.
+    if (isNative) {
+      return (
+        <span
+          className={`channel-badge channel-badge--${v}`}
+          role="button"
+          tabIndex={0}
+          title={title}
+          onClick={handleClick}
+          style={{ cursor: 'pointer' }}
+        >
+          {channel}
+        </span>
+      );
+    }
+
     return (
       <a
         className={`channel-badge channel-badge--${v}`}
@@ -77,7 +97,6 @@ function ChannelBadge({ channel, streamUrl }) {
         target="_blank"
         rel="noopener noreferrer"
         title={title}
-        onClick={handleClick}
       >
         {channel}
       </a>
