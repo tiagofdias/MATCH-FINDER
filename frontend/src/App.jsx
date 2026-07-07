@@ -68,6 +68,14 @@ export default function App() {
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [sportSheetOpen, setSportSheetOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [timeTrigger, setTimeTrigger] = useState(Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeTrigger(Date.now());
+    }, 30000); // Trigger re-render every 30 seconds
+    return () => clearInterval(timer);
+  }, []);
   const [isDev, setIsDev] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const langManuallySet = useRef(false);
@@ -229,17 +237,21 @@ export default function App() {
     }
   }, [availableGenders, sportsByGender, activeTab]);
 
-  // Matches for the active sport/gender
+  // Matches for the active sport/gender (excluding finished matches)
   const sportMatches = useMemo(() => {
     if (!data?.groups) return [];
     const arr = [];
     for (const g of data.groups) {
       for (const m of g.matches) {
-        if (m.sport === activeTab.sport && m.gender === activeTab.gender) arr.push(m);
+        if (m.sport === activeTab.sport && m.gender === activeTab.gender) {
+          if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
+            arr.push(m);
+          }
+        }
       }
     }
     return arr;
-  }, [data, activeTab]);
+  }, [data, activeTab, timeTrigger]);
 
   const { competitions, competitionCounts, canalAbertoCount } = useMemo(() => {
     const counts = {};
@@ -292,14 +304,30 @@ export default function App() {
   const favTotal = useMemo(() => {
     if (!data?.groups) return 0;
     let c = 0;
-    for (const g of data.groups) for (const m of g.matches) if (starred.includes(m.id)) c++;
+    for (const g of data.groups) {
+      for (const m of g.matches) {
+        if (starred.includes(m.id)) {
+          if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
+            c++;
+          }
+        }
+      }
+    }
     return c;
-  }, [data, starred]);
+  }, [data, starred, timeTrigger]);
 
   const favouriteGroups = useMemo(() => {
     if (!data?.groups || starred.length === 0) return [];
     let arr = [];
-    for (const g of data.groups) for (const m of g.matches) if (starred.includes(m.id)) arr.push(m);
+    for (const g of data.groups) {
+      for (const m of g.matches) {
+        if (starred.includes(m.id)) {
+          if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
+            arr.push(m);
+          }
+        }
+      }
+    }
     if (searchQuery.trim()) arr = arr.filter((m) => matchMatchesQuery(m, searchQuery, lang));
     return groupByDate(arr, timezone).map((dg) => ({
       key: `fav-${dg.date}`,
@@ -307,7 +335,7 @@ export default function App() {
       date: dg.date,
       matches: dg.matches,
     }));
-  }, [data, starred, searchQuery, lang, timezone]);
+  }, [data, starred, searchQuery, lang, timezone, timeTrigger]);
 
   const handleSelectSport = useCallback((sport) => {
     setActiveTab((prev) => ({ sport, gender: prev.gender }));
