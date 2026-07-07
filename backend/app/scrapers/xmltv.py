@@ -204,6 +204,12 @@ class XMLTVScraper(BaseScraper):
           "Liga Europeia de Voleibol Masculino 2026 - ..."
           "Eredivisie 2025-26 - Sparta Rotterdam x PSV - Md30"
         
+        Also handles the case where the matchup is in the description/sub-title
+        rather than the title itself:
+          Title: "Troféu do Algarve 2026"
+          Desc:  "SL Benfica vs CR Flamengo"
+        In this case the entire title (cleaned) is the competition name.
+        
         The competition is typically the first segment before the matchup.
         """
         import re
@@ -243,6 +249,8 @@ class XMLTVScraper(BaseScraper):
             r"(Eredivisie\s*\d{4}-?\d{2,4}?)",
             r"(Taça\s+de\s+Portugal)",
             r"(Torneio\s+[\w\s]+\d{4})",
+            r"(Troféu\s+[\w\s]+\d{4})",
+            r"(Trofeu\s+[\w\s]+\d{4})",
             r"(Liga\s+Francesa\s*\d{4}-?\d{2,4}?)",
         ]
         
@@ -250,5 +258,19 @@ class XMLTVScraper(BaseScraper):
             match = re.search(pattern, title, re.IGNORECASE)
             if match:
                 return match.group(1).strip()
+
+        # If the title has no matchup but the description or sub-title does,
+        # then the title itself is likely the competition/tournament name.
+        # e.g. Title: "Troféu do Algarve 2026", Desc: "SL Benfica vs CR Flamengo"
+        matchup_re = r"\s+(?:x|vs\.?|versus)\s+"
+        title_has_matchup = bool(re.search(matchup_re, title, re.IGNORECASE))
+        desc_has_matchup = bool(re.search(matchup_re, desc, re.IGNORECASE)) if desc else False
+        sub_has_matchup = bool(re.search(matchup_re, sub, re.IGNORECASE)) if sub else False
+
+        if not title_has_matchup and (desc_has_matchup or sub_has_matchup):
+            # Clean the title of metadata suffixes like "(Direto)" and use it as the competition
+            cleaned_title = re.sub(r"\s*\((?:Direto|Rep|Repetição|Repeticao)\)\s*", "", title, flags=re.IGNORECASE).strip()
+            if cleaned_title:
+                return cleaned_title
 
         return sub or desc or None

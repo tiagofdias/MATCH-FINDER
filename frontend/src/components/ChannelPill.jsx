@@ -10,7 +10,7 @@ const AppLauncher = registerPlugin('AppLauncher');
 
 function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
   const { color, bg, variant } = getChannelMeta(channel);
-  const style = { '--ch': color, '--ch-bg': bg };
+  const style = { '--ch': color, '--ch-bg': bg, touchAction: 'manipulation' };
 
   let targetUrl = null;
   let title = '';
@@ -28,9 +28,15 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
     if (isNative && targetUrl) {
       e.preventDefault();
       e.stopPropagation();
-      AppLauncher.openChooser({ url: targetUrl }).catch((err) =>
-        console.error('Failed to open custom app chooser:', err)
-      );
+      AppLauncher.openChooser({ url: targetUrl }).catch((err) => {
+        console.error('Failed to open custom app chooser:', err);
+        // Fallback: open URL directly in a browser if the chooser fails
+        try {
+          window.open(targetUrl, '_system');
+        } catch {
+          window.open(targetUrl, '_blank');
+        }
+      });
     }
   };
 
@@ -46,7 +52,7 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
       return (
         <button
           type="button"
-          className="mf-channel"
+          className="mf-channel mf-channel--link"
           style={style}
           title={title}
           aria-label={title}
@@ -58,7 +64,7 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
     }
     return (
       <a
-        className="mf-channel"
+        className="mf-channel mf-channel--link"
         style={style}
         href={targetUrl}
         target="_blank"
@@ -79,3 +85,4 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
 }
 
 export default memo(ChannelPill);
+

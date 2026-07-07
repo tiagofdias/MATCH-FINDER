@@ -93,6 +93,8 @@ html {
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   background: var(--bg);
+  /* Eliminate 300ms tap delay on mobile WebViews */
+  touch-action: manipulation;
 }
 
 body {
@@ -743,7 +745,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 var(--s-3);
   border-radius: var(--r-1);
   border: 1px solid var(--ch, var(--border-2));
@@ -755,6 +757,10 @@ body {
   white-space: nowrap;
   text-decoration: none;
   transition: all var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .mf-channel__dot {
   width: 9px;
@@ -770,6 +776,21 @@ a.mf-channel:hover,
 button.mf-channel:hover {
   filter: brightness(1.12);
   transform: translateY(-1px);
+}
+/* Active/pressed state for touch feedback on mobile */
+a.mf-channel:active,
+button.mf-channel:active {
+  transform: scale(0.96);
+  filter: brightness(1.2);
+}
+/* Visual indicator that this pill is a clickable link */
+.mf-channel--link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+.mf-channel--link:hover {
+  text-decoration-color: currentColor;
 }
 
 /* ============================================================

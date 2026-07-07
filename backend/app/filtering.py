@@ -46,7 +46,14 @@ INCLUDE_KEYWORDS: list[str] = [
     "LIGUE 1",
     "EREDIVISIE",
     "SUPERTAÇA",
+    "SUPERCOPA",
     "COMMUNITY SHIELD",
+    "TROFÉU",
+    "TROFEU",
+    "TORNEIO",
+    "AMIGÁVEL",
+    "AMIGAVEL",
+    "PARTICULAR",
 ]
 
 EXCLUDE_KEYWORDS: list[str] = [
@@ -385,13 +392,27 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     duration_minutes = extra.get("duration_minutes", 0)
     has_direto = bool(re.search(r"\(DIRETO\)", title, re.IGNORECASE))
     has_matchup = _has_match_pattern(title)
+
+    # Also check description and sub-title for match patterns.
+    # Some EPG entries (e.g. TVI's "Troféu do Algarve 2026") place the
+    # matchup ("SL Benfica vs CR Flamengo") in the description, not the title.
+    sub_title_text = extra.get("sub_title", "")
+    desc_text = extra.get("description", "")
+    if not has_matchup and desc_text:
+        has_matchup = _has_match_pattern(desc_text)
+    if not has_matchup and sub_title_text:
+        has_matchup = _has_match_pattern(sub_title_text)
+
+    # Normalize description and sub-title for keyword checks
+    normalized_desc = _normalize_text(desc_text) if desc_text else ""
+    normalized_sub = _normalize_text(sub_title_text) if sub_title_text else ""
     
     # Detect if this is a Mundial game on Sport TV
     channel = extra.get("channel", "")
     is_sport_tv = "SPORT TV" in channel.upper() if channel else False
     
     comp_lower = competition.lower() if competition else ""
-    desc_lower = extra.get("description", "").lower() if extra else ""
+    desc_lower = desc_text.lower() if desc_text else ""
     wc_keywords = ["mundial", "world cup", "campeonato do mundo", "fifa"]
     is_mundial = any(kw in title.lower() for kw in wc_keywords) or \
                  any(kw in comp_lower for kw in wc_keywords) or \
@@ -418,11 +439,20 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
         return True
 
     # --- Pass 2: Inclusion ---
+    # Check title, competition, description, and sub-title for include keywords
     for keyword in INCLUDE_KEYWORDS:
-        if _normalize_text(keyword) in normalized_title:
+        kw_norm = _normalize_text(keyword)
+        if kw_norm in normalized_title:
+            return True
+        if normalized_comp and kw_norm in normalized_comp:
+            return True
+        if normalized_desc and kw_norm in normalized_desc:
+            return True
+        if normalized_sub and kw_norm in normalized_sub:
             return True
 
     # --- Pass 3: Pattern matching ---
+    # has_matchup already covers title + description + sub-title
     if has_matchup:
         return True
 
