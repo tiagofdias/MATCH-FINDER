@@ -39,8 +39,21 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Allow querying for YouTube-compatible apps (ReVanced, NewPipe, etc.) -->
+    <!-- Package visibility (Android 11+): let the app discover which apps can
+         open the channel links so it can offer a chooser (browsers, RTP/SIC/TVI
+         apps, and YouTube-compatible apps like the official app, ReVanced, RXC,
+         NewPipe, etc.). -->
     <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="vnd.youtube" />
@@ -48,14 +61,6 @@
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="youtube" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="https" android:host="www.youtube.com" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="https" android:host="youtu.be" />
         </intent>
     </queries>
 </manifest>
