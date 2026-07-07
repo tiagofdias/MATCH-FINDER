@@ -1,5 +1,536 @@
-import Dashboard from './components/Dashboard';
+/**
+ * App — MATCH FINDER, rebuilt from scratch.
+ * A modern, accessible sports-TV guide: bilingual (PT/EN), timezone-aware,
+ * with a Matches view (live + by day) and a Favourites view.
+ */
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { useMatches } from './hooks/useMatches';
+import { matchMatchesQuery, sportLabel, genderLabel } from './utils/translate';
+import { isChannelCanalAberto } from './utils/channels';
+import { getMatchStatus } from './utils/matchUtils';
+
+import AppBar from './components/AppBar';
+import Sidebar from './components/Sidebar';
+import { SPORT_ICONS } from './components/SportTabs';
+import SportSheet from './components/SportSheet';
+import FilterChips from './components/FilterChips';
+import FilterSheet from './components/FilterSheet';
+import BottomNav from './components/BottomNav';
+import MobileSearch from './components/MobileSearch';
+import MatchList from './components/MatchList';
+import Skeleton from './components/Skeleton';
+import EmptyState from './components/EmptyState';
+
+function groupByDate(matches, timezone) {
+  const map = {};
+  for (const m of matches) {
+    const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+    if (!map[d]) map[d] = [];
+    map[d].push(m);
+  }
+  return Object.keys(map)
+    .sort((a, b) => a.localeCompare(b))
+    .map((date) => ({
+      date,
+      matches: map[date].sort((a, b) => new Date(a.kickoff_time) - new Date(b.kickoff_time)),
+    }));
+}
 
 export default function App() {
-  return <Dashboard />;
+  const { data, loading, error, refetch, triggerScrape } = useMatches();
+
+  const [lang, setLang] = useState(() => {
+    try {
+      return (navigator.language || 'pt').startsWith('pt') ? 'pt' : 'en';
+    } catch {
+      return 'pt';
+    }
+  });
+  const [timezone, setTimezone] = useState(() => {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {
+      return 'Europe/Lisbon';
+    }
+  });
+
+  const [activeTab, setActiveTab] = useState({ sport: 'Futebol', gender: 'Masculino' });
+  const [activeCompetition, setActiveCompetition] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [view, setView] = useState('matches'); // 'matches' | 'favourites'
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+  const [sportSheetOpen, setSportSheetOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [isDev, setIsDev] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const langManuallySet = useRef(false);
+
+  const [starred, setStarred] = useState(() => {
+    try {
+      const saved = localStorage.getItem('starred_matches');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleStar = useCallback((matchId) => {
+    setStarred((prev) => {
+      const next = prev.includes(matchId)
+        ? prev.filter((id) => id !== matchId)
+        : [...prev, matchId];
+      localStorage.setItem('starred_matches', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
+  // Dev-only manual refresh
+  useEffect(() => {
+    try {
+      const host = window.location.hostname;
+      const local = host === 'localhost' || host === '127.0.0.1';
+      setIsDev(local && !import.meta.env.PROD);
+    } catch {
+      setIsDev(false);
+    }
+  }, []);
+
+  // Locale + timezone detection via IP
+  useEffect(() => {
+    async function detect() {
+      try {
+        const res = await fetch('https://ipapi.co/json/');
+        if (!res.ok) return;
+        const info = await res.json();
+        if (info.timezone) setTimezone(info.timezone);
+        if (info.country_code && !langManuallySet.current) {
+          const code = info.country_code.toUpperCase();
+          setLang(code === 'PT' || code === 'BR' ? 'pt' : 'en');
+        }
+      } catch (err) {
+        console.warn('IP locale detection failed, using browser defaults:', err);
+      }
+    }
+    detect();
+  }, []);
+
+  // Keyboard: Cmd/Ctrl+K focuses search, Escape clears/closes
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setSearchOpen(true);
+      } else if (e.key === 'Escape') {
+        setFilterSheetOpen(false);
+        setSportSheetOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const handleRefresh = useCallback(async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    await triggerScrape();
+    setRefreshing(false);
+  }, [refreshing, triggerScrape]);
+
+  // Sports available per gender + the list of genders present in the data.
+  const { availableGenders, sportsByGender } = useMemo(() => {
+    const byGender = {};
+    if (data?.groups) {
+      for (const g of data.groups) {
+        for (const m of g.matches) {
+          if (m.sport && m.gender) {
+            (byGender[m.gender] ||= new Set()).add(m.sport);
+          }
+        }
+      }
+    }
+    // Always show both toggle options, plus any other gender present in the data.
+    const genderSet = new Set(['Masculino', 'Feminino', ...Object.keys(byGender)]);
+    const order = ['Masculino', 'Feminino'];
+    const genders = Array.from(genderSet).sort(
+      (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99)
+    );
+    // Real sports per gender only — never fabricate a sport with no matches.
+    const sports = {};
+    for (const gender of genders) {
+      sports[gender] = Array.from(byGender[gender] || []).sort((a, b) => {
+        if (a === 'Futebol' && b !== 'Futebol') return -1;
+        if (a !== 'Futebol' && b === 'Futebol') return 1;
+        return a.localeCompare(b);
+      });
+    }
+    return { availableGenders: genders, sportsByGender: sports };
+  }, [data]);
+
+  const sportsForActiveGender = sportsByGender[activeTab.gender] || [];
+
+  // Keep the active sport + gender valid as data changes.
+  useEffect(() => {
+    if (availableGenders.length === 0) return;
+    let { sport, gender } = activeTab;
+    if (!availableGenders.includes(gender)) gender = availableGenders[0];
+    const sports = sportsByGender[gender] || [];
+    if (sports.length === 0) {
+      sport = '';
+    } else if (!sports.includes(sport)) {
+      sport = sports[0];
+    }
+    if (sport !== activeTab.sport || gender !== activeTab.gender) {
+      setActiveTab({ sport, gender });
+    }
+  }, [availableGenders, sportsByGender, activeTab]);
+
+  // Matches for the active sport/gender
+  const sportMatches = useMemo(() => {
+    if (!data?.groups) return [];
+    const arr = [];
+    for (const g of data.groups) {
+      for (const m of g.matches) {
+        if (m.sport === activeTab.sport && m.gender === activeTab.gender) arr.push(m);
+      }
+    }
+    return arr;
+  }, [data, activeTab]);
+
+  const { competitions, competitionCounts, canalAbertoCount } = useMemo(() => {
+    const counts = {};
+    let canal = 0;
+    for (const m of sportMatches) {
+      if (m.competition) counts[m.competition] = (counts[m.competition] || 0) + 1;
+      if (m.channels.some(isChannelCanalAberto)) canal++;
+    }
+    return {
+      competitions: Object.keys(counts).sort((a, b) => a.localeCompare(b)),
+      competitionCounts: counts,
+      canalAbertoCount: canal,
+    };
+  }, [sportMatches]);
+
+  const filteredMatches = useMemo(() => {
+    let arr = sportMatches;
+    if (activeCompetition === 'CanalAberto') {
+      arr = arr.filter((m) => m.channels.some(isChannelCanalAberto));
+    } else if (activeCompetition) {
+      arr = arr.filter((m) => m.competition === activeCompetition);
+    }
+    if (searchQuery.trim()) arr = arr.filter((m) => matchMatchesQuery(m, searchQuery, lang));
+    return arr;
+  }, [sportMatches, activeCompetition, searchQuery, lang]);
+
+  const liveCount = useMemo(
+    () => filteredMatches.filter((m) => getMatchStatus(m.kickoff_time, m.status) === 'live').length,
+    [filteredMatches]
+  );
+
+  const matchGroups = useMemo(() => {
+    const live = [];
+    const rest = [];
+    for (const m of filteredMatches) {
+      if (getMatchStatus(m.kickoff_time, m.status) === 'live') live.push(m);
+      else rest.push(m);
+    }
+    const groups = [];
+    if (live.length) {
+      live.sort((a, b) => new Date(a.kickoff_time) - new Date(b.kickoff_time));
+      groups.push({ key: 'live', kind: 'live', matches: live });
+    }
+    for (const dg of groupByDate(rest, timezone)) {
+      groups.push({ key: `date-${dg.date}`, kind: 'date', date: dg.date, matches: dg.matches });
+    }
+    return groups;
+  }, [filteredMatches, timezone]);
+
+  const favTotal = useMemo(() => {
+    if (!data?.groups) return 0;
+    let c = 0;
+    for (const g of data.groups) for (const m of g.matches) if (starred.includes(m.id)) c++;
+    return c;
+  }, [data, starred]);
+
+  const favouriteGroups = useMemo(() => {
+    if (!data?.groups || starred.length === 0) return [];
+    let arr = [];
+    for (const g of data.groups) for (const m of g.matches) if (starred.includes(m.id)) arr.push(m);
+    if (searchQuery.trim()) arr = arr.filter((m) => matchMatchesQuery(m, searchQuery, lang));
+    return groupByDate(arr, timezone).map((dg) => ({
+      key: `fav-${dg.date}`,
+      kind: 'date',
+      date: dg.date,
+      matches: dg.matches,
+    }));
+  }, [data, starred, searchQuery, lang, timezone]);
+
+  const handleSelectSport = useCallback((sport) => {
+    setActiveTab((prev) => ({ sport, gender: prev.gender }));
+    setActiveCompetition(null);
+    setView('matches');
+  }, []);
+
+  const handleSelectGender = useCallback(
+    (gender) => {
+      setActiveTab((prev) => {
+        const sports = sportsByGender[gender] || [];
+        const sport = sports.includes(prev.sport) ? prev.sport : sports[0] || 'Futebol';
+        return { sport, gender };
+      });
+      setActiveCompetition(null);
+    },
+    [sportsByGender]
+  );
+
+  const viewTitle =
+    view === 'favourites'
+      ? lang === 'pt'
+        ? 'Favoritos'
+        : 'Favourites'
+      : sportLabel(activeTab.sport, lang);
+
+  const pageTitle =
+    view === 'favourites'
+      ? lang === 'pt'
+        ? 'Favoritos'
+        : 'Favourites'
+      : activeTab.sport
+      ? `${sportLabel(activeTab.sport, lang)} · ${genderLabel(activeTab.gender, lang)}`
+      : genderLabel(activeTab.gender, lang);
+
+  const showMatches = view === 'matches';
+
+  let content;
+  if (error && !data) {
+    content = (
+      <EmptyState
+        icon="⚠️"
+        title={lang === 'pt' ? 'Erro ao carregar jogos' : 'Error loading matches'}
+        text={error}
+        action={{ label: lang === 'pt' ? 'Tentar novamente' : 'Try again', onClick: refetch }}
+      />
+    );
+  } else if (loading && !data) {
+    content = <Skeleton />;
+  } else if (showMatches) {
+    if (matchGroups.length > 0) {
+      content = (
+        <MatchList
+          groups={matchGroups}
+          timezone={timezone}
+          lang={lang}
+          starred={starred}
+          onToggleStar={toggleStar}
+        />
+      );
+    } else {
+      const noGenderMatches = sportsForActiveGender.length === 0;
+      const g =
+        activeTab.gender === 'Feminino'
+          ? lang === 'pt'
+            ? 'femininos'
+            : "women's"
+          : lang === 'pt'
+          ? 'masculinos'
+          : "men's";
+      let emptyText;
+      if (noGenderMatches) {
+        emptyText =
+          lang === 'pt'
+            ? 'Não há jogos deste género de momento.'
+            : 'There are none in this category right now.';
+      } else if (activeCompetition || searchQuery) {
+        emptyText =
+          lang === 'pt'
+            ? 'Experimenta remover os filtros para ver todos os jogos.'
+            : 'Try removing the filters to see every match.';
+      } else {
+        emptyText =
+          lang === 'pt'
+            ? 'Aguarda pela próxima atualização automática.'
+            : 'Wait for the next automatic update.';
+      }
+      content = (
+        <EmptyState
+          title={
+            noGenderMatches
+              ? lang === 'pt'
+                ? `Sem jogos ${g}`
+                : `No ${g} matches`
+              : lang === 'pt'
+              ? 'Sem jogos agendados'
+              : 'No matches scheduled'
+          }
+          text={emptyText}
+        />
+      );
+    }
+  } else {
+    content =
+      favouriteGroups.length > 0 ? (
+        <MatchList
+          groups={favouriteGroups}
+          timezone={timezone}
+          lang={lang}
+          starred={starred}
+          onToggleStar={toggleStar}
+        />
+      ) : (
+        <EmptyState
+          icon="★"
+          title={lang === 'pt' ? 'Ainda sem favoritos' : 'No favourites yet'}
+          text={
+            lang === 'pt'
+              ? 'Toca na estrela de um jogo para o guardares aqui.'
+              : 'Tap the star on a match to save it here.'
+          }
+        />
+      );
+  }
+
+  return (
+    <div className="mf-app">
+      <a className="mf-skip" href="#mf-main">
+        {lang === 'pt' ? 'Saltar para os jogos' : 'Skip to matches'}
+      </a>
+
+      <Sidebar
+        lang={lang}
+        onToggleLang={() => {
+          langManuallySet.current = true;
+          setLang((l) => (l === 'pt' ? 'en' : 'pt'));
+        }}
+        onOpenSearch={() => setSearchOpen(true)}
+        searchQuery={searchQuery}
+        view={view}
+        onView={setView}
+        favTotal={favTotal}
+        liveCount={liveCount}
+        availableGenders={availableGenders}
+        activeGender={activeTab.gender}
+        onSelectGender={handleSelectGender}
+        sports={sportsForActiveGender}
+        activeSport={activeTab.sport}
+        onSelectSport={handleSelectSport}
+        isDev={isDev}
+        onRefresh={handleRefresh}
+        refreshing={refreshing}
+      />
+
+      <div className="mf-shell">
+        <header className="mf-header">
+          <AppBar
+            lang={lang}
+            onToggleLang={() => {
+              langManuallySet.current = true;
+              setLang((l) => (l === 'pt' ? 'en' : 'pt'));
+            }}
+            onOpenSearch={() => setSearchOpen(true)}
+            searchQuery={searchQuery}
+            isDev={isDev}
+            onRefresh={handleRefresh}
+            refreshing={refreshing}
+          />
+          {showMatches && (
+            <div className="mf-sportpick-row">
+              <button
+                type="button"
+                className="mf-sportpick"
+                onClick={() => setSportSheetOpen(true)}
+                aria-haspopup="dialog"
+                aria-label={lang === 'pt' ? 'Escolher desporto' : 'Choose sport'}
+              >
+                <span className="mf-sportpick__icon" aria-hidden="true">
+                  {SPORT_ICONS[activeTab.sport] || '🏆'}
+                </span>
+                <span className="mf-sportpick__label">
+                  {activeTab.sport
+                    ? `${sportLabel(activeTab.sport, lang)} · ${genderLabel(activeTab.gender, lang)}`
+                    : genderLabel(activeTab.gender, lang)}
+                </span>
+                <span className="mf-sportpick__chev" aria-hidden="true">▾</span>
+              </button>
+            </div>
+          )}
+        </header>
+
+        <main className="mf-main" id="mf-main" tabIndex={-1}>
+          <div className="mf-page-head">
+            <h1 className="mf-page-title">{pageTitle}</h1>
+            <span className="mf-page-tz">
+              {lang === 'pt' ? 'Fuso' : 'TZ'}: {timezone.replace(/_/g, ' ')}
+            </span>
+          </div>
+
+          <div className="mf-toolbar">
+            {!showMatches && <h1 className="mf-toolbar__title">{viewTitle}</h1>}
+            <div className="mf-toolbar__meta">
+              <span className="mf-toolbar__tz">
+                {lang === 'pt' ? 'Fuso' : 'TZ'}: {timezone.replace(/_/g, ' ')}
+              </span>
+            </div>
+          </div>
+
+          {showMatches && (
+            <FilterChips
+              active={activeCompetition}
+              onSelect={setActiveCompetition}
+              total={sportMatches.length}
+              canalAbertoCount={canalAbertoCount}
+              competitions={competitions}
+              counts={competitionCounts}
+              lang={lang}
+            />
+          )}
+
+          {content}
+        </main>
+      </div>
+
+      <BottomNav
+        view={view}
+        onView={setView}
+        onOpenFilters={() => setFilterSheetOpen(true)}
+        onSearch={() => setSearchOpen((o) => !o)}
+        searchActive={searchOpen || !!searchQuery}
+        favCount={favTotal}
+        liveCount={liveCount}
+        hasActiveFilter={!!activeCompetition}
+        lang={lang}
+      />
+
+      <FilterSheet
+        isOpen={filterSheetOpen}
+        onClose={() => setFilterSheetOpen(false)}
+        active={activeCompetition}
+        onSelect={setActiveCompetition}
+        total={sportMatches.length}
+        canalAbertoCount={canalAbertoCount}
+        competitions={competitions}
+        counts={competitionCounts}
+        lang={lang}
+      />
+
+      <SportSheet
+        isOpen={sportSheetOpen}
+        onClose={() => setSportSheetOpen(false)}
+        sports={sportsForActiveGender}
+        activeSport={activeTab.sport}
+        onSelectSport={handleSelectSport}
+        genders={availableGenders}
+        activeGender={activeTab.gender}
+        onSelectGender={handleSelectGender}
+        lang={lang}
+      />
+
+      <MobileSearch
+        open={searchOpen}
+        value={searchQuery}
+        onChange={setSearchQuery}
+        onClose={() => setSearchOpen(false)}
+        lang={lang}
+      />
+    </div>
+  );
 }

@@ -1,0 +1,68 @@
+/**
+ * BottomNav — thumb-reachable navigation for phones (Fitts + Jakob).
+ */
+export default function BottomNav({
+  view,
+  onView,
+  onOpenFilters,
+  onSearch,
+  searchActive = false,
+  favCount = 0,
+  liveCount = 0,
+  hasActiveFilter = false,
+  lang = 'pt',
+}) {
+  return (
+    <nav className="mf-bottomnav" aria-label={lang === 'pt' ? 'Navegação principal' : 'Primary navigation'}>
+      <div className="mf-bottomnav__inner">
+        <button
+          type="button"
+          className={`mf-bottomnav__btn ${view === 'matches' ? 'mf-bottomnav__btn--active' : ''}`}
+          onClick={() => onView('matches')}
+          aria-current={view === 'matches' ? 'page' : undefined}
+        >
+          <span className="mf-bottomnav__icon" aria-hidden="true">📺</span>
+          {liveCount > 0 && <span className="mf-bottomnav__badge">{liveCount}</span>}
+          {lang === 'pt' ? 'Jogos' : 'Matches'}
+        </button>
+
+        <button
+          type="button"
+          className={`mf-bottomnav__btn ${view === 'favourites' ? 'mf-bottomnav__btn--active' : ''}`}
+          onClick={() => onView('favourites')}
+          aria-current={view === 'favourites' ? 'page' : undefined}
+        >
+          <span className="mf-bottomnav__icon" aria-hidden="true">★</span>
+          {favCount > 0 && (
+            <span
+              className="mf-bottomnav__badge"
+              style={{ background: 'var(--gold)', color: 'var(--primary-ink)' }}
+            >
+              {favCount}
+            </span>
+          )}
+          {lang === 'pt' ? 'Favoritos' : 'Favourites'}
+        </button>
+
+        <button
+          type="button"
+          className={`mf-bottomnav__btn ${searchActive ? 'mf-bottomnav__btn--active' : ''}`}
+          onClick={onSearch}
+          aria-label={lang === 'pt' ? 'Pesquisar' : 'Search'}
+        >
+          <span className="mf-bottomnav__icon" aria-hidden="true">🔍</span>
+          {lang === 'pt' ? 'Pesquisar' : 'Search'}
+        </button>
+
+        <button
+          type="button"
+          className={`mf-bottomnav__btn ${hasActiveFilter ? 'mf-bottomnav__btn--active' : ''}`}
+          onClick={onOpenFilters}
+        >
+          <span className="mf-bottomnav__icon" aria-hidden="true">🎛️</span>
+          {lang === 'pt' ? 'Filtros' : 'Filters'}
+        </button>
+      </div>
+    </nav>
+  );
+}

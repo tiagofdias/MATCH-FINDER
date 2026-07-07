@@ -1,115 +1,134 @@
 /**
- * MatchCard — Chronological horizontal match row component.
- * Displays Time, Teams/Competition, and Channel Badges in a sleek row.
- * Computes match status dynamically (live/finished) on the client side using current clock time.
+ * MatchCard — large, scannable fixture card.
+ * Home vs Away on a clear line, time/countdown/status at the top,
+ * big favourite/calendar targets on the right (Fitts), channels below.
  */
 import { memo, useMemo } from 'react';
-import ChannelBadge from './ChannelBadge';
-import StatusBadge from './StatusBadge';
-import { translateTeam, translateCompetition } from '../utils/translate';
-import { getCountdownText, getGoogleCalendarLink } from '../utils/matchUtils';
+import ChannelPill from './ChannelPill';
+import { translateCompetition, translateTeam } from '../utils/translate';
+import { isChannelCanalAberto } from '../utils/channels';
+import { getGoogleCalendarLink, getCountdownText, getMatchStatus } from '../utils/matchUtils';
 
 function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
-  const kickoff = new Date(match.kickoff_time);
-  
-  // Format kickoff time string
-  const timeStr = useMemo(() => {
-    return kickoff.toLocaleTimeString('pt-PT', {
-      timeZone: timezone,
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
-  }, [kickoff, timezone]);
+  const timeStr = useMemo(
+    () =>
+      new Date(match.kickoff_time).toLocaleTimeString(lang === 'pt' ? 'pt-PT' : 'en-GB', {
+        timeZone: timezone,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }),
+    [match.kickoff_time, timezone, lang]
+  );
 
-  // Compute live match state on the client side based on current local clock time
-  const currentStatus = useMemo(() => {
-    const now = new Date();
-    const durationMs = 2 * 60 * 60 * 1000; // 2 hours estimated game length
-    const endTime = new Date(kickoff.getTime() + durationMs);
+  const status = useMemo(
+    () => getMatchStatus(match.kickoff_time, match.status),
+    [match.kickoff_time, match.status]
+  );
+  const isLive = status === 'live';
+  const isUpcoming = status === 'upcoming';
 
-    if (now >= kickoff && now < endTime) {
-      return 'live';
-    } else if (now >= endTime) {
-      return 'finished';
+  const countdown = useMemo(
+    () => (isUpcoming ? getCountdownText(match.kickoff_time, lang) : null),
+    [isUpcoming, match.kickoff_time, lang]
+  );
+
+  // Free-to-air channels first, then paid — keeps the list organised.
+  const sortedChannels = useMemo(() => {
+    const free = [];
+    const paid = [];
+    for (const ch of match.channels) {
+      (isChannelCanalAberto(ch) ? free : paid).push(ch);
     }
-    return match.status; // Fallback to scraper database status
-  }, [kickoff, match.status]);
+    return [...free, ...paid];
+  }, [match.channels]);
 
-  const isLive = currentStatus === 'live';
-  const isUpcoming = currentStatus !== 'finished' && currentStatus !== 'live';
+  const homeTeam = translateTeam(match.home_team, lang);
+  const awayTeam = translateTeam(match.away_team, lang);
 
-  const countdown = useMemo(() => getCountdownText(match.kickoff_time, lang), [match.kickoff_time, lang]);
-  const hasMultipleChannels = match.channels.length > 1;
+  const compLabel = match.competition
+    ? translateCompetition(match.competition, lang)
+    : lang === 'pt'
+    ? 'Jogo Particular'
+    : 'Friendly Match';
+
+  const favLabel = isStarred
+    ? lang === 'pt'
+      ? 'Remover dos favoritos'
+      : 'Remove from favourites'
+    : lang === 'pt'
+    ? 'Adicionar aos favoritos'
+    : 'Add to favourites';
+  const calLabel = lang === 'pt' ? 'Adicionar ao Google Agenda' : 'Add to Google Calendar';
+  const vsText = lang === 'pt' ? 'contra' : 'versus';
+  const ariaLabel = `${timeStr} · ${homeTeam} ${vsText} ${awayTeam} · ${compLabel}${
+    isLive ? (lang === 'pt' ? ' · Em direto' : ' · Live now') : ''
+  }`;
 
   return (
-    <article 
-      className={`match-row ${isLive ? 'match-row--live' : ''} ${
-        isStarred ? 'match-row--starred' : ''
-      } ${
-        hasMultipleChannels ? 'match-row--multiple-channels' : 'match-row--single-channel'
-      }`} 
+    <article
+      className={`mf-card ${isLive ? 'mf-card--live' : ''} ${isStarred ? 'mf-card--fav' : ''}`}
       id={`match-${match.id}`}
+      aria-label={ariaLabel}
     >
-      {/* Column 1: Time Block */}
-      <div className="match-row__time">
-        <span className="match-row__kickoff">{timeStr}</span>
-      </div>
+      <div className="mf-card__head">
+        <span className="mf-card__kick">{timeStr}</span>
+        {countdown && <span className="mf-card__countdown">{countdown}</span>}
 
-      {/* Column 2: Competition */}
-      <div className="match-row__competition-col">
-        <span className="match-row__competition" title={match.competition}>
-          {match.competition 
-            ? translateCompetition(match.competition, lang) 
-            : (lang === 'pt' ? 'Jogo Particular' : 'Friendly Match')}
-        </span>
-        {match.stadium && (
-          <span className="match-row__stadium" title={match.stadium}>
-            📍 {match.stadium}
+        {isLive && (
+          <span className="mf-live">
+            <span className="mf-live__dot" aria-hidden="true" />
+            {lang === 'pt' ? 'AO VIVO' : 'LIVE'}
           </span>
         )}
+
+        <div className="mf-card__actions">
+          {isUpcoming && (
+            <button
+              className={`mf-star ${isStarred ? 'mf-star--active' : ''}`}
+              onClick={() => onToggleStar(match.id)}
+              aria-pressed={isStarred}
+              aria-label={favLabel}
+              title={favLabel}
+            >
+              ★
+            </button>
+          )}
+          {isUpcoming && (
+            <a
+              className="mf-cal"
+              href={getGoogleCalendarLink(match)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={calLabel}
+              title={calLabel}
+            >
+              <span aria-hidden="true">📅</span>
+            </a>
+          )}
+        </div>
       </div>
 
-      {/* Column 3: Actions (Star & Calendar or Live Badge) */}
-      <div className="match-row__actions">
-        {isLive && <StatusBadge status="live" lang={lang} />}
-        {isUpcoming && (
-          <button 
-            className={`match-row__star-btn ${isStarred ? 'match-row__star-btn--active' : ''}`}
-            onClick={() => onToggleStar(match.id)}
-            title={isStarred ? (lang === 'pt' ? 'Remover dos favoritos' : 'Remove from favorites') : (lang === 'pt' ? 'Adicionar aos favoritos' : 'Add to favorites')}
-          >
-            ★
-          </button>
+      <div className="mf-teams">
+        <span className="mf-team__name">{homeTeam}</span>
+        <span className="mf-vs" aria-hidden="true">vs</span>
+        <span className="mf-team__name">{awayTeam}</span>
+      </div>
+
+      <div className="mf-meta">
+        <span className="mf-meta__comp">{compLabel}</span>
+        {match.stadium && (
+          <>
+            <span className="mf-meta__dot" aria-hidden="true">·</span>
+            <span title={match.stadium}>📍 {match.stadium}</span>
+          </>
         )}
-        {isUpcoming && (
-          <a 
-            className="match-row__calendar-btn"
-            href={getGoogleCalendarLink(match)}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={lang === 'pt' ? 'Adicionar ao Google Agenda' : 'Add to Google Calendar'}
-          >
-            📅
-          </a>
-        )}
       </div>
 
-      {/* Column 2: Teams */}
-      <div className="match-row__teams-col">
-        <span className="match-row__team match-row__team--home" title={match.home_team}>
-          {match.home_team}
-        </span>
-        <span className="match-row__vs">vs</span>
-        <span className="match-row__team match-row__team--away" title={match.away_team}>
-          {match.away_team}
-        </span>
-      </div>
-
-      {/* Column 4: Channel Badges */}
-      <div className="match-row__channels">
-        {match.channels.map((ch) => (
-          <ChannelBadge key={ch} channel={ch} streamUrl={match.stream_url} />
+      <div className="mf-channels">
+        <span className="mf-sr-only">{lang === 'pt' ? 'Canais' : 'Channels'}:</span>
+        {sortedChannels.map((ch) => (
+          <ChannelPill key={ch} channel={ch} streamUrl={match.stream_url} lang={lang} />
         ))}
       </div>
     </article>

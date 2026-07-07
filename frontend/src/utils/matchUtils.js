@@ -59,3 +59,19 @@ export function getCountdownText(kickoffTime, lang = 'pt') {
     return null;
   }
 }
+
+/**
+ * Derive the live/finished/upcoming state from kickoff time (2h game length).
+ */
+export function getMatchStatus(kickoffTime, fallback = 'upcoming') {
+  try {
+    const now = new Date();
+    const kickoff = new Date(kickoffTime);
+    const end = new Date(kickoff.getTime() + 2 * 60 * 60 * 1000);
+    if (now >= kickoff && now < end) return 'live';
+    if (now >= end) return 'finished';
+    return 'upcoming';
+  } catch {
+    return fallback;
+  }
+}
