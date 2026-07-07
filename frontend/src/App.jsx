@@ -5,9 +5,17 @@
  */
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useMatches } from './hooks/useMatches';
-import { matchMatchesQuery, sportLabel, genderLabel } from './utils/translate';
+import { matchMatchesQuery, sportLabel, genderLabel, translateCompetition } from './utils/translate';
 import { isChannelCanalAberto } from './utils/channels';
 import { getMatchStatus } from './utils/matchUtils';
+import { Capacitor } from '@capacitor/core';
+import {
+  requestNotificationPermission,
+  registerNativeNotificationListener,
+  scheduleMatchNotification,
+  cancelMatchNotification,
+  syncAllNotifications,
+} from './utils/notifications';
 
 import AppBar from './components/AppBar';
 import Sidebar from './components/Sidebar';
@@ -74,15 +82,39 @@ export default function App() {
     }
   });
 
+  // Flat list of all matches in the feed
+  const allMatches = useMemo(() => {
+    if (!data?.groups) return [];
+    const arr = [];
+    for (const g of data.groups) {
+      for (const m of g.matches) {
+        arr.push(m);
+      }
+    }
+    return arr;
+  }, [data]);
+
   const toggleStar = useCallback((matchId) => {
     setStarred((prev) => {
-      const next = prev.includes(matchId)
+      const isRemoving = prev.includes(matchId);
+      const next = isRemoving
         ? prev.filter((id) => id !== matchId)
         : [...prev, matchId];
       localStorage.setItem('starred_matches', JSON.stringify(next));
+
+      // Schedule or cancel notification
+      if (isRemoving) {
+        cancelMatchNotification(matchId);
+      } else {
+        const foundMatch = allMatches.find((m) => m.id === matchId);
+        if (foundMatch) {
+          scheduleMatchNotification(foundMatch, lang);
+        }
+      }
+
       return next;
     });
-  }, []);
+  }, [allMatches, lang]);
 
   // Dev-only manual refresh
   useEffect(() => {
@@ -113,6 +145,19 @@ export default function App() {
     }
     detect();
   }, []);
+
+  // Notification permissions & listener on startup
+  useEffect(() => {
+    requestNotificationPermission();
+    registerNativeNotificationListener();
+  }, []);
+
+  // Sync scheduled notifications when matches, starred list, or language changes
+  useEffect(() => {
+    if (allMatches.length > 0) {
+      syncAllNotifications(allMatches, starred, lang);
+    }
+  }, [allMatches, starred, lang]);
 
   // Keyboard: Cmd/Ctrl+K focuses search, Escape clears/closes
   useEffect(() => {
@@ -416,6 +461,13 @@ export default function App() {
         isDev={isDev}
         onRefresh={handleRefresh}
         refreshing={refreshing}
+        // Subcategories (competitions) props
+        activeCompetition={activeCompetition}
+        onSelectCompetition={setActiveCompetition}
+        competitions={competitions}
+        competitionCounts={competitionCounts}
+        canalAbertoCount={canalAbertoCount}
+        sportMatchesCount={sportMatches.length}
       />
 
       <div className="mf-shell">

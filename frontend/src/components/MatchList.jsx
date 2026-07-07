@@ -71,6 +71,7 @@ export default function MatchList({ groups, timezone, lang = 'pt', starred = [],
               lang={lang}
               isStarred={starred.includes(m.id)}
               onToggleStar={onToggleStar}
+              hideLiveBadge={isLive}
             />
           ))}
         </div>

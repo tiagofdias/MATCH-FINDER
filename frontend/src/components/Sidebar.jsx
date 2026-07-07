@@ -4,7 +4,7 @@
  * the gender toggle + vertical sport list, and footer actions.
  */
 import { SPORT_ICONS } from './SportTabs';
-import { sportLabel } from '../utils/translate';
+import { sportLabel, translateCompetition } from '../utils/translate';
 import GenderToggle from './GenderToggle';
 
 export default function Sidebar({
@@ -25,6 +25,13 @@ export default function Sidebar({
   isDev,
   onRefresh,
   refreshing,
+  // Subcategories (competitions) props
+  activeCompetition,
+  onSelectCompetition,
+  competitions = [],
+  competitionCounts = {},
+  canalAbertoCount = 0,
+  sportMatchesCount = 0,
 }) {
   return (
     <aside className="mf-sidebar" aria-label={lang === 'pt' ? 'Navegação' : 'Navigation'}>
@@ -88,20 +95,57 @@ export default function Sidebar({
                   : 'No matches in this category right now.'}
               </p>
             ) : (
-              sports.map((sport) => (
-                <button
-                  key={sport}
-                  type="button"
-                  className={`mf-sidebar__sport ${sport === activeSport ? 'mf-sidebar__sport--active' : ''}`}
-                  onClick={() => onSelectSport(sport)}
-                  aria-current={sport === activeSport ? 'true' : undefined}
-                >
-                  <span className="mf-sidebar__sport-icon" aria-hidden="true">
-                    {SPORT_ICONS[sport] || '🏆'}
-                  </span>
-                  {sportLabel(sport, lang)}
-                </button>
-              ))
+              sports.map((sport) => {
+                const isSportActive = sport === activeSport;
+                return (
+                  <div key={sport} className="mf-sidebar__sport-group">
+                    <button
+                      type="button"
+                      className={`mf-sidebar__sport ${isSportActive ? 'mf-sidebar__sport--active' : ''}`}
+                      onClick={() => onSelectSport(sport)}
+                      aria-current={isSportActive ? 'true' : undefined}
+                    >
+                      <span className="mf-sidebar__sport-icon" aria-hidden="true">
+                        {SPORT_ICONS[sport] || '🏆'}
+                      </span>
+                      {sportLabel(sport, lang)}
+                    </button>
+                    {isSportActive && (competitions.length > 0 || canalAbertoCount > 0) && (
+                      <div className="mf-sidebar__subcats">
+                        <button
+                          type="button"
+                          className={`mf-sidebar__subcat ${!activeCompetition ? 'mf-sidebar__subcat--active' : ''}`}
+                          onClick={() => onSelectCompetition(null)}
+                        >
+                          <span className="mf-sidebar__subcat-label">{lang === 'pt' ? 'Todos' : 'All'}</span>
+                          <span className="mf-sidebar__subcat-count">{sportMatchesCount}</span>
+                        </button>
+                        {canalAbertoCount > 0 && (
+                          <button
+                            type="button"
+                            className={`mf-sidebar__subcat mf-sidebar__subcat--open ${activeCompetition === 'CanalAberto' ? 'mf-sidebar__subcat--active' : ''}`}
+                            onClick={() => onSelectCompetition('CanalAberto')}
+                          >
+                            <span className="mf-sidebar__subcat-label">{lang === 'pt' ? 'Canal Aberto' : 'Free-to-Air'}</span>
+                            <span className="mf-sidebar__subcat-count">{canalAbertoCount}</span>
+                          </button>
+                        )}
+                        {competitions.map((c) => (
+                          <button
+                            key={c}
+                            type="button"
+                            className={`mf-sidebar__subcat ${activeCompetition === c ? 'mf-sidebar__subcat--active' : ''}`}
+                            onClick={() => onSelectCompetition(c)}
+                          >
+                            <span className="mf-sidebar__subcat-label">{translateCompetition(c, lang)}</span>
+                            <span className="mf-sidebar__subcat-count">{competitionCounts[c] || 0}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })
             )}
           </div>
         </div>

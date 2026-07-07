@@ -9,7 +9,7 @@ import { translateCompetition, translateTeam } from '../utils/translate';
 import { isChannelCanalAberto } from '../utils/channels';
 import { getGoogleCalendarLink, getCountdownText, getMatchStatus } from '../utils/matchUtils';
 
-function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
+function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar, hideLiveBadge = false }) {
   const timeStr = useMemo(
     () =>
       new Date(match.kickoff_time).toLocaleTimeString(lang === 'pt' ? 'pt-PT' : 'en-GB', {
@@ -75,7 +75,7 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar }) {
         <span className="mf-card__kick">{timeStr}</span>
         {countdown && <span className="mf-card__countdown">{countdown}</span>}
 
-        {isLive && (
+        {isLive && !hideLiveBadge && (
           <span className="mf-live">
             <span className="mf-live__dot" aria-hidden="true" />
             {lang === 'pt' ? 'AO VIVO' : 'LIVE'}

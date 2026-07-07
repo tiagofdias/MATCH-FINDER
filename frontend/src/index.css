@@ -1433,6 +1433,7 @@ button.mf-channel:active {
   align-items: center;
   gap: var(--s-3);
   min-height: 46px;
+  width: 100%;
   padding: 0 var(--s-3);
   border: none;
   background: transparent;
@@ -1448,6 +1449,69 @@ button.mf-channel:active {
 .mf-sidebar__sport:hover {
   background: var(--card);
   color: var(--text);
+}
+
+/* Subcategories (competitions) nested inside the sidebar */
+.mf-sidebar__sport-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mf-sidebar__subcats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 20px;
+  padding-left: 12px;
+  border-left: 1.5px solid var(--border);
+  margin-bottom: 6px;
+  margin-top: 2px;
+}
+.mf-sidebar__subcat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  border-radius: var(--r-1);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--t-fast);
+}
+.mf-sidebar__subcat:hover {
+  background: var(--card);
+  color: var(--text-2);
+}
+.mf-sidebar__subcat--active {
+  background: var(--primary-softer);
+  color: var(--primary);
+  font-weight: 700;
+}
+.mf-sidebar__subcat-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mf-sidebar__subcat-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.05);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.mf-sidebar__subcat--active .mf-sidebar__subcat-count {
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 .mf-sidebar__sport--active {
   background: var(--card-2);
@@ -1519,6 +1583,9 @@ button.mf-channel:active {
    ============================================================ */
 @media (max-width: 780px) {
   .mf-brand__text {
+    display: flex;
+  }
+  .mf-brand__tag {
     display: none;
   }
   .mf-bottomnav {
