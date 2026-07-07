@@ -21,7 +21,6 @@ import AppBar from './components/AppBar';
 import Sidebar from './components/Sidebar';
 import { SPORT_ICONS } from './components/SportTabs';
 import SportSheet from './components/SportSheet';
-import FilterChips from './components/FilterChips';
 import FilterSheet from './components/FilterSheet';
 import BottomNav from './components/BottomNav';
 import MobileSearch from './components/MobileSearch';
@@ -524,17 +523,7 @@ export default function App() {
             </div>
           </div>
 
-          {showMatches && (
-            <FilterChips
-              active={activeCompetition}
-              onSelect={setActiveCompetition}
-              total={sportMatches.length}
-              canalAbertoCount={canalAbertoCount}
-              competitions={competitions}
-              counts={competitionCounts}
-              lang={lang}
-            />
-          )}
+
 
           {content}
         </main>
