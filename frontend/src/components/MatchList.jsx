@@ -28,7 +28,7 @@ function shortDate(dateStr, lang) {
   return d.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { day: 'numeric', month: 'short' });
 }
 
-export default function MatchList({ groups, timezone, lang = 'pt', starred = [], onToggleStar }) {
+export default function MatchList({ groups, timezone, lang = 'pt', starred = [], onToggleStar, hideDateHeaders = false }) {
   return groups.map((group) => {
     const isLive = group.kind === 'live';
     const isFav = group.kind === 'fav';
@@ -40,13 +40,16 @@ export default function MatchList({ groups, timezone, lang = 'pt', starred = [],
     const n = group.matches.length;
     const word = lang === 'pt' ? (n === 1 ? 'jogo' : 'jogos') : n === 1 ? 'match' : 'matches';
 
+    const showHeader = !hideDateHeaders || isLive;
+
     return (
       <section
         key={group.key}
         className={`mf-section ${isLive ? 'mf-section--live' : ''} ${isFav ? 'mf-section--fav' : ''}`}
         aria-label={`${isLive ? (lang === 'pt' ? 'Ao vivo' : 'Live') : title}, ${n} ${word}`}
       >
-        <div className="mf-section__header">
+        {showHeader && (
+          <div className="mf-section__header">
           {isLive ? (
             <span className="mf-section__pill">
               <span className="mf-live__dot" aria-hidden="true" />
@@ -62,6 +65,7 @@ export default function MatchList({ groups, timezone, lang = 'pt', starred = [],
             {n} {word}
           </span>
         </div>
+        )}
         <div className="mf-list">
           {group.matches.map((m) => (
             <MatchCard

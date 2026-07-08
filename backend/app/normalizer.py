@@ -46,6 +46,12 @@ TEAM_ALIASES: dict[str, str] = {
     "EUA": "ESTADOS UNIDOS",
     "E.U.A.": "ESTADOS UNIDOS",
     "USA": "ESTADOS UNIDOS",
+    "CR FLAMENGO": "FLAMENGO",
+    "C. R. FLAMENGO": "FLAMENGO",
+    "C.R. FLAMENGO": "FLAMENGO",
+    "AT. MADRID": "ATLETICO MADRID",
+    "ATLETICO DE MADRID": "ATLETICO MADRID",
+    "REAL MADRID CF": "REAL MADRID",
 }
 
 
@@ -297,6 +303,8 @@ def detect_sport_and_gender(title: str, competition: str | None = None) -> tuple
         sport = "Futebol de Praia"
     elif "RUGBY" in title_upper or "RUGBY" in comp_upper:
         sport = "Rugby"
+    elif any(k in title_upper for k in ["UFC", "MMA", "MCGREGOR", "HOLLOWAY"]) or any(k in comp_upper for k in ["UFC", "MMA"]):
+        sport = "UFC"
         
     return sport, gender
 
@@ -418,8 +426,17 @@ async def upsert_match(
             existing.kickoff_time = kickoff_time
             existing.source = source
             
-        # Update competition if we didn't have one
-        if not existing.competition and competition:
+        # Update team names to the version without acronyms if applicable (keeps display clean)
+        if has_acronyms(existing.home_team) and not has_acronyms(home_team):
+            existing.home_team = home_team
+        if has_acronyms(existing.away_team) and not has_acronyms(away_team):
+            existing.away_team = away_team
+
+        # Update competition if the new one is more specific (existing is generic or missing)
+        GENERIC_COMPETITIONS = {"futebol", "desporto", "sports", "football", "masculino", "feminino"}
+        existing_comp_lower = existing.competition.lower() if existing.competition else ""
+        new_comp_lower = competition.lower() if competition else ""
+        if competition and (not existing.competition or existing_comp_lower in GENERIC_COMPETITIONS) and (new_comp_lower not in GENERIC_COMPETITIONS):
             existing.competition = competition
 
         # Update stream_url if provided
@@ -459,6 +476,11 @@ def normalize_competition_name(name: str | None) -> str | None:
 
     cleaned = " ".join(name.split()).strip()
     lower = cleaned.lower()
+
+    # Friendly / Particular / Preparação
+    if any(kw in lower for kw in ["particular", "preparacao", "preparação", "amigavel", "amigável", "friendly"]):
+        if not any(kw in lower for kw in ["mundial", "world cup", "euro", "taça", "taca", "copa", "champions", "liga", "championship"]):
+            return "Jogo Particular"
 
     # Mundial / World Cup / Campeonato do Mundo / FIFA
     if any(kw in lower for kw in ["mundial", "world cup", "campeonato do mundo", "fifa"]):
@@ -592,7 +614,20 @@ def clean_team_name_for_matching(name: str) -> str:
     n = name.lower().strip()
     n = re.sub(r"\s+", " ", n)
     pt_name = TEAM_MAP_EN_TO_PT.get(n, n)
-    return normalize_team_name(pt_name).lower()
+    norm = normalize_team_name(pt_name).lower()
+    
+    # Strip common prefixes/suffixes/acronyms for robust matching comparison
+    # e.g., 'fc', 'sc', 'sl', 'cr', 'cf', 'cd', 'gd', 'ud', 'ad', 'rc', 'ac', 'slb', 'fcp', 'scp', 'cp'
+    norm = re.sub(r'\b(f\.?\s*c\.?|s\.?\s*c\.?|s\.?\s*l\.?|c\.?\s*r\.?|c\.?\s*f\.?|c\.?\s*d\.?|g\.?\s*d\.?|u\.?\s*d\.?|a\.?\s*d\.?|r\.?\s*c\.?|a\.?\s*c\.?|s\.?\s*l\.?\s*b\.?|f\.?\s*c\.?\s*p\.?|s\.?\s*c\.?\s*p\.?|c\.?\s*p\.?)\b', '', norm)
+    # Collapse multiple spaces and strip
+    norm = re.sub(r"\s+", " ", norm).strip()
+    return norm
+
+
+def has_acronyms(name: str) -> bool:
+    """Check if the team name contains common acronyms or prefixes."""
+    norm = name.lower()
+    return bool(re.search(r'\b(f\.?c\.?|s\.?c\.?|s\.?l\.?|c\.?r\.?|c\.?f\.?|c\.?d\.?|g\.?d\.?|u\.?d\.?|a\.?d\.?|r\.?c\.?|a\.?c\.?|s\.?l\.?b\.?|f\.?c\.?p\.?|s\.?c\.?p\.?|c\.?p\.?)\b', norm))
 
 
 def enrich_match_from_api(match: Match, competition: str | None = None, description: str | None = None):

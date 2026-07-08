@@ -255,6 +255,7 @@ const SPORT_EN = {
   'Hóquei em Patins': 'Roller Hockey',
   Rugby: 'Rugby',
   Râguebi: 'Rugby',
+  UFC: 'UFC',
 };
 
 /** Localised sport name for navigation labels. */

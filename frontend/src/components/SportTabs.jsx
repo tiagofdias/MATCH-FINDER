@@ -12,6 +12,7 @@ export const SPORT_ICONS = {
   Voleibol: '🏐',
   Rugby: '🏉',
   'Futebol de Praia': '🏖️',
+  UFC: '🥊',
 };
 
 export default function SportTabs({ sports, activeSport, onSelect, lang = 'pt' }) {

@@ -12,6 +12,7 @@ export default function Sidebar({
   onToggleLang,
   onOpenSearch,
   searchQuery,
+  onSearchChange,
   view,
   onView,
   favTotal,
@@ -43,17 +44,31 @@ export default function Sidebar({
         </span>
       </div>
 
-      <button
-        type="button"
-        className={`mf-sidebar__search ${searchQuery ? 'mf-sidebar__search--active' : ''}`}
-        onClick={onOpenSearch}
-      >
-        <span aria-hidden="true">🔍</span>
-        <span className="mf-sidebar__search-text">
-          {searchQuery || (lang === 'pt' ? 'Procurar…' : 'Search…')}
-        </span>
-        <span className="mf-sidebar__kbd" aria-hidden="true">⌘K</span>
-      </button>
+      <div className="mf-sidebar__search-wrapper">
+        <span className="mf-sidebar__search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="sidebar-search-input"
+          type="text"
+          className="mf-sidebar__search-input"
+          placeholder={lang === 'pt' ? 'Procurar…' : 'Search…'}
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          aria-label={lang === 'pt' ? 'Procurar jogos' : 'Search matches'}
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            className="mf-sidebar__search-clear"
+            onClick={() => onSearchChange('')}
+            aria-label={lang === 'pt' ? 'Limpar pesquisa' : 'Clear search'}
+          >
+            ✕
+          </button>
+        )}
+        {!searchQuery && (
+          <span className="mf-sidebar__kbd" aria-hidden="true">⌘K</span>
+        )}
+      </div>
 
       <nav className="mf-sidebar__views" aria-label={lang === 'pt' ? 'Vista' : 'View'}>
         <button
@@ -116,6 +131,7 @@ export default function Sidebar({
                           type="button"
                           className={`mf-sidebar__subcat ${!activeCompetition ? 'mf-sidebar__subcat--active' : ''}`}
                           onClick={() => onSelectCompetition(null)}
+                          title={lang === 'pt' ? 'Todos os jogos' : 'All matches'}
                         >
                           <span className="mf-sidebar__subcat-label">{lang === 'pt' ? 'Todos' : 'All'}</span>
                           <span className="mf-sidebar__subcat-count">{sportMatchesCount}</span>
@@ -125,6 +141,7 @@ export default function Sidebar({
                             type="button"
                             className={`mf-sidebar__subcat mf-sidebar__subcat--open ${activeCompetition === 'CanalAberto' ? 'mf-sidebar__subcat--active' : ''}`}
                             onClick={() => onSelectCompetition('CanalAberto')}
+                            title={lang === 'pt' ? 'Canal Aberto' : 'Free-to-Air'}
                           >
                             <span className="mf-sidebar__subcat-label">{lang === 'pt' ? 'Canal Aberto' : 'Free-to-Air'}</span>
                             <span className="mf-sidebar__subcat-count">{canalAbertoCount}</span>
@@ -136,6 +153,7 @@ export default function Sidebar({
                             type="button"
                             className={`mf-sidebar__subcat ${activeCompetition === c ? 'mf-sidebar__subcat--active' : ''}`}
                             onClick={() => onSelectCompetition(c)}
+                            title={translateCompetition(c, lang)}
                           >
                             <span className="mf-sidebar__subcat-label">{translateCompetition(c, lang)}</span>
                             <span className="mf-sidebar__subcat-count">{competitionCounts[c] || 0}</span>

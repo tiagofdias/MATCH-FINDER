@@ -27,6 +27,7 @@ import MobileSearch from './components/MobileSearch';
 import MatchList from './components/MatchList';
 import Skeleton from './components/Skeleton';
 import EmptyState from './components/EmptyState';
+import DateTabs from './components/DateTabs';
 
 function groupByDate(matches, timezone) {
   const map = {};
@@ -69,6 +70,7 @@ export default function App() {
   const [sportSheetOpen, setSportSheetOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [timeTrigger, setTimeTrigger] = useState(Date.now());
+  const [selectedDate, setSelectedDate] = useState(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -171,11 +173,17 @@ export default function App() {
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
-        setSearchOpen(true);
+        const sidebarInput = document.getElementById('sidebar-search-input');
+        if (sidebarInput) {
+          sidebarInput.focus();
+        } else {
+          setSearchOpen(true);
+        }
       } else if (e.key === 'Escape') {
         setFilterSheetOpen(false);
         setSportSheetOpen(false);
         setSearchOpen(false);
+        document.getElementById('sidebar-search-input')?.blur();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -301,6 +309,47 @@ export default function App() {
     return groups;
   }, [filteredMatches, timezone]);
 
+  const availableDates = useMemo(() => {
+    const dates = new Set();
+    for (const m of filteredMatches) {
+      const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+      dates.add(d);
+    }
+    return Array.from(dates).sort((a, b) => a.localeCompare(b));
+  }, [filteredMatches, timezone]);
+
+  useEffect(() => {
+    if (availableDates.length > 0) {
+      if (!selectedDate || !availableDates.includes(selectedDate)) {
+        setSelectedDate(availableDates[0]);
+      }
+    } else {
+      setSelectedDate(null);
+    }
+  }, [availableDates, selectedDate]);
+
+  const gameCounts = useMemo(() => {
+    const counts = {};
+    for (const m of filteredMatches) {
+      const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+      counts[d] = (counts[d] || 0) + 1;
+    }
+    return counts;
+  }, [filteredMatches, timezone]);
+
+  const displayedGroups = useMemo(() => {
+    if (!selectedDate) return [];
+    return matchGroups.filter(g => {
+      if (g.kind === 'live') {
+        return g.matches.some(m => {
+          const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+          return d === selectedDate;
+        });
+      }
+      return g.date === selectedDate;
+    });
+  }, [matchGroups, selectedDate, timezone]);
+
   const favTotal = useMemo(() => {
     if (!data?.groups) return 0;
     let c = 0;
@@ -389,11 +438,12 @@ export default function App() {
     if (matchGroups.length > 0) {
       content = (
         <MatchList
-          groups={matchGroups}
+          groups={displayedGroups}
           timezone={timezone}
           lang={lang}
           starred={starred}
           onToggleStar={toggleStar}
+          hideDateHeaders={true}
         />
       );
     } else {
@@ -475,6 +525,7 @@ export default function App() {
         }}
         onOpenSearch={() => setSearchOpen(true)}
         searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
         view={view}
         onView={setView}
         favTotal={favTotal}
@@ -542,18 +593,30 @@ export default function App() {
             </span>
           </div>
 
-          <div className="mf-toolbar">
-            {!showMatches && <h1 className="mf-toolbar__title">{viewTitle}</h1>}
-            <div className="mf-toolbar__meta">
-              <span className="mf-toolbar__tz">
-                {lang === 'pt' ? 'Fuso' : 'TZ'}: {timezone.replace(/_/g, ' ')}
-              </span>
+          {!showMatches && (
+            <div className="mf-toolbar">
+              <h1 className="mf-toolbar__title">{viewTitle}</h1>
             </div>
-          </div>
+          )}
 
-
+          {showMatches && availableDates.length > 0 && (
+            <DateTabs
+              dates={availableDates}
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              lang={lang}
+              timezone={timezone}
+              gameCounts={gameCounts}
+            />
+          )}
 
           {content}
+
+          <footer className="mf-footer">
+            <span className="mf-footer__tz">
+              {lang === 'pt' ? 'Fuso Horário' : 'Timezone'}: {timezone.replace(/_/g, ' ')}
+            </span>
+          </footer>
         </main>
       </div>
 

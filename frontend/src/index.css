@@ -1275,6 +1275,7 @@ button.mf-channel:active {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: var(--s-5) var(--s-4);
   background: linear-gradient(180deg, rgba(14, 24, 48, 0.55), transparent 70%);
   border-right: 1px solid var(--border);
@@ -1284,6 +1285,7 @@ button.mf-channel:active {
   align-items: center;
   gap: var(--s-3);
   padding: var(--s-1) var(--s-2) var(--s-2);
+  flex-shrink: 0;
 }
 .mf-sidebar__logo {
   width: 44px;
@@ -1311,7 +1313,7 @@ button.mf-channel:active {
   color: var(--text-3);
   font-weight: 600;
 }
-.mf-sidebar__search {
+.mf-sidebar__search-wrapper {
   display: flex;
   align-items: center;
   gap: var(--s-2);
@@ -1321,27 +1323,52 @@ button.mf-channel:active {
   background: var(--card);
   border-radius: var(--pill);
   color: var(--text-3);
+  transition: all var(--t-fast);
+  position: relative;
+  flex-shrink: 0;
+}
+.mf-sidebar__search-wrapper:focus-within {
+  border-color: var(--primary);
+  background: var(--card-2);
+}
+.mf-sidebar__search-icon {
+  flex-shrink: 0;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+}
+.mf-sidebar__search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
   font-family: var(--font);
   font-size: var(--fs-sm);
   font-weight: 600;
+  outline: none;
+}
+.mf-sidebar__search-input::placeholder {
+  color: var(--text-3);
+}
+.mf-sidebar__search-clear {
+  border: none;
+  background: transparent;
+  color: var(--text-3);
   cursor: pointer;
-  transition: all var(--t-fast);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--pill);
+  transition: background var(--t-fast);
 }
-.mf-sidebar__search:hover {
-  border-color: var(--border-2);
-  background: var(--card-2);
-}
-.mf-sidebar__search--active {
-  border-color: var(--primary);
-  color: var(--text);
-}
-.mf-sidebar__search-text {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.mf-sidebar__search-clear:hover {
+  background: var(--card-3);
+  color: var(--text-2);
 }
 .mf-sidebar__kbd {
   flex-shrink: 0;
@@ -1357,6 +1384,7 @@ button.mf-channel:active {
   display: flex;
   flex-direction: column;
   gap: var(--s-1);
+  flex-shrink: 0;
 }
 .mf-sidebar__view {
   display: flex;
@@ -1385,6 +1413,13 @@ button.mf-channel:active {
 }
 .mf-sidebar__view-icon {
   font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mf-sidebar__view:first-child .mf-sidebar__view-icon {
+  transform: translateY(-2px);
 }
 .mf-sidebar__badge {
   margin-left: auto;
@@ -1498,7 +1533,10 @@ button.mf-channel:active {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.25;
+  padding: 3px 0;
 }
 .mf-sidebar__subcat-count {
   font-size: 0.7rem;
@@ -1576,6 +1614,20 @@ button.mf-channel:active {
   color: var(--text-3);
   font-weight: 600;
   white-space: nowrap;
+  display: none;
+}
+.mf-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--s-6) 0 var(--s-8);
+  border-top: 1px solid var(--border);
+  margin-top: var(--s-6);
+}
+.mf-footer__tz {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  font-weight: 600;
 }
 
 /* ============================================================
@@ -1636,6 +1688,12 @@ button.mf-channel:active {
   .mf-page-head {
     display: flex;
   }
+  .mf-page-tz {
+    display: block;
+  }
+  .mf-footer {
+    display: none;
+  }
   .mf-toolbar__filters-btn {
     display: none;
   }
@@ -1649,3 +1707,99 @@ button.mf-channel:active {
     font-size: var(--fs-md);
   }
 }
+
+/* ============================================================
+   HORIZONTAL COMPACT WEEKLY CALENDAR STRIP
+   ============================================================ */
+.mf-calendar-strip {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: 0 0 var(--s-5) 0;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+.mf-calendar-card {
+  flex: 1;
+  min-width: 40px;
+  max-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--s-2) 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all var(--t-fast);
+}
+.mf-calendar-card:not(.mf-calendar-card--active):hover {
+  background: var(--card-2);
+  border-color: var(--border-2);
+}
+.mf-calendar-card:not(.mf-calendar-card--active):hover .mf-calendar-card__weekday {
+  color: var(--text-2);
+}
+.mf-calendar-card:not(.mf-calendar-card--active):hover .mf-calendar-card__day {
+  color: var(--text);
+}
+.mf-calendar-card--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.2);
+}
+.mf-calendar-card__weekday {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-3);
+  transition: color var(--t-fast);
+}
+.mf-calendar-card--active .mf-calendar-card__weekday {
+  color: var(--primary-ink);
+  opacity: 0.9;
+}
+.mf-calendar-card__day {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-2);
+  transition: color var(--t-fast);
+}
+.mf-calendar-card--active .mf-calendar-card__day {
+  color: var(--primary-ink);
+}
+.mf-calendar-card__count {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-3);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: var(--pill);
+  margin-top: 2px;
+  transition: all var(--t-fast);
+}
+.mf-calendar-card--active .mf-calendar-card__count {
+  background: rgba(11, 19, 43, 0.15);
+  color: var(--primary-ink);
+  opacity: 0.95;
+}
+
+@media (max-width: 480px) {
+  .mf-calendar-card {
+    padding: var(--s-1) 0;
+  }
+  .mf-calendar-card__day {
+    font-size: 1rem;
+  }
+  .mf-calendar-card__weekday {
+    font-size: 0.62rem;
+  }
+}
+
+
+
+
