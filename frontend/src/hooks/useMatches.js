@@ -32,13 +32,13 @@ export function useMatches() {
         // so the app always has fresh match schedules (updated every 4h).
         // Falls back to the locally bundled copy if the device is offline.
         try {
-          response = await fetch('https://tiagofdias.github.io/MATCH-FINDER/matches.json');
+          response = await fetch(`https://tiagofdias.github.io/MATCH-FINDER/matches.json?t=${Date.now()}`);
         } catch {
-          response = await fetch(`${import.meta.env.BASE_URL}matches.json`);
+          response = await fetch(`${import.meta.env.BASE_URL}matches.json?t=${Date.now()}`);
         }
       } else {
         // On the web (GitHub Pages), load the co-deployed static JSON file
-        response = await fetch(`${import.meta.env.BASE_URL}matches.json`);
+        response = await fetch(`${import.meta.env.BASE_URL}matches.json?t=${Date.now()}`);
       }
 
       if (!response.ok) {
