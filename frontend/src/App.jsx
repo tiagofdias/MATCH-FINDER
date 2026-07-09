@@ -30,10 +30,17 @@ import Skeleton from './components/Skeleton';
 import EmptyState from './components/EmptyState';
 import DateTabs from './components/DateTabs';
 
+function getBroadcastDateStr(kickoffTime, timezone) {
+  // Subtract 5 hours (5 * 60 * 60 * 1000 = 18,000,000 ms) from kickoff time
+  // to group early morning matches (before 5:00 AM) with the previous day.
+  const date = new Date(new Date(kickoffTime).getTime() - 18000000);
+  return date.toLocaleDateString('en-CA', { timeZone: timezone });
+}
+
 function groupByDate(matches, timezone) {
   const map = {};
   for (const m of matches) {
-    const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+    const d = getBroadcastDateStr(m.kickoff_time, timezone);
     if (!map[d]) map[d] = [];
     map[d].push(m);
   }
@@ -342,7 +349,7 @@ export default function App() {
   const availableDates = useMemo(() => {
     const dates = new Set();
     for (const m of filteredMatches) {
-      const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+      const d = getBroadcastDateStr(m.kickoff_time, timezone);
       dates.add(d);
     }
     return Array.from(dates).sort((a, b) => a.localeCompare(b));
@@ -361,7 +368,7 @@ export default function App() {
   const gameCounts = useMemo(() => {
     const counts = {};
     for (const m of filteredMatches) {
-      const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+      const d = getBroadcastDateStr(m.kickoff_time, timezone);
       counts[d] = (counts[d] || 0) + 1;
     }
     return counts;
@@ -372,7 +379,7 @@ export default function App() {
     return matchGroups.filter(g => {
       if (g.kind === 'live') {
         return g.matches.some(m => {
-          const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
+          const d = getBroadcastDateStr(m.kickoff_time, timezone);
           return d === selectedDate;
         });
       }
