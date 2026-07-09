@@ -61,8 +61,8 @@ async def main():
     await _run_scrape_cycle()
     
     now = datetime.utcnow()
-    # Export matches starting from 3 hours ago, up to 14 days in advance
-    cutoff = now + timedelta(days=14)
+    # Export matches starting from 3 hours ago, up to 30 days in advance
+    cutoff = now + timedelta(days=30)
     
     exported_matches = []
     for m in MATCHES.values():

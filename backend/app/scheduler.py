@@ -28,13 +28,16 @@ async def _run_scrape_cycle():
     from app.normalizer import parse_teams_from_title, upsert_match
     from app.scrapers.xmltv import XMLTVScraper
     from app.scrapers.youtube import YouTubeScraper
+    from app.scrapers.zerozero import ZeroZeroScraper
 
     # Priority order:
     #   1. LivemodeTV (YouTube) — free World Cup streams, highest priority
     #   2. Sport TV / DAZN / BTV / RTP / SIC / TVI / V+ — main broadcasters ingested via unified EPG XML
+    #   3. ZeroZero — complementary future match schedules and streaming-only events
     scrapers = [
         YouTubeScraper(),     # P1: LivemodeTV — free streams
         XMLTVScraper(),       # P2: XMLTV — Benfica TV, DAZN, RTP, SIC, TVI, V+ TVI, Sport TV
+        ZeroZeroScraper(),    # P3: ZeroZero — complementary guides
     ]
 
     total_raw = 0
