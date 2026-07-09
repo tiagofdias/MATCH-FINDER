@@ -11,6 +11,7 @@ import { getMatchStatus } from './utils/matchUtils';
 import { Capacitor } from '@capacitor/core';
 import {
   requestNotificationPermission,
+  checkNotificationPermission,
   registerNativeNotificationListener,
   scheduleMatchNotification,
   cancelMatchNotification,
@@ -71,6 +72,14 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [timeTrigger, setTimeTrigger] = useState(Date.now());
   const [selectedDate, setSelectedDate] = useState(null);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    if (toast) {
+      const timer = setTimeout(() => setToast(null), 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [toast]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -111,15 +120,36 @@ export default function App() {
         : [...prev, matchId];
       localStorage.setItem('starred_matches', JSON.stringify(next));
 
-      // Schedule or cancel notification
-      if (isRemoving) {
-        cancelMatchNotification(matchId);
-      } else {
-        const foundMatch = allMatches.find((m) => m.id === matchId);
-        if (foundMatch) {
-          scheduleMatchNotification(foundMatch, lang);
+      // Trigger side-effects and toast notifications asynchronously
+      setTimeout(() => {
+        if (isRemoving) {
+          cancelMatchNotification(matchId);
+          setToast(lang === 'pt' ? 'Removido dos favoritos' : 'Removed from favorites');
+        } else {
+          const foundMatch = allMatches.find((m) => m.id === matchId);
+          if (foundMatch) {
+            scheduleMatchNotification(foundMatch, lang);
+            
+            const checkPermissionAndInform = async () => {
+              const hasPermission = await checkNotificationPermission();
+              if (hasPermission) {
+                setToast(
+                  lang === 'pt'
+                    ? 'Adicionado aos favoritos! Receberá uma notificação quando o jogo começar.'
+                    : 'Added to favorites! You will receive a notification when the match starts.'
+                );
+              } else {
+                setToast(
+                  lang === 'pt'
+                    ? 'Adicionado aos favoritos! Ative as permissões de notificação para receber avisos.'
+                    : 'Added to favorites! Enable notification permissions to receive match start alerts.'
+                );
+              }
+            };
+            checkPermissionAndInform();
+          }
         }
-      }
+      }, 0);
 
       return next;
     });
@@ -663,6 +693,21 @@ export default function App() {
         onClose={() => setSearchOpen(false)}
         lang={lang}
       />
+
+      {toast && (
+        <div className="mf-toast" role="alert">
+          <span className="mf-toast__icon" aria-hidden="true">ℹ️</span>
+          <span className="mf-toast__message">{toast}</span>
+          <button
+            type="button"
+            className="mf-toast__close"
+            onClick={() => setToast(null)}
+            aria-label={lang === 'pt' ? 'Fechar aviso' : 'Close notification'}
+          >
+            ×
+          </button>
+        </div>
+      )}
     </div>
   );
 }

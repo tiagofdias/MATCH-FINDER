@@ -180,7 +180,7 @@ export default function Sidebar({
           onClick={onToggleLang}
           aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para Português'}
         >
-          <span aria-hidden="true">🌐</span> {lang === 'pt' ? 'English' : 'Português'}
+          <span aria-hidden="true">{lang === 'pt' ? '🇬🇧' : '🇵🇹'}</span> {lang === 'pt' ? 'English' : 'Português'}
         </button>
         <a
           className="mf-sidebar__foot-btn"
@@ -188,7 +188,7 @@ export default function Sidebar({
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span aria-hidden="true">💛</span> {lang === 'pt' ? 'Apoiar' : 'Support'}
+          <span aria-hidden="true">☕</span> {lang === 'pt' ? 'Apoiar' : 'Support'}
         </a>
       </div>
     </aside>

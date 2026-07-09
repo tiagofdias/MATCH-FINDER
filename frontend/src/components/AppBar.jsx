@@ -1,6 +1,3 @@
-/**
- * AppBar — brand, a search launcher, and language / support actions.
- */
 export default function AppBar({
   lang,
   onToggleLang,
@@ -52,14 +49,14 @@ export default function AppBar({
           rel="noopener noreferrer"
           aria-label={lang === 'pt' ? 'Apoiar o projeto' : 'Support the project'}
         >
-          💛
+          ☕
         </a>
         <button
           className="mf-iconbtn"
           onClick={onToggleLang}
           aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para Português'}
         >
-          {lang === 'pt' ? 'EN' : 'PT'}
+          {lang === 'pt' ? '🇬🇧' : '🇵🇹'}
         </button>
       </div>
     </div>

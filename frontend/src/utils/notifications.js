@@ -65,6 +65,25 @@ export async function requestNotificationPermission() {
 }
 
 /**
+ * Check if notification permissions are currently granted.
+ */
+export async function checkNotificationPermission() {
+  const isNative = Capacitor.isNativePlatform();
+  if (isNative) {
+    try {
+      const perm = await LocalNotifications.checkPermissions();
+      return perm.display === 'granted';
+    } catch (err) {
+      console.warn('Failed to check native notification permissions:', err);
+      return false;
+    }
+  } else if ('Notification' in window) {
+    return Notification.permission === 'granted';
+  }
+  return false;
+}
+
+/**
  * Unified notification trigger to handle clicking a notification.
  */
 export function handleNotificationClick(streamUrl) {
