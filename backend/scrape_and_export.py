@@ -137,7 +137,7 @@ def enrich_channels_from_news(exported_matches):
         return any(token in text_lower for token in tokens)
 
     CHANNEL_MAP = {
-        "livemode": "Livemode",
+        "livemode": "LivemodeTV",
         "btv": "Benfica TV",
         "benfica tv": "Benfica TV",
         "sic": "SIC",
@@ -183,6 +183,11 @@ def enrich_channels_from_news(exported_matches):
                 original_channels = list(match["channels"])
                 for keyword, channel_name in CHANNEL_MAP.items():
                     if keyword in combined_text:
+                        # Prevent DAZN for World Cup matches
+                        if channel_name == "DAZN 1":
+                            is_wc = "mundial" in match.get("competition", "").lower() or "world cup" in match.get("competition", "").lower()
+                            if is_wc:
+                                continue
                         if channel_name not in match["channels"]:
                             match["channels"].append(channel_name)
                             enriched_count += 1
@@ -210,14 +215,20 @@ async def main():
     for m in MATCHES.values():
         # Convert offset-naive datetime to UTC-aware datetime
         kickoff_utc = m.kickoff_time.replace(tzinfo=timezone.utc) if m.kickoff_time.tzinfo is None else m.kickoff_time
-        
         if (m.kickoff_time >= now - timedelta(hours=3)) and (m.kickoff_time <= cutoff):
+            channels = m.get_channels()
+            # Normalize Livemode to LivemodeTV and strip incorrect DAZN listings from World Cup games
+            channels = [c if c != "Livemode" else "LivemodeTV" for c in channels]
+            is_wc = "mundial" in (m.competition or "").lower() or "world cup" in (m.competition or "").lower()
+            if is_wc:
+                channels = [c for c in channels if "DAZN" not in c.upper()]
+
             match_dict = {
                 "id": m.id,
                 "home_team": m.home_team,
                 "away_team": m.away_team,
                 "kickoff_time": kickoff_utc.isoformat(),
-                "channels": m.get_channels(),
+                "channels": channels,
                 "competition": m.competition,
                 "status": m.status,
                 "sport": m.sport,

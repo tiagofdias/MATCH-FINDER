@@ -133,7 +133,7 @@ For each extracted match broadcast, return a JSON object with:
 - "gender": "Masculino" or "Feminino"
 - "competition": Competition name (e.g. "UEFA Europa League", "Liga Portugal", or null if not specified)
 - "kickoff_time": "YYYY-MM-DDTHH:MM:SS" (in Lisbon timezone). If kickoff time is not specified but only the date is known, use "YYYY-MM-DDT00:00:00". If the kickoff time is in the past compared to the publication date, discard it.
-- "channels": A list of broadcasting TV channels or streaming platforms (e.g. ["BTV", "SIC", "Livemode"], ["TVI", "Sport TV 1"], ["DAZN 1"])
+- "channels": A list of broadcasting TV channels or streaming platforms (e.g. ["BTV", "SIC", "LivemodeTV"], ["TVI", "Sport TV 1"], ["DAZN 1"]). Only extract actual broadcasters. Do NOT extract DAZN for World Cup (Mundial) matches as DAZN does not broadcast the World Cup in Portugal. Do not mistake the news publisher (such as DAZN, Flashscore, or a newspaper) for a broadcasting channel.
 
 Output MUST be a single, valid JSON array containing only these match objects.
 If no upcoming match broadcasts are mentioned in any of the articles, return an empty array: []
@@ -215,13 +215,29 @@ Articles to analyze:
 
             # Yield RawEvent for each broadcasting channel
             for channel in channels:
+                channel_clean = channel.strip()
+                channel_upper = channel_clean.upper()
+                
+                # Normalize channels to match database display standards
+                if "LIVEMODE" in channel_upper:
+                    channel_clean = "LivemodeTV"
+                elif "BTV" in channel_upper or "BENFICA TV" in channel_upper:
+                    channel_clean = "Benfica TV"
+                elif "DAZN" in channel_upper:
+                    # Ignore DAZN for World Cup matches
+                    is_wc = "mundial" in (competition or "").lower() or "world cup" in (competition or "").lower()
+                    if is_wc:
+                        logger.info(f"Gemini Scraper: Discarding DAZN channel for World Cup match: {home} vs {away}")
+                        continue
+                    channel_clean = "DAZN 1"
+
                 title = f"{home} x {away} (Direto)"
                 events.append(
                     RawEvent(
                         title=title,
                         start_time=start_time,
                         end_time=None,
-                        channel=channel,
+                        channel=channel_clean,
                         competition=competition,
                         extra={
                             "description": f"Transmissão confirmada via Notícias. Desporto: {sport} ({gender}).",
