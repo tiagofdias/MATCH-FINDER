@@ -15,7 +15,7 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
   let targetUrl = null;
   let title = '';
   if (variant === 'livemode') {
-    targetUrl = streamUrl || 'https://www.youtube.com/channel/UCrYhacSar0c5Oq_Qdl3SH-g/live';
+    targetUrl = streamUrl || null;
     title = lang === 'pt' ? 'Assistir transmissão em direto (CazéTV)' : 'Watch live stream (CazéTV)';
   } else {
     targetUrl = getChannelUrl(channel);
