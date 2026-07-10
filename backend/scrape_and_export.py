@@ -100,6 +100,99 @@ def load_existing_matches():
         logger.error(f"Failed to load existing matches: {e}")
 
 
+def enrich_channels_from_news(exported_matches):
+    """Enrich channels of exported matches using Google News RSS."""
+    logger.info("Running local News Channel Enrichment...")
+    import urllib.request
+    import urllib.parse
+    import xml.etree.ElementTree as ET
+    
+    query = 'livemode OR (transmissão (benfica OR sporting OR porto OR "canal 11" OR dazn)) when:7d'
+    encoded_query = urllib.parse.quote(query)
+    rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=pt-PT&gl=PT&ceid=PT:pt"
+    
+    req = urllib.request.Request(
+        rss_url,
+        headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
+    )
+    
+    news_articles = []
+    try:
+        with urllib.request.urlopen(req, timeout=10) as response:
+            xml_data = response.read()
+        root = ET.fromstring(xml_data)
+        for item in root.findall('.//item'):
+            title = item.find('title').text if item.find('title') is not None else ""
+            desc = item.find('description').text if item.find('description') is not None else ""
+            news_articles.append((title.lower(), desc.lower()))
+    except Exception as e:
+        logger.warning(f"Enrichment: Failed to fetch Google News RSS: {e}")
+        return
+
+    def team_in_text(team_name, text_lower):
+        name_clean = team_name.lower().replace(".", "").replace("-", " ")
+        tokens = [t for t in name_clean.split() if len(t) > 2 and t not in ["fc", "sl", "sc", "clube", "deportiva"]]
+        if not tokens:
+            tokens = [name_clean]
+        return any(token in text_lower for token in tokens)
+
+    CHANNEL_MAP = {
+        "livemode": "Livemode",
+        "btv": "Benfica TV",
+        "benfica tv": "Benfica TV",
+        "sic": "SIC",
+        "tvi": "TVI",
+        "rtp": "RTP 1",
+        "canal 11": "Canal 11",
+        "canal11": "Canal 11",
+        "dazn": "DAZN 1",
+        "sport tv": "SPORT TV1",
+        "sporttv": "SPORT TV1",
+    }
+
+    enriched_count = 0
+    for match in exported_matches:
+        home = match["home_team"]
+        away = match["away_team"]
+        
+        for title_lower, desc_lower in news_articles:
+            combined_text = f"{title_lower} {desc_lower}"
+            
+            matched = False
+            if team_in_text(home, combined_text) and team_in_text(away, combined_text):
+                matched = True
+            elif team_in_text(home, combined_text) or team_in_text(away, combined_text):
+                # Fallback matching for Benfica, Sporting, Porto when news refers to first official/presentation matches
+                teams_text_lower = (home + " " + away).lower()
+                is_benfica = team_in_text("benfica", teams_text_lower)
+                is_sporting = team_in_text("sporting", teams_text_lower)
+                is_porto = team_in_text("porto", teams_text_lower)
+                
+                if is_benfica and "benfica" in combined_text:
+                    if "europa" in combined_text or "primeiro jogo" in combined_text or "jogo oficial" in combined_text:
+                        if "gallen" in (home + " " + away).lower() or "europa" in match.get("competition", "").lower():
+                            matched = True
+                elif is_sporting and "sporting" in combined_text:
+                    if "apresentação" in combined_text or "preparação" in combined_text or "treino" in combined_text:
+                        matched = True
+                elif is_porto and "porto" in combined_text:
+                    if "apresentação" in combined_text or "villa" in combined_text:
+                        matched = True
+            
+            if matched:
+                original_channels = list(match["channels"])
+                for keyword, channel_name in CHANNEL_MAP.items():
+                    if keyword in combined_text:
+                        if channel_name not in match["channels"]:
+                            match["channels"].append(channel_name)
+                            enriched_count += 1
+                
+                if match["channels"] != original_channels:
+                    logger.info(f"Enriched channels for {home} vs {away}: {original_channels} -> {match['channels']}")
+
+    logger.info(f"News Channel Enrichment finished. Added {enriched_count} channels.")
+
+
 async def main():
     logger.info("Starting scrape and export cycle...")
     
@@ -133,6 +226,9 @@ async def main():
                 "stadium": getattr(m, 'stadium', None),
             }
             exported_matches.append(match_dict)
+            
+    # Enrich channels from Google News RSS feed
+    enrich_channels_from_news(exported_matches)
             
     # Sort matches chronologically before grouping
     exported_matches.sort(key=lambda x: x["kickoff_time"])
