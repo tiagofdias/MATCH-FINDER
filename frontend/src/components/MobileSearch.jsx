@@ -16,29 +16,6 @@ export default function MobileSearch({ open, value, onChange, onClose, lang = 'p
     }
   }, [open]);
 
-  // Close and reset when clicking/touching outside the search overlay
-  useEffect(() => {
-    if (!open) return;
-    const handleOutside = (e) => {
-      if (overlayRef.current && !overlayRef.current.contains(e.target)) {
-        onChange('');
-        onClose();
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    document.addEventListener('touchstart', handleOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('touchstart', handleOutside);
-    };
-  }, [open, onChange, onClose]);
-
-  // When keyboard is dismissed or input is blurred by clicking outside, close and reset search
-  const handleBlur = () => {
-    onChange('');
-    onClose();
-  };
-
   const tab = open ? 0 : -1;
 
   return (
@@ -49,6 +26,18 @@ export default function MobileSearch({ open, value, onChange, onClose, lang = 'p
       aria-hidden={!open}
     >
       <div className="mf-search-ov__bar">
+        <button
+          type="button"
+          className="mf-search-ov__back"
+          tabIndex={tab}
+          onClick={() => {
+            onChange('');
+            onClose();
+          }}
+          aria-label={lang === 'pt' ? 'Fechar pesquisa' : 'Close search'}
+        >
+          ◂
+        </button>
         <div className="mf-search-ov__field">
           <span className="mf-search-ov__icon" aria-hidden="true">🔍</span>
           <input
@@ -58,7 +47,6 @@ export default function MobileSearch({ open, value, onChange, onClose, lang = 'p
             tabIndex={tab}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            onBlur={handleBlur}
             aria-label={lang === 'pt' ? 'Procurar jogos' : 'Search matches'}
             placeholder={
               lang === 'pt' ? 'Procurar equipas, ligas ou canais…' : 'Search teams, leagues or channels…'
