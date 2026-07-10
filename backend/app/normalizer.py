@@ -121,6 +121,94 @@ def format_display_name(name: str) -> str:
     return name
 
 
+def normalize_channel_name(channel: str) -> str:
+    """
+    Normalize a television channel name to standardize names and prevent duplicates
+    (e.g., 'RTP1' vs 'RTP 1', 'SPORTTV1' vs 'SPORT TV 1').
+    """
+    if not channel:
+        return ""
+        
+    u = channel.upper().strip()
+    
+    # 1. Normalize RTP channels
+    if u in ["RTP1", "RTP 1", "RTP-1"]:
+        return "RTP 1"
+    if u in ["RTP2", "RTP 2", "RTP-2"]:
+        return "RTP 2"
+    if u in ["RTP3", "RTP 3", "RTP-3"]:
+        return "RTP 3"
+    if u in ["RTP MEMORIA", "RTP MEMÓRIA"]:
+        return "RTP Memória"
+    if u in ["RTP AÇORES", "RTP ACORES"]:
+        return "RTP Açores"
+    if u in ["RTP MADEIRA"]:
+        return "RTP Madeira"
+    if u in ["RTP INTERNACIONAL", "RTP INTER"]:
+        return "RTP Internacional"
+
+    # 2. Normalize SIC channels
+    if u in ["SIC"]:
+        return "SIC"
+    if u in ["SIC NOTICIAS", "SIC NOTÍCIAS"]:
+        return "SIC Notícias"
+    if u in ["SIC RADICAL"]:
+        return "SIC Radical"
+    if u in ["SIC K"]:
+        return "SIC K"
+    if u in ["SIC CARAS"]:
+        return "SIC Caras"
+
+    # 3. Normalize TVI channels
+    if u in ["TVI"]:
+        return "TVI"
+    if u in ["TVI FICCAO", "TVI FICÇÃO"]:
+        return "TVI Ficção"
+    if u in ["V+ TVI", "V+", "V+TVI", "VPLUSTVI"]:
+        return "V+ TVI"
+
+    # 4. Normalize Sport TV channels
+    # e.g., 'SPORTTV1' -> 'SPORT TV 1', 'SPORT TV 1' -> 'SPORT TV 1'
+    sport_tv_match = re.match(r"^SPORT\s*TV\s*(\d|\+)?$", u)
+    if sport_tv_match:
+        suffix = sport_tv_match.group(1) or ""
+        return f"SPORT TV {suffix}".strip()
+
+    # 5. Normalize Eleven / DAZN channels
+    if u in ["DAZN", "DAZN1", "DAZN 1", "ELEVEN 1", "ELEVEN SPORTS 1"]:
+        return "DAZN 1"
+    if u in ["DAZN2", "DAZN 2", "ELEVEN 2", "ELEVEN SPORTS 2"]:
+        return "DAZN 2"
+    if u in ["DAZN3", "DAZN 3", "ELEVEN 3", "ELEVEN SPORTS 3"]:
+        return "DAZN 3"
+    if u in ["DAZN4", "DAZN 4", "ELEVEN 4", "ELEVEN SPORTS 4"]:
+        return "DAZN 4"
+    if u in ["DAZN5", "DAZN 5", "ELEVEN 5", "ELEVEN SPORTS 5"]:
+        return "DAZN 5"
+    if u in ["DAZN6", "DAZN 6", "ELEVEN 6", "ELEVEN SPORTS 6"]:
+        return "DAZN 6"
+
+    # 6. Normalize BTV
+    if u in ["BTV", "BENFICA TV", "BENFICATV"]:
+        return "Benfica TV"
+
+    # 7. Normalize Canal 11
+    if u in ["CANAL 11", "CANAL11"]:
+        return "Canal 11"
+
+    # 8. Normalize Sporting TV
+    if u in ["SPORTING TV", "SPORTINGTV"]:
+        return "Sporting TV"
+
+    # 9. Normalize LivemodeTV
+    if "LIVEMODE" in u:
+        return "LivemodeTV"
+
+    # Default: Return capitalized words if unknown
+    return channel.strip()
+
+
+
 def compute_match_hash(home_team: str, away_team: str, kickoff_time: datetime) -> str:
     """
     Compute a unique SHA256 hash for a match based on normalized
