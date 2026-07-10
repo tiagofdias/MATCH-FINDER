@@ -776,7 +776,8 @@
           "away_team": "SC Braga",
           "kickoff_time": "2026-07-25T16:00:00+00:00",
           "channels": [
-            "SPORT TV6"
+            "SPORT TV6",
+            "RTP 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -1111,9 +1112,11 @@
           "away_team": "St. Gallen",
           "kickoff_time": "2026-07-30T19:00:00+00:00",
           "channels": [
-            "SIC"
+            "SIC",
+            "LivemodeTV",
+            "Benfica TV"
           ],
-          "competition": "UEFA Euro",
+          "competition": "UEFA Europa League",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
@@ -1151,7 +1154,8 @@
           "away_team": "Torreense",
           "kickoff_time": "2026-08-01T19:15:00+00:00",
           "channels": [
-            "RTP1"
+            "RTP1",
+            "RTP 1"
           ],
           "competition": "Supertaça 2026",
           "status": "scheduled",
@@ -1163,5 +1167,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-10T08:57:58.916477+00:00"
+  "last_update": "2026-07-10T18:15:45.597917+00:00"
 }

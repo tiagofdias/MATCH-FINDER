@@ -493,8 +493,20 @@ def normalize_competition_name(name: str | None) -> str | None:
                 return f"Mundial Sub-20 {year}"
             return f"Mundial {year}"
 
-    # UEFA Euro / Euros
-    if "euro" in lower or "campeonato da europa" in lower or "campeonato de europa" in lower:
+    # UEFA Champions League
+    if "champions" in lower or "liga dos campeoes" in lower or "liga dos campeões" in lower:
+        return "UEFA Champions League"
+
+    # UEFA Europa League
+    if "europa league" in lower or "liga europa" in lower:
+        return "UEFA Europa League"
+
+    # UEFA Conference League
+    if "conference league" in lower or "liga conferencia" in lower or "liga conferência" in lower:
+        return "UEFA Conference League"
+
+    # UEFA Euro / Euros (using regex word boundary to prevent matching "Europa" / "Europa League")
+    if re.search(r"\beuros?\b", lower) or "campeonato da europa" in lower or "campeonato de europa" in lower:
         year_match = re.search(r"\b(20\d{2})\b", lower)
         year = year_match.group(1) if year_match else ""
         suffix = f" {year}" if year else ""
