@@ -6,7 +6,7 @@ import React from 'react';
 export function getCalendarCardData(dateStr, lang = 'pt', timezone) {
   if (dateStr === 'upcoming') {
     return {
-      weekday: lang === 'pt' ? 'Mais Tarde' : 'Later',
+      weekday: lang === 'pt' ? 'Futuros' : 'Future',
       dayNumber: '📅'
     };
   }

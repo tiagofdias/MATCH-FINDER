@@ -1713,17 +1713,23 @@ button.mf-channel:active {
    ============================================================ */
 .mf-calendar-strip {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--s-2);
-  padding: 0 0 var(--s-5) 0;
+  padding: 0 var(--s-4) var(--s-5) var(--s-4);
   max-width: 600px;
   margin: 0 auto;
   width: 100%;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mf-calendar-strip::-webkit-scrollbar {
+  display: none;
 }
 .mf-calendar-card {
-  flex: 1;
-  min-width: 40px;
-  max-width: 72px;
+  flex: 0 0 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1736,6 +1742,19 @@ button.mf-channel:active {
   cursor: pointer;
   font-family: var(--font);
   transition: all var(--t-fast);
+}
+
+@media (min-width: 520px) {
+  .mf-calendar-strip {
+    justify-content: center;
+    padding: 0 0 var(--s-5) 0;
+    overflow-x: visible;
+  }
+  .mf-calendar-card {
+    flex: 1;
+    min-width: 40px;
+    max-width: 72px;
+  }
 }
 .mf-calendar-card:not(.mf-calendar-card--active):hover {
   background: var(--card-2);
