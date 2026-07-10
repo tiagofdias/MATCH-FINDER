@@ -9,6 +9,7 @@ import httpx
 
 from app.config import settings
 from app.scrapers.base import BaseScraper, RawEvent
+from app.filtering import is_channel_allowed_for_competition
 
 logger = logging.getLogger(__name__)
 
@@ -224,12 +225,12 @@ Articles to analyze:
                 elif "BTV" in channel_upper or "BENFICA TV" in channel_upper:
                     channel_clean = "Benfica TV"
                 elif "DAZN" in channel_upper:
-                    # Ignore DAZN for World Cup matches
-                    is_wc = "mundial" in (competition or "").lower() or "world cup" in (competition or "").lower()
-                    if is_wc:
-                        logger.info(f"Gemini Scraper: Discarding DAZN channel for World Cup match: {home} vs {away}")
-                        continue
                     channel_clean = "DAZN 1"
+
+                # Check rights matrix
+                if not is_channel_allowed_for_competition(channel_clean, competition or ""):
+                    logger.info(f"Gemini Scraper: Discarding {channel_clean} for match {home} vs {away} under {competition} (no broadcast rights)")
+                    continue
 
                 title = f"{home} x {away} (Direto)"
                 events.append(

@@ -106,6 +106,7 @@ def enrich_channels_from_news(exported_matches):
     import urllib.request
     import urllib.parse
     import xml.etree.ElementTree as ET
+    from app.filtering import is_channel_allowed_for_competition
     
     query = 'livemode OR (transmissão (benfica OR sporting OR porto OR "canal 11" OR dazn)) when:7d'
     encoded_query = urllib.parse.quote(query)
@@ -183,11 +184,9 @@ def enrich_channels_from_news(exported_matches):
                 original_channels = list(match["channels"])
                 for keyword, channel_name in CHANNEL_MAP.items():
                     if keyword in combined_text:
-                        # Prevent DAZN for World Cup matches
-                        if channel_name == "DAZN 1":
-                            is_wc = "mundial" in match.get("competition", "").lower() or "world cup" in match.get("competition", "").lower()
-                            if is_wc:
-                                continue
+                        # Prevent unauthorized channels based on rights matrix
+                        if not is_channel_allowed_for_competition(channel_name, match.get("competition", "")):
+                            continue
                         if channel_name not in match["channels"]:
                             match["channels"].append(channel_name)
                             enriched_count += 1

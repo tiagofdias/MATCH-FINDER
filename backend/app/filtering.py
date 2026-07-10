@@ -468,3 +468,52 @@ def filter_events(events: list[dict]) -> list[dict]:
         e for e in events
         if should_include(e.get("title", ""), e.get("competition"), e.get("extra"))
     ]
+
+
+def is_channel_allowed_for_competition(channel_name: str, competition_name: str) -> bool:
+    """
+    Validate if a television channel or stream holds rights to broadcast a competition in Portugal.
+    This prevents false positives (e.g. news/highlights/preview articles published by DAZN being mistaken for a broadcast).
+    """
+    ch_upper = channel_name.upper().strip()
+    comp_lower = competition_name.lower().strip() if competition_name else ""
+
+    # FIFA World Cup / Campeonato do Mundo / Mundial
+    if "mundial" in comp_lower or "world cup" in comp_lower or "campeonato do mundo" in comp_lower:
+        # Permitted: RTP, SIC, TVI, SPORT TV, LivemodeTV
+        allowed_prefixes = ["RTP", "SIC", "TVI", "SPORT TV", "SPORTTV", "LIVEMODETV"]
+        return any(ch_upper.startswith(p) for p in allowed_prefixes)
+
+    # UEFA Champions League / Liga dos Campeões
+    if "champions" in comp_lower or "campeoes" in comp_lower:
+        # Permitted: DAZN, Eleven Sports, SPORT TV, RTP
+        allowed_prefixes = ["DAZN", "ELEVEN", "SPORT TV", "SPORTTV", "RTP"]
+        return any(ch_upper.startswith(p) for p in allowed_prefixes)
+
+    # UEFA Europa League / UEFA Conference League
+    if "europa league" in comp_lower or "conference league" in comp_lower or "uefa euro" in comp_lower:
+        # Permitted: DAZN, Eleven Sports, SPORT TV, SIC, LivemodeTV
+        allowed_prefixes = ["DAZN", "ELEVEN", "SPORT TV", "SPORTTV", "SIC", "LIVEMODETV"]
+        return any(ch_upper.startswith(p) for p in allowed_prefixes)
+
+    # Liga Portugal / Primeira Liga
+    if "liga portugal" in comp_lower or "primeira liga" in comp_lower:
+        # Permitted: SPORT TV, Benfica TV, BTV
+        allowed_prefixes = ["SPORT TV", "SPORTTV", "BENFICA TV", "BTV"]
+        return any(ch_upper.startswith(p) for p in allowed_prefixes)
+
+    # Taça de Portugal
+    if "taca de portugal" in comp_lower:
+        # Permitted: RTP, SPORT TV, Canal 11
+        allowed_prefixes = ["RTP", "SPORT TV", "SPORTTV", "CANAL 11", "CANAL11"]
+        return any(ch_upper.startswith(p) for p in allowed_prefixes)
+
+    # Futsal competitions
+    if "futsal" in comp_lower:
+        # Permitted: Canal 11, Sporting TV, Benfica TV, BTV, Sport TV, RTP
+        allowed_prefixes = ["CANAL 11", "CANAL11", "SPORTING TV", "SPORTINGTV", "BENFICA TV", "BTV", "SPORT TV", "SPORTTV", "RTP"]
+        return any(ch_upper.startswith(p) for p in allowed_prefixes)
+
+    # Default to true for other/unknown competitions to avoid blocking correct local guides
+    return True
+
