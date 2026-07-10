@@ -54,8 +54,57 @@ def group_by_date(matches: list) -> list:
     return result
 
 
+def load_existing_matches():
+    """Load existing matches from the exported JSON to preserve matches between runs."""
+    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend/public"))
+    output_path = os.path.join(output_dir, "matches.json")
+    if not os.path.exists(output_path):
+        return
+        
+    try:
+        with open(output_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            
+        from app.models import Match, MATCHES
+        from app.normalizer import compute_match_hash
+        
+        count = 0
+        for group in data.get("groups", []):
+            for m in group.get("matches", []):
+                # Parse datetime from ISO string
+                kickoff_time = datetime.fromisoformat(m["kickoff_time"])
+                if kickoff_time.tzinfo is not None:
+                    kickoff_time = kickoff_time.astimezone(timezone.utc).replace(tzinfo=None)
+                    
+                match_hash = compute_match_hash(m["home_team"], m["away_team"], kickoff_time)
+                
+                match_obj = Match(
+                    home_team=m["home_team"],
+                    away_team=m["away_team"],
+                    kickoff_time=kickoff_time,
+                    channels=m["channels"],
+                    competition=m.get("competition"),
+                    status=m.get("status", "scheduled"),
+                    source="loaded",
+                    match_hash=match_hash,
+                    sport=m.get("sport", "Futebol"),
+                    gender=m.get("gender", "Masculino"),
+                    stream_url=m.get("stream_url"),
+                    stadium=m.get("stadium"),
+                )
+                match_obj.id = m["id"]
+                MATCHES[match_hash] = match_obj
+                count += 1
+        logger.info(f"Loaded {count} existing matches from {output_path}")
+    except Exception as e:
+        logger.error(f"Failed to load existing matches: {e}")
+
+
 async def main():
     logger.info("Starting scrape and export cycle...")
+    
+    # Load existing matches to preserve lookahead data
+    load_existing_matches()
     
     # Run EPG and YouTube scrapers
     await _run_scrape_cycle()

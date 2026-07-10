@@ -1,29 +1,6 @@
 {
-  "total": 73,
+  "total": 72,
   "groups": [
-    {
-      "date": "2026-07-09",
-      "matches": [
-        {
-          "id": 1426883158,
-          "home_team": "França",
-          "away_team": "Marrocos",
-          "kickoff_time": "2026-07-09T20:00:00+00:00",
-          "channels": [
-            "LivemodeTV",
-            "SPORT TV1",
-            "SPORT TV5",
-            "TVI"
-          ],
-          "competition": "Mundial 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": "https://www.youtube.com/watch?v=d0y2AtEnzpo",
-          "stadium": "Boston Stadium"
-        }
-      ]
-    },
     {
       "date": "2026-07-10",
       "matches": [
@@ -1186,5 +1163,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-09T20:30:29.313635+00:00"
+  "last_update": "2026-07-10T08:14:08.122002+00:00"
 }
