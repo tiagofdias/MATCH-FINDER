@@ -1743,6 +1743,9 @@ button.mf-channel:active {
   font-family: var(--font);
   transition: all var(--t-fast);
 }
+.mf-calendar-card--upcoming {
+  flex: 0 0 74px;
+}
 
 @media (min-width: 520px) {
   .mf-calendar-strip {
@@ -1754,6 +1757,9 @@ button.mf-channel:active {
     flex: 1;
     min-width: 40px;
     max-width: 72px;
+  }
+  .mf-calendar-card--upcoming {
+    flex: 1;
   }
 }
 .mf-calendar-card:not(.mf-calendar-card--active):hover {

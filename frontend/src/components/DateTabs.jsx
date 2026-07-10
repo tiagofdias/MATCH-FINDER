@@ -6,8 +6,8 @@ import React from 'react';
 export function getCalendarCardData(dateStr, lang = 'pt', timezone) {
   if (dateStr === 'upcoming') {
     return {
-      weekday: lang === 'pt' ? 'Futuros' : 'Future',
-      dayNumber: '📅'
+      weekday: lang === 'pt' ? 'Mais Tarde' : 'Later',
+      dayNumber: ''
     };
   }
 
@@ -43,6 +43,7 @@ export default function DateTabs({ dates, selectedDate, onSelectDate, lang = 'pt
         const isActive = date === selectedDate;
         const count = gameCounts[date] || 0;
         const { weekday, dayNumber } = getCalendarCardData(date, lang, timezone);
+        const isUpcoming = date === 'upcoming';
 
         return (
           <button
@@ -50,11 +51,11 @@ export default function DateTabs({ dates, selectedDate, onSelectDate, lang = 'pt
             type="button"
             role="tab"
             aria-selected={isActive}
-            className={`mf-calendar-card ${isActive ? 'mf-calendar-card--active' : ''}`}
+            className={`mf-calendar-card ${isActive ? 'mf-calendar-card--active' : ''} ${isUpcoming ? 'mf-calendar-card--upcoming' : ''}`}
             onClick={() => onSelectDate(date)}
           >
             <span className="mf-calendar-card__weekday">{weekday}</span>
-            <span className="mf-calendar-card__day">{dayNumber}</span>
+            {dayNumber && <span className="mf-calendar-card__day">{dayNumber}</span>}
             <span className="mf-calendar-card__count">{count}</span>
           </button>
         );
