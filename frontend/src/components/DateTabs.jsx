@@ -4,6 +4,13 @@ import React from 'react';
  * Split date string (YYYY-MM-DD) into weekday abbreviation and day number.
  */
 export function getCalendarCardData(dateStr, lang = 'pt', timezone) {
+  if (dateStr === 'upcoming') {
+    return {
+      weekday: lang === 'pt' ? 'Mais Tarde' : 'Later',
+      dayNumber: '📅'
+    };
+  }
+
   // Get today and tomorrow dates in user's timezone to check matches
   const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
   const tomorrow = new Date();
