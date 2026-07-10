@@ -43,6 +43,7 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           LIVEMODE_CHANNEL_ID: ${{ secrets.LIVEMODE_CHANNEL_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_REGION_CODE: 'PT'
         run: |
           python backend/scrape_and_export.py
