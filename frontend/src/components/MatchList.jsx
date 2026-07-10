@@ -19,7 +19,8 @@ function friendlyDate(dateStr, lang) {
   tomorrow.setDate(today.getDate() + 1);
   if (sameDay(date, today)) return lang === 'pt' ? 'Hoje' : 'Today';
   if (sameDay(date, tomorrow)) return lang === 'pt' ? 'Amanhã' : 'Tomorrow';
-  const w = date.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { weekday: 'long' });
+  let w = date.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { weekday: 'long' });
+  w = w.replace(/-feira/gi, '');
   return w.charAt(0).toUpperCase() + w.slice(1);
 }
 

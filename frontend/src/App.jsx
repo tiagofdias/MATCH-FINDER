@@ -368,6 +368,9 @@ export default function App() {
   }, [filteredMatches, timezone]);
 
   const displayedGroups = useMemo(() => {
+    if (searchQuery.trim()) {
+      return matchGroups;
+    }
     if (!selectedDate) return [];
     
     return matchGroups.filter(g => {
@@ -379,7 +382,7 @@ export default function App() {
       }
       return g.date === selectedDate;
     });
-  }, [matchGroups, selectedDate, timezone]);
+  }, [matchGroups, selectedDate, searchQuery, timezone]);
 
   const favTotal = useMemo(() => {
     if (!data?.groups) return 0;
@@ -474,7 +477,7 @@ export default function App() {
           lang={lang}
           starred={starred}
           onToggleStar={toggleStar}
-          hideDateHeaders={true}
+          hideDateHeaders={!searchQuery.trim()}
         />
       );
     } else {
@@ -630,7 +633,7 @@ export default function App() {
             </div>
           )}
 
-          {showMatches && availableDates.length > 0 && (
+          {showMatches && availableDates.length > 0 && !searchQuery.trim() && (
             <DateNavigator
               dates={availableDates}
               selectedDate={selectedDate}
