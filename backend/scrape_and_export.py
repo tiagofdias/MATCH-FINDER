@@ -185,7 +185,7 @@ def enrich_channels_from_news(exported_matches):
                 for keyword, channel_name in CHANNEL_MAP.items():
                     if keyword in combined_text:
                         # Prevent unauthorized channels based on rights matrix
-                        if not is_channel_allowed_for_competition(channel_name, match.get("competition", "")):
+                        if not is_channel_allowed_for_competition(channel_name, match.get("competition", ""), home):
                             continue
                         if channel_name not in match["channels"]:
                             match["channels"].append(channel_name)

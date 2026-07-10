@@ -470,13 +470,19 @@ def filter_events(events: list[dict]) -> list[dict]:
     ]
 
 
-def is_channel_allowed_for_competition(channel_name: str, competition_name: str) -> bool:
+def is_channel_allowed_for_competition(channel_name: str, competition_name: str, home_team: str = "") -> bool:
     """
     Validate if a television channel or stream holds rights to broadcast a competition in Portugal.
     This prevents false positives (e.g. news/highlights/preview articles published by DAZN being mistaken for a broadcast).
     """
     ch_upper = channel_name.upper().strip()
     comp_lower = competition_name.lower().strip() if competition_name else ""
+
+    # Benfica TV / BTV is only allowed for Benfica home matches
+    if ch_upper in ["BENFICA TV", "BTV"] or any(ch_upper.startswith(p) for p in ["BENFICA TV ", "BTV "]):
+        if home_team:
+            return "benfica" in home_team.lower()
+        return True
 
     # FIFA World Cup / Campeonato do Mundo / Mundial
     if "mundial" in comp_lower or "world cup" in comp_lower or "campeonato do mundo" in comp_lower:

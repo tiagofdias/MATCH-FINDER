@@ -33,14 +33,21 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar, hide
     [isUpcoming, match.kickoff_time, lang]
   );
 
-  // Free-to-air channels first, then paid — keeps the list organised.
+  // LivemodeTV first, then other free-to-air, then paid.
   const sortedChannels = useMemo(() => {
+    const livemode = [];
     const free = [];
     const paid = [];
     for (const ch of match.channels) {
-      (isChannelCanalAberto(ch) ? free : paid).push(ch);
+      if (ch.toUpperCase().trim() === 'LIVEMODETV') {
+        livemode.push(ch);
+      } else if (isChannelCanalAberto(ch)) {
+        free.push(ch);
+      } else {
+        paid.push(ch);
+      }
     }
-    return [...free, ...paid];
+    return [...livemode, ...free, ...paid];
   }, [match.channels]);
 
   const homeTeam = translateTeam(match.home_team, lang);

@@ -228,7 +228,7 @@ Articles to analyze:
                     channel_clean = "DAZN 1"
 
                 # Check rights matrix
-                if not is_channel_allowed_for_competition(channel_clean, competition or ""):
+                if not is_channel_allowed_for_competition(channel_clean, competition or "", home):
                     logger.info(f"Gemini Scraper: Discarding {channel_clean} for match {home} vs {away} under {competition} (no broadcast rights)")
                     continue
 
