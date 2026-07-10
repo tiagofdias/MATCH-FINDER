@@ -28,7 +28,7 @@ import MobileSearch from './components/MobileSearch';
 import MatchList from './components/MatchList';
 import Skeleton from './components/Skeleton';
 import EmptyState from './components/EmptyState';
-import DateTabs from './components/DateTabs';
+import DateNavigator from './components/DateNavigator';
 
 function groupByDate(matches, timezone) {
   const map = {};
@@ -340,30 +340,12 @@ export default function App() {
   }, [filteredMatches, timezone]);
 
   const availableDates = useMemo(() => {
-    const dates = [];
-    const baseDate = new Date();
-    
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(baseDate.getTime());
-      d.setDate(baseDate.getDate() + i);
-      const dateStr = d.toLocaleDateString('en-CA', { timeZone: timezone });
-      dates.push(dateStr);
-    }
-    
-    const cutoffDate = new Date(baseDate.getTime());
-    cutoffDate.setDate(baseDate.getDate() + 7);
-    const cutoffDateStr = cutoffDate.toLocaleDateString('en-CA', { timeZone: timezone });
-    
-    const hasUpcoming = filteredMatches.some(m => {
+    const dates = new Set();
+    for (const m of filteredMatches) {
       const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
-      return d >= cutoffDateStr;
-    });
-    
-    if (hasUpcoming) {
-      dates.push('upcoming');
+      dates.add(d);
     }
-    
-    return dates;
+    return Array.from(dates).sort((a, b) => a.localeCompare(b));
   }, [filteredMatches, timezone]);
 
   useEffect(() => {
@@ -382,31 +364,11 @@ export default function App() {
       const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
       counts[d] = (counts[d] || 0) + 1;
     }
-    
-    const baseDate = new Date();
-    const cutoffDate = new Date(baseDate.getTime());
-    cutoffDate.setDate(baseDate.getDate() + 7);
-    const cutoffDateStr = cutoffDate.toLocaleDateString('en-CA', { timeZone: timezone });
-    
-    counts['upcoming'] = filteredMatches.filter(m => {
-      const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
-      return d >= cutoffDateStr;
-    }).length;
-    
     return counts;
   }, [filteredMatches, timezone]);
 
   const displayedGroups = useMemo(() => {
     if (!selectedDate) return [];
-    
-    if (selectedDate === 'upcoming') {
-      const baseDate = new Date();
-      const cutoffDate = new Date(baseDate.getTime());
-      cutoffDate.setDate(baseDate.getDate() + 7);
-      const cutoffDateStr = cutoffDate.toLocaleDateString('en-CA', { timeZone: timezone });
-      
-      return matchGroups.filter(g => g.kind === 'date' && g.date >= cutoffDateStr);
-    }
     
     return matchGroups.filter(g => {
       if (g.kind === 'live') {
@@ -512,7 +474,7 @@ export default function App() {
           lang={lang}
           starred={starred}
           onToggleStar={toggleStar}
-          hideDateHeaders={selectedDate !== 'upcoming'}
+          hideDateHeaders={true}
         />
       );
     } else {
@@ -669,7 +631,7 @@ export default function App() {
           )}
 
           {showMatches && availableDates.length > 0 && (
-            <DateTabs
+            <DateNavigator
               dates={availableDates}
               selectedDate={selectedDate}
               onSelectDate={setSelectedDate}

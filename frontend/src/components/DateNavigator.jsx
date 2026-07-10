@@ -1,0 +1,110 @@
+import React, { useState } from 'react';
+import CalendarModal from './CalendarModal';
+
+/**
+ * Format selected date (YYYY-MM-DD) into a friendly label like "Hoje, 26 de Julho"
+ */
+function formatSelectedDate(dateStr, lang = 'pt', timezone) {
+  if (!dateStr) return '';
+  if (dateStr === 'upcoming') {
+    return lang === 'pt' ? 'Futuros' : 'Future';
+  }
+
+  const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const tomorrowStr = tomorrow.toLocaleDateString('en-CA', { timeZone: timezone });
+
+  const [year, month, day] = dateStr.split('-').map(Number);
+  const localDate = new Date(year, month - 1, day);
+
+  let prefix = '';
+  if (dateStr === todayStr) {
+    prefix = lang === 'pt' ? 'Hoje' : 'Today';
+  } else if (dateStr === tomorrowStr) {
+    prefix = lang === 'pt' ? 'Amanhã' : 'Tomorrow';
+  } else {
+    // long weekday name capitalized (e.g. "Domingo", "Segunda-feira")
+    const weekday = localDate.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { weekday: 'long' });
+    prefix = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+  }
+
+  // long day and month (e.g. "26 de Julho" or "July 26")
+  const dayAndMonth = localDate.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { day: 'numeric', month: 'long' });
+
+  return `${prefix}, ${dayAndMonth}`;
+}
+
+export default function DateNavigator({ dates, selectedDate, onSelectDate, lang = 'pt', timezone, gameCounts }) {
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+
+  const currentIndex = dates.indexOf(selectedDate);
+  const prevEnabled = currentIndex > 0;
+  const nextEnabled = currentIndex !== -1 && currentIndex < dates.length - 1;
+
+  const handlePrev = () => {
+    if (prevEnabled) {
+      onSelectDate(dates[currentIndex - 1]);
+    }
+  };
+
+  const handleNext = () => {
+    if (nextEnabled) {
+      onSelectDate(dates[currentIndex + 1]);
+    }
+  };
+
+  const displayLabel = formatSelectedDate(selectedDate, lang, timezone);
+  const currentCount = gameCounts[selectedDate] || 0;
+
+  const countSuffixPT = currentCount === 1 ? '1 jogo' : `${currentCount} jogos`;
+  const countSuffixEN = currentCount === 1 ? '1 match' : `${currentCount} matches`;
+  const countLabel = lang === 'pt' ? countSuffixPT : countSuffixEN;
+
+  return (
+    <div className="mf-date-navigator-container">
+      <div className="mf-date-navigator">
+        <button
+          type="button"
+          className="mf-date-nav-arrow"
+          disabled={!prevEnabled}
+          onClick={handlePrev}
+          aria-label={lang === 'pt' ? 'Dia anterior' : 'Previous day'}
+        >
+          &lt;
+        </button>
+
+        <button
+          type="button"
+          className="mf-date-display-btn"
+          onClick={() => setIsCalendarOpen(true)}
+        >
+          <span className="mf-date-display-text">{displayLabel}</span>
+          <span className="mf-date-display-sep">•</span>
+          <span className="mf-date-display-count">{countLabel}</span>
+          <span className="mf-date-display-icon">📅</span>
+        </button>
+
+        <button
+          type="button"
+          className="mf-date-nav-arrow"
+          disabled={!nextEnabled}
+          onClick={handleNext}
+          aria-label={lang === 'pt' ? 'Próximo dia' : 'Next day'}
+        >
+          &gt;
+        </button>
+      </div>
+
+      <CalendarModal
+        isOpen={isCalendarOpen}
+        onClose={() => setIsCalendarOpen(false)}
+        selectedDate={selectedDate}
+        onSelectDate={onSelectDate}
+        lang={lang}
+        timezone={timezone}
+        gameCounts={gameCounts}
+      />
+    </div>
+  );
+}
