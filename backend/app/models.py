@@ -27,11 +27,12 @@ class Match:
         stream_url: str | None = None,
         stadium: str | None = None,
     ):
+        from app.normalizer import normalize_channel_name
         self.id = uuid.uuid4().int & ((1 << 31) - 1)  # 32-bit positive integer
         self.home_team = home_team
         self.away_team = away_team
         self.kickoff_time = kickoff_time
-        self.channels = list(dict.fromkeys(channels))  # preserve order, unique
+        self.channels = list(dict.fromkeys(normalize_channel_name(ch) for ch in channels))  # preserve order, unique
         self.competition = competition
         self.status = status
         self.source = source
@@ -49,13 +50,16 @@ class Match:
 
     def set_channels(self, channel_list: list[str]):
         """Store unique channels list."""
-        self.channels = list(dict.fromkeys(channel_list))
+        from app.normalizer import normalize_channel_name
+        self.channels = list(dict.fromkeys(normalize_channel_name(ch) for ch in channel_list))
         self.updated_at = datetime.utcnow()
 
     def add_channel(self, channel: str):
         """Append channel if not present."""
-        if channel not in self.channels:
-            self.channels.append(channel)
+        from app.normalizer import normalize_channel_name
+        norm_ch = normalize_channel_name(channel)
+        if norm_ch not in self.channels:
+            self.channels.append(norm_ch)
             self.updated_at = datetime.utcnow()
 
     def to_dict(self) -> dict:
