@@ -1743,15 +1743,14 @@ button.mf-channel:active {
   height: 44px;
   background: none;
   border: none;
-  color: var(--text-2);
-  font-size: 1.2rem;
+  color: var(--primary);
+  font-size: 0.95rem;
   font-weight: 800;
   cursor: pointer;
   transition: all var(--t-fast);
   border-radius: 50%;
 }
 .mf-date-nav-arrow:hover:not(:disabled) {
-  color: var(--text);
   background: rgba(255, 255, 255, 0.05);
 }
 .mf-date-nav-arrow:disabled {

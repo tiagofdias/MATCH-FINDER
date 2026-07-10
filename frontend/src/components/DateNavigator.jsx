@@ -25,7 +25,8 @@ function formatSelectedDate(dateStr, lang = 'pt', timezone) {
     prefix = lang === 'pt' ? 'Amanhã' : 'Tomorrow';
   } else {
     // long weekday name capitalized (e.g. "Domingo", "Segunda-feira")
-    const weekday = localDate.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { weekday: 'long' });
+    let weekday = localDate.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { weekday: 'long' });
+    weekday = weekday.replace(/-feira/gi, '');
     prefix = weekday.charAt(0).toUpperCase() + weekday.slice(1);
   }
 
@@ -71,7 +72,7 @@ export default function DateNavigator({ dates, selectedDate, onSelectDate, lang 
           onClick={handlePrev}
           aria-label={lang === 'pt' ? 'Dia anterior' : 'Previous day'}
         >
-          &lt;
+          ◂
         </button>
 
         <button
@@ -82,7 +83,6 @@ export default function DateNavigator({ dates, selectedDate, onSelectDate, lang 
           <span className="mf-date-display-text">{displayLabel}</span>
           <span className="mf-date-display-sep">•</span>
           <span className="mf-date-display-count">{countLabel}</span>
-          <span className="mf-date-display-icon">📅</span>
         </button>
 
         <button
@@ -92,7 +92,7 @@ export default function DateNavigator({ dates, selectedDate, onSelectDate, lang 
           onClick={handleNext}
           aria-label={lang === 'pt' ? 'Próximo dia' : 'Next day'}
         >
-          &gt;
+          ▸
         </button>
       </div>
 
