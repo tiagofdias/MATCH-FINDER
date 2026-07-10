@@ -16,6 +16,7 @@ python-dotenv==1.0.1
 
 # Timezone data (required for zoneinfo on systems without tzdata, like some runners)
 tzdata
+brotli
 
 # Playwright (optional, for JS-rendered pages)
 # playwright==1.49.1

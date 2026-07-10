@@ -517,7 +517,9 @@ def normalize_competition_name(name: str | None) -> str | None:
 
     # Liga Portugal / Portuguese League
     if "liga portugal" in lower:
-        if "2" in lower or "sabseg" in lower:
+        if "legends" in lower:
+            return "Liga Portugal Legends"
+        if re.search(r"\b2\b", lower) or "sabseg" in lower:
             return "Liga Portugal 2"
         return "Liga Portugal"
 
