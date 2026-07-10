@@ -1713,23 +1713,16 @@ button.mf-channel:active {
    ============================================================ */
 .mf-calendar-strip {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   gap: var(--s-2);
-  padding: 0 var(--s-4) var(--s-5) var(--s-4);
+  padding: 0 0 var(--s-5) 0;
   max-width: 600px;
   margin: 0 auto;
   width: 100%;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.mf-calendar-strip::-webkit-scrollbar {
-  display: none;
 }
 .mf-calendar-card {
-  flex: 0 0 56px;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1742,25 +1735,6 @@ button.mf-channel:active {
   cursor: pointer;
   font-family: var(--font);
   transition: all var(--t-fast);
-}
-.mf-calendar-card--upcoming {
-  flex: 0 0 74px;
-}
-
-@media (min-width: 520px) {
-  .mf-calendar-strip {
-    justify-content: center;
-    padding: 0 0 var(--s-5) 0;
-    overflow-x: visible;
-  }
-  .mf-calendar-card {
-    flex: 1;
-    min-width: 40px;
-    max-width: 72px;
-  }
-  .mf-calendar-card--upcoming {
-    flex: 1;
-  }
 }
 .mf-calendar-card:not(.mf-calendar-card--active):hover {
   background: var(--card-2);
@@ -1814,14 +1788,23 @@ button.mf-channel:active {
 }
 
 @media (max-width: 480px) {
+  .mf-calendar-strip {
+    gap: 4px;
+    padding: 0 var(--s-2) var(--s-4) var(--s-2);
+  }
   .mf-calendar-card {
-    padding: var(--s-1) 0;
+    padding: 6px 0;
   }
   .mf-calendar-card__day {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
   .mf-calendar-card__weekday {
-    font-size: 0.62rem;
+    font-size: 0.55rem;
+  }
+  .mf-calendar-card__count {
+    font-size: 0.65rem;
+    padding: 1px 4px;
+    margin-top: 1px;
   }
 }
 
