@@ -29,13 +29,14 @@ if [ "$DEVICE_COUNT" -eq 0 ]; then
   exit 1
 fi
 
-# Target your phone explicitly to avoid conflicts with duplicated mDNS connections
-TARGET_DEVICE="192.168.0.146:42953"
-if "$ANDROID_HOME/platform-tools/adb" devices | grep -q "$TARGET_DEVICE"; then
+# Target your phone explicitly using the first detected device to avoid conflicts with duplicated mDNS connections
+TARGET_DEVICE=$("$ANDROID_HOME/platform-tools/adb" devices | grep -v "List of devices" | grep -v "^$" | head -n 1 | awk '{print $1}')
+
+if [ -n "$TARGET_DEVICE" ]; then
   echo "📲 Installing APK on $TARGET_DEVICE..."
   "$ANDROID_HOME/platform-tools/adb" -s "$TARGET_DEVICE" install -r app/build/outputs/apk/debug/app-debug.apk
 else
-  echo "📲 Installing APK on default device..."
-  "$ANDROID_HOME/platform-tools/adb" install -r app/build/outputs/apk/debug/app-debug.apk
+  echo "❌ No device found to install APK."
+  exit 1
 fi
 echo "✅ Done! App successfully updated on your device."

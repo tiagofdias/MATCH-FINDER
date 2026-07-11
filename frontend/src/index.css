@@ -1716,8 +1716,8 @@ button.mf-channel:active {
   justify-content: center;
   width: 100%;
   margin: 0 auto var(--s-5) auto;
-  max-width: 600px;
-  padding: 0 var(--s-5) var(--s-3);
+  max-width: none;
+  padding: 0 0 var(--s-3);
 }
 .mf-date-navigator {
   display: flex;
