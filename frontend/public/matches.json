@@ -839,7 +839,7 @@
           "id": 678081769,
           "home_team": "Semifinalista 1",
           "away_team": "Semifinalista 2",
-          "kickoff_time": "2026-07-26T10:00:00+00:00",
+          "kickoff_time": "2026-07-26T11:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
@@ -1135,5 +1135,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-11T11:38:17.566136+00:00"
+  "last_update": "2026-07-11T11:49:56.810602+00:00"
 }

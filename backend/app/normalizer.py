@@ -555,25 +555,30 @@ async def upsert_match(
         # Merge channel
         existing.add_channel(channel)
         
-        # Overwrite kickoff_time if new source is more reliable
-        # but avoid overwriting a later kickoff time with an earlier EPG block time (pre-match show).
+        # Overwrite kickoff_time if the new source provides the actual kickoff,
+        # or if the new time is later (since earlier times in TV feeds are usually pre-match shows).
         existing_src = existing.source or await _get_source_from_channels(existing.channels)
         
+        def is_match_info_source(src: str) -> bool:
+            return src in ("zerozero", "news", "loaded")
+            
         should_update_time = False
-        if get_source_priority(source) > get_source_priority(existing_src):
-            # If the new time is earlier by more than 30 minutes, it's likely a pre-match show block
-            time_diff_earlier = (existing.kickoff_time - kickoff_time).total_seconds()
-            if time_diff_earlier > 30 * 60:
-                logger.info(
-                    f"Not overwriting kickoff time for {home_team} vs {away_team} "
-                    f"with earlier time {kickoff_time} from {source} (likely pre-match show). "
-                    f"Keeping existing kickoff time {existing.kickoff_time}."
-                )
-            else:
+        
+        # If the new time is later, it is much more likely to be the actual kickoff (vs pre-match show)
+        if kickoff_time > existing.kickoff_time:
+            # We always prefer a later time if the current one is from EPG
+            if not is_match_info_source(existing_src) or is_match_info_source(source):
                 should_update_time = True
-        elif get_source_priority(source) == get_source_priority(existing_src):
-            # If same priority, prefer the later time as it is closer to the actual kickoff
-            if kickoff_time > existing.kickoff_time:
+        elif kickoff_time < existing.kickoff_time:
+            # If the new time is earlier, we only update if the existing time was EPG and the new one is closer to kickoff,
+            # but we protect against overwriting a later kickoff time with an earlier EPG time.
+            time_diff_earlier = (existing.kickoff_time - kickoff_time).total_seconds()
+            if time_diff_earlier <= 15 * 60:  # small differences are fine
+                if get_source_priority(source) > get_source_priority(existing_src):
+                    should_update_time = True
+        else:
+            # Exact same time, update source/metadata if priority is higher
+            if get_source_priority(source) > get_source_priority(existing_src):
                 should_update_time = True
 
         if should_update_time:
