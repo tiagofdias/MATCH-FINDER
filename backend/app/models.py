@@ -33,6 +33,7 @@ class Match:
         self.away_team = away_team
         self.kickoff_time = kickoff_time
         self.channels = list(dict.fromkeys(normalize_channel_name(ch) for ch in channels))  # preserve order, unique
+        self._clean_channels()
         self.competition = competition
         self.status = status
         self.source = source
@@ -44,6 +45,11 @@ class Match:
         self.created_at = datetime.utcnow()
         self.updated_at = datetime.utcnow()
 
+    def _clean_channels(self):
+        """Deduplicate and clean channels list (e.g. remove redundant linear DAZN channels if Online is present)."""
+        if "DAZN Online" in self.channels:
+            self.channels = [ch for ch in self.channels if ch not in ("DAZN 1", "DAZN 2", "DAZN 3", "DAZN 4", "DAZN 5", "DAZN 6")]
+
     def get_channels(self) -> list[str]:
         """Retrieve channels list."""
         return self.channels
@@ -52,6 +58,7 @@ class Match:
         """Store unique channels list."""
         from app.normalizer import normalize_channel_name
         self.channels = list(dict.fromkeys(normalize_channel_name(ch) for ch in channel_list))
+        self._clean_channels()
         self.updated_at = datetime.utcnow()
 
     def add_channel(self, channel: str):
@@ -60,6 +67,7 @@ class Match:
         norm_ch = normalize_channel_name(channel)
         if norm_ch not in self.channels:
             self.channels.append(norm_ch)
+            self._clean_channels()
             self.updated_at = datetime.utcnow()
 
     def to_dict(self) -> dict:

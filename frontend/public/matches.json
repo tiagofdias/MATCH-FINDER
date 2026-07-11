@@ -132,8 +132,7 @@
           "channels": [
             "Benfica TV",
             "TVI",
-            "DAZN Online",
-            "DAZN 1"
+            "DAZN Online"
           ],
           "competition": "Jogo Particular",
           "status": "scheduled",
@@ -1161,5 +1160,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-11T12:14:44.972180+00:00"
+  "last_update": "2026-07-11T12:23:56.370517+00:00"
 }
