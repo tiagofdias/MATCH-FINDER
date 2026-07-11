@@ -69,23 +69,68 @@ class NewsScraper(BaseScraper):
         # Deduplicate and extract news items
         seen_titles = set()
         news_items = []
+        crawl_count = 0
+        max_crawls = 4
+
+        try:
+            from googlenewsdecoder import gnewsdecoder
+        except ImportError:
+            gnewsdecoder = None
+            logger.warning("Gemini Scraper: googlenewsdecoder package not found. Offline decoding disabled.")
+
         for item in items:
             title = item.find('title').text if item.find('title') is not None else ""
             pub_date = item.find('pubDate').text if item.find('pubDate') is not None else ""
             link = item.find('link').text if item.find('link') is not None else ""
             description = item.find('description').text if item.find('description') is not None else ""
             
-            # Clean HTML wrappers from description if bs4 is available
-            try:
-                from bs4 import BeautifulSoup
-                soup = BeautifulSoup(description, "html.parser")
-                description = soup.get_text()
-            except ImportError:
-                pass
-
             if not title or title in seen_titles:
                 continue
             seen_titles.add(title)
+
+            # Clean HTML wrappers from description if bs4 is available
+            cleaned_desc = description
+            try:
+                from bs4 import BeautifulSoup
+                soup = BeautifulSoup(description, "html.parser")
+                cleaned_desc = soup.get_text()
+            except ImportError:
+                pass
+
+            # Detect high-relevance broadcast articles for deep crawling
+            is_high_relevance = False
+            t_lower = title.lower()
+            has_team = any(t in t_lower for t in ["sporting", "benfica", "porto"])
+            has_keywords = any(k in t_lower for k in ["dazn", "canal", "transmit", "transmiss", "onde ver", "grelha", "amigav", "particular", "pre-epoc", "pre-époc"])
+            if has_team and has_keywords:
+                is_high_relevance = True
+
+            # If high relevance and decoder is available, fetch the full article page body text
+            if is_high_relevance and gnewsdecoder and crawl_count < max_crawls:
+                try:
+                    decoded = gnewsdecoder(link)
+                    if decoded.get("status"):
+                        decoded_url = decoded["decoded_url"]
+                        logger.info(f"Gemini Scraper: Deep crawling high-relevance article: {title} ({decoded_url})")
+                        
+                        # Fetch the target website page content async
+                        async with httpx.AsyncClient(timeout=12) as client:
+                            res = await client.get(
+                                decoded_url,
+                                headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+                            )
+                            if res.status_code == 200:
+                                page_soup = BeautifulSoup(res.text, "html.parser")
+                                for tag in page_soup(["script", "style", "header", "footer", "nav"]):
+                                    tag.decompose()
+                                # Clean and extract body paragraphs, lists, and headers
+                                body_text = ' '.join([p.get_text().strip() for p in page_soup.find_all(['p', 'span', 'li', 'h1', 'h2', 'h3']) if p.get_text().strip()])
+                                if len(body_text) > 100:
+                                    cleaned_desc = body_text[:1600]
+                                    crawl_count += 1
+                                    logger.info(f"Gemini Scraper: Successfully deep-crawled article content (length: {len(body_text)})")
+                except Exception as crawl_err:
+                    logger.warning(f"Gemini Scraper: Failed to deep crawl article '{title}': {crawl_err}")
             
             # Format date for the prompt context (e.g. "[Published: 2026-07-08]")
             parsed_pub_date = pub_date
@@ -99,7 +144,7 @@ class NewsScraper(BaseScraper):
             news_items.append({
                 "title": title,
                 "pub_date": parsed_pub_date,
-                "description": description[:300], # Keep snippet compact
+                "description": cleaned_desc[:1600],  # Allow larger snippet for crawled items
                 "link": link
             })
 

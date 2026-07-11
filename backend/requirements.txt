@@ -20,3 +20,6 @@ brotli
 
 # Playwright (optional, for JS-rendered pages)
 # playwright==1.49.1
+
+# URL Decoders for news scrapers
+googlenewsdecoder==0.1.7

@@ -108,7 +108,12 @@ def enrich_channels_from_news(exported_matches):
     import xml.etree.ElementTree as ET
     from app.filtering import is_channel_allowed_for_competition
     
-    query = 'livemode OR (transmissão (benfica OR sporting OR porto OR "canal 11" OR dazn)) when:7d'
+    query = (
+        'livemode OR '
+        '("onde ver" OR "transmissão" OR "transmissões" OR "transmite" OR "transmitir" OR "em direto" OR "em directo" OR "canal" OR "dazn" OR "tvi" OR "sport tv" OR "sporttv" OR "sporting tv") '
+        '(benfica OR sporting OR porto OR "canal 11") '
+        'when:7d'
+    )
     encoded_query = urllib.parse.quote(query)
     rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=pt-PT&gl=PT&ceid=PT:pt"
     
@@ -146,9 +151,9 @@ def enrich_channels_from_news(exported_matches):
         "rtp": "RTP 1",
         "canal 11": "Canal 11",
         "canal11": "Canal 11",
-        "dazn": "DAZN 1",
-        "sport tv": "SPORT TV1",
-        "sporttv": "SPORT TV1",
+        "dazn": "DAZN Online",
+        "sport tv": "SPORT TV 1",
+        "sporttv": "SPORT TV 1",
     }
 
     enriched_count = 0

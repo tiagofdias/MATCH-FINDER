@@ -131,13 +131,15 @@
           "kickoff_time": "2026-07-11T18:30:00+00:00",
           "channels": [
             "Benfica TV",
-            "TVI"
+            "TVI",
+            "DAZN Online",
+            "DAZN 1"
           ],
           "competition": "Jogo Particular",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.dazn.com/pt-PT/home",
           "stadium": null
         },
         {
@@ -331,13 +333,14 @@
           "away_team": "Villarreal",
           "kickoff_time": "2026-07-17T18:45:00+00:00",
           "channels": [
-            "TVI"
+            "TVI",
+            "DAZN Online"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.dazn.com/pt-PT/home",
           "stadium": null
         }
       ]
@@ -1158,5 +1161,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-11T12:08:35.254073+00:00"
+  "last_update": "2026-07-11T12:14:44.972180+00:00"
 }
