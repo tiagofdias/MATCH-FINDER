@@ -314,15 +314,18 @@ def parse_teams_from_title(title: str) -> tuple[str, str] | None:
 def get_source_priority(source: str | None) -> int:
     """
     Get time reliability priority of a source.
-    Sport TV, RTP, DAZN, and other official EPG guides are high priority (10).
-    YouTube/LivemodeTV streams that start early are low priority (1).
+    EPGs (xmltv, loaded) are top priority (10).
+    ZeroZero, YouTube, and Livemode are middle priority (5).
+    News is lowest priority (1).
     """
     if not source:
         return 0
     src = source.lower()
-    if "youtube" in src or "livemode" in src:
-        return 1
-    return 10
+    if src in ("xmltv", "loaded"):
+        return 10
+    if src in ("zerozero", "youtube", "livemode"):
+        return 5
+    return 1
 
 
 async def _get_source_from_channels(channels: list[str]) -> str:
