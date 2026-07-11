@@ -13,6 +13,19 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
   const style = { '--ch': color, '--ch-bg': bg, touchAction: 'manipulation' };
 
   let targetUrl = streamUrl || getChannelUrl(channel);
+
+  // Restrict DAZN stream links to DAZN Online ONLY
+  const u = channel.toUpperCase().trim();
+  const isDaznOnline = u === 'DAZN ONLINE';
+  const isDaznLinear = u.startsWith('DAZN') && !isDaznOnline;
+
+  if (isDaznLinear) {
+    targetUrl = null; // Linear channels (e.g. DAZN 1) are never clickable links
+  } else if (streamUrl && streamUrl.toLowerCase().includes('dazn') && !isDaznOnline) {
+    // Other channels (e.g. TVI, BTV) should not use the DAZN streamUrl
+    targetUrl = getChannelUrl(channel);
+  }
+
   let title = '';
   if (variant === 'livemode') {
     title = lang === 'pt' ? 'Assistir transmissão em direto (CazéTV)' : 'Watch live stream (CazéTV)';
