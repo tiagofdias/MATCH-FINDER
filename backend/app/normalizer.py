@@ -175,8 +175,8 @@ def normalize_channel_name(channel: str) -> str:
         return f"SPORT TV {suffix}".strip()
 
     # 5. Normalize Eleven / DAZN channels
-    if u == "DAZN":
-        return "DAZN"
+    if u in ["DAZN", "DAZN ONLINE", "DAZN-ONLINE"]:
+        return "DAZN Online"
     if u in ["DAZN1", "DAZN 1", "ELEVEN 1", "ELEVEN SPORTS 1"]:
         return "DAZN 1"
     if u in ["DAZN2", "DAZN 2", "ELEVEN 2", "ELEVEN SPORTS 2"]:
@@ -605,9 +605,11 @@ async def upsert_match(
         if competition and (not existing.competition or existing_comp_lower in GENERIC_COMPETITIONS) and (new_comp_lower not in GENERIC_COMPETITIONS):
             existing.competition = competition
 
-        # Update stream_url if provided
+        # Update stream_url if provided, or default for DAZN Online
         if stream_url:
             existing.stream_url = stream_url
+        elif "DAZN Online" in existing.channels and not existing.stream_url:
+            existing.stream_url = "https://www.dazn.com/pt-PT/home"
 
         # Enrich match details (stadium, scores, and status) from API
         enrich_match_from_api(existing, competition, description)
@@ -628,7 +630,7 @@ async def upsert_match(
             match_hash=match_hash,
             sport=sport,
             gender=gender,
-            stream_url=stream_url,
+            stream_url=stream_url or ("https://www.dazn.com/pt-PT/home" if channel == "DAZN Online" else None),
         )
         enrich_match_from_api(match, competition, description)
         MATCHES[match_hash] = match

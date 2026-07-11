@@ -20,6 +20,7 @@ const VARIANTS = {
   'SIC': 'sic',
   'TVI': 'tvi',
   'DAZN': 'dazn',
+  'DAZN ONLINE': 'dazn',
   'CANAL 11': 'canal11',
   'LIVEMODETV': 'livemode',
   'BTV': 'btv',
@@ -42,7 +43,7 @@ const COLORS = {
   default: '#b3c0d4',
 };
 
-const PAID = ['BENFICA TV', 'BTV', 'DAZN'];
+const PAID = ['BENFICA TV', 'BTV', 'DAZN', 'DAZN ONLINE'];
 
 export function getChannelVariant(ch) {
   const u = ch.toUpperCase().trim();

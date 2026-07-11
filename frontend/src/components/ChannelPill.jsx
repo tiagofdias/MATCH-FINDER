@@ -12,13 +12,11 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
   const { color, bg, variant } = getChannelMeta(channel);
   const style = { '--ch': color, '--ch-bg': bg, touchAction: 'manipulation' };
 
-  let targetUrl = null;
+  let targetUrl = streamUrl || getChannelUrl(channel);
   let title = '';
   if (variant === 'livemode') {
-    targetUrl = streamUrl || null;
     title = lang === 'pt' ? 'Assistir transmissão em direto (CazéTV)' : 'Watch live stream (CazéTV)';
   } else {
-    targetUrl = getChannelUrl(channel);
     title = lang === 'pt' ? `Assistir ${channel} em direto` : `Watch ${channel} live`;
   }
 

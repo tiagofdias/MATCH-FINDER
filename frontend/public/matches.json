@@ -280,13 +280,13 @@
           "kickoff_time": "2026-07-14T16:30:00+00:00",
           "channels": [
             "TVI",
-            "DAZN"
+            "DAZN Online"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.dazn.com/pt-PT/home",
           "stadium": null
         },
         {
@@ -416,13 +416,13 @@
           "away_team": "Strasbourg",
           "kickoff_time": "2026-07-20T19:15:00+00:00",
           "channels": [
-            "DAZN"
+            "DAZN Online"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.dazn.com/pt-PT/home",
           "stadium": null
         }
       ]
@@ -1105,7 +1105,7 @@
             "SIC",
             "LivemodeTV",
             "Benfica TV",
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "UEFA Europa League",
           "status": "scheduled",
@@ -1126,13 +1126,13 @@
           "kickoff_time": "2026-07-31T18:45:00+00:00",
           "channels": [
             "TVI",
-            "DAZN"
+            "DAZN Online"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
+          "stream_url": "https://www.dazn.com/pt-PT/home",
           "stadium": null
         }
       ]
@@ -1158,5 +1158,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-11T12:05:33.440312+00:00"
+  "last_update": "2026-07-11T12:08:35.254073+00:00"
 }
