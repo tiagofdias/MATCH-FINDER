@@ -121,6 +121,15 @@ def format_display_name(name: str) -> str:
     return name
 
 
+EPG_CHANNELS: set[str] = {
+    "Benfica TV",
+    "DAZN 1", "DAZN 2", "DAZN 3", "DAZN 4", "DAZN 5", "DAZN 6",
+    "RTP 1", "RTP 2", "RTP 3", "RTP",
+    "SIC", "TVI", "V+ TVI", "Canal 11",
+    "SPORT TV 1", "SPORT TV 2", "SPORT TV 3", "SPORT TV 4", "SPORT TV 5", "SPORT TV 6", "SPORT TV 7", "SPORT TV+"
+}
+
+
 def normalize_channel_name(channel: str) -> str:
     """
     Normalize a television channel name to standardize names and prevent duplicates
@@ -559,12 +568,22 @@ async def upsert_match(
                 break
 
     if existing:
-        # Merge channel
-        existing.add_channel(channel)
-        
         # Overwrite kickoff_time if the new source provides the actual kickoff,
         # or if the new time is later (since earlier times in TV feeds are usually pre-match shows).
         existing_src = existing.source or await _get_source_from_channels(existing.channels)
+        
+        # Block adding EPG-covered channels from a lower-priority source if the match already has a higher-priority source.
+        # This prevents news crawlers/Gemini from incorrectly adding linear channels like RTP or TVI to matches
+        # that are already scheduled in the official EPG on other channels (like SIC/Sport TV).
+        norm_ch = normalize_channel_name(channel)
+        is_epg_channel = norm_ch in EPG_CHANNELS
+        if is_epg_channel and get_source_priority(source) < get_source_priority(existing_src):
+            logger.info(
+                f"Normalizer: Blocked adding EPG channel {norm_ch} to match {existing.home_team} vs {existing.away_team} "
+                f"from lower-priority source {source} (existing source: {existing_src})"
+            )
+        else:
+            existing.add_channel(channel)
         
         def is_match_info_source(src: str) -> bool:
             return src in ("zerozero", "news", "loaded")
