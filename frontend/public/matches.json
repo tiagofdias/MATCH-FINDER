@@ -1,83 +1,16 @@
 {
-  "total": 72,
+  "total": 70,
   "groups": [
-    {
-      "date": "2026-07-10",
-      "matches": [
-        {
-          "id": 1661001683,
-          "home_team": "Alemanha",
-          "away_team": "Espanha",
-          "kickoff_time": "2026-07-10T16:00:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "UEFA Euro Sub-19 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Feminino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 115390790,
-          "home_team": "Espanha",
-          "away_team": "Bélgica",
-          "kickoff_time": "2026-07-10T19:00:00+00:00",
-          "channels": [
-            "LivemodeTV",
-            "SPORT TV1",
-            "SPORT TV5"
-          ],
-          "competition": "Mundial 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": "https://www.youtube.com/watch?v=tSbjXBWwRIA",
-          "stadium": "Los Angeles Stadium"
-        }
-      ]
-    },
     {
       "date": "2026-07-11",
       "matches": [
-        {
-          "id": 1921568287,
-          "home_team": "Nova Zelândia",
-          "away_team": "Itália",
-          "kickoff_time": "2026-07-11T05:00:00+00:00",
-          "channels": [
-            "SPORT TV2"
-          ],
-          "competition": "Rugby - Nations Championship 2026",
-          "status": "scheduled",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1359504381,
-          "home_team": "Austrália",
-          "away_team": "França",
-          "kickoff_time": "2026-07-11T07:30:00+00:00",
-          "channels": [
-            "SPORT TV2"
-          ],
-          "competition": "Rugby - Nations Championship 2026",
-          "status": "scheduled",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
         {
           "id": 776565844,
           "home_team": "Japão",
           "away_team": "Irlanda",
           "kickoff_time": "2026-07-11T10:00:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Rugby - Nations Championship 2026",
           "status": "scheduled",
@@ -92,7 +25,7 @@
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-11T13:00:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Rugby - Nations Championship 2026",
           "status": "scheduled",
@@ -137,7 +70,7 @@
           "away_team": "Escócia",
           "kickoff_time": "2026-07-11T15:30:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Rugby - Nations Championship 2026",
           "status": "scheduled",
@@ -167,7 +100,7 @@
           "away_team": "Finlândia",
           "kickoff_time": "2026-07-11T17:30:00+00:00",
           "channels": [
-            "SPORT TV3"
+            "SPORT TV 3"
           ],
           "competition": "UEFA Euro 2026",
           "status": "scheduled",
@@ -213,7 +146,7 @@
           "away_team": "País De Gales",
           "kickoff_time": "2026-07-11T19:00:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Rugby - Nations Championship 2026",
           "status": "scheduled",
@@ -229,9 +162,9 @@
           "kickoff_time": "2026-07-11T21:00:00+00:00",
           "channels": [
             "LivemodeTV",
-            "SPORT TV5",
+            "SPORT TV 5",
             "SIC",
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Mundial 2026",
           "status": "scheduled",
@@ -251,7 +184,7 @@
           "away_team": "Holloway 2",
           "kickoff_time": "2026-07-12T01:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "UFC - PPV 2026 - UFC 329",
           "status": "scheduled",
@@ -266,7 +199,7 @@
           "away_team": "Suíça",
           "kickoff_time": "2026-07-12T01:00:00+00:00",
           "channels": [
-            "SPORT TV5"
+            "SPORT TV 5"
           ],
           "competition": "Mundial 2026",
           "status": "scheduled",
@@ -326,7 +259,7 @@
           "away_team": "Tigre",
           "kickoff_time": "2026-07-12T19:15:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Taça da Argentina 2026",
           "status": "scheduled",
@@ -334,6 +267,42 @@
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "matches": [
+        {
+          "id": 1680241733,
+          "home_team": "Sporting",
+          "away_team": "Celtic",
+          "kickoff_time": "2026-07-14T14:45:00+00:00",
+          "channels": [
+            "TVI"
+          ],
+          "competition": "Desafios Betano 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 209530926,
+          "home_team": "França",
+          "away_team": "Espanha",
+          "kickoff_time": "2026-07-14T19:00:00+00:00",
+          "channels": [
+            "SPORT TV 1",
+            "SPORT TV 5"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Dallas Stadium"
         }
       ]
     },
@@ -346,7 +315,7 @@
           "away_team": "Boca Juniors",
           "kickoff_time": "2026-07-17T00:45:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Copa Argentina 2026",
           "status": "scheduled",
@@ -381,7 +350,7 @@
           "away_team": "Aldosivi",
           "kickoff_time": "2026-07-18T00:45:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Copa Argentina 2026",
           "status": "scheduled",
@@ -396,7 +365,7 @@
           "away_team": "Middlesbrough",
           "kickoff_time": "2026-07-18T14:00:00+00:00",
           "channels": [
-            "SPORT TV+"
+            "SPORT TV +"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -411,7 +380,7 @@
           "away_team": "Borussia Dortmund",
           "kickoff_time": "2026-07-18T15:00:00+00:00",
           "channels": [
-            "SPORT TV5"
+            "SPORT TV 5"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -426,7 +395,7 @@
           "away_team": "Celta de Vigo",
           "kickoff_time": "2026-07-18T18:30:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -446,7 +415,7 @@
           "away_team": "Santos",
           "kickoff_time": "2026-07-22T00:30:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Copa Sudamericana 2026",
           "status": "scheduled",
@@ -461,7 +430,7 @@
           "away_team": "Vasco",
           "kickoff_time": "2026-07-22T22:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Copa Sudamericana 2026",
           "status": "scheduled",
@@ -481,7 +450,7 @@
           "away_team": "Grêmio",
           "kickoff_time": "2026-07-23T22:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Copa Sudamericana 2026",
           "status": "scheduled",
@@ -496,7 +465,7 @@
           "away_team": "Rosario Central",
           "kickoff_time": "2026-07-23T22:30:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Clausura 2026",
           "status": "scheduled",
@@ -516,7 +485,7 @@
           "away_team": "O´Higgins",
           "kickoff_time": "2026-07-24T00:30:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Copa Sudamericana 2026",
           "status": "scheduled",
@@ -531,7 +500,7 @@
           "away_team": "Casa Pia AC",
           "kickoff_time": "2026-07-24T09:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -546,7 +515,7 @@
           "away_team": "Torreense",
           "kickoff_time": "2026-07-24T10:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -561,7 +530,7 @@
           "away_team": "Estoril Praia",
           "kickoff_time": "2026-07-24T11:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -576,7 +545,7 @@
           "away_team": "Est. Amadora",
           "kickoff_time": "2026-07-24T13:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -591,7 +560,7 @@
           "away_team": "Torreense",
           "kickoff_time": "2026-07-24T14:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -606,7 +575,7 @@
           "away_team": "FC St. Pauli",
           "kickoff_time": "2026-07-24T14:00:00+00:00",
           "channels": [
-            "SPORT TV4"
+            "SPORT TV 4"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -621,7 +590,7 @@
           "away_team": "Vitória SC",
           "kickoff_time": "2026-07-24T15:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -636,7 +605,7 @@
           "away_team": "Casa Pia AC",
           "kickoff_time": "2026-07-24T16:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -651,7 +620,7 @@
           "away_team": "Académico",
           "kickoff_time": "2026-07-24T17:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -666,7 +635,7 @@
           "away_team": "Estoril Praia",
           "kickoff_time": "2026-07-24T18:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -681,7 +650,7 @@
           "away_team": "Monaco",
           "kickoff_time": "2026-07-24T23:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Troféu Cinco Violinos 2026",
           "status": "scheduled",
@@ -701,7 +670,7 @@
           "away_team": "Borussia Dortmund",
           "kickoff_time": "2026-07-25T12:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -716,7 +685,7 @@
           "away_team": "Bayer Leverkusen",
           "kickoff_time": "2026-07-25T13:00:00+00:00",
           "channels": [
-            "SPORT TV4"
+            "SPORT TV 4"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -731,7 +700,7 @@
           "away_team": "Everton",
           "kickoff_time": "2026-07-25T14:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -746,7 +715,7 @@
           "away_team": "Fiorentina",
           "kickoff_time": "2026-07-25T14:00:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -761,7 +730,7 @@
           "away_team": "FC Arouca",
           "kickoff_time": "2026-07-25T15:00:00+00:00",
           "channels": [
-            "SPORT TV6"
+            "SPORT TV 6"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -776,7 +745,7 @@
           "away_team": "SC Braga",
           "kickoff_time": "2026-07-25T16:00:00+00:00",
           "channels": [
-            "SPORT TV6",
+            "SPORT TV 6",
             "RTP 1"
           ],
           "competition": "Liga Portugal Legends",
@@ -792,7 +761,7 @@
           "away_team": "Gil Vicente",
           "kickoff_time": "2026-07-25T17:00:00+00:00",
           "channels": [
-            "SPORT TV6"
+            "SPORT TV 6"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -807,7 +776,7 @@
           "away_team": "Sunderland",
           "kickoff_time": "2026-07-25T22:00:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -822,7 +791,7 @@
           "away_team": "Barracas Central",
           "kickoff_time": "2026-07-25T22:15:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Clausura 2026",
           "status": "scheduled",
@@ -837,7 +806,7 @@
           "away_team": "Leeds United",
           "kickoff_time": "2026-07-25T23:30:00+00:00",
           "channels": [
-            "SPORT TV4"
+            "SPORT TV 4"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -857,7 +826,7 @@
           "away_team": "Tottenham",
           "kickoff_time": "2026-07-26T03:30:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -872,7 +841,7 @@
           "away_team": "Semifinalista 2",
           "kickoff_time": "2026-07-26T10:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -887,7 +856,7 @@
           "away_team": "Semifinalista 4",
           "kickoff_time": "2026-07-26T11:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -902,7 +871,7 @@
           "away_team": "Derrotado MF2",
           "kickoff_time": "2026-07-26T14:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -917,7 +886,7 @@
           "away_team": "Internazionale",
           "kickoff_time": "2026-07-26T14:30:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -932,7 +901,7 @@
           "away_team": "AD Ceuta",
           "kickoff_time": "2026-07-26T19:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -947,7 +916,7 @@
           "away_team": "Boca Juniors",
           "kickoff_time": "2026-07-26T22:30:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Clausura 2026",
           "status": "scheduled",
@@ -967,7 +936,7 @@
           "away_team": "WS Wanderers",
           "kickoff_time": "2026-07-28T09:45:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -982,7 +951,7 @@
           "away_team": "Everton",
           "kickoff_time": "2026-07-28T18:45:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1002,7 +971,7 @@
           "away_team": "Racing Club",
           "kickoff_time": "2026-07-29T00:15:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Clausura 2026",
           "status": "scheduled",
@@ -1017,7 +986,7 @@
           "away_team": "Ucv FC",
           "kickoff_time": "2026-07-29T00:30:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Copa Sudamericana 2026",
           "status": "scheduled",
@@ -1032,7 +1001,7 @@
           "away_team": "Sydney FC",
           "kickoff_time": "2026-07-29T09:45:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1047,7 +1016,7 @@
           "away_team": "Lyon",
           "kickoff_time": "2026-07-29T18:00:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1062,7 +1031,7 @@
           "away_team": "Independiente Medellín",
           "kickoff_time": "2026-07-29T22:00:00+00:00",
           "channels": [
-            "SPORT TV2"
+            "SPORT TV 2"
           ],
           "competition": "Copa Sudamericana 2026",
           "status": "scheduled",
@@ -1077,7 +1046,7 @@
           "away_team": "River Plate",
           "kickoff_time": "2026-07-29T22:15:00+00:00",
           "channels": [
-            "SPORT TV3"
+            "SPORT TV 3"
           ],
           "competition": "Clausura 2026",
           "status": "scheduled",
@@ -1092,7 +1061,7 @@
           "away_team": "Wrexham",
           "kickoff_time": "2026-07-29T23:30:00+00:00",
           "channels": [
-            "SPORT TV1"
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1154,7 +1123,6 @@
           "away_team": "Torreense",
           "kickoff_time": "2026-08-01T19:15:00+00:00",
           "channels": [
-            "RTP1",
             "RTP 1"
           ],
           "competition": "Supertaça 2026",
@@ -1167,5 +1135,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-10T18:15:45.597917+00:00"
+  "last_update": "2026-07-11T11:38:17.566136+00:00"
 }

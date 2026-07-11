@@ -397,6 +397,43 @@ def detect_sport_and_gender(title: str, competition: str | None = None) -> tuple
     return sport, gender
 
 
+def levenshtein_distance(s1: str, s2: str) -> int:
+    if len(s1) < len(s2):
+        return levenshtein_distance(s2, s1)
+    if len(s2) == 0:
+        return len(s1)
+    previous_row = range(len(s2) + 1)
+    for i, c1 in enumerate(s1):
+        current_row = [i + 1]
+        for j, c2 in enumerate(s2):
+            insertions = previous_row[j + 1] + 1
+            deletions = current_row[j] + 1
+            substitutions = previous_row[j] + (c1 != c2)
+            current_row.append(min(insertions, deletions, substitutions))
+        previous_row = current_row
+    return previous_row[-1]
+
+
+def are_teams_similar(t1: str, t2: str) -> bool:
+    """Check if two team names are identical or highly similar (handles typos and abbreviations)."""
+    t1_clean = clean_team_name_for_matching(t1)
+    t2_clean = clean_team_name_for_matching(t2)
+    if t1_clean == t2_clean:
+        return True
+    # If one is substring of another and length is at least 4 (e.g. 'Villarrea' in 'Villarreal')
+    if len(t1_clean) >= 4 and len(t2_clean) >= 4:
+        if t1_clean in t2_clean or t2_clean in t1_clean:
+            return True
+    # Levenshtein distance check:
+    dist = levenshtein_distance(t1_clean, t2_clean)
+    max_len = max(len(t1_clean), len(t2_clean))
+    if max_len >= 5 and dist <= 1:
+        return True
+    if max_len >= 10 and dist <= 2:
+        return True
+    return False
+
+
 async def upsert_match(
     session,
     home_team: str,
@@ -498,6 +535,21 @@ async def upsert_match(
                     if m_a_unres and not a_unres:
                         m.away_team = away_team
                     break
+
+            # Scenario 3: Fuzzy matchup match (handles typos, abbreviations, spelling differences like Villarreal vs Villarrea)
+            h_sim_1 = are_teams_similar(h_clean, m_h_clean)
+            a_sim_1 = are_teams_similar(a_clean, m_a_clean)
+            h_sim_2 = are_teams_similar(h_clean, m_a_clean)
+            a_sim_2 = are_teams_similar(a_clean, m_h_clean)
+            
+            if (h_sim_1 and a_sim_1) or (h_sim_2 and a_sim_2):
+                existing = m
+                # Update existing match team name to the longer/correct one
+                if len(home_team) > len(existing.home_team):
+                    existing.home_team = home_team
+                if len(away_team) > len(existing.away_team):
+                    existing.away_team = away_team
+                break
 
     if existing:
         # Merge channel
