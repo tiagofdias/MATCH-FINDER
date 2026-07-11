@@ -175,7 +175,9 @@ def normalize_channel_name(channel: str) -> str:
         return f"SPORT TV {suffix}".strip()
 
     # 5. Normalize Eleven / DAZN channels
-    if u in ["DAZN", "DAZN1", "DAZN 1", "ELEVEN 1", "ELEVEN SPORTS 1"]:
+    if u == "DAZN":
+        return "DAZN"
+    if u in ["DAZN1", "DAZN 1", "ELEVEN 1", "ELEVEN SPORTS 1"]:
         return "DAZN 1"
     if u in ["DAZN2", "DAZN 2", "ELEVEN 2", "ELEVEN SPORTS 2"]:
         return "DAZN 2"

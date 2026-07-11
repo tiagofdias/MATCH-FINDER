@@ -280,7 +280,7 @@
           "kickoff_time": "2026-07-14T16:30:00+00:00",
           "channels": [
             "TVI",
-            "DAZN 1"
+            "DAZN"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
@@ -416,7 +416,7 @@
           "away_team": "Strasbourg",
           "kickoff_time": "2026-07-20T19:15:00+00:00",
           "channels": [
-            "DAZN 1"
+            "DAZN"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
@@ -1104,7 +1104,8 @@
           "channels": [
             "SIC",
             "LivemodeTV",
-            "Benfica TV"
+            "Benfica TV",
+            "SPORT TV1"
           ],
           "competition": "UEFA Europa League",
           "status": "scheduled",
@@ -1125,7 +1126,7 @@
           "kickoff_time": "2026-07-31T18:45:00+00:00",
           "channels": [
             "TVI",
-            "DAZN 1"
+            "DAZN"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1157,5 +1158,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-11T12:01:54.627096+00:00"
+  "last_update": "2026-07-11T12:05:33.440312+00:00"
 }
