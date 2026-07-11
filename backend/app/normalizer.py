@@ -556,8 +556,27 @@ async def upsert_match(
         existing.add_channel(channel)
         
         # Overwrite kickoff_time if new source is more reliable
+        # but avoid overwriting a later kickoff time with an earlier EPG block time (pre-match show).
         existing_src = existing.source or await _get_source_from_channels(existing.channels)
+        
+        should_update_time = False
         if get_source_priority(source) > get_source_priority(existing_src):
+            # If the new time is earlier by more than 30 minutes, it's likely a pre-match show block
+            time_diff_earlier = (existing.kickoff_time - kickoff_time).total_seconds()
+            if time_diff_earlier > 30 * 60:
+                logger.info(
+                    f"Not overwriting kickoff time for {home_team} vs {away_team} "
+                    f"with earlier time {kickoff_time} from {source} (likely pre-match show). "
+                    f"Keeping existing kickoff time {existing.kickoff_time}."
+                )
+            else:
+                should_update_time = True
+        elif get_source_priority(source) == get_source_priority(existing_src):
+            # If same priority, prefer the later time as it is closer to the actual kickoff
+            if kickoff_time > existing.kickoff_time:
+                should_update_time = True
+
+        if should_update_time:
             logger.info(
                 f"Updating kickoff time for {home_team} vs {away_team} "
                 f"from {existing.kickoff_time} to {kickoff_time} "
