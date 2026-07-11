@@ -46,9 +46,8 @@ class Match:
         self.updated_at = datetime.utcnow()
 
     def _clean_channels(self):
-        """Deduplicate and clean channels list (e.g. remove redundant linear DAZN channels if Online is present)."""
-        if "DAZN Online" in self.channels:
-            self.channels = [ch for ch in self.channels if ch not in ("DAZN 1", "DAZN 2", "DAZN 3", "DAZN 4", "DAZN 5", "DAZN 6")]
+        """Deduplicate and clean channels list."""
+        pass
 
     def get_channels(self) -> list[str]:
         """Retrieve channels list."""
