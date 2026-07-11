@@ -1,5 +1,5 @@
 {
-  "total": 70,
+  "total": 71,
   "groups": [
     {
       "date": "2026-07-11",
@@ -279,7 +279,8 @@
           "away_team": "Celtic",
           "kickoff_time": "2026-07-14T16:30:00+00:00",
           "channels": [
-            "TVI"
+            "TVI",
+            "DAZN 1"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
@@ -398,6 +399,26 @@
             "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-20",
+      "matches": [
+        {
+          "id": 1548293022,
+          "home_team": "Sporting",
+          "away_team": "Strasbourg",
+          "kickoff_time": "2026-07-20T19:15:00+00:00",
+          "channels": [
+            "DAZN 1"
+          ],
+          "competition": "Desafios Betano 2026",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
@@ -1101,9 +1122,10 @@
           "id": 940144158,
           "home_team": "Sporting",
           "away_team": "Nottingham Forest",
-          "kickoff_time": "2026-07-31T18:00:00+00:00",
+          "kickoff_time": "2026-07-31T18:45:00+00:00",
           "channels": [
-            "TVI"
+            "TVI",
+            "DAZN 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1135,5 +1157,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-11T11:49:56.810602+00:00"
+  "last_update": "2026-07-11T12:01:54.627096+00:00"
 }

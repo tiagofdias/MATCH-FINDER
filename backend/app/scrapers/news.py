@@ -30,7 +30,12 @@ class NewsScraper(BaseScraper):
             return []
 
         # 1. Fetch news articles from Google News RSS Search feed
-        query = 'livemode OR (transmissão (benfica OR sporting OR porto OR "canal 11" OR dazn)) when:7d'
+        query = (
+            'livemode OR '
+            '("onde ver" OR "transmissão" OR "transmissões" OR "transmite" OR "transmitir" OR "em direto" OR "em directo" OR "canal" OR "dazn" OR "tvi" OR "sport tv" OR "sporttv" OR "sporting tv") '
+            '(benfica OR sporting OR porto OR "canal 11") '
+            'when:7d'
+        )
         encoded_query = urllib.parse.quote(query)
         rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=pt-PT&gl=PT&ceid=PT:pt"
         
