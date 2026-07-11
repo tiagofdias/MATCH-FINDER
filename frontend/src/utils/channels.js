@@ -68,6 +68,7 @@ export function getChannelUrl(ch) {
   if (u === 'RTP2') return 'https://www.rtp.pt/play/direto/rtp2';
   if (u === 'SIC') return 'https://sic.pt/direto';
   if (u === 'TVI') return 'https://tviplayer.iol.pt/direto';
+  if (u === 'LIVEMODETV') return 'https://livemodetv.pt/';
   return null;
 }
 

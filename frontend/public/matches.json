@@ -1,5 +1,5 @@
 {
-  "total": 71,
+  "total": 75,
   "groups": [
     {
       "date": "2026-07-11",
@@ -795,6 +795,21 @@
           "stadium": null
         },
         {
+          "id": 1109344984,
+          "home_team": "Standard Liège",
+          "away_team": "Juventus",
+          "kickoff_time": "2026-07-25T18:00:00+00:00",
+          "channels": [
+            "LivemodeTV"
+          ],
+          "competition": "Jogo Particular",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
           "id": 810469091,
           "home_team": "Liverpool",
           "away_team": "Sunderland",
@@ -1144,6 +1159,21 @@
       "date": "2026-08-01",
       "matches": [
         {
+          "id": 1368692388,
+          "home_team": "Girona",
+          "away_team": "Arsenal",
+          "kickoff_time": "2026-08-01T18:00:00+00:00",
+          "channels": [
+            "LivemodeTV"
+          ],
+          "competition": "Jogo Particular",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
           "id": 2092233211,
           "home_team": "FC Porto",
           "away_team": "Torreense",
@@ -1159,7 +1189,47 @@
           "stadium": null
         }
       ]
+    },
+    {
+      "date": "2026-08-05",
+      "matches": [
+        {
+          "id": 1666619373,
+          "home_team": "Mallorca",
+          "away_team": "Paris SG",
+          "kickoff_time": "2026-08-05T18:00:00+00:00",
+          "channels": [
+            "LivemodeTV"
+          ],
+          "competition": "Jogo Particular",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        }
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "matches": [
+        {
+          "id": 726645671,
+          "home_team": "Bayern München",
+          "away_team": "Aston Villa",
+          "kickoff_time": "2026-08-07T12:00:00+00:00",
+          "channels": [
+            "LivemodeTV"
+          ],
+          "competition": "Jogo Particular",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        }
+      ]
     }
   ],
-  "last_update": "2026-07-11T12:28:43.563068+00:00"
+  "last_update": "2026-07-11T12:57:25.420597+00:00"
 }
