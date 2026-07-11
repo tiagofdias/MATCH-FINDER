@@ -398,6 +398,8 @@ def detect_sport_and_gender(title: str, competition: str | None = None) -> tuple
         sport = "Rugby"
     elif any(k in title_upper for k in ["UFC", "MMA", "MCGREGOR", "HOLLOWAY"]) or any(k in comp_upper for k in ["UFC", "MMA"]):
         sport = "UFC"
+    elif any(k in title_upper for k in ["E-SPORTS", "ESPORTS", "CS:GO", "COUNTER-STRIKE", "LEAGUE OF LEGENDS", "VALORANT", "EAFC"]) or any(k in comp_upper for k in ["E-SPORTS", "ESPORTS", "CS:GO", "COUNTER-STRIKE", "LEAGUE OF LEGENDS", "VALORANT", "EAFC"]):
+        sport = "E-Sports"
         
     return sport, gender
 

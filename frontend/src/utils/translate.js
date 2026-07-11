@@ -256,6 +256,7 @@ const SPORT_EN = {
   Rugby: 'Rugby',
   Râguebi: 'Rugby',
   UFC: 'UFC',
+  'E-Sports': 'Esports',
 };
 
 /** Localised sport name for navigation labels. */

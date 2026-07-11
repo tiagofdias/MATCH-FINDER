@@ -13,6 +13,15 @@ export const SPORT_ICONS = {
   Rugby: '🏉',
   'Futebol de Praia': '🏖️',
   UFC: '🥊',
+  Ténis: '🎾',
+  Padel: '🎾',
+  Ciclismo: '🚴',
+  Golfe: '⛳',
+  Atletismo: '🏃',
+  'Fórmula 1': '🏎️',
+  MotoGP: '🏍️',
+  Natação: '🏊',
+  'E-Sports': '🎮',
 };
 
 export default function SportTabs({ sports, activeSport, onSelect, lang = 'pt' }) {

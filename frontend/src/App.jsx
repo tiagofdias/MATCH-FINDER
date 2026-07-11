@@ -234,7 +234,9 @@ export default function App() {
       for (const g of data.groups) {
         for (const m of g.matches) {
           if (m.sport && m.gender) {
-            (byGender[m.gender] ||= new Set()).add(m.sport);
+            if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
+              (byGender[m.gender] ||= new Set()).add(m.sport);
+            }
           }
         }
       }
@@ -255,7 +257,7 @@ export default function App() {
       });
     }
     return { availableGenders: genders, sportsByGender: sports };
-  }, [data]);
+  }, [data, timeTrigger]);
 
   const sportsForActiveGender = sportsByGender[activeTab.gender] || [];
 
