@@ -1,230 +1,9 @@
 {
-  "total": 75,
+  "total": 67,
   "groups": [
-    {
-      "date": "2026-07-11",
-      "matches": [
-        {
-          "id": 776565844,
-          "home_team": "Japão",
-          "away_team": "Irlanda",
-          "kickoff_time": "2026-07-11T10:00:00+00:00",
-          "channels": [
-            "SPORT TV 2"
-          ],
-          "competition": "Rugby - Nations Championship 2026",
-          "status": "scheduled",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 391194905,
-          "home_team": "Fiji",
-          "away_team": "Inglaterra",
-          "kickoff_time": "2026-07-11T13:00:00+00:00",
-          "channels": [
-            "SPORT TV 2"
-          ],
-          "competition": "Rugby - Nations Championship 2026",
-          "status": "scheduled",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 104764144,
-          "home_team": "GDU Ericeirense",
-          "away_team": "GD Sesimbra",
-          "kickoff_time": "2026-07-11T14:15:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "Campeonato de Elite Futebol de Praia",
-          "status": "scheduled",
-          "sport": "Futebol de Praia",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1409389634,
-          "home_team": "CF Chelas",
-          "away_team": "Leixões SC",
-          "kickoff_time": "2026-07-11T15:30:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "Campeonato de Elite Futebol de Praia",
-          "status": "scheduled",
-          "sport": "Futebol de Praia",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 260735774,
-          "home_team": "África Do Sul",
-          "away_team": "Escócia",
-          "kickoff_time": "2026-07-11T15:30:00+00:00",
-          "channels": [
-            "SPORT TV 2"
-          ],
-          "competition": "Rugby - Nations Championship 2026",
-          "status": "scheduled",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1350488552,
-          "home_team": "ACD O Sótão",
-          "away_team": "Vila Flor SC",
-          "kickoff_time": "2026-07-11T16:45:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "Campeonato de Elite Futebol de Praia",
-          "status": "scheduled",
-          "sport": "Futebol de Praia",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 2058357896,
-          "home_team": "Países Baixos",
-          "away_team": "Finlândia",
-          "kickoff_time": "2026-07-11T17:30:00+00:00",
-          "channels": [
-            "SPORT TV 3"
-          ],
-          "competition": "UEFA Euro 2026",
-          "status": "scheduled",
-          "sport": "Voleibol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1932797118,
-          "home_team": "Espanha",
-          "away_team": "Alemanha",
-          "kickoff_time": "2026-07-11T18:00:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "UEFA Euro Sub-19 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1223852476,
-          "home_team": "Benfica",
-          "away_team": "Flamengo",
-          "kickoff_time": "2026-07-11T18:30:00+00:00",
-          "channels": [
-            "Benfica TV",
-            "TVI",
-            "DAZN Online",
-            "DAZN 1"
-          ],
-          "competition": "Jogo Particular",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": "https://www.dazn.com/pt-PT/home",
-          "stadium": null
-        },
-        {
-          "id": 631251909,
-          "home_team": "Argentina",
-          "away_team": "País De Gales",
-          "kickoff_time": "2026-07-11T19:00:00+00:00",
-          "channels": [
-            "SPORT TV 2"
-          ],
-          "competition": "Rugby - Nations Championship 2026",
-          "status": "scheduled",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 167512698,
-          "home_team": "Inglaterra",
-          "away_team": "Noruega",
-          "kickoff_time": "2026-07-11T21:00:00+00:00",
-          "channels": [
-            "LivemodeTV",
-            "SPORT TV 5",
-            "SIC",
-            "SPORT TV 1"
-          ],
-          "competition": "Mundial 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": "https://www.youtube.com/watch?v=UA44pR_tosw",
-          "stadium": "Miami Stadium"
-        }
-      ]
-    },
     {
       "date": "2026-07-12",
       "matches": [
-        {
-          "id": 1983324115,
-          "home_team": "McGregor",
-          "away_team": "Holloway 2",
-          "kickoff_time": "2026-07-12T01:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "UFC - PPV 2026 - UFC 329",
-          "status": "scheduled",
-          "sport": "UFC",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1479040206,
-          "home_team": "Argentina",
-          "away_team": "Suíça",
-          "kickoff_time": "2026-07-12T01:00:00+00:00",
-          "channels": [
-            "SPORT TV 5"
-          ],
-          "competition": "Mundial 2026",
-          "status": "scheduled",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": "Kansas City Stadium"
-        },
-        {
-          "id": 1769135558,
-          "home_team": "GDU Ericeirense",
-          "away_team": "CF Chelas",
-          "kickoff_time": "2026-07-12T10:00:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "Campeonato de Elite Futebol de Praia",
-          "status": "scheduled",
-          "sport": "Futebol de Praia",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
         {
           "id": 1818227405,
           "home_team": "GD Sesimbra",
@@ -282,7 +61,8 @@
           "kickoff_time": "2026-07-14T16:30:00+00:00",
           "channels": [
             "TVI",
-            "DAZN Online"
+            "DAZN Online",
+            "SPORT TV 1"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
@@ -306,6 +86,27 @@
           "gender": "Masculino",
           "stream_url": null,
           "stadium": "Dallas Stadium"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "matches": [
+        {
+          "id": 1442016836,
+          "home_team": "Inglaterra",
+          "away_team": "Argentina",
+          "kickoff_time": "2026-07-15T19:00:00+00:00",
+          "channels": [
+            "SPORT TV 1",
+            "TVI"
+          ],
+          "competition": "Mundial 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": "Atlanta Stadium"
         }
       ]
     },
@@ -357,6 +158,21 @@
             "SPORT TV 1"
           ],
           "competition": "Copa Argentina 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 791609448,
+          "home_team": "Sportfreunde Lotte",
+          "away_team": "Real Betis",
+          "kickoff_time": "2026-07-18T13:30:00+00:00",
+          "channels": [
+            "SPORT TV 1"
+          ],
+          "competition": "Pré-Época 26/27",
           "status": "scheduled",
           "sport": "Futebol",
           "gender": "Masculino",
@@ -419,7 +235,8 @@
           "away_team": "Strasbourg",
           "kickoff_time": "2026-07-20T19:15:00+00:00",
           "channels": [
-            "DAZN Online"
+            "DAZN Online",
+            "SPORT TV 1"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
@@ -468,6 +285,21 @@
     {
       "date": "2026-07-23",
       "matches": [
+        {
+          "id": 1429909622,
+          "home_team": "St. Gallen",
+          "away_team": "Benfica",
+          "kickoff_time": "2026-07-23T18:00:00+00:00",
+          "channels": [
+            "SPORT TV 5"
+          ],
+          "competition": "UEFA Europa League",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
         {
           "id": 462260423,
           "home_team": "Bolívar",
@@ -769,8 +601,7 @@
           "away_team": "SC Braga",
           "kickoff_time": "2026-07-25T16:00:00+00:00",
           "channels": [
-            "SPORT TV 6",
-            "RTP 1"
+            "SPORT TV 6"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -785,7 +616,8 @@
           "away_team": "Gil Vicente",
           "kickoff_time": "2026-07-25T17:00:00+00:00",
           "channels": [
-            "SPORT TV 6"
+            "SPORT TV 6",
+            "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -845,7 +677,8 @@
           "away_team": "Leeds United",
           "kickoff_time": "2026-07-25T23:30:00+00:00",
           "channels": [
-            "SPORT TV 4"
+            "SPORT TV 4",
+            "SPORT TV +"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1131,6 +964,36 @@
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
+        },
+        {
+          "id": 680467996,
+          "home_team": "Grêmio",
+          "away_team": "Bolívar",
+          "kickoff_time": "2026-07-30T22:00:00+00:00",
+          "channels": [
+            "SPORT TV 1"
+          ],
+          "competition": "Copa Sudamericana 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1084499513,
+          "home_team": "Sunderland",
+          "away_team": "Leeds United",
+          "kickoff_time": "2026-07-30T23:30:00+00:00",
+          "channels": [
+            "SPORT TV 2"
+          ],
+          "competition": "Pré-Época 26/27",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
         }
       ]
     },
@@ -1138,13 +1001,29 @@
       "date": "2026-07-31",
       "matches": [
         {
+          "id": 1921571346,
+          "home_team": "O´Higgins",
+          "away_team": "Boca Juniors",
+          "kickoff_time": "2026-07-31T00:30:00+00:00",
+          "channels": [
+            "SPORT TV 1"
+          ],
+          "competition": "Copa Sudamericana 2026",
+          "status": "scheduled",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
           "id": 940144158,
           "home_team": "Sporting",
           "away_team": "Nottingham Forest",
           "kickoff_time": "2026-07-31T18:45:00+00:00",
           "channels": [
             "TVI",
-            "DAZN Online"
+            "DAZN Online",
+            "SPORT TV 1"
           ],
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
@@ -1231,5 +1110,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-11T12:57:25.420597+00:00"
+  "last_update": "2026-07-12T13:28:58.951126+00:00"
 }

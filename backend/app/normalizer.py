@@ -481,34 +481,39 @@ async def upsert_match(
     # If the match belongs to the World Cup and has unresolved teams, try to resolve them using the FIFA calendar
     is_world_cup = competition and any(kw in competition.lower() for kw in ["mundial", "world cup", "campeonato do mundo", "fifa"])
     if is_world_cup and (is_unresolved_team(home_team) or is_unresolved_team(away_team)):
-        calendar = get_fifa_calendar()
-        if calendar:
-            target_date_str = kickoff_time.strftime("%Y-%m-%dT%H:%M:%SZ")
-            candidates = []
-            for m in calendar:
-                if m.get("Date") == target_date_str:
-                    home_data = m.get("Home") or {}
-                    away_data = m.get("Away") or {}
-                    fifa_home_list = home_data.get("TeamName", [])
-                    fifa_away_list = away_data.get("TeamName", [])
-                    if fifa_home_list and fifa_away_list:
-                        fifa_home = fifa_home_list[0].get("Description")
-                        fifa_away = fifa_away_list[0].get("Description")
-                        if fifa_home and fifa_away and not is_unresolved_team(fifa_home) and not is_unresolved_team(fifa_away):
-                            candidates.append((fifa_home, fifa_away))
+        # Skip placeholder resolution for generalist channels (RTP, SIC, TVI) since they only broadcast
+        # a subset of matches and generic EPG placeholders would cause false positives.
+        ch_upper = channel.upper()
+        is_generalist = any(g in ch_upper for g in ["RTP", "SIC", "TVI"])
+        if not is_generalist:
+            calendar = get_fifa_calendar()
+            if calendar:
+                target_date_str = kickoff_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+                candidates = []
+                for m in calendar:
+                    if m.get("Date") == target_date_str:
+                        home_data = m.get("Home") or {}
+                        away_data = m.get("Away") or {}
+                        fifa_home_list = home_data.get("TeamName", [])
+                        fifa_away_list = away_data.get("TeamName", [])
+                        if fifa_home_list and fifa_away_list:
+                            fifa_home = fifa_home_list[0].get("Description")
+                            fifa_away = fifa_away_list[0].get("Description")
+                            if fifa_home and fifa_away and not is_unresolved_team(fifa_home) and not is_unresolved_team(fifa_away):
+                                candidates.append((fifa_home, fifa_away))
 
-            if len(candidates) == 1:
-                fifa_home, fifa_away = candidates[0]
-                fifa_home_pt = TEAM_MAP_EN_TO_PT.get(fifa_home.lower(), fifa_home)
-                fifa_away_pt = TEAM_MAP_EN_TO_PT.get(fifa_away.lower(), fifa_away)
-                home_team = format_display_name(fifa_home_pt)
-                away_team = format_display_name(fifa_away_pt)
-                logger.info(f"Resolved placeholder teams to {home_team} vs {away_team} using FIFA calendar kickoff time {target_date_str}")
-            elif len(candidates) > 1:
-                logger.warning(
-                    f"Ambiguous placeholder resolution for {target_date_str}: "
-                    f"{len(candidates)} simultaneous FIFA matches scheduled. Leaving as unresolved placeholder."
-                )
+                if len(candidates) == 1:
+                    fifa_home, fifa_away = candidates[0]
+                    fifa_home_pt = TEAM_MAP_EN_TO_PT.get(fifa_home.lower(), fifa_home)
+                    fifa_away_pt = TEAM_MAP_EN_TO_PT.get(fifa_away.lower(), fifa_away)
+                    home_team = format_display_name(fifa_home_pt)
+                    away_team = format_display_name(fifa_away_pt)
+                    logger.info(f"Resolved placeholder teams to {home_team} vs {away_team} using FIFA calendar kickoff time {target_date_str}")
+                elif len(candidates) > 1:
+                    logger.warning(
+                        f"Ambiguous placeholder resolution for {target_date_str}: "
+                        f"{len(candidates)} simultaneous FIFA matches scheduled. Leaving as unresolved placeholder."
+                    )
 
     # Discard matches with undecided opponents / placeholders
     if is_unresolved_team(home_team) or is_unresolved_team(away_team):
