@@ -1,6 +1,43 @@
 {
-  "total": 64,
+  "total": 66,
   "groups": [
+    {
+      "date": "2026-07-13",
+      "matches": [
+        {
+          "id": 695141374,
+          "home_team": "França",
+          "away_team": "Nova Zelândia",
+          "kickoff_time": "2026-07-13T14:00:00+00:00",
+          "channels": [
+            "SPORT TV 4"
+          ],
+          "competition": "Rugby",
+          "status": "scheduled",
+          "source": "xmltv",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 939788450,
+          "home_team": "África do Sul",
+          "away_team": "Inglaterra",
+          "kickoff_time": "2026-07-13T16:30:00+00:00",
+          "channels": [
+            "SPORT TV 4"
+          ],
+          "competition": "Rugby",
+          "status": "scheduled",
+          "source": "xmltv",
+          "sport": "Rugby",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        }
+      ]
+    },
     {
       "date": "2026-07-14",
       "matches": [
@@ -8,14 +45,14 @@
           "id": 1680241733,
           "home_team": "Sporting",
           "away_team": "Celtic",
-          "kickoff_time": "2026-07-14T16:30:00+00:00",
+          "kickoff_time": "2026-07-14T18:30:00+00:00",
           "channels": [
             "TVI",
             "DAZN Online"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
-          "source": "loaded",
+          "source": "zerozero",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": "https://www.dazn.com/pt-PT/home",
@@ -1123,5 +1160,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-13T08:13:36.022183+00:00"
+  "last_update": "2026-07-13T15:40:33.495589+00:00"
 }

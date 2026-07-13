@@ -13,9 +13,15 @@ import logging
 import os
 import re
 import unicodedata
+import urllib.request
+import urllib.parse
+import xml.etree.ElementTree as ET
+import httpx
+import zoneinfo
 from datetime import datetime, timedelta, timezone
 
 from app.models import MATCHES, Match
+from app.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -310,10 +316,10 @@ def parse_teams_from_title(title: str) -> tuple[str, str] | None:
         if len(home) >= 2 and len(away) >= 2:
             return (home, away)
 
-    # Fallback for generic World Cup stage matches (e.g. "Mundial 2026 - Oitavos-de-Final")
+    # Fallback for generic tournament stage matches (e.g. "Mundial 2026 - Oitavos-de-Final", "World Rugby U20 Trophy 2026 - Meia-Final")
     title_upper = title.upper()
-    if any(kw in title_upper for kw in ["MUNDIAL", "WORLD CUP", "CAMPEONATO DO MUNDO", "FIFA", "OITAVOS DE FINAL", "16-AVOS", "16 AVOS", "OITAVOS-DE-FINAL", "QUARTOS-DE-FINAL", "MEIAS-FINAIS"]):
-        if any(kw in title_upper for kw in ["OITAVOS", "QUARTOS", "MEIAS", "FINAL", "FINAIS", "STAGE", "ROUND"]):
+    if any(kw in title_upper for kw in ["MUNDIAL", "WORLD CUP", "CAMPEONATO DO MUNDO", "FIFA", "OITAVOS DE FINAL", "16-AVOS", "16 AVOS", "OITAVOS-DE-FINAL", "QUARTOS-DE-FINAL", "MEIAS-FINAIS", "MEIA-FINAL", "FINAL", "FINAIS"]):
+        if any(kw in title_upper for kw in ["OITAVOS", "QUARTOS", "MEIAS", "FINAL", "FINAIS", "STAGE", "ROUND", "MEIA-FINAL", "MEIAS-FINAIS", "SEMIFINAL", "SEMI-FINAL"]):
             if not any(kw in title_upper for kw in ["PRÉ-JOGO", "PRE-JOGO", "ANTEVISÃO", "ESTÚDIO", "STUDIO", "DIÁRIO", "DIARIO", "JORNAL", "RESCALDO"]):
                 return ("A Definir", "A Definir")
 
@@ -450,6 +456,162 @@ def are_teams_similar(t1: str, t2: str) -> bool:
     return False
 
 
+async def resolve_placeholder_with_gemini(competition: str, channel: str, kickoff_time: datetime) -> tuple[str, str] | None:
+    """
+    Resolve unresolved placeholder matchups by querying Google News for the competition
+    and using Gemini to extract the correct home/away teams.
+    """
+    import urllib.request
+    import urllib.parse
+    import xml.etree.ElementTree as ET
+    import httpx
+    import json
+    import zoneinfo
+    
+    # 1. Search Google News RSS for the competition or daily TV guide articles
+    query = f'"{competition}" OR "hoje pode ver em direto"'
+    encoded_query = urllib.parse.quote(query)
+    rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=pt-PT&gl=PT&ceid=PT:pt"
+    
+    logger.info(f"RAG Resolver: Searching news RSS for placeholder: {rss_url}")
+    req = urllib.request.Request(
+        rss_url,
+        headers={'User-Agent': 'Mozilla/5.0'}
+    )
+    
+    try:
+        import asyncio
+        loop = asyncio.get_event_loop()
+        xml_data = await loop.run_in_executor(
+            None,
+            lambda: urllib.request.urlopen(req, timeout=8).read()
+        )
+        root = ET.fromstring(xml_data)
+        items = root.findall('.//item')
+    except Exception as e:
+        logger.warning(f"RAG Resolver: Failed to fetch RSS feed: {e}")
+        return None
+
+    if not items:
+        return None
+
+    articles = []
+    seen_links = set()
+    
+    try:
+        from googlenewsdecoder import gnewsdecoder
+    except ImportError:
+        gnewsdecoder = None
+
+    for item in items[:15]:
+        title = item.find('title').text if item.find('title') is not None else ""
+        link = item.find('link').text if item.find('link') is not None else ""
+        desc = item.find('description').text if item.find('description') is not None else ""
+        
+        if link in seen_links:
+            continue
+        seen_links.add(link)
+        
+        try:
+            from bs4 import BeautifulSoup
+            soup = BeautifulSoup(desc, "html.parser")
+            desc = soup.get_text()
+        except ImportError:
+            pass
+            
+        # Check if it's a daily guide article to extract full listings
+        is_guide = any(k in title.lower() for k in ["hoje pode ver em direto", "jogos na tv", "jogos de hoje"])
+        body_text = ""
+        if is_guide and gnewsdecoder:
+            try:
+                decoded = gnewsdecoder(link)
+                if decoded.get("status"):
+                    decoded_url = decoded["decoded_url"]
+                    async with httpx.AsyncClient(timeout=8) as client:
+                        res = await client.get(
+                            decoded_url,
+                            headers={'User-Agent': 'Mozilla/5.0'}
+                        )
+                        if res.status_code == 200:
+                            page_soup = BeautifulSoup(res.text, "html.parser")
+                            for tag in page_soup(["script", "style", "header", "footer", "nav"]):
+                                tag.decompose()
+                            body_text = ' '.join([p.get_text().strip() for p in page_soup.find_all(['p', 'span', 'li', 'h1', 'h2', 'h3']) if p.get_text().strip()])
+                            body_text = body_text[:1500]
+            except Exception as ce:
+                logger.debug(f"RAG Resolver: Failed to deep crawl article: {ce}")
+
+        articles.append({
+            "title": title,
+            "snippet": body_text or desc[:500]
+        })
+
+    articles_context = ""
+    for idx, art in enumerate(articles[:6]):
+        articles_context += f"Article [{idx+1}]: {art['title']}\nSnippet: {art['snippet']}\n\n"
+
+    lisbon_tz = zoneinfo.ZoneInfo("Europe/Lisbon")
+    kickoff_local = kickoff_time.replace(tzinfo=timezone.utc).astimezone(lisbon_tz)
+    local_time_str = kickoff_local.strftime("%H:%M")
+    local_date_str = kickoff_local.strftime("%Y-%m-%d")
+
+    prompt = f"""You are a sports television scheduling resolver.
+Your task is to identify the actual teams playing in a match based on the provided news articles and search snippets.
+
+Target Match details:
+- Competition: {competition}
+- Channel: {channel}
+- Date: {local_date_str} (yyyy-mm-dd)
+- Lisbon local Kickoff Time: {local_time_str} (24-hour format)
+
+Analyze the articles below and find the specific matchup (home team and away team) scheduled for this exact date, time (or closest time, matching the channel and competition).
+Note: Match times in Portuguese newspaper listings (like A Bola, Record) are in local Lisbon time.
+
+Articles:
+{articles_context}
+
+Output MUST be a single JSON object containing:
+- "home_team": The resolved Home Team name (Title Case, normalized, e.g. "França", "Benfica")
+- "away_team": The resolved Away Team name (Title Case, normalized, e.g. "Nova Zelândia", "Villarreal")
+
+If you cannot find the exact matchup, return null.
+Do not write any markdown code blocks, return only raw JSON.
+"""
+
+    gemini_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={settings.GEMINI_API_KEY}"
+    payload = {
+        "contents": [{
+            "parts": [{
+                "text": prompt
+            }]
+        }],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "temperature": 0.1
+        }
+    }
+
+    try:
+        async with httpx.AsyncClient() as client:
+            res = await client.post(gemini_url, json=payload, timeout=15)
+            if res.status_code == 200:
+                res_json = res.json()
+                candidates = res_json.get("candidates", [])
+                if candidates:
+                    text = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
+                    if text:
+                        data = json.loads(text)
+                        home = data.get("home_team")
+                        away = data.get("away_team")
+                        if home and away:
+                            logger.info(f"RAG Resolver: Resolved placeholder {competition} at {local_time_str} to {home} vs {away}")
+                            return home, away
+    except Exception as e:
+        logger.warning(f"RAG Resolver: Gemini API call failed: {e}")
+
+    return None
+
+
 async def upsert_match(
     session,
     home_team: str,
@@ -514,6 +676,12 @@ async def upsert_match(
                         f"Ambiguous placeholder resolution for {target_date_str}: "
                         f"{len(candidates)} simultaneous FIFA matches scheduled. Leaving as unresolved placeholder."
                     )
+
+    # General placeholder resolution using Gemini (RAG over Google News) if enabled and teams are still unresolved
+    if (is_unresolved_team(home_team) or is_unresolved_team(away_team)) and settings.gemini_enabled:
+        resolved = await resolve_placeholder_with_gemini(competition or sport, channel, kickoff_time)
+        if resolved:
+            home_team, away_team = resolved
 
     # Discard matches with undecided opponents / placeholders
     if is_unresolved_team(home_team) or is_unresolved_team(away_team):
