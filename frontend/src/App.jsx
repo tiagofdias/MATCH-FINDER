@@ -343,6 +343,9 @@ export default function App() {
 
   const availableDates = useMemo(() => {
     const dates = new Set();
+    const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+    dates.add(todayStr);
+
     for (const m of filteredMatches) {
       const d = new Date(m.kickoff_time).toLocaleDateString('en-CA', { timeZone: timezone });
       dates.add(d);
@@ -352,13 +355,18 @@ export default function App() {
 
   useEffect(() => {
     if (availableDates.length > 0) {
+      const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
       if (!selectedDate || !availableDates.includes(selectedDate)) {
-        setSelectedDate(availableDates[0]);
+        if (availableDates.includes(todayStr)) {
+          setSelectedDate(todayStr);
+        } else {
+          setSelectedDate(availableDates[0]);
+        }
       }
     } else {
       setSelectedDate(null);
     }
-  }, [availableDates, selectedDate]);
+  }, [availableDates, selectedDate, timezone]);
 
   const gameCounts = useMemo(() => {
     const counts = {};
@@ -471,7 +479,7 @@ export default function App() {
   } else if (loading && !data) {
     content = <Skeleton />;
   } else if (showMatches) {
-    if (matchGroups.length > 0) {
+    if (displayedGroups.length > 0) {
       content = (
         <MatchList
           groups={displayedGroups}
