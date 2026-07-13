@@ -46,8 +46,42 @@ class Match:
         self.updated_at = datetime.utcnow()
 
     def _clean_channels(self):
-        """Deduplicate and clean channels list."""
-        pass
+        """Deduplicate and clean channels list to resolve conflicts/exclusivities."""
+        if not self.channels:
+            return
+
+        cleaned = []
+        has_fta = False
+        pay_tv_network = None  # "SPORT TV", "DAZN", or "BTV"
+
+        for ch in self.channels:
+            ch_upper = ch.upper()
+
+            # 1. Check if it's a generalist FTA channel (RTP, SIC, TVI)
+            is_ch_fta = ch_upper in {"TVI", "SIC", "RTP 1", "RTP 2", "RTP 3", "RTP"}
+
+            # 2. Identify premium pay-TV network
+            ch_pay_tv = None
+            if "SPORT TV" in ch_upper or "SPORTTV" in ch_upper:
+                ch_pay_tv = "SPORT TV"
+            elif "DAZN" in ch_upper or "ELEVEN" in ch_upper:
+                ch_pay_tv = "DAZN"
+            elif "BENFICA TV" in ch_upper or "BTV" in ch_upper:
+                ch_pay_tv = "BTV"
+
+            # 3. Apply conflict resolution: preserve first added (EPG) channels
+            if is_ch_fta:
+                if has_fta:
+                    continue
+                has_fta = True
+            elif ch_pay_tv:
+                if pay_tv_network and pay_tv_network != ch_pay_tv:
+                    continue
+                pay_tv_network = ch_pay_tv
+
+            cleaned.append(ch)
+
+        self.channels = cleaned
 
     def get_channels(self) -> list[str]:
         """Retrieve channels list."""

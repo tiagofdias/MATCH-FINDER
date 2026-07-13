@@ -85,7 +85,7 @@ def load_existing_matches():
                     channels=m["channels"],
                     competition=m.get("competition"),
                     status=m.get("status", "scheduled"),
-                    source="loaded",
+                    source=m.get("source", "loaded"),
                     match_hash=match_hash,
                     sport=m.get("sport", "Futebol"),
                     gender=m.get("gender", "Masculino"),
@@ -161,6 +161,11 @@ def enrich_channels_from_news(exported_matches):
         home = match["home_team"]
         away = match["away_team"]
         
+        # Skip news enrichment if the match has confirmed channels from EPG, YouTube, etc.
+        source = match.get("source")
+        if source in ("xmltv", "zerozero", "youtube"):
+            continue
+
         for title_lower, desc_lower in news_articles:
             combined_text = f"{title_lower} {desc_lower}"
             
@@ -196,6 +201,33 @@ def enrich_channels_from_news(exported_matches):
                             match["channels"].append(channel_name)
                             enriched_count += 1
                 
+                if match["channels"] != original_channels:
+                    # Apply conflict resolution to resolve FTA and pay-TV exclusives
+                    cleaned = []
+                    has_fta = False
+                    pay_tv_network = None
+                    for ch in match["channels"]:
+                        ch_upper = ch.upper()
+                        is_ch_fta = ch_upper in {"TVI", "SIC", "RTP 1", "RTP 2", "RTP 3", "RTP"}
+                        ch_pay_tv = None
+                        if "SPORT TV" in ch_upper or "SPORTTV" in ch_upper:
+                            ch_pay_tv = "SPORT TV"
+                        elif "DAZN" in ch_upper or "ELEVEN" in ch_upper:
+                            ch_pay_tv = "DAZN"
+                        elif "BENFICA TV" in ch_upper or "BTV" in ch_upper:
+                            ch_pay_tv = "BTV"
+                            
+                        if is_ch_fta:
+                            if has_fta:
+                                continue
+                            has_fta = True
+                        elif ch_pay_tv:
+                            if pay_tv_network and pay_tv_network != ch_pay_tv:
+                                continue
+                            pay_tv_network = ch_pay_tv
+                        cleaned.append(ch)
+                    match["channels"] = cleaned
+
                 if match["channels"] != original_channels:
                     logger.info(f"Enriched channels for {home} vs {away}: {original_channels} -> {match['channels']}")
 
@@ -235,6 +267,7 @@ async def main():
                 "channels": channels,
                 "competition": m.competition,
                 "status": m.status,
+                "source": m.source,
                 "sport": m.sport,
                 "gender": m.gender,
                 "stream_url": getattr(m, 'stream_url', None),
