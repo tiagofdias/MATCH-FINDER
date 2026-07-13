@@ -1,5 +1,5 @@
 {
-  "total": 66,
+  "total": 67,
   "groups": [
     {
       "date": "2026-07-13",
@@ -12,7 +12,7 @@
           "channels": [
             "SPORT TV 4"
           ],
-          "competition": "Rugby",
+          "competition": "World Rugby U20 Trophy 2026",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -28,7 +28,7 @@
           "channels": [
             "SPORT TV 4"
           ],
-          "competition": "Rugby",
+          "competition": "World Rugby U20 Trophy 2026",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -217,6 +217,22 @@
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
           "source": "loaded",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 887297864,
+          "home_team": "Benfica",
+          "away_team": "Flamengo",
+          "kickoff_time": "2026-07-18T18:30:00+00:00",
+          "channels": [
+            "TVI"
+          ],
+          "competition": "Troféu do Algarve",
+          "status": "scheduled",
+          "source": "news",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
@@ -1160,5 +1176,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-13T15:40:33.495589+00:00"
+  "last_update": "2026-07-13T15:54:59.427576+00:00"
 }

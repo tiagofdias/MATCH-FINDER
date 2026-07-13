@@ -235,6 +235,23 @@ class XMLTVScraper(BaseScraper):
             competition = re.sub(r"\s*\((?:Direto|Rep|Repetição|Repeticao)\)\s*", "", competition, flags=re.IGNORECASE).strip()
             if competition:
                 return competition
+                
+        # If no matchup was found, check if any segment is a known stage name (like Meia-Final, Final, etc.),
+        # which indicates everything before that segment is the competition name.
+        stage_kws = ["meia-final", "meias-finais", "final", "finais", "quartos", "oitavos", "16-avos", "grupo", "fase", "eliminatória", "eliminatoria"]
+        stage_idx = -1
+        for i, seg in enumerate(segments[1:], start=1):
+            seg_lower = seg.lower()
+            if any(kw in seg_lower for kw in stage_kws):
+                stage_idx = i
+                break
+                
+        if stage_idx > 0:
+            comp_parts = segments[:stage_idx]
+            competition = " - ".join(comp_parts).strip()
+            competition = re.sub(r"\s*\((?:Direto|Rep|Repetição|Repeticao)\)\s*", "", competition, flags=re.IGNORECASE).strip()
+            if competition:
+                return competition
         
         # Fallback: try known competition patterns in the title
         comp_patterns = [

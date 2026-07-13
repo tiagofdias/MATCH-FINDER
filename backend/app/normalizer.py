@@ -796,7 +796,7 @@ async def upsert_match(
             existing.away_team = away_team
 
         # Update competition if the new one is more specific (existing is generic or missing)
-        GENERIC_COMPETITIONS = {"futebol", "desporto", "sports", "football", "masculino", "feminino"}
+        GENERIC_COMPETITIONS = {"futebol", "desporto", "sports", "football", "masculino", "feminino", "rugby", "futsal", "basquetebol", "andebol", "voleibol", "hoquei", "triatlo", "tenis", "ténis"}
         existing_comp_lower = existing.competition.lower() if existing.competition else ""
         new_comp_lower = competition.lower() if competition else ""
         if competition and (not existing.competition or existing_comp_lower in GENERIC_COMPETITIONS) and (new_comp_lower not in GENERIC_COMPETITIONS):
