@@ -59,7 +59,8 @@ CHANNEL_MAPPING = {
     "SportTV5.pt": "SPORT TV5",
     "SportTV6.pt": "SPORT TV6",
     "SportTV7.pt": "SPORT TV7",
-    "SportTVPlus.pt": "SPORT TV+"
+    "SportTVPlus.pt": "SPORT TV+",
+    "SportingTV.pt": "Sporting TV"
 }
 
 

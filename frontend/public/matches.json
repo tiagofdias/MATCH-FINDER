@@ -8,14 +8,15 @@
           "id": 1680241733,
           "home_team": "Sporting",
           "away_team": "Celtic",
-          "kickoff_time": "2026-07-14T18:30:00+00:00",
+          "kickoff_time": "2026-07-14T16:30:00+00:00",
           "channels": [
             "TVI",
-            "DAZN Online"
+            "Sporting TV",
+            "DAZN 1"
           ],
           "competition": "Desafios Betano 2026",
           "status": "scheduled",
-          "source": "zerozero",
+          "source": "news",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": "https://www.dazn.com/pt-PT/home",
@@ -1171,5 +1172,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-14T08:53:12.628106+00:00"
+  "last_update": "2026-07-14T09:15:21.843995+00:00"
 }

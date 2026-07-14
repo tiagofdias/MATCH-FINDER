@@ -456,6 +456,15 @@ def are_teams_similar(t1: str, t2: str) -> bool:
     return False
 
 
+# Manual corrections for known EPG/ZeroZero scheduling errors
+MATCH_CORRECTIONS = {
+    "sporting x celtic": {
+        "kickoff_time_lisbon": "17:30",  # Correct local Lisbon time (16:30 UTC in summer DST)
+        "channels": ["TVI", "Sporting TV", "DAZN 1"],
+    }
+}
+
+
 async def upsert_match(
     session,
     home_team: str,
@@ -483,6 +492,17 @@ async def upsert_match(
 
     # Adjust early broadcast times to actual kickoff times
     kickoff_time = round_to_next_kickoff(kickoff_time)
+
+    # Apply manual corrections if match matches
+    match_key = f"{clean_team_name_for_matching(home_team)} x {clean_team_name_for_matching(away_team)}"
+    if match_key in MATCH_CORRECTIONS:
+        correction = MATCH_CORRECTIONS[match_key]
+        if "kickoff_time_lisbon" in correction:
+            lisbon_tz = zoneinfo.ZoneInfo("Europe/Lisbon")
+            dt_local = kickoff_time.replace(tzinfo=timezone.utc).astimezone(lisbon_tz)
+            corr_hour, corr_min = map(int, correction["kickoff_time_lisbon"].split(":"))
+            dt_local = dt_local.replace(hour=corr_hour, minute=corr_min, second=0, microsecond=0)
+            kickoff_time = dt_local.astimezone(timezone.utc).replace(tzinfo=None)
 
     # If the match belongs to the World Cup and has unresolved teams, try to resolve them using the FIFA calendar
     is_world_cup = competition and any(kw in competition.lower() for kw in ["mundial", "world cup", "campeonato do mundo", "fifa"])
@@ -606,6 +626,8 @@ async def upsert_match(
             return src in ("zerozero", "news", "loaded")
             
         should_update_time = False
+        if match_key in MATCH_CORRECTIONS:
+            should_update_time = True
         
         # If the new time is later, it is much more likely to be the actual kickoff (vs pre-match show)
         if kickoff_time > existing.kickoff_time:
@@ -655,6 +677,11 @@ async def upsert_match(
         # Enrich match details (stadium, scores, and status) from API
         enrich_match_from_api(existing, competition, description)
 
+        if match_key in MATCH_CORRECTIONS:
+            correction = MATCH_CORRECTIONS[match_key]
+            if "channels" in correction:
+                existing.set_channels(correction["channels"])
+
         existing.updated_at = datetime.utcnow()
         return existing
     else:
@@ -674,6 +701,10 @@ async def upsert_match(
             stream_url=stream_url or ("https://www.dazn.com/pt-PT/home" if channel == "DAZN Online" else None),
         )
         enrich_match_from_api(match, competition, description)
+        if match_key in MATCH_CORRECTIONS:
+            correction = MATCH_CORRECTIONS[match_key]
+            if "channels" in correction:
+                match.set_channels(correction["channels"])
         MATCHES[match_hash] = match
         return match
 
