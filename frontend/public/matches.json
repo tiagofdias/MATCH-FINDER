@@ -1,5 +1,5 @@
 {
-  "total": 64,
+  "total": 67,
   "groups": [
     {
       "date": "2026-07-14",
@@ -154,6 +154,22 @@
           "stadium": null
         },
         {
+          "id": 1441875624,
+          "home_team": "Ericeirense",
+          "away_team": "Leixões",
+          "kickoff_time": "2026-07-18T14:15:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Futebol de praia - Campeonato Elite 2026",
+          "status": "scheduled",
+          "source": "zerozero",
+          "sport": "Futebol de Praia",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
           "id": 994185016,
           "home_team": "RW Oberhausen",
           "away_team": "Borussia Dortmund",
@@ -165,6 +181,38 @@
           "status": "scheduled",
           "source": "loaded",
           "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1686654630,
+          "home_team": "GD Sesimbra",
+          "away_team": "Grap",
+          "kickoff_time": "2026-07-18T15:30:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Futebol de praia - Campeonato Elite 2026",
+          "status": "scheduled",
+          "source": "zerozero",
+          "sport": "Futebol de Praia",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 948022510,
+          "home_team": "CF Chelas",
+          "away_team": "ACD O Sótão",
+          "kickoff_time": "2026-07-18T16:45:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "Futebol de praia - Campeonato Elite 2026",
+          "status": "scheduled",
+          "source": "zerozero",
+          "sport": "Futebol de Praia",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
@@ -1123,5 +1171,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-14T08:04:25.510303+00:00"
+  "last_update": "2026-07-14T08:53:12.628106+00:00"
 }

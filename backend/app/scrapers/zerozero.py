@@ -147,78 +147,104 @@ class ZeroZeroScraper(BaseScraper):
                         continue
                         
                     soup = BeautifulSoup(res.text, "html.parser")
-                    table = soup.find("table")
-                    if not table:
-                        logger.debug(f"ZeroZero: No schedule table found for {cname}")
+                    tables = soup.find_all("table")
+                    if not tables:
+                        logger.debug(f"ZeroZero: No schedule tables found for {cname}")
                         continue
                         
-                    rows = table.find_all("tr")
-                    for row in rows[1:]:  # Skip header row
-                        cols = row.find_all("td")
-                        if len(cols) < 11:
-                            continue
+                    for table in tables:
+                        # Find the nearest preceding header element to detect the sport type
+                        sport_header = "Futebol"
+                        prev = table.find_previous(["h2", "h3", "div"])
+                        while prev:
+                            if prev.name in ["h2", "h3"]:
+                                txt = prev.get_text(strip=True)
+                                if txt:
+                                    sport_header = txt
+                                    break
+                            txt = prev.get_text(strip=True)
+                            if txt in ["Futebol", "Futsal", "Futebol de Praia", "Hóquei em Patins", "Andebol", "Basquetebol", "Voleibol"]:
+                                sport_header = txt
+                                break
+                            prev = prev.find_previous(["h2", "h3", "div"])
+
+                        rows = table.find_all("tr")
+                        for row in rows[1:]:  # Skip header row
+                            cols = row.find_all("td")
+                            if len(cols) < 11:
+                                continue
+                                
+                            # Exclude deferred/replay broadcasts (marked with '(Dif)' or 'Dif')
+                            date_td_text = cols[0].text
+                            if "dif" in date_td_text.lower():
+                                continue
+                                
+                            # Extract exact datetime from the date link's href parameter
+                            date_a = cols[0].find("a")
+                            if not date_a:
+                                continue
+                            href = date_a.get("href", "")
+                            parsed_url = urllib.parse.urlparse(href)
+                            params = urllib.parse.parse_qs(parsed_url.query)
+                            data_param = params.get("data", [None])[0]
+                            if not data_param:
+                                continue
+                                
+                            try:
+                                # Parse datetime local to Lisbon
+                                dt_local = datetime.strptime(data_param, "%Y-%m-%d %H:%M:%S").replace(tzinfo=lisbon_tz)
+                                # Convert to UTC naive
+                                start_time = dt_local.astimezone(timezone.utc).replace(tzinfo=None)
+                            except Exception as e:
+                                logger.warning(f"ZeroZero: Failed to parse date '{data_param}': {e}")
+                                continue
+                                
+                            # Extract home/away teams
+                            home_td = row.find("td", class_="home")
+                            away_td = row.find("td", class_="away")
+                            if not home_td or not away_td:
+                                continue
+                            home_team = home_td.text.strip()
+                            away_team = away_td.text.strip()
                             
-                        # Exclude deferred/replay broadcasts (marked with '(Dif)' or 'Dif')
-                        date_td_text = cols[0].text
-                        if "dif" in date_td_text.lower():
-                            continue
+                            # Extract channel name from the TV logo
+                            img_el = cols[9].find("img")
+                            parsed_channel = img_el.get("title") or img_el.get("alt") if img_el else cname
+                            normalized_channel = normalize_zerozero_channel(parsed_channel, cid)
                             
-                        # Extract exact datetime from the date link's href parameter
-                        date_a = cols[0].find("a")
-                        if not date_a:
-                            continue
-                        href = date_a.get("href", "")
-                        parsed_url = urllib.parse.urlparse(href)
-                        params = urllib.parse.parse_qs(parsed_url.query)
-                        data_param = params.get("data", [None])[0]
-                        if not data_param:
-                            continue
+                            # Extract competition name
+                            comp_td = row.find("td", class_="text")
+                            competition = comp_td.text.strip() if comp_td else ""
                             
-                        try:
-                            # Parse datetime local to Lisbon
-                            dt_local = datetime.strptime(data_param, "%Y-%m-%d %H:%M:%S").replace(tzinfo=lisbon_tz)
-                            # Convert to UTC naive
-                            start_time = dt_local.astimezone(timezone.utc).replace(tzinfo=None)
-                        except Exception as e:
-                            logger.warning(f"ZeroZero: Failed to parse date '{data_param}': {e}")
-                            continue
+                            # Prefix competition with sport if necessary for sport detection
+                            sport_header_lower = sport_header.lower()
+                            for s_keyword in ["futsal", "basquetebol", "andebol", "hóquei", "hoquei", "voleibol", "futebol de praia", "rugby"]:
+                                if s_keyword in sport_header_lower and s_keyword not in competition.lower():
+                                    prefix = s_keyword.capitalize()
+                                    if s_keyword == "hoquei" or s_keyword == "hóquei":
+                                        prefix = "Hóquei"
+                                    competition = f"{prefix} - {competition}"
+                                    break
+
+                            # Build event fields
+                            title = f"{home_team} x {away_team} (Direto)"
                             
-                        # Extract home/away teams
-                        home_td = row.find("td", class_="home")
-                        away_td = row.find("td", class_="away")
-                        if not home_td or not away_td:
-                            continue
-                        home_team = home_td.text.strip()
-                        away_team = away_td.text.strip()
-                        
-                        # Extract channel name from the TV logo
-                        img_el = cols[9].find("img")
-                        parsed_channel = img_el.get("title") or img_el.get("alt") if img_el else cname
-                        normalized_channel = normalize_zerozero_channel(parsed_channel, cid)
-                        
-                        # Extract competition name
-                        comp_td = row.find("td", class_="text")
-                        competition = comp_td.text.strip() if comp_td else ""
-                        
-                        # Build event fields
-                        title = f"{home_team} x {away_team} (Direto)"
-                        
-                        events.append(
-                            RawEvent(
-                                title=title,
-                                start_time=start_time,
-                                end_time=None,
-                                channel=normalized_channel,
-                                competition=competition,
-                                extra={
-                                    "description": "",
-                                    "sub_title": "",
-                                    "channel": normalized_channel,
-                                    "source": "zerozero",
-                                    "start_time": start_time,
-                                }
+                            events.append(
+                                RawEvent(
+                                    title=title,
+                                    start_time=start_time,
+                                    end_time=None,
+                                    channel=normalized_channel,
+                                    competition=competition,
+                                    extra={
+                                        "description": "",
+                                        "sub_title": "",
+                                        "channel": normalized_channel,
+                                        "source": "zerozero",
+                                        "start_time": start_time,
+                                    }
+                                )
                             )
-                        )
                 except Exception as e:
                     logger.error(f"ZeroZero: Error parsing channel {cname}: {e}")
 
