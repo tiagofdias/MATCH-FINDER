@@ -5,10 +5,12 @@ import sys
 # Ensure backend root is in python path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
+from scrape_and_export import load_existing_matches
 from app.scrapers.news import NewsScraper
 
 async def test_scraper():
     print("Testing NewsScraper...")
+    load_existing_matches()
     scraper = NewsScraper()
     events = await scraper.fetch_schedule()
     

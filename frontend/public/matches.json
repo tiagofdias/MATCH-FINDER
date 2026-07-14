@@ -1,43 +1,6 @@
 {
-  "total": 67,
+  "total": 65,
   "groups": [
-    {
-      "date": "2026-07-13",
-      "matches": [
-        {
-          "id": 695141374,
-          "home_team": "França",
-          "away_team": "Nova Zelândia",
-          "kickoff_time": "2026-07-13T14:00:00+00:00",
-          "channels": [
-            "SPORT TV 4"
-          ],
-          "competition": "World Rugby U20 Trophy 2026",
-          "status": "scheduled",
-          "source": "xmltv",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 939788450,
-          "home_team": "África do Sul",
-          "away_team": "Inglaterra",
-          "kickoff_time": "2026-07-13T16:30:00+00:00",
-          "channels": [
-            "SPORT TV 4"
-          ],
-          "competition": "World Rugby U20 Trophy 2026",
-          "status": "scheduled",
-          "source": "xmltv",
-          "sport": "Rugby",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        }
-      ]
-    },
     {
       "date": "2026-07-14",
       "matches": [
@@ -1176,5 +1139,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-13T15:54:59.427576+00:00"
+  "last_update": "2026-07-14T07:53:07.624629+00:00"
 }

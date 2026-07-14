@@ -3,13 +3,14 @@ import json
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import zoneinfo
 import httpx
 
 from app.config import settings
 from app.scrapers.base import BaseScraper, RawEvent
 from app.filtering import is_channel_allowed_for_competition
+from app.models import MATCHES
 
 logger = logging.getLogger(__name__)
 
@@ -19,17 +20,43 @@ LISBON_TZ = zoneinfo.ZoneInfo("Europe/Lisbon")
 class NewsScraper(BaseScraper):
     """
     Scraper that fetches football news via Google News RSS Search feed
-    and extracts transmission schedules using Gemini 1.5 Flash Free Tier.
+    and enriches transmission channels of EXISTING matches in a closed environment using Gemini.
     """
     
     name = "news"
 
     async def fetch_schedule(self, target_date: datetime | None = None) -> list[RawEvent]:
         if not settings.GEMINI_API_KEY:
-            logger.warning("Gemini Scraper: GEMINI_API_KEY settings not configured. Skipping news scrape.")
+            logger.warning("Gemini Scraper: GEMINI_API_KEY settings not configured. Skipping news enrichment.")
             return []
 
-        # 1. Fetch news articles from Google News RSS Search feed
+        # 1. Gather confirmed matches from the in-memory MATCHES global database
+        now_utc = datetime.utcnow()
+        # Look ahead 10 days, and look back 3 hours
+        cutoff = now_utc + timedelta(days=10)
+        
+        # Filter matches and build their text context
+        candidate_matches = []
+        for m in MATCHES.values():
+            if (m.kickoff_time >= now_utc - timedelta(hours=3)) and (m.kickoff_time <= cutoff):
+                candidate_matches.append(m)
+                
+        if not candidate_matches:
+            logger.info("Gemini Scraper: No active/upcoming matches in the roster to enrich. Skipping news scrape.")
+            return []
+            
+        logger.info(f"Gemini Scraper: Found {len(candidate_matches)} candidate matches to match against.")
+
+        # Build the confirmed matches text block
+        # Format: [ID] Home Team vs Away Team | Kickoff (Lisbon time) | Competition
+        confirmed_matches_block = ""
+        for m in candidate_matches:
+            # Convert kickoff time to Lisbon local time for prompt context
+            kickoff_local = m.kickoff_time.replace(tzinfo=timezone.utc).astimezone(LISBON_TZ)
+            local_str = kickoff_local.strftime("%Y-%m-%d %H:%M")
+            confirmed_matches_block += f"- Match ID: {m.id} | Matchup: {m.home_team} x {m.away_team} | Kickoff: {local_str} | Competition: {m.competition or 'Unknown'}\n"
+
+        # 2. Fetch news articles from Google News RSS Search feed
         query = (
             'livemode OR '
             '("onde ver" OR "transmissão" OR "transmissões" OR "transmite" OR "transmitir" OR "em direto" OR "em directo" OR "canal" OR "dazn" OR "tvi" OR "sport tv" OR "sporttv" OR "sporting tv") '
@@ -47,8 +74,6 @@ class NewsScraper(BaseScraper):
         )
         
         try:
-            # RSS Fetching via sync urllib (safe and unblocked)
-            # Running inside run_in_executor to avoid blocking the async event loop
             import asyncio
             loop = asyncio.get_event_loop()
             xml_data = await loop.run_in_executor(
@@ -153,7 +178,7 @@ class NewsScraper(BaseScraper):
         if not news_items:
             return []
 
-        # 2. Batch items into groups of 15 to respect the 15 RPM Free Tier limit
+        # 3. Batch items into groups of 15 to respect the 15 RPM Free Tier limit
         batches = [news_items[i:i + 15] for i in range(0, len(news_items), 15)]
         extracted_matches = []
 
@@ -172,26 +197,33 @@ class NewsScraper(BaseScraper):
                         articles_block += f"    Snippet: {article['description']}\n"
                 
                 prompt = f"""You are a sports television guide parser.
-Analyze the following list of Portuguese news articles and extract any UPCOMING sports match broadcasts mentioned in them.
-For each article, you are provided with its title, description, and publication date (e.g., "[Published: 2026-07-08]").
-Use the publication date of each article to resolve relative date expressions (such as "hoje", "amanhã", "esta quinta-feira", "no próximo sábado") to the exact date of the match.
+Analyze the following list of Portuguese news articles and match them to our list of Confirmed Matches.
+For each news article, you are provided with its title, description, and publication date (e.g., "[Published: 2026-07-08]").
 Today's reference date in Europe/Lisbon is {today_ref}.
 
-For each extracted match broadcast, return a JSON object with:
-- "home_team": Home Team name (normalized, e.g. "Benfica" instead of "SL Benfica")
-- "away_team": Away Team name (normalized, e.g. "St. Gallen" instead of "FC St. Gallen")
-- "sport": "futebol", "futsal", or "outro"
-- "gender": "Masculino" or "Feminino"
-- "competition": Competition name (e.g. "UEFA Europa League", "Liga Portugal", or null if not specified)
-- "kickoff_time": "YYYY-MM-DDTHH:MM:SS" (in Lisbon timezone). If kickoff time is not specified but only the date is known, use "YYYY-MM-DDT00:00:00". If the kickoff time is in the past compared to the publication date, discard it.
-- "channels": A list of broadcasting TV channels or streaming platforms (e.g. ["BTV", "SIC", "LivemodeTV"], ["TVI", "Sport TV 1"], ["DAZN 1"]). Only extract actual broadcasters. Do NOT extract DAZN for World Cup (Mundial) matches as DAZN does not broadcast the World Cup in Portugal. Do not mistake the news publisher (such as DAZN, Flashscore, or a newspaper) for a broadcasting channel.
+Confirmed Matches List:
+{confirmed_matches_block}
 
-Output MUST be a single, valid JSON array containing only these match objects.
-If no upcoming match broadcasts are mentioned in any of the articles, return an empty array: []
+Your task is to identify if the news articles mention any of the Confirmed Matches from the list above.
+If a match is mentioned, extract the broadcasting channels or streaming platforms showing it.
+
+CRITICAL ARCHITECTURE GUARDRAILS:
+- Do NOT generate or create new matches. You can only reference Match IDs from the Confirmed Matches list.
+- Compare publication dates and relative dates (like "hoje", "amanhã") to match to the correct Confirmed Match.
+- Only extract broadcasting channels if they are explicitly mentioned in the article text for that match. Do not extract news site names or generic sources.
+- Do NOT extract DAZN for World Cup (Mundial) matches as DAZN does not broadcast the World Cup in Portugal.
+
+Output MUST be a single, valid JSON array containing only objects with:
+- "match_id": The integer ID of the matched Confirmed Match
+- "channels": A list of broadcasting TV channels or streaming platforms (e.g. ["BTV", "SIC", "TVI", "Sport TV 1", "DAZN 1"])
+
+Example Output:
+[
+  {{"match_id": 1234567, "channels": ["SIC", "SPORT TV 1"]}}
+]
+
+If no matches are found, return: []
 Do not write any commentary, explanations, markdown wrappers, or code blocks. Return only the raw JSON.
-
-Articles to analyze:
-{articles_block}
 """
 
                 # Call Gemini generateContent API
@@ -227,41 +259,30 @@ Articles to analyze:
                     batch_matches = json.loads(text_content)
                     if isinstance(batch_matches, list):
                         for m in batch_matches:
-                            # Attach original source article reference if matched
-                            m["_source_batch"] = batch
                             extracted_matches.append(m)
                     else:
                         logger.warning(f"Gemini Scraper: Expected list of matches, got: {type(batch_matches)}")
                 except Exception as e:
                     logger.error(f"Gemini Scraper: Failed to parse batch {idx+1}: {e}")
 
-        logger.info(f"Gemini Scraper: Extracted {len(extracted_matches)} matches from news articles.")
+        logger.info(f"Gemini Scraper: Extracted {len(extracted_matches)} match enrichments from news articles.")
 
-        # 3. Convert extracted matches to RawEvents
+        # 4. Convert extracted matches to RawEvents using the original MATCH details
         events = []
-        for match in extracted_matches:
-            home = match.get("home_team")
-            away = match.get("away_team")
-            kickoff_str = match.get("kickoff_time")
-            sport = match.get("sport", "futebol")
-            gender = match.get("gender", "Masculino")
-            competition = match.get("competition")
-            channels = match.get("channels", [])
+        
+        # Build an ID mapping for quick lookup
+        match_map = {m.id: m for m in candidate_matches}
+        
+        for enrichment in extracted_matches:
+            match_id = enrichment.get("match_id")
+            channels = enrichment.get("channels", [])
 
-            if not home or not away or not kickoff_str or not channels:
+            if not match_id or not channels:
                 continue
 
-            # Parse kickoff time
-            try:
-                if "T" in kickoff_str:
-                    dt_local = datetime.strptime(kickoff_str, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=LISBON_TZ)
-                else:
-                    dt_local = datetime.strptime(kickoff_str, "%Y-%m-%d").replace(tzinfo=LISBON_TZ)
-                
-                # Convert to naive UTC datetime
-                start_time = dt_local.astimezone(timezone.utc).replace(tzinfo=None)
-            except Exception as e:
-                logger.warning(f"Gemini Scraper: Error parsing kickoff string '{kickoff_str}': {e}")
+            orig_match = match_map.get(match_id)
+            if not orig_match:
+                logger.info(f"Gemini Scraper: Match ID {match_id} not found in candidates list. Discarding.")
                 continue
 
             # Yield RawEvent for each broadcasting channel
@@ -278,22 +299,22 @@ Articles to analyze:
                     channel_clean = "DAZN 1"
 
                 # Check rights matrix
-                if not is_channel_allowed_for_competition(channel_clean, competition or "", home):
-                    logger.info(f"Gemini Scraper: Discarding {channel_clean} for match {home} vs {away} under {competition} (no broadcast rights)")
+                if not is_channel_allowed_for_competition(channel_clean, orig_match.competition or "", orig_match.home_team):
+                    logger.info(f"Gemini Scraper: Discarding {channel_clean} for match {orig_match.home_team} vs {orig_match.away_team} under {orig_match.competition} (no broadcast rights)")
                     continue
 
-                title = f"{home} x {away} (Direto)"
+                title = f"{orig_match.home_team} x {orig_match.away_team} (Direto)"
                 events.append(
                     RawEvent(
                         title=title,
-                        start_time=start_time,
+                        start_time=orig_match.kickoff_time,
                         end_time=None,
                         channel=channel_clean,
-                        competition=competition,
+                        competition=orig_match.competition,
                         extra={
-                            "description": f"Transmissão confirmada via Notícias. Desporto: {sport} ({gender}).",
+                            "description": f"Transmissão confirmada via Notícias.",
                             "source": "news",
-                            "start_time": start_time,
+                            "start_time": orig_match.kickoff_time,
                         }
                     )
                 )
