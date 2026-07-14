@@ -1,5 +1,5 @@
 {
-  "total": 65,
+  "total": 64,
   "groups": [
     {
       "date": "2026-07-14",
@@ -180,22 +180,6 @@
           "competition": "Pré-Época 26/27",
           "status": "scheduled",
           "source": "loaded",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 887297864,
-          "home_team": "Benfica",
-          "away_team": "Flamengo",
-          "kickoff_time": "2026-07-18T18:30:00+00:00",
-          "channels": [
-            "TVI"
-          ],
-          "competition": "Troféu do Algarve",
-          "status": "scheduled",
-          "source": "news",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
@@ -1139,5 +1123,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-14T07:53:07.624629+00:00"
+  "last_update": "2026-07-14T08:04:25.510303+00:00"
 }
