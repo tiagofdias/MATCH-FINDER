@@ -26,7 +26,7 @@ from app.scrapers.base import BaseScraper, RawEvent
 logger = logging.getLogger(__name__)
 
 EPG_FEEDS = [
-    {"url": "https://m3upt.com/epg", "format": "gzip", "feed_type": "m3upt"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-meo-pt.xml.xz", "format": "xz", "feed_type": "operator"},
     {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sic-pt.xml.xz", "format": "xz", "feed_type": "official"},
     {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-tvi-pt.xml.xz", "format": "xz", "feed_type": "official"},
     {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-rtp-pt.xml.xz", "format": "xz", "feed_type": "official"},
@@ -45,6 +45,11 @@ CHANNEL_MAPPING = {
     "DAZN3.pt": "DAZN 3",
     "DAZN4.pt": "DAZN 4",
     "DAZN5.pt": "DAZN 5",
+    "DAZN1.uk": "DAZN 1",
+    "DAZN2.uk": "DAZN 2",
+    "DAZN3.uk": "DAZN 3",
+    "DAZN4.uk": "DAZN 4",
+    "DAZN5.uk": "DAZN 5",
     "RTP1.pt": "RTP1",
     "RTP2.pt": "RTP2",
     "RTP3.pt": "RTP3",

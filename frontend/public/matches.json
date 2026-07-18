@@ -1,18 +1,18 @@
 {
-  "total": 89,
+  "total": 91,
   "groups": [
     {
       "date": "2026-07-18",
       "matches": [
         {
-          "id": 1114643827,
+          "id": 1189063259,
           "home_team": "Fiji",
           "away_team": "Escócia",
-          "kickoff_time": "2026-07-18T13:15:00+00:00",
+          "kickoff_time": "2026-07-18T13:00:00+00:00",
           "channels": [
             "SPORT TV 2"
           ],
-          "competition": "Rugby - Nations Championship 2026",
+          "competition": "Transmissão do encontro de Rugby.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -21,13 +21,12 @@
           "stadium": null
         },
         {
-          "id": 34345602,
+          "id": 1778239401,
           "home_team": "Ajax",
           "away_team": "Olympiacos",
           "kickoff_time": "2026-07-18T13:30:00+00:00",
           "channels": [
-            "SPORT TV 1",
-            "Ajax TV"
+            "SPORT TV 1"
           ],
           "competition": "Jogo Particular",
           "status": "scheduled",
@@ -38,40 +37,39 @@
           "stadium": null
         },
         {
-          "id": 1710445541,
+          "id": 871713617,
           "home_team": "Celtic",
           "away_team": "Middlesbrough",
           "kickoff_time": "2026-07-18T14:00:00+00:00",
           "channels": [
-            "SPORT TV +",
-            "Celtic TV"
+            "SPORT TV +"
           ],
           "competition": "Jogo Particular",
           "status": "scheduled",
-          "source": "xmltv",
+          "source": "zerozero",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
         },
         {
-          "id": 610496608,
+          "id": 1502010686,
           "home_team": "GDU Ericeirense",
-          "away_team": "Leixões SC",
+          "away_team": "Leixões",
           "kickoff_time": "2026-07-18T14:15:00+00:00",
           "channels": [
             "Canal 11"
           ],
-          "competition": "Campeonato de Elite Futebol de Praia",
+          "competition": "Fut. Praia: GDU Ericeirense x Leixões SC - Camp. De Elite (Direto)",
           "status": "scheduled",
-          "source": "xmltv",
+          "source": "zerozero",
           "sport": "Futebol de Praia",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
         },
         {
-          "id": 234449163,
+          "id": 217742895,
           "home_team": "Borussia Dortmund",
           "away_team": "Rot-Weiss Oberhausen",
           "kickoff_time": "2026-07-18T15:00:00+00:00",
@@ -87,30 +85,30 @@
           "stadium": null
         },
         {
-          "id": 639100372,
+          "id": 1140536973,
           "home_team": "GD Sesimbra",
           "away_team": "GRAP Hallstar",
           "kickoff_time": "2026-07-18T15:30:00+00:00",
           "channels": [
             "Canal 11"
           ],
-          "competition": "Campeonato de Elite Futebol de Praia",
+          "competition": "Fut. Praia: GD Sesimbra x GRAP Hallstar - Camp. De Elite (Direto)",
           "status": "scheduled",
-          "source": "xmltv",
+          "source": "zerozero",
           "sport": "Futebol de Praia",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
         },
         {
-          "id": 1198998394,
-          "home_team": "África Do Sul",
-          "away_team": "País De Gales",
-          "kickoff_time": "2026-07-18T15:45:00+00:00",
+          "id": 1052524531,
+          "home_team": "África do Sul",
+          "away_team": "País de Gales",
+          "kickoff_time": "2026-07-18T15:30:00+00:00",
           "channels": [
             "SPORT TV 2"
           ],
-          "competition": "Rugby - Nations Championship 2026",
+          "competition": "Transmissão do encontro de Rugby.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -119,23 +117,23 @@
           "stadium": null
         },
         {
-          "id": 174517897,
-          "home_team": "CF Chelas",
+          "id": 662365521,
+          "home_team": "Cf Chelas",
           "away_team": "ACD O Sótão",
           "kickoff_time": "2026-07-18T16:45:00+00:00",
           "channels": [
             "Canal 11"
           ],
-          "competition": "Campeonato de Elite Futebol de Praia",
+          "competition": "Fut. Praia: Cf Chelas x ACD O Sótão - Camp. De Elite (Direto)",
           "status": "scheduled",
-          "source": "xmltv",
+          "source": "zerozero",
           "sport": "Futebol de Praia",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
         },
         {
-          "id": 160407501,
+          "id": 669739291,
           "home_team": "SC Braga",
           "away_team": "Celta de Vigo",
           "kickoff_time": "2026-07-18T18:30:00+00:00",
@@ -151,14 +149,14 @@
           "stadium": null
         },
         {
-          "id": 302565848,
+          "id": 931454545,
           "home_team": "Argentina",
           "away_team": "Inglaterra",
-          "kickoff_time": "2026-07-18T19:15:00+00:00",
+          "kickoff_time": "2026-07-18T19:00:00+00:00",
           "channels": [
             "SPORT TV 3"
           ],
-          "competition": "Rugby - Nations Championship 2026",
+          "competition": "Transmissão do encontro de Rugby.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -167,7 +165,7 @@
           "stadium": null
         },
         {
-          "id": 1059329965,
+          "id": 873086657,
           "home_team": "França",
           "away_team": "Inglaterra",
           "kickoff_time": "2026-07-18T21:00:00+00:00",
@@ -185,7 +183,7 @@
           "stadium": "Miami Stadium"
         },
         {
-          "id": 1161249316,
+          "id": 357767703,
           "home_team": "Real Betis",
           "away_team": "Sportfreunde Lotte",
           "kickoff_time": "2026-07-18T21:15:00+00:00",
@@ -206,23 +204,7 @@
       "date": "2026-07-19",
       "matches": [
         {
-          "id": 2146638644,
-          "home_team": "Du Plessis",
-          "away_team": "Usman",
-          "kickoff_time": "2026-07-19T00:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "UFC Fight Night 2026",
-          "status": "scheduled",
-          "source": "xmltv",
-          "sport": "UFC",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1999284761,
+          "id": 1736149256,
           "home_team": "Espanha",
           "away_team": "Argentina",
           "kickoff_time": "2026-07-19T19:00:00+00:00",
@@ -246,15 +228,15 @@
       "date": "2026-07-20",
       "matches": [
         {
-          "id": 79929011,
+          "id": 1511308779,
           "home_team": "Sporting",
           "away_team": "Strasbourg",
-          "kickoff_time": "2026-07-20T18:45:00+00:00",
+          "kickoff_time": "2026-07-20T18:15:00+00:00",
           "channels": [
             "DAZN 1",
             "TVI"
           ],
-          "competition": "Troféu do Algarve 2026",
+          "competition": "Assiste a Pré-Época - Algarve Tournament 2026 na DAZN.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -268,14 +250,62 @@
       "date": "2026-07-21",
       "matches": [
         {
-          "id": 750680514,
-          "home_team": "Estudiantes Lp",
+          "id": 387562180,
+          "home_team": "FC Ararat-Armenia",
+          "away_team": "Shamrock Rovers",
+          "kickoff_time": "2026-07-21T16:00:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "UEFA Champions League",
+          "status": "scheduled",
+          "source": "zerozero",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1575530629,
+          "home_team": "Sturm Graz",
+          "away_team": "Hearts",
+          "kickoff_time": "2026-07-21T18:30:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "UEFA Champions League",
+          "status": "scheduled",
+          "source": "zerozero",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1612720324,
+          "home_team": "Estudiantes LP",
           "away_team": "Independiente Rivadavia",
           "kickoff_time": "2026-07-21T21:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
-          "competition": "SUPERCOPA DA ARGENTINA - FUTEBOL",
+          "competition": "Transmissão do encontro a contar para a Supercopa da Argentina.",
+          "status": "scheduled",
+          "source": "xmltv",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 212943137,
+          "home_team": "Universidad Central",
+          "away_team": "Santos",
+          "kickoff_time": "2026-07-21T23:30:00+00:00",
+          "channels": [
+            "SPORT TV 1"
+          ],
+          "competition": "Transmissão do jogo a contar para a Copa Sul-Americana.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -289,7 +319,7 @@
       "date": "2026-07-22",
       "matches": [
         {
-          "id": 1261327446,
+          "id": 1817582809,
           "home_team": "Ucv FC",
           "away_team": "Santos",
           "kickoff_time": "2026-07-22T00:30:00+00:00",
@@ -305,7 +335,7 @@
           "stadium": null
         },
         {
-          "id": 113407236,
+          "id": 2015134189,
           "home_team": "Países Baixos",
           "away_team": "Finlândia",
           "kickoff_time": "2026-07-22T01:30:00+00:00",
@@ -321,7 +351,7 @@
           "stadium": null
         },
         {
-          "id": 223746385,
+          "id": 1535181817,
           "home_team": "Eslovénia",
           "away_team": "Suécia",
           "kickoff_time": "2026-07-22T04:00:00+00:00",
@@ -337,23 +367,23 @@
           "stadium": null
         },
         {
-          "id": 253725084,
-          "home_team": "Universidad Central",
-          "away_team": "Santos",
-          "kickoff_time": "2026-07-22T05:45:00+00:00",
+          "id": 109839773,
+          "home_team": "Levski Sofia",
+          "away_team": "Universitatea Craiova",
+          "kickoff_time": "2026-07-22T17:30:00+00:00",
           "channels": [
-            "SPORT TV 1"
+            "Canal 11"
           ],
-          "competition": "COPA SUL-AMERICANA - FUTEBOL",
+          "competition": "UEFA Champions League",
           "status": "scheduled",
-          "source": "xmltv",
+          "source": "zerozero",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
         },
         {
-          "id": 474257569,
+          "id": 1271823922,
           "home_team": "Gil Vicente",
           "away_team": "FC Porto",
           "kickoff_time": "2026-07-22T19:00:00+00:00",
@@ -369,14 +399,14 @@
           "stadium": null
         },
         {
-          "id": 1076811630,
+          "id": 596541522,
           "home_team": "Ind. Medellin",
-          "away_team": "Vasco Da Gama",
+          "away_team": "Vasco da Gama",
           "kickoff_time": "2026-07-22T22:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
-          "competition": "COPA SUL-AMERICANA - FUTEBOL",
+          "competition": "Transmissão do encontro a contar para a Copa Sul-Americana.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -390,7 +420,39 @@
       "date": "2026-07-23",
       "matches": [
         {
-          "id": 1720151288,
+          "id": 1315329276,
+          "home_team": "Hammarby",
+          "away_team": "Anderlecht",
+          "kickoff_time": "2026-07-23T17:00:00+00:00",
+          "channels": [
+            "Canal 11"
+          ],
+          "competition": "UEFA Europa League",
+          "status": "scheduled",
+          "source": "zerozero",
+          "sport": "UFC",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 1248954759,
+          "home_team": "St. Gallen",
+          "away_team": "Benfica",
+          "kickoff_time": "2026-07-23T18:00:00+00:00",
+          "channels": [
+            "SPORT TV 5"
+          ],
+          "competition": "UEFA Europa League",
+          "status": "scheduled",
+          "source": "xmltv",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 920694285,
           "home_team": "Twente",
           "away_team": "Ferencváros",
           "kickoff_time": "2026-07-23T18:00:00+00:00",
@@ -406,30 +468,14 @@
           "stadium": null
         },
         {
-          "id": 896841823,
-          "home_team": "St. Gallen",
-          "away_team": "Benfica",
-          "kickoff_time": "2026-07-23T18:00:00+00:00",
-          "channels": [
-            "SPORT TV 5"
-          ],
-          "competition": "ST. GALLEN X SL BENFICA - 2ª PRÉ",
-          "status": "scheduled",
-          "source": "xmltv",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1242514125,
+          "id": 2023146392,
           "home_team": "Bolívar",
           "away_team": "Grêmio",
           "kickoff_time": "2026-07-23T22:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
-          "competition": "COPA SUL-AMERICANA - FUTEBOL",
+          "competition": "Transmissão do encontro a contar para a Copa Sul-Americana.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -438,14 +484,14 @@
           "stadium": null
         },
         {
-          "id": 65992939,
+          "id": 1788248513,
           "home_team": "Belgrano",
           "away_team": "Rosario Central",
           "kickoff_time": "2026-07-23T22:30:00+00:00",
           "channels": [
             "SPORT TV 2"
           ],
-          "competition": "CAMPEONATO DA ARGENTINA - FUTEBOL",
+          "competition": "Transmissão do encontro a contar para o Campeonato da Argentina.",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -459,14 +505,14 @@
       "date": "2026-07-24",
       "matches": [
         {
-          "id": 1521025471,
+          "id": 1035761907,
           "home_team": "Boca Juniors",
-          "away_team": "O´higgins",
+          "away_team": "O´Higgins",
           "kickoff_time": "2026-07-24T00:30:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
-          "competition": "COPA SUL-AMERICANA - FUTEBOL",
+          "competition": "Transmissão do jogo a contar para a Copa Sul-Americana.",
           "status": "scheduled",
           "source": "zerozero",
           "sport": "Futebol",
@@ -475,25 +521,25 @@
           "stadium": null
         },
         {
-          "id": 1513763983,
-          "home_team": "Est. Amadora",
+          "id": 1086276780,
+          "home_team": "Estrela Amadora",
           "away_team": "Casa Pia AC",
-          "kickoff_time": "2026-07-24T09:00:00+00:00",
+          "kickoff_time": "2026-07-24T08:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
-          "source": "zerozero",
+          "source": "xmltv",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
         },
         {
-          "id": 559525302,
+          "id": 88312559,
           "home_team": "Académico",
-          "away_team": "Torreense",
+          "away_team": "SCU Torreense",
           "kickoff_time": "2026-07-24T10:00:00+00:00",
           "channels": [
             "SPORT TV 1"
@@ -507,7 +553,7 @@
           "stadium": null
         },
         {
-          "id": 592291012,
+          "id": 1960704986,
           "home_team": "Udinese",
           "away_team": "Swansea",
           "kickoff_time": "2026-07-24T11:00:00+00:00",
@@ -523,46 +569,14 @@
           "stadium": null
         },
         {
-          "id": 2077325358,
-          "home_team": "FC Felgueiras",
-          "away_team": "Estoril Praia",
-          "kickoff_time": "2026-07-24T11:00:00+00:00",
+          "id": 1024642205,
+          "home_team": "Leixões SC",
+          "away_team": "Estrela Amadora",
+          "kickoff_time": "2026-07-24T12:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 522362114,
-          "home_team": "Leixões",
-          "away_team": "Est. Amadora",
-          "kickoff_time": "2026-07-24T13:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1512592533,
-          "home_team": "Bournemouth Afc",
-          "away_team": "FC St Pauli",
-          "kickoff_time": "2026-07-24T14:00:00+00:00",
-          "channels": [
-            "SPORT TV 2"
-          ],
-          "competition": "Jogo Particular",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -571,8 +585,8 @@
           "stadium": null
         },
         {
-          "id": 1372796374,
-          "home_team": "Farense",
+          "id": 2108996503,
+          "home_team": "SCU Torreense",
           "away_team": "Torreense",
           "kickoff_time": "2026-07-24T14:00:00+00:00",
           "channels": [
@@ -587,7 +601,23 @@
           "stadium": null
         },
         {
-          "id": 1977589833,
+          "id": 23070681,
+          "home_team": "Bournemouth AFC",
+          "away_team": "FC St Pauli",
+          "kickoff_time": "2026-07-24T14:00:00+00:00",
+          "channels": [
+            "SPORT TV 2"
+          ],
+          "competition": "Jogo Particular",
+          "status": "scheduled",
+          "source": "xmltv",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 349773162,
           "home_team": "FC Felgueiras",
           "away_team": "Vitória SC",
           "kickoff_time": "2026-07-24T15:00:00+00:00",
@@ -603,7 +633,7 @@
           "stadium": null
         },
         {
-          "id": 2024121948,
+          "id": 457900415,
           "home_team": "Leixões",
           "away_team": "Casa Pia AC",
           "kickoff_time": "2026-07-24T16:00:00+00:00",
@@ -619,7 +649,7 @@
           "stadium": null
         },
         {
-          "id": 867137145,
+          "id": 1365497457,
           "home_team": "Farense",
           "away_team": "Académico",
           "kickoff_time": "2026-07-24T17:00:00+00:00",
@@ -635,7 +665,7 @@
           "stadium": null
         },
         {
-          "id": 541142179,
+          "id": 349335372,
           "home_team": "Vitória SC",
           "away_team": "Estoril Praia",
           "kickoff_time": "2026-07-24T18:00:00+00:00",
@@ -656,7 +686,7 @@
       "date": "2026-07-25",
       "matches": [
         {
-          "id": 2079520334,
+          "id": 832717488,
           "home_team": "Fortuna Düsseldorf",
           "away_team": "Borussia Dortmund",
           "kickoff_time": "2026-07-25T11:00:00+00:00",
@@ -672,7 +702,7 @@
           "stadium": null
         },
         {
-          "id": 480845634,
+          "id": 1295478954,
           "home_team": "Kickers Offenbach",
           "away_team": "Bayer Leverkusen",
           "kickoff_time": "2026-07-25T13:00:00+00:00",
@@ -688,7 +718,7 @@
           "stadium": null
         },
         {
-          "id": 938179125,
+          "id": 1573164431,
           "home_team": "Bolton Wanderers",
           "away_team": "Everton",
           "kickoff_time": "2026-07-25T14:00:00+00:00",
@@ -704,7 +734,7 @@
           "stadium": null
         },
         {
-          "id": 1445143349,
+          "id": 13751841,
           "home_team": "Qpr",
           "away_team": "Fiorentina",
           "kickoff_time": "2026-07-25T14:00:00+00:00",
@@ -720,7 +750,7 @@
           "stadium": null
         },
         {
-          "id": 42687130,
+          "id": 1145320722,
           "home_team": "Benfica",
           "away_team": "FC Arouca",
           "kickoff_time": "2026-07-25T15:00:00+00:00",
@@ -736,7 +766,7 @@
           "stadium": null
         },
         {
-          "id": 833930716,
+          "id": 1215387547,
           "home_team": "FC Porto",
           "away_team": "SC Braga",
           "kickoff_time": "2026-07-25T16:00:00+00:00",
@@ -752,7 +782,7 @@
           "stadium": null
         },
         {
-          "id": 1674469064,
+          "id": 484701792,
           "home_team": "Sporting",
           "away_team": "Gil Vicente",
           "kickoff_time": "2026-07-25T17:00:00+00:00",
@@ -768,7 +798,7 @@
           "stadium": null
         },
         {
-          "id": 870011481,
+          "id": 1640768600,
           "home_team": "Estoril Praia",
           "away_team": "Torreense",
           "kickoff_time": "2026-07-25T18:00:00+00:00",
@@ -784,7 +814,7 @@
           "stadium": null
         },
         {
-          "id": 328102668,
+          "id": 889355318,
           "home_team": "Sporting",
           "away_team": "Monaco",
           "kickoff_time": "2026-07-25T18:30:00+00:00",
@@ -800,7 +830,7 @@
           "stadium": null
         },
         {
-          "id": 1352564688,
+          "id": 429375018,
           "home_team": "Liverpool",
           "away_team": "Sunderland",
           "kickoff_time": "2026-07-25T22:00:00+00:00",
@@ -816,7 +846,7 @@
           "stadium": null
         },
         {
-          "id": 44912433,
+          "id": 1189900528,
           "home_team": "River Plate",
           "away_team": "Barracas Central",
           "kickoff_time": "2026-07-25T22:15:00+00:00",
@@ -832,7 +862,7 @@
           "stadium": null
         },
         {
-          "id": 616060021,
+          "id": 446192215,
           "home_team": "Wrexham",
           "away_team": "Leeds United",
           "kickoff_time": "2026-07-25T23:30:00+00:00",
@@ -853,7 +883,7 @@
       "date": "2026-07-26",
       "matches": [
         {
-          "id": 128161475,
+          "id": 1141452167,
           "home_team": "Melhor 1.º Classificado",
           "away_team": "2 Melhor Classificado",
           "kickoff_time": "2026-07-26T10:00:00+00:00",
@@ -869,7 +899,7 @@
           "stadium": null
         },
         {
-          "id": 242680955,
+          "id": 1668082440,
           "home_team": "Semifinalista 3",
           "away_team": "Semifinalista 4",
           "kickoff_time": "2026-07-26T11:00:00+00:00",
@@ -885,7 +915,7 @@
           "stadium": null
         },
         {
-          "id": 1706909936,
+          "id": 1806075383,
           "home_team": "Derrotado MF1",
           "away_team": "Derrotado MF2",
           "kickoff_time": "2026-07-26T14:00:00+00:00",
@@ -901,7 +931,7 @@
           "stadium": null
         },
         {
-          "id": 1846454201,
+          "id": 210352355,
           "home_team": "Karlsruher SC",
           "away_team": "Internazionale",
           "kickoff_time": "2026-07-26T14:30:00+00:00",
@@ -917,7 +947,7 @@
           "stadium": null
         },
         {
-          "id": 677654613,
+          "id": 2133878878,
           "home_team": "Sevilla",
           "away_team": "AD Ceuta",
           "kickoff_time": "2026-07-26T19:00:00+00:00",
@@ -933,7 +963,7 @@
           "stadium": null
         },
         {
-          "id": 1136042973,
+          "id": 871443792,
           "home_team": "Deportivo Riestra",
           "away_team": "Boca Juniors",
           "kickoff_time": "2026-07-26T22:30:00+00:00",
@@ -954,7 +984,7 @@
       "date": "2026-07-27",
       "matches": [
         {
-          "id": 145436456,
+          "id": 1058149874,
           "home_team": "Auckland FC",
           "away_team": "Tottenham",
           "kickoff_time": "2026-07-27T03:00:00+00:00",
@@ -975,7 +1005,7 @@
       "date": "2026-07-28",
       "matches": [
         {
-          "id": 1352668478,
+          "id": 1243036296,
           "home_team": "Chelsea",
           "away_team": "WS Wanderers",
           "kickoff_time": "2026-07-28T09:45:00+00:00",
@@ -991,7 +1021,7 @@
           "stadium": null
         },
         {
-          "id": 483765402,
+          "id": 25490200,
           "home_team": "FC Famalicão",
           "away_team": "Crystal Palace",
           "kickoff_time": "2026-07-28T18:30:00+00:00",
@@ -1007,7 +1037,7 @@
           "stadium": null
         },
         {
-          "id": 1836914857,
+          "id": 1140535315,
           "home_team": "Stoke City",
           "away_team": "Everton",
           "kickoff_time": "2026-07-28T18:45:00+00:00",
@@ -1023,7 +1053,7 @@
           "stadium": null
         },
         {
-          "id": 625453594,
+          "id": 673786084,
           "home_team": "FC Famalicão",
           "away_team": "Lens",
           "kickoff_time": "2026-07-28T20:00:00+00:00",
@@ -1044,7 +1074,7 @@
       "date": "2026-07-29",
       "matches": [
         {
-          "id": 1098587203,
+          "id": 1587685155,
           "home_team": "Rosario Central",
           "away_team": "Racing Club",
           "kickoff_time": "2026-07-29T00:15:00+00:00",
@@ -1060,7 +1090,7 @@
           "stadium": null
         },
         {
-          "id": 1369180211,
+          "id": 1801266615,
           "home_team": "Tottenham",
           "away_team": "Sydney FC",
           "kickoff_time": "2026-07-29T09:45:00+00:00",
@@ -1076,7 +1106,7 @@
           "stadium": null
         },
         {
-          "id": 455595761,
+          "id": 1843618619,
           "home_team": "Real Betis",
           "away_team": "Lyon",
           "kickoff_time": "2026-07-29T18:00:00+00:00",
@@ -1092,7 +1122,7 @@
           "stadium": null
         },
         {
-          "id": 869522496,
+          "id": 812585935,
           "home_team": "Vasco",
           "away_team": "Independiente Medellín",
           "kickoff_time": "2026-07-29T22:00:00+00:00",
@@ -1108,7 +1138,7 @@
           "stadium": null
         },
         {
-          "id": 619207939,
+          "id": 388190506,
           "home_team": "Gimnasia",
           "away_team": "River Plate",
           "kickoff_time": "2026-07-29T22:15:00+00:00",
@@ -1124,7 +1154,7 @@
           "stadium": null
         },
         {
-          "id": 111014864,
+          "id": 369226734,
           "home_team": "Liverpool",
           "away_team": "Wrexham",
           "kickoff_time": "2026-07-29T23:30:00+00:00",
@@ -1145,7 +1175,7 @@
       "date": "2026-07-30",
       "matches": [
         {
-          "id": 210291685,
+          "id": 1977095873,
           "home_team": "Sunderland",
           "away_team": "Leeds United",
           "kickoff_time": "2026-07-30T23:30:00+00:00",
@@ -1166,7 +1196,7 @@
       "date": "2026-07-31",
       "matches": [
         {
-          "id": 575879400,
+          "id": 1421450207,
           "home_team": "Sporting",
           "away_team": "Nottingham Forest",
           "kickoff_time": "2026-07-31T18:00:00+00:00",
@@ -1182,7 +1212,7 @@
           "stadium": null
         },
         {
-          "id": 525777204,
+          "id": 642857929,
           "home_team": "Dundee United",
           "away_team": "Rangers",
           "kickoff_time": "2026-07-31T19:00:00+00:00",
@@ -1203,7 +1233,7 @@
       "date": "2026-08-01",
       "matches": [
         {
-          "id": 555535315,
+          "id": 647232752,
           "home_team": "Chelsea",
           "away_team": "Tottenham",
           "kickoff_time": "2026-08-01T09:45:00+00:00",
@@ -1219,7 +1249,7 @@
           "stadium": null
         },
         {
-          "id": 621541023,
+          "id": 1962871626,
           "home_team": "Manchester City",
           "away_team": "Internazionale",
           "kickoff_time": "2026-08-01T11:30:00+00:00",
@@ -1235,7 +1265,7 @@
           "stadium": null
         },
         {
-          "id": 155535309,
+          "id": 1403486082,
           "home_team": "Cardiff City",
           "away_team": "Roma",
           "kickoff_time": "2026-08-01T14:00:00+00:00",
@@ -1251,7 +1281,7 @@
           "stadium": null
         },
         {
-          "id": 1084094011,
+          "id": 1110027059,
           "home_team": "Hamburger SV",
           "away_team": "Everton",
           "kickoff_time": "2026-08-01T15:00:00+00:00",
@@ -1267,7 +1297,7 @@
           "stadium": null
         },
         {
-          "id": 1924609913,
+          "id": 1132759231,
           "home_team": "Aberdeen",
           "away_team": "Hearts",
           "kickoff_time": "2026-08-01T16:30:00+00:00",
@@ -1283,7 +1313,7 @@
           "stadium": null
         },
         {
-          "id": 287218127,
+          "id": 1211051938,
           "home_team": "FC Porto",
           "away_team": "Torreense",
           "kickoff_time": "2026-08-01T19:15:00+00:00",
@@ -1304,7 +1334,7 @@
       "date": "2026-08-02",
       "matches": [
         {
-          "id": 1030963747,
+          "id": 786054658,
           "home_team": "1. FC Union Berlin",
           "away_team": "Cagliari",
           "kickoff_time": "2026-08-02T12:00:00+00:00",
@@ -1320,7 +1350,7 @@
           "stadium": null
         },
         {
-          "id": 700486921,
+          "id": 47635649,
           "home_team": "Hibernian",
           "away_team": "Motherwell",
           "kickoff_time": "2026-08-02T15:30:00+00:00",
@@ -1336,7 +1366,7 @@
           "stadium": null
         },
         {
-          "id": 218863394,
+          "id": 2110779373,
           "home_team": "Wrexham",
           "away_team": "Sunderland",
           "kickoff_time": "2026-08-02T16:00:00+00:00",
@@ -1352,7 +1382,7 @@
           "stadium": null
         },
         {
-          "id": 2044821047,
+          "id": 127421101,
           "home_team": "Liverpool",
           "away_team": "Leeds United",
           "kickoff_time": "2026-08-02T20:00:00+00:00",
@@ -1373,7 +1403,7 @@
       "date": "2026-08-03",
       "matches": [
         {
-          "id": 295867931,
+          "id": 536869328,
           "home_team": "Celtic",
           "away_team": "Dundee FC",
           "kickoff_time": "2026-08-03T18:30:00+00:00",
@@ -1394,7 +1424,7 @@
       "date": "2026-08-08",
       "matches": [
         {
-          "id": 997132480,
+          "id": 1135755759,
           "home_team": "FC Penafiel",
           "away_team": "Portimonense",
           "kickoff_time": "2026-08-08T13:00:00+00:00",
@@ -1415,7 +1445,7 @@
       "date": "2026-08-09",
       "matches": [
         {
-          "id": 1445724539,
+          "id": 370804944,
           "home_team": "FC Vizela",
           "away_team": "UD Leiria",
           "kickoff_time": "2026-08-09T13:00:00+00:00",
@@ -1431,7 +1461,7 @@
           "stadium": null
         },
         {
-          "id": 1303516781,
+          "id": 1136796734,
           "home_team": "Benfica B",
           "away_team": "Leixões",
           "kickoff_time": "2026-08-09T17:00:00+00:00",
@@ -1447,7 +1477,7 @@
           "stadium": null
         },
         {
-          "id": 1470746190,
+          "id": 2134368763,
           "home_team": "Moreirense",
           "away_team": "SC Braga",
           "kickoff_time": "2026-08-09T19:30:00+00:00",
@@ -1463,7 +1493,7 @@
           "stadium": null
         },
         {
-          "id": 1543859910,
+          "id": 507818872,
           "home_team": "Benfica",
           "away_team": "Académico",
           "kickoff_time": "2026-08-09T19:30:00+00:00",
@@ -1484,7 +1514,7 @@
       "date": "2026-08-10",
       "matches": [
         {
-          "id": 222484834,
+          "id": 669573668,
           "home_team": "Lusitânia de Lourosa",
           "away_team": "FC Porto B",
           "kickoff_time": "2026-08-10T17:00:00+00:00",
@@ -1505,7 +1535,7 @@
       "date": "2026-08-15",
       "matches": [
         {
-          "id": 57645860,
+          "id": 182104161,
           "home_team": "UD Leiria",
           "away_team": "Benfica B",
           "kickoff_time": "2026-08-15T13:00:00+00:00",
@@ -1521,7 +1551,7 @@
           "stadium": null
         },
         {
-          "id": 1428209453,
+          "id": 910378884,
           "home_team": "Sporting B",
           "away_team": "GD Chaves",
           "kickoff_time": "2026-08-15T14:30:00+00:00",
@@ -1539,5 +1569,5 @@
       ]
     }
   ],
-  "last_update": "2026-07-18T14:14:00.991869+00:00"
+  "last_update": "2026-07-18T15:05:02.391798+00:00"
 }

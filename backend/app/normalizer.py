@@ -436,7 +436,7 @@ def detect_sport_and_gender(title: str, competition: str | None = None) -> tuple
         sport = "Hóquei"
     elif any(k in title_upper for k in ["VOLEIBOL", "VOLEI", "VÓLEI"]) or any(k in comp_upper for k in ["VOLEIBOL", "VOLEI", "VÓLEI"]):
         sport = "Voleibol"
-    elif any(k in title_upper for k in ["FUTEBOL DE PRAIA", "BEACH SOCCER"]) or any(k in comp_upper for k in ["FUTEBOL DE PRAIA", "BEACH SOCCER"]):
+    elif any(k in title_upper for k in ["FUTEBOL DE PRAIA", "BEACH SOCCER", "FUT. PRAIA", "FUT. DE PRAIA"]) or any(k in comp_upper for k in ["FUTEBOL DE PRAIA", "BEACH SOCCER", "FUT. PRAIA", "FUT. DE PRAIA"]):
         sport = "Futebol de Praia"
     elif "RUGBY" in title_upper or "RUGBY" in comp_upper:
         sport = "Rugby"
@@ -600,6 +600,8 @@ async def upsert_match(
             feed_type = (match_extra or {}).get("feed_type") if match_extra else None
             if feed_type == "official":
                 return 100
+            if feed_type == "operator":
+                return 90
             return 80
         return 30
 
