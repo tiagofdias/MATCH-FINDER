@@ -348,7 +348,19 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
         desc = extra.get("description", "")
         if desc and any(re.search(pat, desc.lower()) for pat in live_patterns):
             has_live_indicator = True
-            
+
+        # Duration-based live detection for Sport TV channels.
+        # The sporttv_xz feed (Sport TV's official internal EPG) never uses
+        # (Direto) tags, but its entries ARE live broadcasts when they have a
+        # match pattern ("TEAM A X TEAM B") and duration >= 90 minutes.
+        # Replays/highlights in this feed are always < 90 minutes.
+        if not has_live_indicator and is_sport_tv and not is_sport_tv_plus:
+            dur = extra.get("duration_minutes", 0)
+            title_has_matchup = _has_match_pattern(title)
+            desc_has_matchup = _has_match_pattern(desc) if desc else False
+            if (title_has_matchup or desc_has_matchup) and dur >= 90:
+                has_live_indicator = True
+
         if not has_live_indicator:
             return False
 
@@ -420,8 +432,11 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     
     if has_matchup and not has_direto and not matches_fifa_kickoff:
         if is_sport_tv and is_mundial:
-            # Sport TV Mundial games without (Direto) are replays
-            return False
+            # Sport TV Mundial games without (Direto): use duration to distinguish.
+            # The sporttv_xz feed never has (Direto), so we can't reject purely
+            # on that basis. Live WC matches are >= 90 min; replays/highlights < 90 min.
+            if duration_minutes > 0 and duration_minutes < 90:
+                return False
         elif duration_minutes > 0 and duration_minutes < 90:
             # Any channel: short broadcasts are recap/highlights
             return False

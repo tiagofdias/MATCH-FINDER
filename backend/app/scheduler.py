@@ -90,6 +90,7 @@ async def _run_scrape_cycle():
                         gender=gender,
                         stream_url=stream_url,
                         description=event.extra.get("description") if event.extra else None,
+                        extra=event.extra,
                     )
                     total_processed += 1
                 except Exception as e:

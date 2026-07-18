@@ -26,11 +26,11 @@ from app.scrapers.base import BaseScraper, RawEvent
 logger = logging.getLogger(__name__)
 
 EPG_FEEDS = [
-    {"url": "https://m3upt.com/epg", "format": "gzip"},
-    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sic-pt.xml.xz", "format": "xz"},
-    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-tvi-pt.xml.xz", "format": "xz"},
-    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-rtp-pt.xml.xz", "format": "xz"},
-    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sporttv-pt.xml.xz", "format": "xz"},
+    {"url": "https://m3upt.com/epg", "format": "gzip", "feed_type": "m3upt"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sic-pt.xml.xz", "format": "xz", "feed_type": "official"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-tvi-pt.xml.xz", "format": "xz", "feed_type": "official"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-rtp-pt.xml.xz", "format": "xz", "feed_type": "official"},
+    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sporttv-pt.xml.xz", "format": "xz", "feed_type": "official"},
 ]
 
 HEADERS = {
@@ -178,6 +178,7 @@ class XMLTVScraper(BaseScraper):
                                         "channel": channel,
                                         "source": "xmltv",
                                         "start_time": start_time,
+                                        "feed_type": feed.get("feed_type"),
                                     },
                                 )
                             )

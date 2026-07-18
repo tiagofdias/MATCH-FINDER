@@ -26,6 +26,7 @@ class Match:
         gender: str = "Masculino",
         stream_url: str | None = None,
         stadium: str | None = None,
+        feed_type: str | None = None,
     ):
         from app.normalizer import normalize_channel_name
         self.id = uuid.uuid4().int & ((1 << 31) - 1)  # 32-bit positive integer
@@ -42,6 +43,7 @@ class Match:
         self.gender = gender
         self.stream_url = stream_url
         self.stadium = stadium
+        self.feed_type = feed_type
         self.created_at = datetime.utcnow()
         self.updated_at = datetime.utcnow()
 

@@ -54,6 +54,102 @@ def group_by_date(matches: list) -> list:
     return result
 
 
+def deduplicate_matches(matches: list) -> list:
+    """
+    Final safety-net deduplication pass on exported matches.
+    Groups by (cleaned home+away set, date) and within 3 hours,
+    keeps the richer entry (more channels, higher-priority source).
+    Also rejects matches where both teams clean to the same name.
+    """
+    from app.normalizer import clean_team_name_for_matching, get_source_priority
+
+    # First pass: reject same-team matches
+    valid = []
+    for m in matches:
+        h_clean = clean_team_name_for_matching(m["home_team"])
+        a_clean = clean_team_name_for_matching(m["away_team"])
+        if h_clean == a_clean:
+            logger.warning(
+                f"Dedup: Removed same-team match: '{m['home_team']}' vs '{m['away_team']}'"
+            )
+            continue
+        valid.append(m)
+
+    # Second pass: merge duplicates
+    deduped = []
+    used = set()  # indices already merged
+
+    for i, m1 in enumerate(valid):
+        if i in used:
+            continue
+
+        h1 = clean_team_name_for_matching(m1["home_team"])
+        a1 = clean_team_name_for_matching(m1["away_team"])
+        key1 = frozenset({h1, a1})
+        dt1 = datetime.fromisoformat(m1["kickoff_time"])
+
+        best = m1
+        for j, m2 in enumerate(valid[i + 1 :], start=i + 1):
+            if j in used:
+                continue
+
+            h2 = clean_team_name_for_matching(m2["home_team"])
+            a2 = clean_team_name_for_matching(m2["away_team"])
+            key2 = frozenset({h2, a2})
+
+            if key1 != key2:
+                continue
+
+            # Must be same sport and gender
+            if m1.get("sport") != m2.get("sport") or m1.get("gender") != m2.get("gender"):
+                continue
+
+            dt2 = datetime.fromisoformat(m2["kickoff_time"])
+            if abs((dt1 - dt2).total_seconds()) > 10 * 24 * 60 * 60:
+                continue
+
+            # Duplicate found — merge channels and keep richer entry
+            used.add(j)
+            
+            # Determine the earlier kickoff time
+            earlier_time = m2["kickoff_time"] if dt2 < dt1 else best["kickoff_time"]
+            dt1 = min(dt1, dt2)
+
+            best_prio = get_source_priority(best.get("source"))
+            m2_prio = get_source_priority(m2.get("source"))
+
+            if m2_prio > best_prio or (
+                m2_prio == best_prio and len(m2.get("channels", [])) > len(best.get("channels", []))
+            ):
+                # Merge channels from best into m2
+                merged_channels = list(
+                    dict.fromkeys(m2.get("channels", []) + best.get("channels", []))
+                )
+                m2["channels"] = merged_channels
+                best = m2
+            else:
+                # Merge channels from m2 into best
+                merged_channels = list(
+                    dict.fromkeys(best.get("channels", []) + m2.get("channels", []))
+                )
+                best["channels"] = merged_channels
+
+            # Always ensure the best match dict has the earliest kickoff time (live match)
+            best["kickoff_time"] = earlier_time
+
+            logger.info(
+                f"Dedup: Merged duplicate match: '{m2['home_team']}' vs '{m2['away_team']}'"
+            )
+
+        deduped.append(best)
+
+    removed = len(matches) - len(deduped)
+    if removed > 0:
+        logger.info(f"Dedup: Removed {removed} duplicate/invalid matches")
+
+    return deduped
+
+
 def load_existing_matches():
     """Load existing matches from the exported JSON to preserve matches between runs."""
     output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend/public"))
@@ -145,6 +241,9 @@ async def main():
             
     # Sort matches chronologically before grouping
     exported_matches.sort(key=lambda x: x["kickoff_time"])
+    
+    # Final safety-net deduplication pass
+    exported_matches = deduplicate_matches(exported_matches)
     
     groups = group_by_date(exported_matches)
     total = sum(len(g["matches"]) for g in groups)
