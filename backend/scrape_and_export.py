@@ -112,27 +112,37 @@ def deduplicate_matches(matches: list) -> list:
             used.add(j)
             
             # Determine the earlier kickoff time
-            earlier_time = m2["kickoff_time"] if dt2 < dt1 else best["kickoff_time"]
+            is_earlier = dt2 < dt1
+            earlier_time = m2["kickoff_time"] if is_earlier else best["kickoff_time"]
+            is_replay_merge = abs((dt1 - dt2).total_seconds()) > 3 * 60 * 60
             dt1 = min(dt1, dt2)
 
-            best_prio = get_source_priority(best.get("source"))
-            m2_prio = get_source_priority(m2.get("source"))
-
-            if m2_prio > best_prio or (
-                m2_prio == best_prio and len(m2.get("channels", [])) > len(best.get("channels", []))
-            ):
-                # Merge channels from best into m2
-                merged_channels = list(
-                    dict.fromkeys(m2.get("channels", []) + best.get("channels", []))
-                )
-                m2["channels"] = merged_channels
-                best = m2
+            if is_replay_merge:
+                # Replay merge: keep only the channels of the earlier (live) match
+                if is_earlier:
+                    best = m2
+                else:
+                    pass
             else:
-                # Merge channels from m2 into best
-                merged_channels = list(
-                    dict.fromkeys(best.get("channels", []) + m2.get("channels", []))
-                )
-                best["channels"] = merged_channels
+                # Concurrent merge: merge channels and keep the higher priority/richer match
+                best_prio = get_source_priority(best.get("source"))
+                m2_prio = get_source_priority(m2.get("source"))
+
+                if m2_prio > best_prio or (
+                    m2_prio == best_prio and len(m2.get("channels", [])) > len(best.get("channels", []))
+                ):
+                    # Merge channels from best into m2
+                    merged_channels = list(
+                        dict.fromkeys(m2.get("channels", []) + best.get("channels", []))
+                    )
+                    m2["channels"] = merged_channels
+                    best = m2
+                else:
+                    # Merge channels from m2 into best
+                    merged_channels = list(
+                        dict.fromkeys(best.get("channels", []) + m2.get("channels", []))
+                    )
+                    best["channels"] = merged_channels
 
             # Always ensure the best match dict has the earliest kickoff time (live match)
             best["kickoff_time"] = earlier_time

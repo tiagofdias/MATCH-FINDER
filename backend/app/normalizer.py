@@ -703,13 +703,16 @@ async def upsert_match(
                 )
                 existing.kickoff_time = kickoff_time
                 existing.source = source
+                # Set channels to the live channel (evicting the replay channels)
+                existing.set_channels([channel])
             else:
                 logger.info(
                     f"Replay Resolution: Discarding later replay kickoff time {kickoff_time} for "
                     f"{home_team} vs {away_team} in favor of live time {existing.kickoff_time}"
                 )
+                # Keep existing live channels, do not add the replay channel
+                pass
             
-            existing.add_channel(channel)
             existing.updated_at = datetime.utcnow()
             return existing
 
