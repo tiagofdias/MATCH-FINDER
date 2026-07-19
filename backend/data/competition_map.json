@@ -224,8 +224,12 @@
     "en": "Beach Volleyball"
   },
   "Transmissão do Jogo de Futebol.": {
-    "pt": "Futebol",
-    "en": "Football"
+    "pt": "Jogo Particular",
+    "en": "Friendly Match"
+  },
+  "Futebol": {
+    "pt": "Jogo Particular",
+    "en": "Friendly Match"
   },
   "Transmissão do encontro a contar para a Campeonato do Mundo FIFA 2026.": {
     "pt": "Campeonato do Mundo FIFA",
