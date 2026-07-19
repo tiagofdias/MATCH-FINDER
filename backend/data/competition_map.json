@@ -192,8 +192,8 @@
     "en": "Argentine Championship"
   },
   "ST. GALLEN X SL BENFICA - 2ª PRÉ": {
-    "pt": "Jogo Particular",
-    "en": "Friendly Match"
+    "pt": "UEFA Europa League",
+    "en": "UEFA Europa League"
   },
   "SUPERCOPA DA ARGENTINA - FUTEBOL": {
     "pt": "Supercopa Argentina",
@@ -220,8 +220,8 @@
     "en": "Cinco Violinos Trophy"
   },
   "TWENTE X FERENCVÁROS - 2º PRÉ": {
-    "pt": "Jogo Particular",
-    "en": "Friendly Match"
+    "pt": "UEFA Europa League",
+    "en": "UEFA Europa League"
   },
   "Transmissão da final de Voleibol de Praia, integrada na Nations Cup 2026.": {
     "pt": "Voleibol de Praia",
@@ -306,5 +306,17 @@
   "WORLD RUGBY U20 TROPHY - RUGBY": {
     "pt": "World Rugby U20 Trophy",
     "en": "World Rugby U20 Trophy"
+  },
+  "Campeonato do Mundo FIFA": {
+    "pt": "Campeonato do Mundo FIFA",
+    "en": "FIFA World Cup"
+  },
+  "Troféu Cinco Violinos": {
+    "pt": "Troféu Cinco Violinos",
+    "en": "Cinco Violinos Trophy"
+  },
+  "Troféu do Algarve": {
+    "pt": "Troféu do Algarve",
+    "en": "Algarve Trophy"
   }
 }
