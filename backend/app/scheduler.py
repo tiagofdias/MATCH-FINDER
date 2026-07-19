@@ -99,6 +99,13 @@ async def _run_scrape_cycle():
         except Exception as e:
             logger.error(f"Scraper {scraper.name} failed: {e}")
 
+    # Resolve any newly encountered competition categories via Gemini
+    try:
+        from app.competition_classifier import resolve_pending_competitions
+        await resolve_pending_competitions()
+    except Exception as e:
+        logger.error(f"Failed to resolve pending competitions: {e}")
+
     logger.info(
         f"Scrape cycle complete: "
         f"{total_raw} raw → {total_filtered} filtered out → {total_processed} processed"

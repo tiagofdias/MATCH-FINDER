@@ -512,7 +512,9 @@ async def upsert_match(
     # Format display names to avoid completely uppercase strings
     home_team = format_display_name(home_team)
     away_team = format_display_name(away_team)
-    competition = normalize_competition_name(competition)
+    raw_competition = competition
+    from app.competition_classifier import classify_competition
+    competition = classify_competition(competition)
 
     # Reject matches where both teams normalize to the same name (data corruption)
     if normalize_team_name(home_team) == normalize_team_name(away_team):
@@ -794,6 +796,10 @@ async def upsert_match(
             if "channels" in correction:
                 existing.set_channels(correction["channels"])
 
+        if raw_competition:
+            from app.competition_classifier import register_match_raw_competition
+            register_match_raw_competition(existing.match_hash, raw_competition)
+
         existing.updated_at = datetime.utcnow()
         return existing
     else:
@@ -819,6 +825,9 @@ async def upsert_match(
             if "channels" in correction:
                 match.set_channels(correction["channels"])
         MATCHES[match_hash] = match
+        if raw_competition:
+            from app.competition_classifier import register_match_raw_competition
+            register_match_raw_competition(match.match_hash, raw_competition)
         return match
 
 

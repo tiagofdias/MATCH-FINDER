@@ -350,6 +350,12 @@ function replaceTerm(input, ptNormalised, en) {
   return input.replace(re, (_m, pre) => pre + en);
 }
 
+let competitionTranslations = {};
+
+export function setCompetitionTranslations(translations) {
+  competitionTranslations = translations || {};
+}
+
 /**
  * Translate a competition name generically.
  * Any Portuguese vocabulary in COMP_RULES is translated; the rest (proper
@@ -357,6 +363,10 @@ function replaceTerm(input, ptNormalised, en) {
  */
 export function translateCompetition(name, lang = 'pt') {
   if (lang === 'pt' || !name) return name;
+
+  if (competitionTranslations[name]) {
+    return competitionTranslations[name];
+  }
 
   // Decompose accents (NFD) so the accent-tolerant rules match precomposed
   // characters (e.g. "ç", "õ"); recompose (NFC) at the end.

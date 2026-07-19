@@ -33,6 +33,7 @@ class ScheduleResponse(BaseModel):
     """Top-level API response: list of date groups."""
     total: int
     groups: list[DateGroupResponse]
+    competition_translations: dict[str, str] = {}
 
 
 class HealthResponse(BaseModel):

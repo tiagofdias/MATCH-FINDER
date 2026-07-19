@@ -51,6 +51,19 @@ def _group_by_date(matches: list[Match]) -> list[DateGroupResponse]:
     return result
 
 
+def _get_competition_translations() -> dict[str, str]:
+    from app.competition_classifier import load_competition_map
+    comp_map = load_competition_map()
+    translations = {}
+    for val in comp_map.values():
+        if isinstance(val, dict):
+            pt_name = val.get("pt")
+            en_name = val.get("en")
+            if pt_name and en_name and pt_name != en_name:
+                translations[pt_name] = en_name
+    return translations
+
+
 @router.get("/matches", response_model=ScheduleResponse)
 async def get_matches(
     channel: str | None = Query(None, description="Filter by channel name"),
@@ -87,7 +100,11 @@ async def get_matches(
     groups = _group_by_date(matches)
     total = sum(len(g.matches) for g in groups)
 
-    return ScheduleResponse(total=total, groups=groups)
+    return ScheduleResponse(
+        total=total,
+        groups=groups,
+        competition_translations=_get_competition_translations()
+    )
 
 
 @router.get("/matches/today", response_model=ScheduleResponse)
@@ -107,7 +124,11 @@ async def get_today_matches():
     groups = _group_by_date(matches)
     total = sum(len(g.matches) for g in groups)
 
-    return ScheduleResponse(total=total, groups=groups)
+    return ScheduleResponse(
+        total=total,
+        groups=groups,
+        competition_translations=_get_competition_translations()
+    )
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -200,6 +221,13 @@ async def manual_scrape():
         except Exception as e:
             logger.error(f"Scraper {scraper.name} failed during manual run: {e}")
             errors += 1
+
+    # Resolve any newly encountered competition categories via Gemini
+    try:
+        from app.competition_classifier import resolve_pending_competitions
+        await resolve_pending_competitions()
+    except Exception as e:
+        logger.error(f"Failed to resolve pending competitions: {e}")
 
     return {
         "status": "completed",

@@ -258,9 +258,21 @@ async def main():
     groups = group_by_date(exported_matches)
     total = sum(len(g["matches"]) for g in groups)
     
+    # Build competition translations mapping
+    from app.competition_classifier import load_competition_map
+    comp_map = load_competition_map()
+    translations = {}
+    for val in comp_map.values():
+        if isinstance(val, dict):
+            pt_name = val.get("pt")
+            en_name = val.get("en")
+            if pt_name and en_name and pt_name != en_name:
+                translations[pt_name] = en_name
+
     payload = {
         "total": total,
         "groups": groups,
+        "competition_translations": translations,
         "last_update": datetime.now(timezone.utc).isoformat(),
     }
     

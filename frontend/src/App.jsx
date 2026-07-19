@@ -5,7 +5,7 @@
  */
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useMatches } from './hooks/useMatches';
-import { matchMatchesQuery, sportLabel, genderLabel, translateCompetition } from './utils/translate';
+import { matchMatchesQuery, sportLabel, genderLabel, translateCompetition, setCompetitionTranslations } from './utils/translate';
 import { isChannelCanalAberto } from './utils/channels';
 import { getMatchStatus } from './utils/matchUtils';
 import { Capacitor } from '@capacitor/core';
@@ -80,6 +80,12 @@ export default function App() {
       return () => clearTimeout(timer);
     }
   }, [toast]);
+
+  useEffect(() => {
+    if (data?.competition_translations) {
+      setCompetitionTranslations(data.competition_translations);
+    }
+  }, [data]);
 
   useEffect(() => {
     const timer = setInterval(() => {
