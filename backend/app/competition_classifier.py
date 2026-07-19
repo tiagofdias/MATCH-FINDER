@@ -110,7 +110,8 @@ Rules:
 2. Strip matchdays, stages, rounds, or broadcast metadata (e.g., "Md30", "16-Avos Final", "Jornada 5", "Direto", "Repetido").
 3. Group variations of the same tournament. E.g., "UEFA Champions League 2025/26" and "Champions League" should both map to "UEFA Champions League" for both languages.
 4. For friendly matches/pre-season tournaments, map them to "Jogo Particular" ("pt") and "Friendly Match" ("en") if they are simple friendly matches, or keep the clean tournament name (e.g., "Troféu do Algarve").
-5. Return a JSON object where the keys are the raw strings exactly as provided, and the values are objects with "pt" and "en" keys containing the standardized translations.
+5. Crucial rule: Strings containing pre-eliminatory or qualifying qualifiers (e.g., "PRÉ", "Pré-eliminatória", "Qual.", "Qualif.", "Qualificação") are NOT friendly matches ("Jogo Particular"). Standardize them to the parent tournament they belong to (e.g., "UEFA Champions League", "UEFA Europa League", "UEFA Conference League") and remove the qualifying stage suffix.
+6. Return a JSON object where the keys are the raw strings exactly as provided, and the values are objects with "pt" and "en" keys containing the standardized translations.
 
 Raw competition strings to process:
 {json.dumps(pending_list, indent=2)}
@@ -129,6 +130,10 @@ Example Output:
   "Mundial 2026 - 16-Avos Final": {{
     "pt": "Mundial 2026",
     "en": "World Cup 2026"
+  }},
+  "TWENTE X FERENCVÁROS - 2º PRÉ": {{
+    "pt": "UEFA Europa League",
+    "en": "UEFA Europa League"
   }}
 }}
 

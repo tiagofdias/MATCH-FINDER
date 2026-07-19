@@ -27,10 +27,6 @@
     "pt": "Jogo Particular",
     "en": "Friendly Match"
   },
-  "Campeonato de Elite de Futebol de Praia Feminino 2026 - Fase de Grupos": {
-    "pt": "Campeonato de Elite de Futebol de Praia Feminino",
-    "en": "Women's Beach Soccer Elite Championship"
-  },
   "Acompanhe este jogo de Voleibol.": {
     "pt": "Voleibol",
     "en": "Volleyball"
@@ -318,5 +314,9 @@
   "Troféu do Algarve": {
     "pt": "Troféu do Algarve",
     "en": "Algarve Trophy"
+  },
+  "Campeonato de Elite de Futebol de Praia Feminino 2026 - Fase de Grupos": {
+    "pt": "Campeonato de Elite de Futebol de Praia Feminino",
+    "en": "Women's Beach Soccer Elite Championship"
   }
 }
