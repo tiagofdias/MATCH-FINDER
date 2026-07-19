@@ -219,6 +219,10 @@ async def main():
     # Export matches starting from 3 hours ago, up to 30 days in advance
     cutoff = now + timedelta(days=30)
     
+    # Load competition map for on-the-fly standardization of legacy/loaded matches
+    from app.competition_classifier import load_competition_map
+    comp_map = load_competition_map()
+
     exported_matches = []
     for m in MATCHES.values():
         # Convert offset-naive datetime to UTC-aware datetime
@@ -231,13 +235,18 @@ async def main():
             if is_wc:
                 channels = [c for c in channels if "DAZN" not in c.upper()]
 
+            comp_clean = m.competition
+            if m.competition in comp_map:
+                val = comp_map[m.competition]
+                comp_clean = val.get("pt") if isinstance(val, dict) else val
+
             match_dict = {
                 "id": m.id,
                 "home_team": m.home_team,
                 "away_team": m.away_team,
                 "kickoff_time": kickoff_utc.isoformat(),
                 "channels": channels,
-                "competition": m.competition,
+                "competition": comp_clean,
                 "status": m.status,
                 "source": m.source,
                 "sport": m.sport,

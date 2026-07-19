@@ -18,6 +18,13 @@ router = APIRouter(prefix="/api")
 
 def _match_to_response(match: Match) -> MatchResponse:
     """Convert Match to Pydantic MatchResponse."""
+    from app.competition_classifier import load_competition_map
+    comp_map = load_competition_map()
+    comp_clean = match.competition
+    if match.competition in comp_map:
+        val = comp_map[match.competition]
+        comp_clean = val.get("pt") if isinstance(val, dict) else val
+
     kickoff_utc = match.kickoff_time.replace(tzinfo=timezone.utc) if match.kickoff_time.tzinfo is None else match.kickoff_time
     return MatchResponse(
         id=match.id,
@@ -25,7 +32,7 @@ def _match_to_response(match: Match) -> MatchResponse:
         away_team=match.away_team,
         kickoff_time=kickoff_utc,
         channels=match.get_channels(),
-        competition=match.competition,
+        competition=comp_clean,
         status=match.status,
         sport=match.sport,
         gender=match.gender,

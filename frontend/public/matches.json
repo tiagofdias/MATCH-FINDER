@@ -63,7 +63,7 @@
           "channels": [
             "SPORT TV 2"
           ],
-          "competition": "Rugby",
+          "competition": "Nations Championship",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -116,7 +116,7 @@
           "channels": [
             "SPORT TV 2"
           ],
-          "competition": "Rugby",
+          "competition": "Nations Championship",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -132,7 +132,7 @@
           "channels": [
             "SPORT TV 2"
           ],
-          "competition": "Rugby",
+          "competition": "Nations Championship",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Rugby",
@@ -282,7 +282,7 @@
           "channels": [
             "SPORT TV 1"
           ],
-          "competition": "Transmissão do jogo a contar para a Copa Sul-Americana.",
+          "competition": "Copa Sul-Americana",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -424,16 +424,16 @@
           "stadium": null
         },
         {
-          "id": 596541522,
-          "home_team": "Ind. Medellin",
-          "away_team": "Vasco da Gama",
+          "id": 1708862206,
+          "home_team": "Vasco",
+          "away_team": "Independiente Medellín",
           "kickoff_time": "2026-07-22T22:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
           "competition": "Copa Sul-Americana",
           "status": "scheduled",
-          "source": "xmltv",
+          "source": "zerozero",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
@@ -460,6 +460,22 @@
     {
       "date": "2026-07-23",
       "matches": [
+        {
+          "id": 596541522,
+          "home_team": "Ind. Medellin",
+          "away_team": "Vasco da Gama",
+          "kickoff_time": "2026-07-23T02:00:00+00:00",
+          "channels": [
+            "SPORT TV 1"
+          ],
+          "competition": "Copa Sul-Americana",
+          "status": "scheduled",
+          "source": "xmltv",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
         {
           "id": 1315329276,
           "home_team": "Hammarby",
@@ -578,7 +594,7 @@
           "stadium": null
         },
         {
-          "id": 2090739904,
+          "id": 1657283225,
           "home_team": "Est. Amadora",
           "away_team": "Casa Pia AC",
           "kickoff_time": "2026-07-24T09:00:00+00:00",
@@ -594,7 +610,7 @@
           "stadium": null
         },
         {
-          "id": 2062178818,
+          "id": 1533600220,
           "home_team": "Académico",
           "away_team": "Torreense",
           "kickoff_time": "2026-07-24T10:00:00+00:00",
@@ -642,7 +658,7 @@
           "stadium": null
         },
         {
-          "id": 1849838693,
+          "id": 2015356639,
           "home_team": "Leixões",
           "away_team": "Est. Amadora",
           "kickoff_time": "2026-07-24T13:00:00+00:00",
@@ -674,7 +690,7 @@
           "stadium": null
         },
         {
-          "id": 1056140286,
+          "id": 1178181341,
           "home_team": "SCU Torreense",
           "away_team": "Torreense",
           "kickoff_time": "2026-07-24T14:00:00+00:00",
@@ -690,7 +706,7 @@
           "stadium": null
         },
         {
-          "id": 1493737612,
+          "id": 2127286063,
           "home_team": "FC Felgueiras",
           "away_team": "Vitória SC",
           "kickoff_time": "2026-07-24T15:00:00+00:00",
@@ -722,7 +738,7 @@
           "stadium": null
         },
         {
-          "id": 147157856,
+          "id": 756478562,
           "home_team": "Leixões",
           "away_team": "Casa Pia AC",
           "kickoff_time": "2026-07-24T16:00:00+00:00",
@@ -738,7 +754,7 @@
           "stadium": null
         },
         {
-          "id": 583215253,
+          "id": 1944143946,
           "home_team": "Farense",
           "away_team": "Académico",
           "kickoff_time": "2026-07-24T17:00:00+00:00",
@@ -754,7 +770,7 @@
           "stadium": null
         },
         {
-          "id": 1780483841,
+          "id": 1603097280,
           "home_team": "Vitória SC",
           "away_team": "Estoril Praia",
           "kickoff_time": "2026-07-24T18:00:00+00:00",
@@ -1284,22 +1300,6 @@
             "SPORT TV 1"
           ],
           "competition": "Jogo Particular",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1708862206,
-          "home_team": "Vasco",
-          "away_team": "Independiente Medellín",
-          "kickoff_time": "2026-07-29T22:00:00+00:00",
-          "channels": [
-            "SPORT TV 2"
-          ],
-          "competition": "Copa Sul-Americana",
           "status": "scheduled",
           "source": "zerozero",
           "sport": "Futebol",
@@ -1849,7 +1849,6 @@
   "competition_translations": {
     "Taça de Portugal": "Portuguese Cup",
     "Jogo Particular": "Friendly Match",
-    "Campeonato de Elite de Futebol de Praia Feminino": "Women's Beach Soccer Elite Championship",
     "Voleibol": "Volleyball",
     "Troféu do Algarve": "Algarve Trophy",
     "Campeonato Argentino": "Argentine Championship",
@@ -1865,7 +1864,8 @@
     "Voleibol de Praia": "Beach Volleyball",
     "Futebol": "Football",
     "Liga Europeia de Voleibol": "European Volleyball League",
-    "Taça da Argentina": "Argentine Cup"
+    "Taça da Argentina": "Argentine Cup",
+    "Campeonato de Elite de Futebol de Praia Feminino": "Women's Beach Soccer Elite Championship"
   },
-  "last_update": "2026-07-19T10:55:08.425627+00:00"
+  "last_update": "2026-07-19T11:00:30.102424+00:00"
 }
