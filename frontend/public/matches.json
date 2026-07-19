@@ -461,7 +461,7 @@
       "date": "2026-07-23",
       "matches": [
         {
-          "id": 1315329276,
+          "id": 593158330,
           "home_team": "Hammarby",
           "away_team": "Anderlecht",
           "kickoff_time": "2026-07-23T17:00:00+00:00",
@@ -471,7 +471,7 @@
           "competition": "UEFA Europa League",
           "status": "scheduled",
           "source": "zerozero",
-          "sport": "UFC",
+          "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
@@ -578,7 +578,7 @@
           "stadium": null
         },
         {
-          "id": 722406957,
+          "id": 321646478,
           "home_team": "Est. Amadora",
           "away_team": "Casa Pia AC",
           "kickoff_time": "2026-07-24T09:00:00+00:00",
@@ -594,7 +594,7 @@
           "stadium": null
         },
         {
-          "id": 554613018,
+          "id": 4351627,
           "home_team": "Académico",
           "away_team": "Torreense",
           "kickoff_time": "2026-07-24T10:00:00+00:00",
@@ -642,7 +642,7 @@
           "stadium": null
         },
         {
-          "id": 488634227,
+          "id": 1352627744,
           "home_team": "Leixões",
           "away_team": "Est. Amadora",
           "kickoff_time": "2026-07-24T13:00:00+00:00",
@@ -674,7 +674,7 @@
           "stadium": null
         },
         {
-          "id": 624054198,
+          "id": 1362355539,
           "home_team": "SCU Torreense",
           "away_team": "Torreense",
           "kickoff_time": "2026-07-24T14:00:00+00:00",
@@ -690,7 +690,7 @@
           "stadium": null
         },
         {
-          "id": 362633300,
+          "id": 1560615924,
           "home_team": "FC Felgueiras",
           "away_team": "Vitória SC",
           "kickoff_time": "2026-07-24T15:00:00+00:00",
@@ -722,7 +722,7 @@
           "stadium": null
         },
         {
-          "id": 1932479928,
+          "id": 269474359,
           "home_team": "Leixões",
           "away_team": "Casa Pia AC",
           "kickoff_time": "2026-07-24T16:00:00+00:00",
@@ -738,7 +738,7 @@
           "stadium": null
         },
         {
-          "id": 1509909579,
+          "id": 1201534454,
           "home_team": "Farense",
           "away_team": "Académico",
           "kickoff_time": "2026-07-24T17:00:00+00:00",
@@ -754,7 +754,7 @@
           "stadium": null
         },
         {
-          "id": 132489164,
+          "id": 648383546,
           "home_team": "Vitória SC",
           "away_team": "Estoril Praia",
           "kickoff_time": "2026-07-24T18:00:00+00:00",
@@ -1292,7 +1292,7 @@
           "stadium": null
         },
         {
-          "id": 736278092,
+          "id": 1486685014,
           "home_team": "Vasco",
           "away_team": "Independiente Medellín",
           "kickoff_time": "2026-07-29T22:00:00+00:00",
@@ -1866,5 +1866,5 @@
     "Taça da Argentina": "Argentine Cup",
     "Campeonato de Elite de Futebol de Praia Feminino": "Women's Beach Soccer Elite Championship"
   },
-  "last_update": "2026-07-19T11:03:30.801181+00:00"
+  "last_update": "2026-07-19T12:22:07.942215+00:00"
 }
