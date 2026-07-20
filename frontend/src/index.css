@@ -2600,6 +2600,25 @@ button.mf-channel:active {
   text-transform: capitalize;
 }
 
+.mf-newspapers__card-img--loading {
+  opacity: 0;
+}
+.mf-newspapers__card-img--loaded {
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+.mf-newspapers__card-image-inner-skeleton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--card) 25%, var(--card-2) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: mf-shimmer 1.5s infinite linear;
+}
+
+
 
 
 

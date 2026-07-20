@@ -351,7 +351,7 @@ async def scrape_and_export_newspapers():
                         except Exception:
                             continue
                             
-                        thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=600&delay_optim=1&webp=1"
+                        thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
                         full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
                         
                         newspapers_by_date[iso_date].append({

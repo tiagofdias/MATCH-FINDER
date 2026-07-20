@@ -18,6 +18,11 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [allCoversData, setAllCoversData] = useState(null);
   const [staticLoadFailed, setStaticLoadFailed] = useState(false);
+  const [loadedImages, setLoadedImages] = useState({});
+
+  useEffect(() => {
+    setLoadedImages({});
+  }, [selectedDate]);
 
   // Load static newspapers database once at startup (for serverless/Jamstack deployment)
   useEffect(() => {
@@ -244,7 +249,16 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
                 onClick={() => setActiveLightboxIndex(index)}
                 title={lang === 'pt' ? 'Clique para ampliar' : 'Click to enlarge'}
               >
-                <img src={c.image} alt={c.name} className="mf-newspapers__card-img" loading="lazy" />
+                {!loadedImages[c.slug] && (
+                  <div className="mf-newspapers__card-image-inner-skeleton" />
+                )}
+                <img
+                  src={c.image}
+                  alt={c.name}
+                  className={`mf-newspapers__card-img ${loadedImages[c.slug] ? 'mf-newspapers__card-img--loaded' : 'mf-newspapers__card-img--loading'}`}
+                  onLoad={() => setLoadedImages(prev => ({ ...prev, [c.slug]: true }))}
+                  loading="lazy"
+                />
                 <div className="mf-newspapers__card-overlay">
                   <span className="mf-newspapers__zoom-icon">🔍</span>
                 </div>

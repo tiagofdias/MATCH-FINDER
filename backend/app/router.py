@@ -304,7 +304,7 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
                                 if pic_url.startswith("http://"):
                                     pic_url = pic_url.replace("http://", "https://")
                                 
-                                thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=600&delay_optim=1&webp=1"
+                                thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
                                 full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
                                 
                                 covers.append({
@@ -332,7 +332,7 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
                             if pic_url.startswith("http://"):
                                 pic_url = pic_url.replace("http://", "https://")
                                 
-                            thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=600&delay_optim=1&webp=1"
+                            thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
                             full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
                             
                             try:
