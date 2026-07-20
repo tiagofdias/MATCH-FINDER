@@ -2279,76 +2279,107 @@ button.mf-channel:active {
   }
 }
 .mf-newspapers__card {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--r-3);
   overflow: hidden;
-  transition: all var(--t-normal) var(--ease);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   box-shadow: var(--sh-1);
+  cursor: pointer;
 }
 .mf-newspapers__card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-2);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  transform: translateY(-8px) scale(1.02);
 }
-.mf-newspapers__card--a-bola {
-  border-top: 4px solid #E31B23;
+.mf-newspapers__card--a-bola:hover {
+  box-shadow: 0 20px 40px rgba(227, 27, 35, 0.25);
+  border-color: rgba(227, 27, 35, 0.4);
 }
-.mf-newspapers__card--record {
-  border-top: 4px solid #00933B;
+.mf-newspapers__card--record:hover {
+  box-shadow: 0 20px 40px rgba(0, 147, 59, 0.25);
+  border-color: rgba(0, 147, 59, 0.4);
 }
-.mf-newspapers__card--o-jogo {
-  border-top: 4px solid #F6B800;
+.mf-newspapers__card--o-jogo:hover {
+  box-shadow: 0 20px 40px rgba(246, 184, 0, 0.25);
+  border-color: rgba(246, 184, 0, 0.4);
 }
-.mf-newspapers__card-header {
+
+/* Floating Glass Brand Badge */
+.mf-newspapers__brand-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
   display: flex;
   align-items: center;
-  gap: var(--s-2);
-  padding: var(--s-4) var(--s-4) var(--s-3);
-  border-bottom: 1px solid var(--border);
+  gap: 8px;
+  background: rgba(10, 15, 30, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  border-radius: var(--pill);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all var(--t-fast);
 }
-.mf-newspapers__card-logo-bullet {
-  width: 10px;
-  height: 10px;
+.mf-newspapers__brand-bullet {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  flex-shrink: 0;
 }
-.mf-newspapers__card--a-bola .mf-newspapers__card-logo-bullet {
+.mf-newspapers__card--a-bola .mf-newspapers__brand-bullet {
   background: #E31B23;
-  box-shadow: 0 0 8px rgba(227, 27, 35, 0.6);
+  box-shadow: 0 0 8px rgba(227, 27, 35, 0.8);
 }
-.mf-newspapers__card--record .mf-newspapers__card-logo-bullet {
+.mf-newspapers__card--record .mf-newspapers__brand-bullet {
   background: #00933B;
-  box-shadow: 0 0 8px rgba(0, 147, 59, 0.6);
+  box-shadow: 0 0 8px rgba(0, 147, 59, 0.8);
 }
-.mf-newspapers__card--o-jogo .mf-newspapers__card-logo-bullet {
+.mf-newspapers__card--o-jogo .mf-newspapers__brand-bullet {
   background: #F6B800;
-  box-shadow: 0 0 8px rgba(246, 184, 0, 0.6);
+  box-shadow: 0 0 8px rgba(246, 184, 0, 0.8);
 }
-.mf-newspapers__card-title {
-  font-size: var(--fs-md);
+.mf-newspapers__brand-name {
+  font-family: var(--font);
+  font-size: 0.82rem;
   font-weight: 800;
-  color: var(--text);
-  margin: 0;
+  color: #fff;
+  letter-spacing: 0.2px;
 }
+
+/* Paper Crease Spine Effect */
+.mf-newspapers__paper-crease {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0) 6%,
+    rgba(255, 255, 255, 0.04) 10%,
+    rgba(255, 255, 255, 0) 14%
+  );
+}
+
 .mf-newspapers__card-body {
   position: relative;
   width: 100%;
   aspect-ratio: 0.74;
   overflow: hidden;
   background: #090e1a;
-  cursor: pointer;
 }
 .mf-newspapers__card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s var(--ease);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.mf-newspapers__card-body:hover .mf-newspapers__card-img {
-  transform: scale(1.03);
+.mf-newspapers__card:hover .mf-newspapers__card-img {
+  transform: scale(1.05);
 }
 .mf-newspapers__card-overlay {
   position: absolute;
@@ -2356,84 +2387,46 @@ button.mf-channel:active {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(14, 24, 48, 0.4);
+  background: rgba(10, 15, 30, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   display: grid;
   place-items: center;
   opacity: 0;
-  transition: opacity var(--t-fast);
-  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 8;
 }
-.mf-newspapers__card-body:hover .mf-newspapers__card-overlay {
+.mf-newspapers__card:hover .mf-newspapers__card-overlay {
   opacity: 1;
 }
-.mf-newspapers__zoom-icon {
-  font-size: 2.2rem;
+.mf-newspapers__glass-zoom {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
-  transform: scale(0.8);
-  transition: transform 0.3s var(--ease);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transform: scale(0.8) translateY(10px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.mf-newspapers__card-body:hover .mf-newspapers__zoom-icon {
-  transform: scale(1);
-}
-.mf-newspapers__card-footer {
-  display: flex;
-  gap: var(--s-2);
-  padding: var(--s-3) var(--s-4) var(--s-4);
-  background: var(--card-2);
-  border-top: 1px solid var(--border);
-}
-.mf-newspapers__action-btn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 40px;
-  border-radius: var(--r-2);
-  border: 1px solid var(--border);
-  background: var(--card-3);
-  color: var(--text-2);
-  font-family: var(--font);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--t-fast);
-}
-.mf-newspapers__action-btn:hover {
-  background: var(--card);
-  color: var(--text);
-  border-color: var(--border-2);
-}
-.mf-newspapers__action-btn--link {
-  background: transparent;
-}
-.mf-newspapers__action-btn--link:hover {
-  background: var(--primary-softer);
-  color: var(--primary);
-  border-color: var(--primary-soft);
+.mf-newspapers__card:hover .mf-newspapers__glass-zoom {
+  transform: scale(1) translateY(0);
 }
 
 /* Skeleton Loaders */
 .mf-newspapers__card--skeleton {
   pointer-events: none;
 }
-.mf-newspapers__card-header-skeleton {
-  height: 52px;
-  background: linear-gradient(90deg, var(--card-2) 25%, var(--card-3) 50%, var(--card-2) 75%);
-  background-size: 200% 100%;
-  animation: mf-shimmer 1.5s infinite linear;
-}
 .mf-newspapers__card-image-skeleton {
   position: relative;
-  aspect-ratio: 0.74;
+  width: 100%;
+  height: 100%;
   background: linear-gradient(90deg, var(--card) 25%, var(--card-2) 50%, var(--card) 75%);
-  background-size: 200% 100%;
-  animation: mf-shimmer 1.5s infinite linear;
-}
-.mf-newspapers__card-footer-skeleton {
-  height: 60px;
-  background: linear-gradient(90deg, var(--card-2) 25%, var(--card-3) 50%, var(--card-2) 75%);
   background-size: 200% 100%;
   animation: mf-shimmer 1.5s infinite linear;
 }
@@ -2537,7 +2530,7 @@ button.mf-channel:active {
   justify-content: center;
   width: 100%;
   max-width: 900px;
-  padding: 0 var(--s-8);
+  padding: 0 var(--s-4);
   height: 80vh;
 }
 .mf-lightbox__img-container {
@@ -2547,6 +2540,16 @@ button.mf-channel:active {
   align-items: center;
   justify-content: center;
   animation: mf-modal-zoom 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  overflow: hidden;
+  touch-action: pan-x pan-y;
+}
+.mf-lightbox__img-container--zoomed {
+  display: block;
+  overflow: auto;
+  cursor: grab;
+}
+.mf-lightbox__img-container--zoomed:active {
+  cursor: grabbing;
 }
 .mf-lightbox__img {
   max-width: 100%;
@@ -2555,6 +2558,18 @@ button.mf-channel:active {
   border-radius: var(--r-2);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.mf-lightbox__img--zoomed {
+  display: block;
+  max-width: none;
+  max-height: none;
+  width: 220%;
+  height: auto;
+  cursor: grab;
+  margin: 0 auto;
 }
 .mf-lightbox__arrow {
   position: absolute;
@@ -2583,22 +2598,46 @@ button.mf-channel:active {
 .mf-lightbox__arrow--right {
   right: var(--s-4);
 }
+@media (max-width: 767px) {
+  .mf-lightbox__arrow {
+    top: auto;
+    bottom: var(--s-4);
+    transform: none;
+  }
+  .mf-lightbox__arrow--left {
+    left: calc(50% - 80px);
+  }
+  .mf-lightbox__arrow--right {
+    right: calc(50% - 80px);
+  }
+}
 .mf-lightbox__caption {
   position: absolute;
-  bottom: var(--s-4);
-  text-align: center;
+  top: var(--s-4);
+  left: var(--s-4);
+  text-align: left;
   color: #fff;
   z-index: 2010;
+  width: calc(100% - 120px);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 }
 .mf-lightbox__caption-title {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
   font-weight: 800;
-  margin: 0 0 2px;
+  color: #fff;
+}
+.mf-lightbox__caption-separator {
+  color: var(--text-3);
+  margin: 0 6px;
+  font-weight: 800;
 }
 .mf-lightbox__caption-date {
   font-size: var(--fs-sm);
   color: var(--text-3);
-  margin: 0;
+  font-weight: 700;
   text-transform: capitalize;
 }
 
@@ -2638,6 +2677,318 @@ button.mf-channel:active {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+/* ============================================================
+   3D CAROUSEL COVER FLOW LAYOUT (JORNAIS)
+   ============================================================ */
+.mf-carousel-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: var(--s-6);
+}
+
+.mf-carousel {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px; /* Crucial for 3D depth */
+  height: 600px;
+  width: 100%;
+  overflow: hidden;
+  margin: var(--s-4) 0;
+}
+
+@media (max-width: 767px) {
+  .mf-carousel {
+    height: 400px;
+    perspective: 800px;
+  }
+}
+
+.mf-carousel__card {
+  position: absolute;
+  width: 350px;
+  aspect-ratio: 0.7838; /* Matches Portuguese newspapers exactly */
+  background: transparent;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease, filter 0.6s ease;
+  cursor: pointer;
+  z-index: 1;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .mf-carousel__card {
+    width: 200px;
+  }
+}
+
+/* Center focus card */
+.mf-carousel__card--center {
+  transform: translate3d(0, 0, 100px) rotateY(0deg) scale(1.15);
+  opacity: 1;
+  filter: brightness(100%);
+  z-index: 10;
+}
+.mf-carousel__card--center .mf-carousel__card-img-wrap {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.05);
+}
+
+/* Peripheral left card */
+.mf-carousel__card--left {
+  transform: translate3d(-320px, 0, -120px) rotateY(38deg) scale(0.85);
+  opacity: 0.5;
+  filter: brightness(55%);
+  z-index: 5;
+}
+
+@media (max-width: 767px) {
+  .mf-carousel__card--left {
+    transform: translate3d(-140px, 0, -85px) rotateY(30deg) scale(0.8);
+  }
+}
+
+/* Peripheral right card */
+.mf-carousel__card--right {
+  transform: translate3d(320px, 0, -120px) rotateY(-38deg) scale(0.85);
+  opacity: 0.5;
+  filter: brightness(55%);
+  z-index: 5;
+}
+
+@media (max-width: 767px) {
+  .mf-carousel__card--right {
+    transform: translate3d(140px, 0, -85px) rotateY(-30deg) scale(0.8);
+  }
+}
+
+/* Specific borders for active brands */
+.mf-carousel__card--a-bola.mf-carousel__card--center .mf-carousel__card-img-wrap {
+  border-color: #E31B23;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(227, 27, 35, 0.2);
+}
+.mf-carousel__card--record.mf-carousel__card--center .mf-carousel__card-img-wrap {
+  border-color: #00933B;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 147, 59, 0.2);
+}
+.mf-carousel__card--o-jogo.mf-carousel__card--center .mf-carousel__card-img-wrap {
+  border-color: #F6B800;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(246, 184, 0, 0.2);
+}
+
+.mf-carousel__card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-3);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  background: var(--card);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mf-carousel__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Do not crop the image under any aspect ratios */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0); /* Forcing GPU subpixel-antialiasing */
+}
+
+.mf-carousel__card-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Overlay banner on card bottom */
+.mf-carousel__card-brand-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(10, 15, 30, 0.95) 40%, rgba(10, 15, 30, 0));
+  padding: var(--s-3) var(--s-3) var(--s-2);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.mf-carousel__card--center:hover .mf-carousel__card-brand-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mf-carousel__card-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mf-carousel__card-bullet--a-bola {
+  background: #E31B23;
+  box-shadow: 0 0 8px #E31B23;
+}
+.mf-carousel__card-bullet--record {
+  background: #00933B;
+  box-shadow: 0 0 8px #00933B;
+}
+.mf-carousel__card-bullet--o-jogo {
+  background: #F6B800;
+  box-shadow: 0 0 8px #F6B800;
+}
+
+.mf-carousel__card-brand-name {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Contextual Details styling below the active card */
+.mf-carousel__details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  animation: mf-fade-up 0.5s ease;
+}
+
+@keyframes mf-fade-up {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mf-carousel__brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: var(--s-2);
+}
+
+.mf-carousel__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.mf-carousel__badge-dot--a-bola {
+  background: #E31B23;
+  box-shadow: 0 0 6px #E31B23;
+}
+.mf-carousel__badge-dot--record {
+  background: #00933B;
+  box-shadow: 0 0 6px #00933B;
+}
+.mf-carousel__badge-dot--o-jogo {
+  background: #F6B800;
+  box-shadow: 0 0 6px #F6B800;
+}
+
+.mf-carousel__brand-name {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--text-2);
+  letter-spacing: 0.3px;
+}
+
+.mf-carousel__details-title {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  color: #fff;
+  margin: 0 0 2px;
+}
+
+.mf-carousel__details-date {
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+  margin: 0 0 var(--s-4);
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Description Card block */
+.mf-carousel__description-card {
+  background: rgba(10, 15, 30, 0.4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+  padding: var(--s-4) var(--s-5);
+  box-shadow: var(--sh-1);
+  width: 100%;
+}
+
+.mf-carousel__description-text {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0 0 var(--s-4);
+  font-weight: 700;
+}
+
+.mf-carousel__actions {
+  display: flex;
+  justify-content: center;
+}
+
+.mf-carousel__zoom-btn {
+  background: var(--primary);
+  color: var(--text-on-primary, #fff);
+  border: none;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  padding: 10px 20px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+  box-shadow: 0 4px 15px rgba(0, 224, 112, 0.2);
+}
+
+.mf-carousel__zoom-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 224, 112, 0.35);
+  filter: brightness(110%);
+}
+
+.mf-carousel__zoom-btn:active {
+  transform: translateY(0);
+}
+
+/* Keep skeleton layout responsive too */
+.mf-newspapers__grid--skeleton {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-5);
+}
+@media (max-width: 767px) {
+  .mf-newspapers__grid--skeleton {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 
 

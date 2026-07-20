@@ -305,13 +305,12 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
                                     pic_url = pic_url.replace("http://", "https://")
                                 
                                 thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
-                                full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
                                 
                                 covers.append({
                                     "name": paper["name"],
                                     "slug": paper["slug"],
                                     "image": thumb_url,
-                                    "original_image": full_url,
+                                    "original_image": pic_url,
                                     "date": date
                                 })
                                 found = True
@@ -333,7 +332,6 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
                                 pic_url = pic_url.replace("http://", "https://")
                                 
                             thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
-                            full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
                             
                             try:
                                 d_parts = t_date.split("/")
@@ -345,7 +343,7 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
                                 "name": paper["name"],
                                 "slug": paper["slug"],
                                 "image": thumb_url,
-                                "original_image": full_url,
+                                "original_image": pic_url,
                                 "date": iso_date
                             })
                 except Exception as paper_err:

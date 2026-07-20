@@ -1,21 +1,25 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import CalendarModal from './CalendarModal';
 
 function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className={`mf-newspapers__card mf-newspapers__card--${c.slug}`}>
-      <div className="mf-newspapers__card-header">
-        <span className="mf-newspapers__card-logo-bullet" />
-        <h3 className="mf-newspapers__card-title">{c.name}</h3>
-      </div>
-      
-      <div
-        className="mf-newspapers__card-body"
-        onClick={() => setActiveLightboxIndex(index)}
-        title={lang === 'pt' ? 'Clique para ampliar' : 'Click to enlarge'}
-      >
+    <div
+      className={`mf-newspapers__card mf-newspapers__card--${c.slug}`}
+      onClick={() => setActiveLightboxIndex(index)}
+      title={lang === 'pt' ? 'Clique para abrir a capa' : 'Click to view cover'}
+    >
+      <div className="mf-newspapers__card-body">
+        {/* Floating Glass Brand Badge */}
+        <div className="mf-newspapers__brand-badge">
+          <span className="mf-newspapers__brand-bullet" />
+          <span className="mf-newspapers__brand-name">{c.name}</span>
+        </div>
+
+        {/* Subtle paper spine creasing effect */}
+        <div className="mf-newspapers__paper-crease" />
+
         {!loaded && (
           <div className="mf-newspapers__card-image-inner-skeleton">
             <div className="mf-newspapers__card-spinner" />
@@ -29,27 +33,24 @@ function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
           loading="lazy"
         />
 
+        {/* Sleek hover zoom overlay */}
         <div className="mf-newspapers__card-overlay">
-          <span className="mf-newspapers__zoom-icon">🔍</span>
+          <div className="mf-newspapers__glass-zoom">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
         </div>
-      </div>
-
-      <div className="mf-newspapers__card-footer">
-        <button
-          type="button"
-          className="mf-newspapers__action-btn"
-          onClick={() => setActiveLightboxIndex(index)}
-        >
-          👁️ {lang === 'pt' ? 'Ver' : 'View'}
-        </button>
-        <a
-          href={c.original_image || c.image}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mf-newspapers__action-btn mf-newspapers__action-btn--link"
-        >
-          ↗️ {lang === 'pt' ? 'Original' : 'Original'}
-        </a>
       </div>
     </div>
   );
@@ -57,8 +58,99 @@ function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
 
 function LightboxModal({ covers, activeIndex, setActiveIndex, onClose, lang, formatSelectedDate }) {
   const cover = covers[activeIndex];
+  const [zoomLevel, setZoomLevel] = useState(0);
+  const containerRef = useRef(null);
+  const dragStart = useRef({ x: 0, y: 0, scrollLeft: 0, scrollTop: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const hasDragged = useRef(false);
+
+  const clickPositionRef = useRef({ rx: 0.5, ry: 0.5 });
+
+  // Reset zoom when cover changes
+  useEffect(() => {
+    setZoomLevel(0);
+  }, [activeIndex]);
+
+  // Center the image scroll position based on click coordinates when zoomed in
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    if (zoomLevel === 1) {
+      // Let the DOM update first
+      requestAnimationFrame(() => {
+        const img = container.querySelector('.mf-lightbox__img');
+        if (img) {
+          const { rx, ry } = clickPositionRef.current;
+          container.scrollLeft = rx * img.scrollWidth - container.clientWidth / 2;
+          container.scrollTop = ry * img.scrollHeight - container.clientHeight / 2;
+        }
+      });
+    } else {
+      container.scrollLeft = 0;
+      container.scrollTop = 0;
+    }
+  }, [zoomLevel]);
 
   if (!cover) return null;
+
+  const handleImageClick = (e) => {
+    e.stopPropagation();
+    
+    // If the user has dragged/panned, don't toggle zoom
+    if (hasDragged.current) {
+      return;
+    }
+
+    if (zoomLevel === 0) {
+      // Capture relative click coordinates on the image
+      const rect = e.currentTarget.getBoundingClientRect();
+      const rx = (e.clientX - rect.left) / rect.width;
+      const ry = (e.clientY - rect.top) / rect.height;
+      clickPositionRef.current = { rx, ry };
+      setZoomLevel(1);
+    } else {
+      setZoomLevel(0);
+    }
+  };
+
+  const handleMouseDown = (e) => {
+    if (zoomLevel === 0) return;
+    if (e.button !== 0) return; // Only left-click drag
+    
+    const container = containerRef.current;
+    if (!container) return;
+    
+    setIsDragging(true);
+    hasDragged.current = false;
+    dragStart.current = {
+      x: e.clientX,
+      y: e.clientY,
+      scrollLeft: container.scrollLeft,
+      scrollTop: container.scrollTop
+    };
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging || zoomLevel === 0) return;
+    
+    const container = containerRef.current;
+    if (!container) return;
+    
+    const dx = e.clientX - dragStart.current.x;
+    const dy = e.clientY - dragStart.current.y;
+    
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+      hasDragged.current = true;
+    }
+    
+    container.scrollLeft = dragStart.current.scrollLeft - dx;
+    container.scrollTop = dragStart.current.scrollTop - dy;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    setIsDragging(false);
+  };
 
   return (
     <div className="mf-lightbox" onClick={onClose}>
@@ -71,41 +163,64 @@ function LightboxModal({ covers, activeIndex, setActiveIndex, onClose, lang, for
         ✕
       </button>
 
-      <div className="mf-lightbox__content" onClick={(e) => e.stopPropagation()}>
-        {activeIndex > 0 && (
-          <button
-            type="button"
-            className="mf-lightbox__arrow mf-lightbox__arrow--left"
-            onClick={() => setActiveIndex(activeIndex - 1)}
-            aria-label={lang === 'pt' ? 'Anterior' : 'Previous'}
-          >
-            ◀
-          </button>
-        )}
+      {activeIndex > 0 && (
+        <button
+          type="button"
+          className="mf-lightbox__arrow mf-lightbox__arrow--left"
+          disabled={isDragging}
+          onClick={(e) => {
+            e.stopPropagation();
+            setActiveIndex(activeIndex - 1);
+          }}
+          aria-label={lang === 'pt' ? 'Anterior' : 'Previous'}
+        >
+          ◀
+        </button>
+      )}
 
-        <div className="mf-lightbox__img-container">
+      {activeIndex < covers.length - 1 && (
+        <button
+          type="button"
+          className="mf-lightbox__arrow mf-lightbox__arrow--right"
+          disabled={isDragging}
+          onClick={(e) => {
+            e.stopPropagation();
+            setActiveIndex(activeIndex + 1);
+          }}
+          aria-label={lang === 'pt' ? 'Seguinte' : 'Next'}
+        >
+          ▶
+        </button>
+      )}
+
+      <div className="mf-lightbox__content" onClick={(e) => e.stopPropagation()}>
+        <div
+          ref={containerRef}
+          className={`mf-lightbox__img-container${zoomLevel === 1 ? ' mf-lightbox__img-container--zoomed' : ''}`}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUpOrLeave}
+          onMouseLeave={handleMouseUpOrLeave}
+        >
           <img
             src={cover.original_image || cover.image}
             alt={cover.name}
-            className="mf-lightbox__img"
+            className={`mf-lightbox__img${zoomLevel === 1 ? ' mf-lightbox__img--zoomed' : ''}`}
+            onClick={handleImageClick}
+            draggable={false}
+            title={
+              zoomLevel === 0
+                ? (lang === 'pt' ? 'Clique para aproximar' : 'Click to zoom in')
+                : (lang === 'pt' ? 'Clique para afastar' : 'Click to zoom out')
+            }
           />
         </div>
-
-        {activeIndex < covers.length - 1 && (
-          <button
-            type="button"
-            className="mf-lightbox__arrow mf-lightbox__arrow--right"
-            onClick={() => setActiveIndex(activeIndex + 1)}
-            aria-label={lang === 'pt' ? 'Seguinte' : 'Next'}
-          >
-            ▶
-          </button>
-        )}
       </div>
 
       <div className="mf-lightbox__caption">
-        <h4 className="mf-lightbox__caption-title">{cover.name}</h4>
-        <p className="mf-lightbox__caption-date">{formatSelectedDate(cover.date)}</p>
+        <span className="mf-lightbox__caption-title">{cover.name}</span>
+        <span className="mf-lightbox__caption-separator"> — </span>
+        <span className="mf-lightbox__caption-date">{formatSelectedDate(cover.date)}</span>
       </div>
     </div>
   );
@@ -128,6 +243,16 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [allCoversData, setAllCoversData] = useState(null);
   const [staticLoadFailed, setStaticLoadFailed] = useState(false);
+
+  // Split-View Dashboard States
+  const [selectedCoverIndex, setSelectedCoverIndex] = useState(0);
+  const [showMagnifier, setShowMagnifier] = useState(false);
+  const [magnifierPos, setMagnifierPos] = useState({ x: 0, y: 0, bgX: 0, bgY: 0 });
+
+  // Reset selected cover index when date/covers change
+  useEffect(() => {
+    setSelectedCoverIndex(0);
+  }, [covers]);
 
   // Load static newspapers database once at startup (for serverless/Jamstack deployment)
   useEffect(() => {
@@ -171,34 +296,34 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
           setCovers(data);
         }
       } catch (err) {
-        console.error('Failed to fetch covers:', err);
-        if (active) {
-          setError(lang === 'pt' ? 'Erro ao carregar capas de jornais.' : 'Failed to load newspaper covers.');
+        console.error('Failed to fetch covers from API, trying static fallback:', err);
+        if (allCoversData) {
+          const dateCovers = allCoversData[selectedDate] || [];
+          if (active) {
+            setCovers(dateCovers);
+            setLoading(false);
+          }
+        } else {
+          if (active) {
+            setError(lang === 'pt' ? 'Erro ao carregar capas de jornais.' : 'Failed to load newspaper covers.');
+            setLoading(false);
+          }
         }
       } finally {
-        if (active) {
+        // Only set loading false if we successfully resolved (handled in success and static load paths)
+        if (active && !allCoversData) {
           setLoading(false);
         }
       }
     }
 
-    if (allCoversData) {
-      // Use cached static data
-      const dateCovers = allCoversData[selectedDate] || [];
-      setCovers(dateCovers);
-      setLoading(false);
-      setError(null);
-    } else if (staticLoadFailed) {
-      // Fall back to runtime API
-      fetchCovers();
-    } else {
-      setLoading(true);
-    }
+    // Try live API first in all environments
+    fetchCovers();
 
     return () => {
       active = false;
     };
-  }, [selectedDate, lang, allCoversData, staticLoadFailed]);
+  }, [selectedDate, lang, allCoversData]);
 
   const changeDate = (days) => {
     const current = new Date(selectedDate);
@@ -234,6 +359,17 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
     return `${prefix}, ${dayAndMonth}`;
   };
 
+  const handleMagnifierMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const bgX = (x / rect.width) * 100;
+    const bgY = (y / rect.height) * 100;
+    
+    setMagnifierPos({ x, y, bgX, bgY });
+  };
+
   const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
   
   const prevEnabled = (() => {
@@ -264,6 +400,22 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
       return false;
     }
   })();
+
+  const selectedCover = covers[selectedCoverIndex];
+
+  // Add keyboard arrow keys rotation support
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (covers.length === 0) return;
+      if (e.key === 'ArrowLeft') {
+        setSelectedCoverIndex((prev) => (prev - 1 + covers.length) % covers.length);
+      } else if (e.key === 'ArrowRight') {
+        setSelectedCoverIndex((prev) => (prev + 1) % covers.length);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [covers]);
 
   return (
     <div className="mf-newspapers">
@@ -313,14 +465,14 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
       </div>
 
       {loading ? (
-        <div className="mf-newspapers__grid">
+        <div className="mf-newspapers__grid mf-newspapers__grid--skeleton">
           {[1, 2, 3].map((n) => (
             <div key={n} className="mf-newspapers__card mf-newspapers__card--skeleton">
-              <div className="mf-newspapers__card-header-skeleton" />
-              <div className="mf-newspapers__card-image-skeleton">
-                <div className="mf-newspapers__card-spinner" />
+              <div className="mf-newspapers__card-body">
+                <div className="mf-newspapers__card-image-skeleton">
+                  <div className="mf-newspapers__card-spinner" />
+                </div>
               </div>
-              <div className="mf-newspapers__card-footer-skeleton" />
             </div>
           ))}
         </div>
@@ -343,16 +495,49 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
           </p>
         </div>
       ) : (
-        <div className="mf-newspapers__grid">
-          {covers.map((c, index) => (
-            <NewspaperCard
-              key={c.slug}
-              c={c}
-              index={index}
-              lang={lang}
-              setActiveLightboxIndex={setActiveLightboxIndex}
-            />
-          ))}
+        <div className="mf-carousel-section">
+          {/* 3D Cover Flow Carousel Container */}
+          <div className="mf-carousel">
+            {covers.map((c, index) => {
+              // Calculate index status relative to selectedCoverIndex
+              let positionClass = '';
+              const diff = (index - selectedCoverIndex + covers.length) % covers.length;
+              if (diff === 0) {
+                positionClass = 'mf-carousel__card--center';
+              } else if (diff === covers.length - 1) {
+                positionClass = 'mf-carousel__card--left';
+              } else if (diff === 1) {
+                positionClass = 'mf-carousel__card--right';
+              }
+
+              return (
+                <div
+                  key={c.slug}
+                  className={`mf-carousel__card ${positionClass} mf-carousel__card--${c.slug}`}
+                  onClick={() => {
+                    if (index === selectedCoverIndex) {
+                      setActiveLightboxIndex(index);
+                    } else {
+                      setSelectedCoverIndex(index);
+                    }
+                  }}
+                >
+                  <div className="mf-carousel__card-img-wrap">
+                    <img 
+                      src={c.original_image || c.image} 
+                      alt={c.name} 
+                      className="mf-carousel__card-img" 
+                    />
+                    <div className="mf-carousel__card-spine" />
+                    <div className="mf-carousel__card-brand-bar">
+                      <span className={`mf-carousel__card-bullet mf-carousel__card-bullet--${c.slug}`} />
+                      <span className="mf-carousel__card-brand-name">{c.name}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
