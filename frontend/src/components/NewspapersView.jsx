@@ -161,7 +161,7 @@ export default function NewspapersView({ lang = 'pt' }) {
                   👁️ {lang === 'pt' ? 'Ver' : 'View'}
                 </button>
                 <a
-                  href={c.image}
+                  href={c.original_image || c.image}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mf-newspapers__action-btn mf-newspapers__action-btn--link"
@@ -200,7 +200,7 @@ export default function NewspapersView({ lang = 'pt' }) {
 
             <div className="mf-lightbox__img-container">
               <img
-                src={covers[activeLightboxIndex].image}
+                src={covers[activeLightboxIndex].original_image || covers[activeLightboxIndex].image}
                 alt={covers[activeLightboxIndex].name}
                 className="mf-lightbox__img"
               />

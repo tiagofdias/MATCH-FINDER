@@ -248,67 +248,115 @@ async def manual_scrape():
 from bs4 import BeautifulSoup
 import httpx
 from zoneinfo import ZoneInfo
+import urllib.parse
 
 @router.get("/front-pages")
 async def get_front_pages(date: str | None = Query(None, description="Date in YYYY-MM-DD format")):
     """
-    Retrieve newspaper front pages for Portugal (A Bola, Record, O Jogo) by scraping vercapas.com.
+    Retrieve newspaper front pages for Portugal (A Bola, Record, O Jogo) by scraping SAPO.pt.
+    Supports a 30-day archive by querying SAPO's individual newspaper archive pages.
     """
     if not date:
         date = datetime.now(ZoneInfo("Europe/Lisbon")).strftime("%Y-%m-%d")
         
-    url = f"https://www.vercapas.com/capas/{date}.html"
+    try:
+        parts = date.split("-")
+        formatted_date = f"{parts[2]}/{parts[1]}/{parts[0]}"
+    except Exception:
+        now = datetime.now(ZoneInfo("Europe/Lisbon"))
+        formatted_date = now.strftime("%d/%m/%Y")
+        date = now.strftime("%Y-%m-%d")
+
+    papers = [
+        {"name": "A Bola", "slug": "a-bola", "id_str": "a-bola-4137"},
+        {"name": "Record", "slug": "record", "id_str": "record-4139"},
+        {"name": "O Jogo", "slug": "o-jogo", "id_str": "o-jogo-4138"},
+    ]
+    
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
     
     covers = []
     try:
         async with httpx.AsyncClient() as client:
-            response = await client.get(url, headers=headers, timeout=10)
-            if response.status_code != 200:
-                response = await client.get("https://www.vercapas.com/", headers=headers, timeout=10)
-                
-            if response.status_code == 200:
-                soup = BeautifulSoup(response.text, "html.parser")
-                imgs = soup.find_all("img")
-                seen = set()
-                
-                for img in imgs:
-                    title = img.get("title", "") or img.get("alt", "") or ""
-                    src = img.get("data-src") or img.get("src") or ""
-                    if not src:
-                        continue
+            for paper in papers:
+                archive_url = f"https://sapo.pt/noticias/jornais/desporto/{paper['id_str']}/arquivo"
+                try:
+                    response = await client.get(archive_url, headers=headers, timeout=10)
+                    if response.status_code == 200:
+                        soup = BeautifulSoup(response.text, "html.parser")
+                        triggers = soup.find_all("a", class_="trigger")
                         
-                    if src.startswith("/"):
-                        src = "https://www.vercapas.com" + src
-                    elif not src.startswith("http"):
-                        src = "https://imgs.vercapas.com/" + src
-                        
-                    name_lower = title.lower()
-                    slug = ""
-                    if "a bola" in name_lower:
-                        slug = "a-bola"
-                    elif "record" in name_lower:
-                        slug = "record"
-                    elif "o jogo" in name_lower:
-                        slug = "o-jogo"
-                        
-                    if slug and slug not in seen:
-                        if "covers" in src and "th" in src:
-                            seen.add(slug)
-                            covers.append({
-                                "name": "A Bola" if slug == "a-bola" else ("Record" if slug == "record" else "O Jogo"),
-                                "slug": slug,
-                                "image": src,
-                                "date": date
-                            })
+                        found = False
+                        # 1. Look for the exact date requested
+                        for trigger in triggers:
+                            t_date = trigger.get("data-date", "").strip()
+                            if t_date == formatted_date:
+                                href = trigger.get("href", "").strip()
+                                pic_url = href
+                                if "pic=" in href:
+                                    parsed = urllib.parse.urlparse(href)
+                                    params = urllib.parse.parse_qs(parsed.query)
+                                    if "pic" in params and params["pic"]:
+                                        pic_url = params["pic"][0]
+                                
+                                if pic_url.startswith("http://"):
+                                    pic_url = pic_url.replace("http://", "https://")
+                                
+                                thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=600&delay_optim=1&webp=1"
+                                full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
+                                
+                                covers.append({
+                                    "name": paper["name"],
+                                    "slug": paper["slug"],
+                                    "image": thumb_url,
+                                    "original_image": full_url,
+                                    "date": date
+                                })
+                                found = True
+                                break
+                                
+                        # 2. Fallback: if not found, use the latest cover in the archive
+                        if not found and triggers:
+                            latest_trigger = triggers[0]
+                            t_date = latest_trigger.get("data-date", "").strip()
+                            href = latest_trigger.get("href", "").strip()
+                            pic_url = href
+                            if "pic=" in href:
+                                parsed = urllib.parse.urlparse(href)
+                                params = urllib.parse.parse_qs(parsed.query)
+                                if "pic" in params and params["pic"]:
+                                    pic_url = params["pic"][0]
                             
+                            if pic_url.startswith("http://"):
+                                pic_url = pic_url.replace("http://", "https://")
+                                
+                            thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=600&delay_optim=1&webp=1"
+                            full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
+                            
+                            try:
+                                d_parts = t_date.split("/")
+                                iso_date = f"{d_parts[2]}-{d_parts[1]}-{d_parts[0]}"
+                            except Exception:
+                                iso_date = date
+                                
+                            covers.append({
+                                "name": paper["name"],
+                                "slug": paper["slug"],
+                                "image": thumb_url,
+                                "original_image": full_url,
+                                "date": iso_date
+                            })
+                except Exception as paper_err:
+                    logger.error(f"Error fetching sapo cover for {paper['name']}: {paper_err}")
+                    
         # Sort: A Bola, Record, O Jogo
         order = {"a-bola": 0, "record": 1, "o-jogo": 2}
         covers.sort(key=lambda c: order.get(c["slug"], 9))
     except Exception as e:
-        logger.error(f"Error fetching front pages: {e}")
+        logger.error(f"Error fetching front pages from SAPO: {e}")
         
     return covers
+
 
