@@ -2424,6 +2424,7 @@ button.mf-channel:active {
   animation: mf-shimmer 1.5s infinite linear;
 }
 .mf-newspapers__card-image-skeleton {
+  position: relative;
   aspect-ratio: 0.74;
   background: linear-gradient(90deg, var(--card) 25%, var(--card-2) 50%, var(--card) 75%);
   background-size: 200% 100%;
@@ -2616,6 +2617,25 @@ button.mf-channel:active {
   background: linear-gradient(90deg, var(--card) 25%, var(--card-2) 50%, var(--card) 75%);
   background-size: 200% 100%;
   animation: mf-shimmer 1.5s infinite linear;
+}
+
+.mf-newspapers__card-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: mf-spin 0.8s infinite linear;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -16px;
+  margin-left: -16px;
+  z-index: 5;
+}
+@keyframes mf-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 

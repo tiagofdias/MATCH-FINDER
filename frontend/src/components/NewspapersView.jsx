@@ -212,7 +212,9 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
           {[1, 2, 3].map((n) => (
             <div key={n} className="mf-newspapers__card mf-newspapers__card--skeleton">
               <div className="mf-newspapers__card-header-skeleton" />
-              <div className="mf-newspapers__card-image-skeleton" />
+              <div className="mf-newspapers__card-image-skeleton">
+                <div className="mf-newspapers__card-spinner" />
+              </div>
               <div className="mf-newspapers__card-footer-skeleton" />
             </div>
           ))}
@@ -250,7 +252,9 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
                 title={lang === 'pt' ? 'Clique para ampliar' : 'Click to enlarge'}
               >
                 {!loadedImages[c.slug] && (
-                  <div className="mf-newspapers__card-image-inner-skeleton" />
+                  <div className="mf-newspapers__card-image-inner-skeleton">
+                    <div className="mf-newspapers__card-spinner" />
+                  </div>
                 )}
                 <img
                   src={c.image}
