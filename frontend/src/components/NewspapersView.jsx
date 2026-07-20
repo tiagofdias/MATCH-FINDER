@@ -57,31 +57,6 @@ function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
 
 function LightboxModal({ covers, activeIndex, setActiveIndex, onClose, lang, formatSelectedDate }) {
   const cover = covers[activeIndex];
-  const [zoom, setZoom] = useState({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
-
-  const handleMouseMove = (e) => {
-    // Disable zoom lens on mobile touchscreens
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setZoom({
-      x,
-      y,
-      lensX: e.clientX - rect.left,
-      lensY: e.clientY - rect.top,
-      active: true
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setZoom({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
-  };
-
-  useEffect(() => {
-    setZoom({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
-  }, [activeIndex]);
 
   if (!cover) return null;
 
@@ -109,28 +84,11 @@ function LightboxModal({ covers, activeIndex, setActiveIndex, onClose, lang, for
         )}
 
         <div className="mf-lightbox__img-container">
-          <div
-            className="mf-lightbox__img-wrapper"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-          >
-            <img
-              src={cover.original_image || cover.image}
-              alt={cover.name}
-              className="mf-lightbox__img"
-            />
-            {zoom.active && (
-              <div
-                className="mf-lightbox__zoom-lens"
-                style={{
-                  left: `${zoom.lensX}px`,
-                  top: `${zoom.lensY}px`,
-                  backgroundImage: `url(${cover.original_image || cover.image})`,
-                  backgroundPosition: `${zoom.x}% ${zoom.y}%`,
-                }}
-              />
-            )}
-          </div>
+          <img
+            src={cover.original_image || cover.image}
+            alt={cover.name}
+            className="mf-lightbox__img"
+          />
         </div>
 
         {activeIndex < covers.length - 1 && (
