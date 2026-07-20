@@ -1,6 +1,92 @@
 import { useState, useEffect } from 'react';
 import CalendarModal from './CalendarModal';
 
+function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
+  const [loaded, setLoaded] = useState(false);
+  const [zoom, setZoom] = useState({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setZoom({
+      x,
+      y,
+      lensX: e.clientX - rect.left,
+      lensY: e.clientY - rect.top,
+      active: true
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setZoom({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
+  };
+
+  return (
+    <div className={`mf-newspapers__card mf-newspapers__card--${c.slug}`}>
+      <div className="mf-newspapers__card-header">
+        <span className="mf-newspapers__card-logo-bullet" />
+        <h3 className="mf-newspapers__card-title">{c.name}</h3>
+      </div>
+      
+      <div
+        className="mf-newspapers__card-body"
+        onClick={() => setActiveLightboxIndex(index)}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        title={lang === 'pt' ? 'Clique para ampliar' : 'Click to enlarge'}
+      >
+        {!loaded && (
+          <div className="mf-newspapers__card-image-inner-skeleton">
+            <div className="mf-newspapers__card-spinner" />
+          </div>
+        )}
+        <img
+          src={c.image}
+          alt={c.name}
+          className={`mf-newspapers__card-img ${loaded ? 'mf-newspapers__card-img--loaded' : 'mf-newspapers__card-img--loading'}`}
+          onLoad={() => setLoaded(true)}
+          loading="lazy"
+        />
+
+        {loaded && zoom.active && (
+          <div
+            className="mf-newspapers__card-zoom-lens"
+            style={{
+              left: `${zoom.lensX}px`,
+              top: `${zoom.lensY}px`,
+              backgroundImage: `url(${c.original_image || c.image})`,
+              backgroundPosition: `${zoom.x}% ${zoom.y}%`,
+            }}
+          />
+        )}
+
+        <div className="mf-newspapers__card-overlay">
+          <span className="mf-newspapers__zoom-icon">🔍</span>
+        </div>
+      </div>
+
+      <div className="mf-newspapers__card-footer">
+        <button
+          type="button"
+          className="mf-newspapers__action-btn"
+          onClick={() => setActiveLightboxIndex(index)}
+        >
+          👁️ {lang === 'pt' ? 'Ver' : 'View'}
+        </button>
+        <a
+          href={c.original_image || c.image}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mf-newspapers__action-btn mf-newspapers__action-btn--link"
+        >
+          ↗️ {lang === 'pt' ? 'Original' : 'Original'}
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export default function NewspapersView({ lang = 'pt', timezone }) {
   const [selectedDate, setSelectedDate] = useState(() => {
     // Default to today's date in local time zone
@@ -18,11 +104,6 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [allCoversData, setAllCoversData] = useState(null);
   const [staticLoadFailed, setStaticLoadFailed] = useState(false);
-  const [loadedImages, setLoadedImages] = useState({});
-
-  useEffect(() => {
-    setLoadedImages({});
-  }, [selectedDate]);
 
   // Load static newspapers database once at startup (for serverless/Jamstack deployment)
   useEffect(() => {
@@ -240,52 +321,13 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
       ) : (
         <div className="mf-newspapers__grid">
           {covers.map((c, index) => (
-            <div key={c.slug} className={`mf-newspapers__card mf-newspapers__card--${c.slug}`}>
-              <div className="mf-newspapers__card-header">
-                <span className="mf-newspapers__card-logo-bullet" />
-                <h3 className="mf-newspapers__card-title">{c.name}</h3>
-              </div>
-              
-              <div
-                className="mf-newspapers__card-body"
-                onClick={() => setActiveLightboxIndex(index)}
-                title={lang === 'pt' ? 'Clique para ampliar' : 'Click to enlarge'}
-              >
-                {!loadedImages[c.slug] && (
-                  <div className="mf-newspapers__card-image-inner-skeleton">
-                    <div className="mf-newspapers__card-spinner" />
-                  </div>
-                )}
-                <img
-                  src={c.image}
-                  alt={c.name}
-                  className={`mf-newspapers__card-img ${loadedImages[c.slug] ? 'mf-newspapers__card-img--loaded' : 'mf-newspapers__card-img--loading'}`}
-                  onLoad={() => setLoadedImages(prev => ({ ...prev, [c.slug]: true }))}
-                  loading="lazy"
-                />
-                <div className="mf-newspapers__card-overlay">
-                  <span className="mf-newspapers__zoom-icon">🔍</span>
-                </div>
-              </div>
-
-              <div className="mf-newspapers__card-footer">
-                <button
-                  type="button"
-                  className="mf-newspapers__action-btn"
-                  onClick={() => setActiveLightboxIndex(index)}
-                >
-                  👁️ {lang === 'pt' ? 'Ver' : 'View'}
-                </button>
-                <a
-                  href={c.original_image || c.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mf-newspapers__action-btn mf-newspapers__action-btn--link"
-                >
-                  ↗️ {lang === 'pt' ? 'Original' : 'Original'}
-                </a>
-              </div>
-            </div>
+            <NewspaperCard
+              key={c.slug}
+              c={c}
+              index={index}
+              lang={lang}
+              setActiveLightboxIndex={setActiveLightboxIndex}
+            />
           ))}
         </div>
       )}
