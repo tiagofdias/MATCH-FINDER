@@ -2361,6 +2361,7 @@ button.mf-channel:active {
   place-items: center;
   opacity: 0;
   transition: opacity var(--t-fast);
+  pointer-events: none;
 }
 .mf-newspapers__card-body:hover .mf-newspapers__card-overlay {
   opacity: 1;
@@ -2636,6 +2637,32 @@ button.mf-channel:active {
 @keyframes mf-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+.mf-lightbox__img-wrapper {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: var(--r-2);
+}
+
+.mf-lightbox__zoom-lens {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  background-size: 2800px auto; /* Close-up zoom for reading print text */
+  z-index: 2020;
 }
 
 

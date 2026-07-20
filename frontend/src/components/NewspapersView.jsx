@@ -3,24 +3,6 @@ import CalendarModal from './CalendarModal';
 
 function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
   const [loaded, setLoaded] = useState(false);
-  const [zoom, setZoom] = useState({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setZoom({
-      x,
-      y,
-      lensX: e.clientX - rect.left,
-      lensY: e.clientY - rect.top,
-      active: true
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setZoom({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
-  };
 
   return (
     <div className={`mf-newspapers__card mf-newspapers__card--${c.slug}`}>
@@ -32,8 +14,6 @@ function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
       <div
         className="mf-newspapers__card-body"
         onClick={() => setActiveLightboxIndex(index)}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
         title={lang === 'pt' ? 'Clique para ampliar' : 'Click to enlarge'}
       >
         {!loaded && (
@@ -48,18 +28,6 @@ function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
           onLoad={() => setLoaded(true)}
           loading="lazy"
         />
-
-        {loaded && zoom.active && (
-          <div
-            className="mf-newspapers__card-zoom-lens"
-            style={{
-              left: `${zoom.lensX}px`,
-              top: `${zoom.lensY}px`,
-              backgroundImage: `url(${c.original_image || c.image})`,
-              backgroundPosition: `${zoom.x}% ${zoom.y}%`,
-            }}
-          />
-        )}
 
         <div className="mf-newspapers__card-overlay">
           <span className="mf-newspapers__zoom-icon">🔍</span>
@@ -82,6 +50,104 @@ function NewspaperCard({ c, index, lang, setActiveLightboxIndex }) {
         >
           ↗️ {lang === 'pt' ? 'Original' : 'Original'}
         </a>
+      </div>
+    </div>
+  );
+}
+
+function LightboxModal({ covers, activeIndex, setActiveIndex, onClose, lang, formatSelectedDate }) {
+  const cover = covers[activeIndex];
+  const [zoom, setZoom] = useState({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
+
+  const handleMouseMove = (e) => {
+    // Disable zoom lens on mobile touchscreens
+    if (window.matchMedia('(hover: none)').matches) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setZoom({
+      x,
+      y,
+      lensX: e.clientX - rect.left,
+      lensY: e.clientY - rect.top,
+      active: true
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setZoom({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
+  };
+
+  useEffect(() => {
+    setZoom({ x: 0, y: 0, lensX: 0, lensY: 0, active: false });
+  }, [activeIndex]);
+
+  if (!cover) return null;
+
+  return (
+    <div className="mf-lightbox" onClick={onClose}>
+      <button
+        type="button"
+        className="mf-lightbox__close"
+        onClick={onClose}
+        aria-label={lang === 'pt' ? 'Fechar' : 'Close'}
+      >
+        ✕
+      </button>
+
+      <div className="mf-lightbox__content" onClick={(e) => e.stopPropagation()}>
+        {activeIndex > 0 && (
+          <button
+            type="button"
+            className="mf-lightbox__arrow mf-lightbox__arrow--left"
+            onClick={() => setActiveIndex(activeIndex - 1)}
+            aria-label={lang === 'pt' ? 'Anterior' : 'Previous'}
+          >
+            ◀
+          </button>
+        )}
+
+        <div className="mf-lightbox__img-container">
+          <div
+            className="mf-lightbox__img-wrapper"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+          >
+            <img
+              src={cover.original_image || cover.image}
+              alt={cover.name}
+              className="mf-lightbox__img"
+            />
+            {zoom.active && (
+              <div
+                className="mf-lightbox__zoom-lens"
+                style={{
+                  left: `${zoom.lensX}px`,
+                  top: `${zoom.lensY}px`,
+                  backgroundImage: `url(${cover.original_image || cover.image})`,
+                  backgroundPosition: `${zoom.x}% ${zoom.y}%`,
+                }}
+              />
+            )}
+          </div>
+        </div>
+
+        {activeIndex < covers.length - 1 && (
+          <button
+            type="button"
+            className="mf-lightbox__arrow mf-lightbox__arrow--right"
+            onClick={() => setActiveIndex(activeIndex + 1)}
+            aria-label={lang === 'pt' ? 'Seguinte' : 'Next'}
+          >
+            ▶
+          </button>
+        )}
+      </div>
+
+      <div className="mf-lightbox__caption">
+        <h4 className="mf-lightbox__caption-title">{cover.name}</h4>
+        <p className="mf-lightbox__caption-date">{formatSelectedDate(cover.date)}</p>
       </div>
     </div>
   );
@@ -333,54 +399,15 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
       )}
 
       {/* Lightbox Modal overlay */}
-      {activeLightboxIndex !== null && covers[activeLightboxIndex] && (
-        <div className="mf-lightbox" onClick={() => setActiveLightboxIndex(null)}>
-          <button
-            type="button"
-            className="mf-lightbox__close"
-            onClick={() => setActiveLightboxIndex(null)}
-            aria-label={lang === 'pt' ? 'Fechar' : 'Close'}
-          >
-            ✕
-          </button>
-
-          <div className="mf-lightbox__content" onClick={(e) => e.stopPropagation()}>
-            {activeLightboxIndex > 0 && (
-              <button
-                type="button"
-                className="mf-lightbox__arrow mf-lightbox__arrow--left"
-                onClick={() => setActiveLightboxIndex(activeLightboxIndex - 1)}
-                aria-label={lang === 'pt' ? 'Anterior' : 'Previous'}
-              >
-                ◀
-              </button>
-            )}
-
-            <div className="mf-lightbox__img-container">
-              <img
-                src={covers[activeLightboxIndex].original_image || covers[activeLightboxIndex].image}
-                alt={covers[activeLightboxIndex].name}
-                className="mf-lightbox__img"
-              />
-            </div>
-
-            {activeLightboxIndex < covers.length - 1 && (
-              <button
-                type="button"
-                className="mf-lightbox__arrow mf-lightbox__arrow--right"
-                onClick={() => setActiveLightboxIndex(activeLightboxIndex + 1)}
-                aria-label={lang === 'pt' ? 'Seguinte' : 'Next'}
-              >
-                ▶
-              </button>
-            )}
-          </div>
-
-          <div className="mf-lightbox__caption">
-            <h4 className="mf-lightbox__caption-title">{covers[activeLightboxIndex].name}</h4>
-            <p className="mf-lightbox__caption-date">{formatSelectedDate(covers[activeLightboxIndex].date)}</p>
-          </div>
-        </div>
+      {activeLightboxIndex !== null && (
+        <LightboxModal
+          covers={covers}
+          activeIndex={activeLightboxIndex}
+          setActiveIndex={setActiveLightboxIndex}
+          onClose={() => setActiveLightboxIndex(null)}
+          lang={lang}
+          formatSelectedDate={formatSelectedDate}
+        />
       )}
     </div>
   );
