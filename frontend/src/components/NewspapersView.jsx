@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import CalendarModal from './CalendarModal';
 
-export default function NewspapersView({ lang = 'pt' }) {
+export default function NewspapersView({ lang = 'pt', timezone }) {
   const [selectedDate, setSelectedDate] = useState(() => {
     // Default to today's date in local time zone
     const now = new Date();
@@ -14,6 +15,7 @@ export default function NewspapersView({ lang = 'pt' }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -56,52 +58,74 @@ export default function NewspapersView({ lang = 'pt' }) {
     setSelectedDate(`${year}-${month}-${day}`);
   };
 
-  const formatDate = (dateStr) => {
-    try {
-      const parts = dateStr.split('-');
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return d.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      });
-    } catch {
-      return dateStr;
+  const formatSelectedDate = (dateStr) => {
+    if (!dateStr) return '';
+    const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowStr = tomorrow.toLocaleDateString('en-CA', { timeZone: timezone });
+
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const localDate = new Date(year, month - 1, day);
+
+    let prefix = '';
+    if (dateStr === todayStr) {
+      prefix = lang === 'pt' ? 'Hoje' : 'Today';
+    } else if (dateStr === tomorrowStr) {
+      prefix = lang === 'pt' ? 'Amanhã' : 'Tomorrow';
+    } else {
+      let weekday = localDate.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { weekday: 'long' });
+      weekday = weekday.replace(/-feira/gi, '');
+      prefix = weekday.charAt(0).toUpperCase() + weekday.slice(1);
     }
+
+    const dayAndMonth = localDate.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-US', { day: 'numeric', month: 'long' });
+    return `${prefix}, ${dayAndMonth}`;
   };
 
   return (
     <div className="mf-newspapers">
-      <div className="mf-newspapers__toolbar">
-        <button
-          className="mf-newspapers__date-btn"
-          onClick={() => changeDate(-1)}
-          aria-label={lang === 'pt' ? 'Dia anterior' : 'Previous day'}
-        >
-          ◀
-        </button>
+      <div className="mf-date-navigator-container">
+        <div className="mf-date-navigator">
+          <button
+            type="button"
+            className="mf-date-nav-arrow"
+            onClick={() => changeDate(-1)}
+            aria-label={lang === 'pt' ? 'Dia anterior' : 'Previous day'}
+          >
+            ◂
+          </button>
 
-        <div className="mf-newspapers__date-picker-wrapper">
-          <input
-            type="date"
-            value={selectedDate}
-            onChange={(e) => setSelectedDate(e.target.value)}
-            className="mf-newspapers__date-input"
-            aria-label={lang === 'pt' ? 'Escolher data' : 'Select date'}
-          />
-          <span className="mf-newspapers__date-display">
-            {formatDate(selectedDate)}
-          </span>
+          <button
+            type="button"
+            className="mf-date-display-btn"
+            onClick={() => setIsCalendarOpen(true)}
+          >
+            <span className="mf-date-display-text">
+              {formatSelectedDate(selectedDate)}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="mf-date-nav-arrow"
+            onClick={() => changeDate(1)}
+            aria-label={lang === 'pt' ? 'Próximo dia' : 'Next day'}
+          >
+            ▸
+          </button>
         </div>
 
-        <button
-          className="mf-newspapers__date-btn"
-          onClick={() => changeDate(1)}
-          aria-label={lang === 'pt' ? 'Dia seguinte' : 'Next day'}
-        >
-          ▶
-        </button>
+        <CalendarModal
+          isOpen={isCalendarOpen}
+          onClose={() => setIsCalendarOpen(false)}
+          selectedDate={selectedDate}
+          onSelectDate={setSelectedDate}
+          lang={lang}
+          timezone={timezone}
+          gameCounts={{}}
+          disableEmptyDays={false}
+        />
       </div>
 
       {loading ? (
@@ -220,7 +244,7 @@ export default function NewspapersView({ lang = 'pt' }) {
 
           <div className="mf-lightbox__caption">
             <h4 className="mf-lightbox__caption-title">{covers[activeLightboxIndex].name}</h4>
-            <p className="mf-lightbox__caption-date">{formatDate(covers[activeLightboxIndex].date)}</p>
+            <p className="mf-lightbox__caption-date">{formatSelectedDate(covers[activeLightboxIndex].date)}</p>
           </div>
         </div>
       )}

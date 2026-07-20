@@ -483,7 +483,7 @@ export default function App() {
 
   let content;
   if (view === 'newspapers') {
-    content = <NewspapersView lang={lang} />;
+    content = <NewspapersView lang={lang} timezone={timezone} />;
   } else if (error && !data) {
     content = (
       <EmptyState

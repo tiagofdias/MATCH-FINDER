@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
  * Custom Calendar Modal for selecting match days.
  * Days with 0 matches are disabled.
  */
-export default function CalendarModal({ isOpen, onClose, selectedDate, onSelectDate, lang = 'pt', timezone, gameCounts }) {
+export default function CalendarModal({ isOpen, onClose, selectedDate, onSelectDate, lang = 'pt', timezone, gameCounts = {}, disableEmptyDays = true }) {
   if (!isOpen) return null;
 
   // Selected date parsed
@@ -104,7 +104,7 @@ export default function CalendarModal({ isOpen, onClose, selectedDate, onSelectD
             }
 
             const isSelected = cell.dateStr === selectedDate;
-            const hasGames = cell.count > 0;
+            const hasGames = !disableEmptyDays || cell.count > 0;
             const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
             const isToday = cell.dateStr === todayStr;
 
@@ -112,12 +112,14 @@ export default function CalendarModal({ isOpen, onClose, selectedDate, onSelectD
               <button
                 key={cell.dateStr}
                 type="button"
-                disabled={!hasGames}
+                disabled={disableEmptyDays && !hasGames}
                 className={`mf-calendar-cell ${isSelected ? 'mf-calendar-cell--selected' : ''} ${isToday ? 'mf-calendar-cell--today' : ''} ${hasGames ? 'mf-calendar-cell--has-games' : 'mf-calendar-cell--disabled'}`}
                 onClick={() => handleSelectDay(cell.day)}
               >
                 <span className="mf-calendar-cell-day-num">{cell.day}</span>
-                {hasGames && <span className="mf-calendar-cell-badge">{cell.count}</span>}
+                {disableEmptyDays && hasGames && cell.count > 0 && (
+                  <span className="mf-calendar-cell-badge">{cell.count}</span>
+                )}
               </button>
             );
           })}
