@@ -16,6 +16,35 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
   const [error, setError] = useState(null);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [allCoversData, setAllCoversData] = useState(null);
+  const [staticLoadFailed, setStaticLoadFailed] = useState(false);
+
+  // Load static newspapers database once at startup (for serverless/Jamstack deployment)
+  useEffect(() => {
+    let active = true;
+    async function loadStaticCovers() {
+      try {
+        const baseUrl = import.meta.env.BASE_URL || '/';
+        const response = await fetch(`${baseUrl}newspapers.json?t=${Date.now()}`);
+        if (!response.ok) {
+          throw new Error('Static newspapers.json response not OK');
+        }
+        const data = await response.json();
+        if (active) {
+          setAllCoversData(data);
+        }
+      } catch (err) {
+        console.warn('Failed to load static newspapers.json, falling back to API:', err);
+        if (active) {
+          setStaticLoadFailed(true);
+        }
+      }
+    }
+    loadStaticCovers();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -43,11 +72,23 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
       }
     }
 
-    fetchCovers();
+    if (allCoversData) {
+      // Use cached static data
+      const dateCovers = allCoversData[selectedDate] || [];
+      setCovers(dateCovers);
+      setLoading(false);
+      setError(null);
+    } else if (staticLoadFailed) {
+      // Fall back to runtime API
+      fetchCovers();
+    } else {
+      setLoading(true);
+    }
+
     return () => {
       active = false;
     };
-  }, [selectedDate, lang]);
+  }, [selectedDate, lang, allCoversData, staticLoadFailed]);
 
   const changeDate = (days) => {
     const current = new Date(selectedDate);

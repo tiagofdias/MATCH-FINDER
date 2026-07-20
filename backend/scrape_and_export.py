@@ -295,6 +295,90 @@ async def main():
         
     logger.info(f"Successfully exported {total} matches in {len(groups)} date groups to: {output_path}")
 
+    # Scrape and export newspapers
+    try:
+        await scrape_and_export_newspapers()
+    except Exception as n_err:
+        logger.error(f"Failed to scrape and export newspapers: {n_err}")
+
+
+async def scrape_and_export_newspapers():
+    import urllib.parse
+    from bs4 import BeautifulSoup
+    import httpx
+    
+    logger.info("Scraping newspaper front pages from SAPO...")
+    papers = [
+        {"name": "A Bola", "slug": "a-bola", "id_str": "a-bola-4137"},
+        {"name": "Record", "slug": "record", "id_str": "record-4139"},
+        {"name": "O Jogo", "slug": "o-jogo", "id_str": "o-jogo-4138"},
+    ]
+    
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+    
+    # Structure: { "YYYY-MM-DD": [ {name, slug, image, original_image, date}, ... ] }
+    newspapers_by_date = defaultdict(list)
+    
+    async with httpx.AsyncClient() as client:
+        for paper in papers:
+            archive_url = f"https://sapo.pt/noticias/jornais/desporto/{paper['id_str']}/arquivo"
+            try:
+                response = await client.get(archive_url, headers=headers, timeout=10)
+                if response.status_code == 200:
+                    soup = BeautifulSoup(response.text, "html.parser")
+                    triggers = soup.find_all("a", class_="trigger")
+                    
+                    for trigger in triggers:
+                        t_date = trigger.get("data-date", "").strip()
+                        href = trigger.get("href", "").strip()
+                        
+                        pic_url = href
+                        if "pic=" in href:
+                            parsed = urllib.parse.urlparse(href)
+                            params = urllib.parse.parse_qs(parsed.query)
+                            if "pic" in params and params["pic"]:
+                                pic_url = params["pic"][0]
+                                
+                        if pic_url.startswith("http://"):
+                            pic_url = pic_url.replace("http://", "https://")
+                            
+                        # Format t_date (DD/MM/YYYY) to YYYY-MM-DD
+                        try:
+                            d_parts = t_date.split("/")
+                            iso_date = f"{d_parts[2]}-{d_parts[1]}-{d_parts[0]}"
+                        except Exception:
+                            continue
+                            
+                        thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=600&delay_optim=1&webp=1"
+                        full_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=1200&delay_optim=1&webp=1"
+                        
+                        newspapers_by_date[iso_date].append({
+                            "name": paper["name"],
+                            "slug": paper["slug"],
+                            "image": thumb_url,
+                            "original_image": full_url,
+                            "date": iso_date
+                        })
+            except Exception as e:
+                logger.error(f"Failed to scrape archive for {paper['name']}: {e}")
+                
+    # Sort the list for each date to keep order: A Bola, Record, O Jogo
+    order = {"a-bola": 0, "record": 1, "o-jogo": 2}
+    for date_key in newspapers_by_date:
+        newspapers_by_date[date_key].sort(key=lambda c: order.get(c["slug"], 9))
+        
+    # Write to frontend/public/newspapers.json
+    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend/public"))
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "newspapers.json")
+    
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(newspapers_by_date, f, ensure_ascii=False, indent=2)
+        
+    logger.info(f"Successfully exported newspaper archive to {output_path}")
+
 
 if __name__ == "__main__":
     asyncio.run(main())
