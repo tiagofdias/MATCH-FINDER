@@ -29,6 +29,7 @@ import MatchList from './components/MatchList';
 import Skeleton from './components/Skeleton';
 import EmptyState from './components/EmptyState';
 import DateNavigator from './components/DateNavigator';
+import NewspapersView from './components/NewspapersView';
 
 function groupByDate(matches, timezone) {
   const map = {};
@@ -459,6 +460,10 @@ export default function App() {
       ? lang === 'pt'
         ? 'Favoritos'
         : 'Favourites'
+      : view === 'newspapers'
+      ? lang === 'pt'
+        ? 'Jornais'
+        : 'Newspapers'
       : sportLabel(activeTab.sport, lang);
 
   const pageTitle =
@@ -466,6 +471,10 @@ export default function App() {
       ? lang === 'pt'
         ? 'Favoritos'
         : 'Favourites'
+      : view === 'newspapers'
+      ? lang === 'pt'
+        ? 'Jornais Desportivos'
+        : 'Sports Newspapers'
       : activeTab.sport
       ? `${sportLabel(activeTab.sport, lang)} · ${genderLabel(activeTab.gender, lang)}`
       : genderLabel(activeTab.gender, lang);
@@ -473,7 +482,9 @@ export default function App() {
   const showMatches = view === 'matches';
 
   let content;
-  if (error && !data) {
+  if (view === 'newspapers') {
+    content = <NewspapersView lang={lang} />;
+  } else if (error && !data) {
     content = (
       <EmptyState
         icon="⚠️"

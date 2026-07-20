@@ -243,3 +243,72 @@ async def manual_scrape():
         "filtered_out": filtered_out,
         "errors": errors,
     }
+
+
+from bs4 import BeautifulSoup
+import httpx
+from zoneinfo import ZoneInfo
+
+@router.get("/front-pages")
+async def get_front_pages(date: str | None = Query(None, description="Date in YYYY-MM-DD format")):
+    """
+    Retrieve newspaper front pages for Portugal (A Bola, Record, O Jogo) by scraping vercapas.com.
+    """
+    if not date:
+        date = datetime.now(ZoneInfo("Europe/Lisbon")).strftime("%Y-%m-%d")
+        
+    url = f"https://www.vercapas.com/capas/{date}.html"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    }
+    
+    covers = []
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url, headers=headers, timeout=10)
+            if response.status_code != 200:
+                response = await client.get("https://www.vercapas.com/", headers=headers, timeout=10)
+                
+            if response.status_code == 200:
+                soup = BeautifulSoup(response.text, "html.parser")
+                imgs = soup.find_all("img")
+                seen = set()
+                
+                for img in imgs:
+                    title = img.get("title", "") or img.get("alt", "") or ""
+                    src = img.get("data-src") or img.get("src") or ""
+                    if not src:
+                        continue
+                        
+                    if src.startswith("/"):
+                        src = "https://www.vercapas.com" + src
+                    elif not src.startswith("http"):
+                        src = "https://imgs.vercapas.com/" + src
+                        
+                    name_lower = title.lower()
+                    slug = ""
+                    if "a bola" in name_lower:
+                        slug = "a-bola"
+                    elif "record" in name_lower:
+                        slug = "record"
+                    elif "o jogo" in name_lower:
+                        slug = "o-jogo"
+                        
+                    if slug and slug not in seen:
+                        if "covers" in src and "th" in src:
+                            seen.add(slug)
+                            covers.append({
+                                "name": "A Bola" if slug == "a-bola" else ("Record" if slug == "record" else "O Jogo"),
+                                "slug": slug,
+                                "image": src,
+                                "date": date
+                            })
+                            
+        # Sort: A Bola, Record, O Jogo
+        order = {"a-bola": 0, "record": 1, "o-jogo": 2}
+        covers.sort(key=lambda c: order.get(c["slug"], 9))
+    except Exception as e:
+        logger.error(f"Error fetching front pages: {e}")
+        
+    return covers
+

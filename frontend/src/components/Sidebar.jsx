@@ -120,6 +120,15 @@ export default function Sidebar({
         </button>
         <button
           type="button"
+          className={`mf-sidebar__view ${view === 'newspapers' ? 'mf-sidebar__view--active' : ''}`}
+          onClick={() => onView('newspapers')}
+          aria-current={view === 'newspapers' ? 'page' : undefined}
+        >
+          <span className="mf-sidebar__view-icon" aria-hidden="true">📰</span>
+          {lang === 'pt' ? 'Jornais' : 'Newspapers'}
+        </button>
+        <button
+          type="button"
           className={`mf-sidebar__view ${view === 'favourites' ? 'mf-sidebar__view--active' : ''}`}
           onClick={() => onView('favourites')}
           aria-current={view === 'favourites' ? 'page' : undefined}

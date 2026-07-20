@@ -46,6 +46,16 @@ export default function BottomNav({
 
         <button
           type="button"
+          className={`mf-bottomnav__btn ${view === 'newspapers' ? 'mf-bottomnav__btn--active' : ''}`}
+          onClick={() => onView('newspapers')}
+          aria-current={view === 'newspapers' ? 'page' : undefined}
+        >
+          <span className="mf-bottomnav__icon" aria-hidden="true">📰</span>
+          {lang === 'pt' ? 'Jornais' : 'Newspapers'}
+        </button>
+
+        <button
+          type="button"
           className={`mf-bottomnav__btn ${searchActive ? 'mf-bottomnav__btn--active' : ''}`}
           onClick={onSearch}
           aria-label={lang === 'pt' ? 'Pesquisar' : 'Search'}
