@@ -1502,6 +1502,97 @@ button.mf-channel:active {
   margin-bottom: 6px;
   margin-top: 2px;
 }
+.mf-sidebar__country-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mf-sidebar__country-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  border-radius: var(--r-1);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--t-fast);
+  width: 100%;
+}
+.mf-sidebar__country-toggle:hover {
+  background: var(--card);
+  color: var(--text);
+}
+.mf-sidebar__country-flag {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.mf-sidebar__country-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mf-sidebar__country-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+.mf-sidebar__country-chev {
+  color: var(--text-3);
+  font-size: 0.75rem;
+  transition: transform var(--t-fast) var(--ease);
+  transform: rotate(-90deg);
+  line-height: 1;
+}
+.mf-sidebar__country-chev--expanded {
+  transform: rotate(0deg);
+}
+.mf-sidebar__country-subcats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 14px;
+  padding-left: 10px;
+  border-left: 1px dashed var(--border);
+  margin-bottom: 4px;
+  margin-top: 2px;
+}
+
+/* Mobile Filter Sheet Country Sections */
+.mf-sheet__country-section {
+  margin-top: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.mf-sheet__country-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0 var(--s-1) var(--s-1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.mf-sheet__country-flag {
+  font-size: 1rem;
+}
+
 .mf-sidebar__subcat {
   display: flex;
   align-items: center;

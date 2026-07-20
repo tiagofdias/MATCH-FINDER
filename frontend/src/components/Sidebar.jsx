@@ -3,8 +3,9 @@
  * Contains brand, search launcher, view switch (Jogos/Favoritos),
  * the gender toggle + vertical sport list, and footer actions.
  */
+import { useState, useEffect } from 'react';
 import { SPORT_ICONS } from './SportTabs';
-import { sportLabel, translateCompetition } from '../utils/translate';
+import { sportLabel, translateCompetition, getCompetitionCountry, translateCountry, getCountryFlag } from '../utils/translate';
 import GenderToggle from './GenderToggle';
 
 export default function Sidebar({
@@ -34,6 +35,42 @@ export default function Sidebar({
   canalAbertoCount = 0,
   sportMatchesCount = 0,
 }) {
+  const [expandedCountries, setExpandedCountries] = useState({});
+
+  useEffect(() => {
+    if (activeCompetition) {
+      const country = getCompetitionCountry(activeCompetition);
+      if (country) {
+        setExpandedCountries((prev) => ({ ...prev, [country]: true }));
+      }
+    }
+  }, [activeCompetition]);
+
+  const grouped = {};
+  for (const c of competitions) {
+    const country = getCompetitionCountry(c);
+    if (!grouped[country]) {
+      grouped[country] = [];
+    }
+    grouped[country].push(c);
+  }
+
+  const COUNTRY_ORDER = ["Portugal", "Europa", "Internacional"];
+  const sortedCountries = Object.keys(grouped).sort((a, b) => {
+    const indexA = COUNTRY_ORDER.indexOf(a);
+    const indexB = COUNTRY_ORDER.indexOf(b);
+    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+    if (indexA !== -1) return -1;
+    if (indexB !== -1) return 1;
+    return a.localeCompare(b);
+  });
+
+  const toggleCountry = (country) => {
+    setExpandedCountries((prev) => ({
+      ...prev,
+      [country]: !prev[country],
+    }));
+  };
   return (
     <aside className="mf-sidebar" aria-label={lang === 'pt' ? 'Navegação' : 'Navigation'}>
       <div className="mf-sidebar__brand">
@@ -147,18 +184,52 @@ export default function Sidebar({
                             <span className="mf-sidebar__subcat-count">{canalAbertoCount}</span>
                           </button>
                         )}
-                        {competitions.map((c) => (
-                          <button
-                            key={c}
-                            type="button"
-                            className={`mf-sidebar__subcat ${activeCompetition === c ? 'mf-sidebar__subcat--active' : ''}`}
-                            onClick={() => onSelectCompetition(c)}
-                            title={translateCompetition(c, lang)}
-                          >
-                            <span className="mf-sidebar__subcat-label">{translateCompetition(c, lang)}</span>
-                            <span className="mf-sidebar__subcat-count">{competitionCounts[c] || 0}</span>
-                          </button>
-                        ))}
+                        {sortedCountries.map((country) => {
+                          const isExpanded = !!expandedCountries[country];
+                          const countryComps = grouped[country];
+                          const countryMatchCount = countryComps.reduce(
+                            (sum, comp) => sum + (competitionCounts[comp] || 0),
+                            0
+                          );
+
+                          return (
+                            <div key={country} className="mf-sidebar__country-group">
+                              <button
+                                type="button"
+                                className="mf-sidebar__country-toggle"
+                                onClick={() => toggleCountry(country)}
+                                aria-expanded={isExpanded}
+                              >
+                                <span className="mf-sidebar__country-name">
+                                  {translateCountry(country, lang)}
+                                </span>
+                                <span className="mf-sidebar__country-count">
+                                  {countryMatchCount}
+                                </span>
+                                <span className={`mf-sidebar__country-chev ${isExpanded ? 'mf-sidebar__country-chev--expanded' : ''}`}>
+                                  ▾
+                                </span>
+                              </button>
+                              
+                              {isExpanded && (
+                                <div className="mf-sidebar__country-subcats">
+                                  {countryComps.map((c) => (
+                                    <button
+                                      key={c}
+                                      type="button"
+                                      className={`mf-sidebar__subcat ${activeCompetition === c ? 'mf-sidebar__subcat--active' : ''}`}
+                                      onClick={() => onSelectCompetition(c)}
+                                      title={translateCompetition(c, lang)}
+                                    >
+                                      <span className="mf-sidebar__subcat-label">{translateCompetition(c, lang)}</span>
+                                      <span className="mf-sidebar__subcat-count">{competitionCounts[c] || 0}</span>
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

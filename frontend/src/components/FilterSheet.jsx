@@ -2,7 +2,7 @@
  * FilterSheet — slide-up filter picker for phones (big tap targets).
  */
 import { useEffect, useState } from 'react';
-import { translateCompetition } from '../utils/translate';
+import { translateCompetition, getCompetitionCountry, translateCountry, getCountryFlag } from '../utils/translate';
 
 export default function FilterSheet({
   isOpen,
@@ -16,6 +16,25 @@ export default function FilterSheet({
   lang = 'pt',
 }) {
   const [animate, setAnimate] = useState(false);
+
+  const grouped = {};
+  for (const c of competitions) {
+    const country = getCompetitionCountry(c);
+    if (!grouped[country]) {
+      grouped[country] = [];
+    }
+    grouped[country].push(c);
+  }
+
+  const COUNTRY_ORDER = ["Portugal", "Europa", "Internacional"];
+  const sortedCountries = Object.keys(grouped).sort((a, b) => {
+    const indexA = COUNTRY_ORDER.indexOf(a);
+    const indexB = COUNTRY_ORDER.indexOf(b);
+    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+    if (indexA !== -1) return -1;
+    if (indexB !== -1) return 1;
+    return a.localeCompare(b);
+  });
 
   useEffect(() => {
     if (isOpen) {
@@ -93,19 +112,29 @@ export default function FilterSheet({
           {competitions.length > 0 && (
             <div>
               <div className="mf-sheet__group-title">{competitionsText}</div>
-              <div className="mf-sheet__grid">
-                {competitions.map((c) => (
-                  <button
-                    key={c}
-                    className={`mf-sheet__card ${active === c ? 'mf-sheet__card--active' : ''}`}
-                    onClick={() => select(c)}
-                    aria-pressed={active === c}
-                  >
-                    <span className="mf-sheet__card-label">{translateCompetition(c, lang)}</span>
-                    <span className="mf-sheet__card-count">{counts[c] || 0}</span>
-                  </button>
-                ))}
-              </div>
+              {sortedCountries.map((country) => {
+                const countryComps = grouped[country];
+                return (
+                  <div key={country} className="mf-sheet__country-section">
+                    <div className="mf-sheet__country-header">
+                      <span className="mf-sheet__country-name">{translateCountry(country, lang)}</span>
+                    </div>
+                    <div className="mf-sheet__grid">
+                      {countryComps.map((c) => (
+                        <button
+                          key={c}
+                          className={`mf-sheet__card ${active === c ? 'mf-sheet__card--active' : ''}`}
+                          onClick={() => select(c)}
+                          aria-pressed={active === c}
+                        >
+                          <span className="mf-sheet__card-label">{translateCompetition(c, lang)}</span>
+                          <span className="mf-sheet__card-count">{counts[c] || 0}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

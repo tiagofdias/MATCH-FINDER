@@ -220,6 +220,118 @@ const COUNTRIES = {
   escocia: 'Scotland',
 };
 
+const COMP_COUNTRY_MAP = {
+  "liga portugal": "Portugal",
+  "liga portugal 2": "Portugal",
+  "taca de portugal": "Portugal",
+  "supertaca": "Portugal",
+  "liga portugal legends": "Portugal",
+  "trofeu cinco violinos": "Portugal",
+  "trofeu do algarve": "Portugal",
+  "campeonato de elite de futebol de praia": "Portugal",
+  "campeonato de elite de futebol de praia feminino": "Portugal",
+  "campeonato argentino": "Argentina",
+  "supercopa argentina": "Argentina",
+  "taca da argentina": "Argentina",
+  "campeonato brasileiro": "Brasil",
+  "scottish premiership": "Escócia",
+  "grande premio da irlanda": "Irlanda",
+  "malaga p1": "Espanha",
+  "uefa champions league": "Europa",
+  "uefa europa league": "Europa",
+  "uefa conference league": "Europa",
+  "uefa nations league": "Europa",
+  "liga europeia de voleibol": "Europa",
+  "campeonato do mundo fifa": "Internacional",
+  "copa sul-americana": "Internacional",
+  "jogo particular": "Internacional",
+  "ebsl futebol de praia feminino": "Internacional",
+  "nations championship": "Internacional",
+  "world rugby u20 trophy": "Internacional",
+  "voleibol de praia": "Internacional",
+  "como cup": "Internacional"
+};
+
+const COUNTRY_FLAGS = {
+  portugal: "🇵🇹",
+  espanha: "🇪🇸",
+  argentina: "🇦🇷",
+  brasil: "🇧🇷",
+  escocia: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  irlanda: "🇮🇪",
+  europa: "🇪🇺",
+  internacional: "🌍",
+  inglaterra: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  italia: "🇮🇹",
+  alemanha: "🇩🇪",
+  franca: "🇫🇷",
+  "arabia saudita": "🇸🇦",
+  outros: "🏆"
+};
+
+export function getCompetitionCountry(name) {
+  if (!name) return "Internacional";
+  const norm = normalizeText(name);
+  if (COMP_COUNTRY_MAP[norm]) {
+    return COMP_COUNTRY_MAP[norm];
+  }
+  if (norm.includes("portugal") || norm.includes("portugues") || norm.includes("portuguesa")) {
+    return "Portugal";
+  }
+  if (norm.includes("argentin")) {
+    return "Argentina";
+  }
+  if (norm.includes("brasil") || norm.includes("brasileir")) {
+    return "Brasil";
+  }
+  if (norm.includes("espanh") || norm.includes("la liga")) {
+    return "Espanha";
+  }
+  if (norm.includes("inglaterr") || norm.includes("premier league")) {
+    return "Inglaterra";
+  }
+  if (norm.includes("ital") || norm.includes("serie a")) {
+    return "Itália";
+  }
+  if (norm.includes("alemanha") || norm.includes("bundesliga")) {
+    return "Alemanha";
+  }
+  if (norm.includes("franc") || norm.includes("ligue 1")) {
+    return "França";
+  }
+  if (norm.includes("escocia") || norm.includes("scottish")) {
+    return "Escócia";
+  }
+  if (norm.includes("irlanda") || norm.includes("irish")) {
+    return "Irlanda";
+  }
+  if (norm.includes("uefa") || norm.includes("champions league") || norm.includes("europa")) {
+    return "Europa";
+  }
+  if (norm.includes("mundo") || norm.includes("mundial") || norm.includes("fifa") || norm.includes("particular") || norm.includes("friendly") || norm.includes("amigavel")) {
+    return "Internacional";
+  }
+  return "Internacional";
+}
+
+export function translateCountry(country, lang = "pt") {
+  if (!country) return "";
+  if (lang === "pt") return country;
+  if (country === "Europa") return "Europe";
+  if (country === "Internacional") return "International";
+  if (country === "Outros") return "Others";
+  const norm = normalizeText(country);
+  return COUNTRIES[norm] || country;
+}
+
+export function getCountryFlag(country) {
+  if (!country) return "🌍";
+  const norm = normalizeText(country);
+  return COUNTRY_FLAGS[norm] || "🌍";
+}
+
+
+
 const PLACEHOLDERS = new Set([
   'a definir',
   'tbd',
