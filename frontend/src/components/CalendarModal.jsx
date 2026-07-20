@@ -103,26 +103,46 @@ export default function CalendarModal({ isOpen, onClose, selectedDate, onSelectD
               return <div key={`empty-${idx}`} className="mf-calendar-cell mf-calendar-cell--empty"></div>;
             }
 
-            const isSelected = cell.dateStr === selectedDate;
-            const hasGames = !disableEmptyDays || cell.count > 0;
-            const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
-            const isToday = cell.dateStr === todayStr;
+             const isSelected = cell.dateStr === selectedDate;
+             const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+             const isToday = cell.dateStr === todayStr;
 
-            return (
-              <button
-                key={cell.dateStr}
-                type="button"
-                disabled={disableEmptyDays && !hasGames}
-                className={`mf-calendar-cell ${isSelected ? 'mf-calendar-cell--selected' : ''} ${isToday ? 'mf-calendar-cell--today' : ''} ${hasGames ? 'mf-calendar-cell--has-games' : 'mf-calendar-cell--disabled'}`}
-                onClick={() => handleSelectDay(cell.day)}
-              >
-                <span className="mf-calendar-cell-day-num">{cell.day}</span>
-                {disableEmptyDays && hasGames && cell.count > 0 && (
-                  <span className="mf-calendar-cell-badge">{cell.count}</span>
-                )}
-              </button>
-            );
-          })}
+             let hasGames = false;
+             let isDisabled = false;
+
+             if (disableEmptyDays) {
+               hasGames = cell.count > 0;
+               isDisabled = !hasGames;
+             } else {
+               try {
+                 const cellTime = new Date(cell.dateStr).getTime();
+                 const todayTime = new Date(todayStr).getTime();
+                 const diffTime = todayTime - cellTime;
+                 const isTooOld = diffTime > 30 * 24 * 60 * 60 * 1000;
+                 const isFuture = cell.dateStr > todayStr;
+                 isDisabled = isFuture || isTooOld;
+                 hasGames = !isDisabled;
+               } catch {
+                 isDisabled = true;
+                 hasGames = false;
+               }
+             }
+
+             return (
+               <button
+                 key={cell.dateStr}
+                 type="button"
+                 disabled={isDisabled}
+                 className={`mf-calendar-cell ${isSelected ? 'mf-calendar-cell--selected' : ''} ${isToday ? 'mf-calendar-cell--today' : ''} ${hasGames ? 'mf-calendar-cell--has-games' : 'mf-calendar-cell--disabled'}`}
+                 onClick={() => handleSelectDay(cell.day)}
+               >
+                 <span className="mf-calendar-cell-day-num">{cell.day}</span>
+                 {disableEmptyDays && hasGames && cell.count > 0 && (
+                   <span className="mf-calendar-cell-badge">{cell.count}</span>
+                 )}
+               </button>
+             );
+           })}
         </div>
 
         <div className="mf-calendar-footer">

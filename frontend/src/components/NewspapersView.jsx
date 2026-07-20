@@ -83,6 +83,37 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
     return `${prefix}, ${dayAndMonth}`;
   };
 
+  const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+  
+  const prevEnabled = (() => {
+    try {
+      const parts = selectedDate.split('-');
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() - 1);
+      const cellTime = d.getTime();
+      const todayTime = new Date(todayStr).getTime();
+      const diffTime = todayTime - cellTime;
+      return diffTime <= 30 * 24 * 60 * 60 * 1000;
+    } catch {
+      return false;
+    }
+  })();
+
+  const nextEnabled = (() => {
+    try {
+      const parts = selectedDate.split('-');
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() + 1);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const nextDateStr = `${year}-${month}-${day}`;
+      return nextDateStr <= todayStr;
+    } catch {
+      return false;
+    }
+  })();
+
   return (
     <div className="mf-newspapers">
       <div className="mf-date-navigator-container">
@@ -90,6 +121,7 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
           <button
             type="button"
             className="mf-date-nav-arrow"
+            disabled={!prevEnabled}
             onClick={() => changeDate(-1)}
             aria-label={lang === 'pt' ? 'Dia anterior' : 'Previous day'}
           >
@@ -109,6 +141,7 @@ export default function NewspapersView({ lang = 'pt', timezone }) {
           <button
             type="button"
             className="mf-date-nav-arrow"
+            disabled={!nextEnabled}
             onClick={() => changeDate(1)}
             aria-label={lang === 'pt' ? 'Próximo dia' : 'Next day'}
           >
