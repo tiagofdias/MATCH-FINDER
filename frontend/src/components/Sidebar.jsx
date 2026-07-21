@@ -34,6 +34,8 @@ export default function Sidebar({
   competitionCounts = {},
   canalAbertoCount = 0,
   sportMatchesCount = 0,
+  activeNewspaper = 'a-bola',
+  onSelectNewspaper = () => {},
 }) {
   const [expandedCountries, setExpandedCountries] = useState({});
 
@@ -245,6 +247,32 @@ export default function Sidebar({
                 );
               })
             )}
+          </div>
+        </div>
+      )}
+      {view === 'newspapers' && (
+        <div className="mf-sidebar__section">
+          <div className="mf-sidebar__section-title">{lang === 'pt' ? 'Jornais' : 'Newspapers'}</div>
+          <div className="mf-sidebar__sports">
+            {[
+              { id: 'a-bola', name: 'A Bola', icon: '⚽' },
+              { id: 'record', name: 'Record', icon: '🦅' },
+              { id: 'o-jogo', name: 'O Jogo', icon: '🐉' }
+            ].map((paper) => {
+              const isPaperActive = paper.id === activeNewspaper;
+              return (
+                <button
+                  key={paper.id}
+                  type="button"
+                  className={`mf-sidebar__sport ${isPaperActive ? 'mf-sidebar__sport--active' : ''}`}
+                  onClick={() => onSelectNewspaper(paper.id)}
+                  aria-current={isPaperActive ? 'true' : undefined}
+                >
+                  <span className="mf-sidebar__sport-icon" aria-hidden="true">{paper.icon}</span>
+                  {paper.name}
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

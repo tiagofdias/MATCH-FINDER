@@ -68,6 +68,7 @@ export default function App() {
   const [activeCompetition, setActiveCompetition] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [view, setView] = useState('matches'); // 'matches' | 'favourites'
+  const [activeNewspaper, setActiveNewspaper] = useState('a-bola');
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [sportSheetOpen, setSportSheetOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -483,7 +484,14 @@ export default function App() {
 
   let content;
   if (view === 'newspapers') {
-    content = <NewspapersView lang={lang} timezone={timezone} />;
+    content = (
+      <NewspapersView
+        lang={lang}
+        timezone={timezone}
+        activeNewspaper={activeNewspaper}
+        onChangeNewspaper={setActiveNewspaper}
+      />
+    );
   } else if (error && !data) {
     content = (
       <EmptyState
@@ -589,6 +597,8 @@ export default function App() {
         onSearchChange={setSearchQuery}
         view={view}
         onView={setView}
+        activeNewspaper={activeNewspaper}
+        onSelectNewspaper={setActiveNewspaper}
         favTotal={favTotal}
         liveCount={liveCount}
         availableGenders={availableGenders}
