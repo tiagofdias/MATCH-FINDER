@@ -1,24 +1,47 @@
 {
+  "2026-07-21": [
+    {
+      "name": "A Bola",
+      "slug": "a-bola",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/2e/4137_2e7fc4532861d0d2a7cc1154d35e2c28.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2e/4137_2e7fc4532861d0d2a7cc1154d35e2c28.png",
+      "date": "2026-07-21"
+    },
+    {
+      "name": "Record",
+      "slug": "record",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/47/4139_47b6c453ae18f92e2e16b8ae9b0cdb80.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/47/4139_47b6c453ae18f92e2e16b8ae9b0cdb80.png",
+      "date": "2026-07-21"
+    },
+    {
+      "name": "O Jogo",
+      "slug": "o-jogo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/ef/4138_ef7384d4cf8ed184341e7fd8c75041d1.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/ef/4138_ef7384d4cf8ed184341e7fd8c75041d1.png",
+      "date": "2026-07-21"
+    }
+  ],
   "2026-07-20": [
     {
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f4/4137_f45399be89539263df1f7b072ab0d05d.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f4/4137_f45399be89539263df1f7b072ab0d05d.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f4/4137_f45399be89539263df1f7b072ab0d05d.png",
       "date": "2026-07-20"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/9c/4139_9c31356402a313f22be3a14eee46bee9.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/9c/4139_9c31356402a313f22be3a14eee46bee9.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/9c/4139_9c31356402a313f22be3a14eee46bee9.png",
       "date": "2026-07-20"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/28/4138_28fad6e8204e3297accf47f86c49f74d.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/28/4138_28fad6e8204e3297accf47f86c49f74d.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/28/4138_28fad6e8204e3297accf47f86c49f74d.png",
       "date": "2026-07-20"
     }
   ],
@@ -27,21 +50,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c9/4137_c97d65e17026589d427ed663b5d6739f.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c9/4137_c97d65e17026589d427ed663b5d6739f.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c9/4137_c97d65e17026589d427ed663b5d6739f.png",
       "date": "2026-07-19"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/2c/4139_2cf7caa122774608fb4569a1567d2b74.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/2c/4139_2cf7caa122774608fb4569a1567d2b74.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2c/4139_2cf7caa122774608fb4569a1567d2b74.png",
       "date": "2026-07-19"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f0/4138_f027b45127cc37fa6c67f2eb5f3ba0fc.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f0/4138_f027b45127cc37fa6c67f2eb5f3ba0fc.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f0/4138_f027b45127cc37fa6c67f2eb5f3ba0fc.png",
       "date": "2026-07-19"
     }
   ],
@@ -50,21 +73,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/28/4137_28e07a664195e9b0ecd095753e8d15f0.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/28/4137_28e07a664195e9b0ecd095753e8d15f0.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/28/4137_28e07a664195e9b0ecd095753e8d15f0.png",
       "date": "2026-07-18"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/5f/4139_5fcf009b111e53a0c69e77aff055f692.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/5f/4139_5fcf009b111e53a0c69e77aff055f692.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/5f/4139_5fcf009b111e53a0c69e77aff055f692.png",
       "date": "2026-07-18"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f9/4138_f94ffad221fedc329fa5de3a719bb220.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f9/4138_f94ffad221fedc329fa5de3a719bb220.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f9/4138_f94ffad221fedc329fa5de3a719bb220.png",
       "date": "2026-07-18"
     }
   ],
@@ -73,21 +96,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/9a/4137_9a827e76333738ef7cb729b9ecf9cf19.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/9a/4137_9a827e76333738ef7cb729b9ecf9cf19.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/9a/4137_9a827e76333738ef7cb729b9ecf9cf19.png",
       "date": "2026-07-17"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/89/4139_8950b5bfe387b0f252d64a23e9da9e0b.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/89/4139_8950b5bfe387b0f252d64a23e9da9e0b.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/89/4139_8950b5bfe387b0f252d64a23e9da9e0b.png",
       "date": "2026-07-17"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/eb/4138_ebb20813dabd71f046b326facabb59c9.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/eb/4138_ebb20813dabd71f046b326facabb59c9.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/eb/4138_ebb20813dabd71f046b326facabb59c9.png",
       "date": "2026-07-17"
     }
   ],
@@ -96,21 +119,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/16/4137_16ac87aa49b2123b17efbdf4caf59114.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/16/4137_16ac87aa49b2123b17efbdf4caf59114.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/16/4137_16ac87aa49b2123b17efbdf4caf59114.png",
       "date": "2026-07-16"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/63/4139_630e4158ddb6ffed9cc860198c5b1743.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/63/4139_630e4158ddb6ffed9cc860198c5b1743.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/63/4139_630e4158ddb6ffed9cc860198c5b1743.png",
       "date": "2026-07-16"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/86/4138_86b2573dee87be24999727dd73c94ee9.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/86/4138_86b2573dee87be24999727dd73c94ee9.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/86/4138_86b2573dee87be24999727dd73c94ee9.png",
       "date": "2026-07-16"
     }
   ],
@@ -119,21 +142,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/75/4137_751b8d3b7d4ecc3e83803c1ef89b5e2f.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/75/4137_751b8d3b7d4ecc3e83803c1ef89b5e2f.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/75/4137_751b8d3b7d4ecc3e83803c1ef89b5e2f.png",
       "date": "2026-07-15"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/e1/4139_e1f7dfd50086f49747f074b60888be5d.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/e1/4139_e1f7dfd50086f49747f074b60888be5d.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/e1/4139_e1f7dfd50086f49747f074b60888be5d.png",
       "date": "2026-07-15"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/0c/4138_0c2cee8edd39a89312d8bad504822232.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/0c/4138_0c2cee8edd39a89312d8bad504822232.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/0/0c/4138_0c2cee8edd39a89312d8bad504822232.png",
       "date": "2026-07-15"
     }
   ],
@@ -142,21 +165,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/91/4137_9119957e926cdad86afd46dc51e908d6.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/91/4137_9119957e926cdad86afd46dc51e908d6.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/91/4137_9119957e926cdad86afd46dc51e908d6.png",
       "date": "2026-07-14"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/50/4139_5090b7cd331bb42c70e8ee4cfd88e359.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/50/4139_5090b7cd331bb42c70e8ee4cfd88e359.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/50/4139_5090b7cd331bb42c70e8ee4cfd88e359.png",
       "date": "2026-07-14"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/88/4138_881be58ddedeacf4ee05b70c0c30f7a1.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/88/4138_881be58ddedeacf4ee05b70c0c30f7a1.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/88/4138_881be58ddedeacf4ee05b70c0c30f7a1.png",
       "date": "2026-07-14"
     }
   ],
@@ -165,21 +188,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/50/4137_50fe08308f95d9549b7584c341d28922.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/50/4137_50fe08308f95d9549b7584c341d28922.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/50/4137_50fe08308f95d9549b7584c341d28922.png",
       "date": "2026-07-13"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f3/4139_f30627e59370bb2a21b7fff16c26abdc.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f3/4139_f30627e59370bb2a21b7fff16c26abdc.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f3/4139_f30627e59370bb2a21b7fff16c26abdc.png",
       "date": "2026-07-13"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/d/d3/4138_d3a029c06105a13b1d3c60fbc871ccc2.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/d/d3/4138_d3a029c06105a13b1d3c60fbc871ccc2.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d3/4138_d3a029c06105a13b1d3c60fbc871ccc2.png",
       "date": "2026-07-13"
     }
   ],
@@ -188,21 +211,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c2/4137_c2cfd5d4aad906325d12ae3c7bd8235f.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c2/4137_c2cfd5d4aad906325d12ae3c7bd8235f.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c2/4137_c2cfd5d4aad906325d12ae3c7bd8235f.png",
       "date": "2026-07-12"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/91/4139_915273a7be66804c7f9e701ae3f46e67.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/91/4139_915273a7be66804c7f9e701ae3f46e67.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/91/4139_915273a7be66804c7f9e701ae3f46e67.png",
       "date": "2026-07-12"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fb/4138_fb5242370b54de0c004bf39bcb308d15.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fb/4138_fb5242370b54de0c004bf39bcb308d15.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/fb/4138_fb5242370b54de0c004bf39bcb308d15.png",
       "date": "2026-07-12"
     }
   ],
@@ -211,21 +234,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/b/b3/4137_b368591de636b4f10dd0e994c0b81582.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/b/b3/4137_b368591de636b4f10dd0e994c0b81582.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b3/4137_b368591de636b4f10dd0e994c0b81582.png",
       "date": "2026-07-11"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/41/4139_411f070b78d84f6b7ee5cb3e7095f105.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/41/4139_411f070b78d84f6b7ee5cb3e7095f105.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/41/4139_411f070b78d84f6b7ee5cb3e7095f105.png",
       "date": "2026-07-11"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/ae/4138_ae8202134917c6fdd0cf3c45530303aa.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/ae/4138_ae8202134917c6fdd0cf3c45530303aa.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/ae/4138_ae8202134917c6fdd0cf3c45530303aa.png",
       "date": "2026-07-11"
     }
   ],
@@ -234,21 +257,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/af/4137_afceaf5a5fb638922c27836f5f87dad8.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/af/4137_afceaf5a5fb638922c27836f5f87dad8.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/af/4137_afceaf5a5fb638922c27836f5f87dad8.png",
       "date": "2026-07-10"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/b/b4/4139_b4ce6066099918dd447ceead3367ece9.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/b/b4/4139_b4ce6066099918dd447ceead3367ece9.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b4/4139_b4ce6066099918dd447ceead3367ece9.png",
       "date": "2026-07-10"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/16/4138_163a0223d30ed4a226b2891fb3fad48d.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/16/4138_163a0223d30ed4a226b2891fb3fad48d.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/16/4138_163a0223d30ed4a226b2891fb3fad48d.png",
       "date": "2026-07-10"
     }
   ],
@@ -257,21 +280,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/97/4137_97a598850fd9e27313b0f69f29c49d23.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/97/4137_97a598850fd9e27313b0f69f29c49d23.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/97/4137_97a598850fd9e27313b0f69f29c49d23.png",
       "date": "2026-07-09"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/10/4139_10cbc65b46f423a87189a00e24c5346c.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/10/4139_10cbc65b46f423a87189a00e24c5346c.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/10/4139_10cbc65b46f423a87189a00e24c5346c.png",
       "date": "2026-07-09"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/65/4138_651177dcb5cad6ee776634fb9df894ab.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/65/4138_651177dcb5cad6ee776634fb9df894ab.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/65/4138_651177dcb5cad6ee776634fb9df894ab.png",
       "date": "2026-07-09"
     }
   ],
@@ -280,21 +303,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/93/4137_93f77eb409fcbd46bc0180b6e882db20.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/93/4137_93f77eb409fcbd46bc0180b6e882db20.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/93/4137_93f77eb409fcbd46bc0180b6e882db20.png",
       "date": "2026-07-08"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c5/4139_c5c082a39e44f7e7bd17e3b3d6fb7cf0.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c5/4139_c5c082a39e44f7e7bd17e3b3d6fb7cf0.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c5/4139_c5c082a39e44f7e7bd17e3b3d6fb7cf0.png",
       "date": "2026-07-08"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/13/4138_13a2ebfecfbd2c45940532f7feaf7e1f.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/13/4138_13a2ebfecfbd2c45940532f7feaf7e1f.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/13/4138_13a2ebfecfbd2c45940532f7feaf7e1f.png",
       "date": "2026-07-08"
     }
   ],
@@ -303,21 +326,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/8f/4137_8f254cdce50a8d403fa1b4bf0a8e0778.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/8f/4137_8f254cdce50a8d403fa1b4bf0a8e0778.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8f/4137_8f254cdce50a8d403fa1b4bf0a8e0778.png",
       "date": "2026-07-07"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/2e/4139_2ed66ee9d571884d495f489d99b17100.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/2e/4139_2ed66ee9d571884d495f489d99b17100.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2e/4139_2ed66ee9d571884d495f489d99b17100.png",
       "date": "2026-07-07"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/ed/4138_ed8450b49375900c869b673c531f33dd.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/ed/4138_ed8450b49375900c869b673c531f33dd.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/ed/4138_ed8450b49375900c869b673c531f33dd.png",
       "date": "2026-07-07"
     }
   ],
@@ -326,21 +349,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/a4/4137_a4c3026d91ec00853629d7bb5b7385c6.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/a4/4137_a4c3026d91ec00853629d7bb5b7385c6.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a4/4137_a4c3026d91ec00853629d7bb5b7385c6.png",
       "date": "2026-07-06"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/68/4139_682e536873d0db49e0fa881603b8c0f2.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/68/4139_682e536873d0db49e0fa881603b8c0f2.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/68/4139_682e536873d0db49e0fa881603b8c0f2.png",
       "date": "2026-07-06"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f5/4138_f56bfd93daac5eba863db53ad2629078.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/f5/4138_f56bfd93daac5eba863db53ad2629078.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f5/4138_f56bfd93daac5eba863db53ad2629078.png",
       "date": "2026-07-06"
     }
   ],
@@ -349,21 +372,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c0/4137_c0179034e7513ea3fd4a502e7f09c566.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c0/4137_c0179034e7513ea3fd4a502e7f09c566.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c0/4137_c0179034e7513ea3fd4a502e7f09c566.png",
       "date": "2026-07-05"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/00/4139_006a40bdaf1bfd044bc20eeda06ca95d.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/00/4139_006a40bdaf1bfd044bc20eeda06ca95d.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/0/00/4139_006a40bdaf1bfd044bc20eeda06ca95d.png",
       "date": "2026-07-05"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/02/4138_02a30703a5535c7ba20e9bfeeb59d00f.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/02/4138_02a30703a5535c7ba20e9bfeeb59d00f.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/0/02/4138_02a30703a5535c7ba20e9bfeeb59d00f.png",
       "date": "2026-07-05"
     }
   ],
@@ -372,21 +395,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/7f/4137_7fe46ad1ce06fe53f7499e99d44af4fe.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/7f/4137_7fe46ad1ce06fe53f7499e99d44af4fe.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/7f/4137_7fe46ad1ce06fe53f7499e99d44af4fe.png",
       "date": "2026-07-04"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/94/4139_94dbe6508562885b0a225c29b752494b.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/94/4139_94dbe6508562885b0a225c29b752494b.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/94/4139_94dbe6508562885b0a225c29b752494b.png",
       "date": "2026-07-04"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c2/4138_c2b856d9901818f8c14cc184f994615b.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c2/4138_c2b856d9901818f8c14cc184f994615b.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c2/4138_c2b856d9901818f8c14cc184f994615b.png",
       "date": "2026-07-04"
     }
   ],
@@ -395,21 +418,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/73/4137_73696e69d26f1e3a87834d0a90c8acfd.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/73/4137_73696e69d26f1e3a87834d0a90c8acfd.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/73/4137_73696e69d26f1e3a87834d0a90c8acfd.png",
       "date": "2026-07-03"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/47/4139_47bdd69ef3ebd0adff30f5905107530c.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/47/4139_47bdd69ef3ebd0adff30f5905107530c.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/47/4139_47bdd69ef3ebd0adff30f5905107530c.png",
       "date": "2026-07-03"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/a5/4138_a56c1c0d96ea42715de71e7fb64df469.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/a5/4138_a56c1c0d96ea42715de71e7fb64df469.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a5/4138_a56c1c0d96ea42715de71e7fb64df469.png",
       "date": "2026-07-03"
     }
   ],
@@ -418,21 +441,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/95/4137_954471a9b4d2e8b6556d854348a649db.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/95/4137_954471a9b4d2e8b6556d854348a649db.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/95/4137_954471a9b4d2e8b6556d854348a649db.png",
       "date": "2026-07-02"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/e6/4139_e653be0b2dd982fbaac48b855626012b.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/e6/4139_e653be0b2dd982fbaac48b855626012b.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/e6/4139_e653be0b2dd982fbaac48b855626012b.png",
       "date": "2026-07-02"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/1a/4138_1a890885731aea649d9a2b0f99c4c95a.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/1a/4138_1a890885731aea649d9a2b0f99c4c95a.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1a/4138_1a890885731aea649d9a2b0f99c4c95a.png",
       "date": "2026-07-02"
     }
   ],
@@ -441,21 +464,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4137_11a7086aee7cca5d9df6f0c8ce8397e7.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4137_11a7086aee7cca5d9df6f0c8ce8397e7.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/11/4137_11a7086aee7cca5d9df6f0c8ce8397e7.png",
       "date": "2026-07-01"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/06/4139_0642f413cbeb919898773ec44cbc2814.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/0/06/4139_0642f413cbeb919898773ec44cbc2814.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/0/06/4139_0642f413cbeb919898773ec44cbc2814.png",
       "date": "2026-07-01"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/99/4138_995c8c2f0bb8945232a7f5efe99eabd4.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/99/4138_995c8c2f0bb8945232a7f5efe99eabd4.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/99/4138_995c8c2f0bb8945232a7f5efe99eabd4.png",
       "date": "2026-07-01"
     }
   ],
@@ -464,21 +487,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fe/4137_fe118bfa741f17177ce4d287760e2976.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fe/4137_fe118bfa741f17177ce4d287760e2976.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/fe/4137_fe118bfa741f17177ce4d287760e2976.png",
       "date": "2026-06-30"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/51/4139_51f1e6f48bdc09e9e47a683732e97e92.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/5/51/4139_51f1e6f48bdc09e9e47a683732e97e92.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/51/4139_51f1e6f48bdc09e9e47a683732e97e92.png",
       "date": "2026-06-30"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/91/4138_9183485a740e82be8353a168280840d2.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/91/4138_9183485a740e82be8353a168280840d2.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/91/4138_9183485a740e82be8353a168280840d2.png",
       "date": "2026-06-30"
     }
   ],
@@ -487,21 +510,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/cf/4137_cfdf598ac75ca3ec1f367f9f273e1d52.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/cf/4137_cfdf598ac75ca3ec1f367f9f273e1d52.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/cf/4137_cfdf598ac75ca3ec1f367f9f273e1d52.png",
       "date": "2026-06-29"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/4b/4139_4bcb01e754325e5d4a7d4154f8f54868.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/4b/4139_4bcb01e754325e5d4a7d4154f8f54868.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/4b/4139_4bcb01e754325e5d4a7d4154f8f54868.png",
       "date": "2026-06-29"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/7c/4138_7c182938ee3d6559871f21cdcd1d2b49.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/7c/4138_7c182938ee3d6559871f21cdcd1d2b49.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/7c/4138_7c182938ee3d6559871f21cdcd1d2b49.png",
       "date": "2026-06-29"
     }
   ],
@@ -510,21 +533,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/43/4137_43293d1c0ea38ad4d308488195292085.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/43/4137_43293d1c0ea38ad4d308488195292085.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/43/4137_43293d1c0ea38ad4d308488195292085.png",
       "date": "2026-06-28"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/62/4139_62ff57f668a5d3f042b66106cfb3b5d7.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/62/4139_62ff57f668a5d3f042b66106cfb3b5d7.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/62/4139_62ff57f668a5d3f042b66106cfb3b5d7.png",
       "date": "2026-06-28"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/ae/4138_ae7aae45effae90bbd9878109a1824ff.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/a/ae/4138_ae7aae45effae90bbd9878109a1824ff.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/ae/4138_ae7aae45effae90bbd9878109a1824ff.png",
       "date": "2026-06-28"
     }
   ],
@@ -533,21 +556,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/44/4137_4468f98f05c51b3824682ab38d1493bc.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/44/4137_4468f98f05c51b3824682ab38d1493bc.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/44/4137_4468f98f05c51b3824682ab38d1493bc.png",
       "date": "2026-06-27"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c7/4139_c784be8a0458f24bd6cd153abfa60e93.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c7/4139_c784be8a0458f24bd6cd153abfa60e93.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c7/4139_c784be8a0458f24bd6cd153abfa60e93.png",
       "date": "2026-06-27"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/e1/4138_e1aec9e0a2fbd81c5f77e0778caf0cc2.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/e1/4138_e1aec9e0a2fbd81c5f77e0778caf0cc2.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/e1/4138_e1aec9e0a2fbd81c5f77e0778caf0cc2.png",
       "date": "2026-06-27"
     }
   ],
@@ -556,21 +579,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fc/4137_fc97ea638dc2fe451ce587685f4de529.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fc/4137_fc97ea638dc2fe451ce587685f4de529.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/fc/4137_fc97ea638dc2fe451ce587685f4de529.png",
       "date": "2026-06-26"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c9/4139_c9a7897220a98029f048f63be46e4579.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c9/4139_c9a7897220a98029f048f63be46e4579.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c9/4139_c9a7897220a98029f048f63be46e4579.png",
       "date": "2026-06-26"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/eb/4138_eb29de55545f8642f6608da489694ed5.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/e/eb/4138_eb29de55545f8642f6608da489694ed5.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/eb/4138_eb29de55545f8642f6608da489694ed5.png",
       "date": "2026-06-26"
     }
   ],
@@ -579,21 +602,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fb/4137_fb0eb3eb87ab0d6385e45be8ffdd8db3.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/f/fb/4137_fb0eb3eb87ab0d6385e45be8ffdd8db3.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/fb/4137_fb0eb3eb87ab0d6385e45be8ffdd8db3.png",
       "date": "2026-06-25"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/67/4139_6710cf05c86c420e3e6d30257f9be202.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/67/4139_6710cf05c86c420e3e6d30257f9be202.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/67/4139_6710cf05c86c420e3e6d30257f9be202.png",
       "date": "2026-06-25"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c3/4138_c3911ffc69ebb4cf4a2ca0fd2f6b363e.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c3/4138_c3911ffc69ebb4cf4a2ca0fd2f6b363e.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c3/4138_c3911ffc69ebb4cf4a2ca0fd2f6b363e.png",
       "date": "2026-06-25"
     }
   ],
@@ -602,21 +625,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/ce/4137_ce7195b2cc4c437c987a9f87b0f7ff06.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/ce/4137_ce7195b2cc4c437c987a9f87b0f7ff06.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/ce/4137_ce7195b2cc4c437c987a9f87b0f7ff06.png",
       "date": "2026-06-24"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c4/4139_c48eb08d48be3a776faae345535dc02e.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/c/c4/4139_c48eb08d48be3a776faae345535dc02e.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c4/4139_c48eb08d48be3a776faae345535dc02e.png",
       "date": "2026-06-24"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/2f/4138_2ff9320405202d3047a8f761f1e13938.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/2/2f/4138_2ff9320405202d3047a8f761f1e13938.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2f/4138_2ff9320405202d3047a8f761f1e13938.png",
       "date": "2026-06-24"
     }
   ],
@@ -625,21 +648,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/79/4137_791c3827af6cd3c770156e1c19695439.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/7/79/4137_791c3827af6cd3c770156e1c19695439.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/79/4137_791c3827af6cd3c770156e1c19695439.png",
       "date": "2026-06-23"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/85/4139_85fb2844e83a6df74612420468091c1e.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/85/4139_85fb2844e83a6df74612420468091c1e.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/85/4139_85fb2844e83a6df74612420468091c1e.png",
       "date": "2026-06-23"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/60/4138_60c936f1797fb0aa356fee2795fc5bad.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/60/4138_60c936f1797fb0aa356fee2795fc5bad.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/60/4138_60c936f1797fb0aa356fee2795fc5bad.png",
       "date": "2026-06-23"
     }
   ],
@@ -648,21 +671,21 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/94/4137_94a609bcac2e7869dbd63958823691e8.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/94/4137_94a609bcac2e7869dbd63958823691e8.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/94/4137_94a609bcac2e7869dbd63958823691e8.png",
       "date": "2026-06-22"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/8c/4139_8cb726ca4c3138a8f502c650370f7a26.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/8/8c/4139_8cb726ca4c3138a8f502c650370f7a26.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8c/4139_8cb726ca4c3138a8f502c650370f7a26.png",
       "date": "2026-06-22"
     },
     {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/3/37/4138_378e96469494cb20b99a8df70c35c151.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/3/37/4138_378e96469494cb20b99a8df70c35c151.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/37/4138_378e96469494cb20b99a8df70c35c151.png",
       "date": "2026-06-22"
     }
   ],
@@ -671,47 +694,24 @@
       "name": "A Bola",
       "slug": "a-bola",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/9e/4137_9e4e34968fa3cba2bc0685caf6d63374.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/02/images/9/9e/4137_9e4e34968fa3cba2bc0685caf6d63374.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/9e/4137_9e4e34968fa3cba2bc0685caf6d63374.png",
       "date": "2026-06-21"
     },
     {
       "name": "Record",
       "slug": "record",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/61/4139_618af92ee246347e548a46733792e5d3.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/6/61/4139_618af92ee246347e548a46733792e5d3.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/61/4139_618af92ee246347e548a46733792e5d3.png",
       "date": "2026-06-21"
     }
   ],
   "2026-06-20": [
     {
-      "name": "A Bola",
-      "slug": "a-bola",
-      "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4137_117d2920e13aa12c50361e369a06ecd5.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4137_117d2920e13aa12c50361e369a06ecd5.png&W=1200&delay_optim=1&webp=1",
-      "date": "2026-06-20"
-    },
-    {
-      "name": "Record",
-      "slug": "record",
-      "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4139_114933c77239419b52a859ca7447277f.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4139_114933c77239419b52a859ca7447277f.png&W=1200&delay_optim=1&webp=1",
-      "date": "2026-06-20"
-    },
-    {
       "name": "O Jogo",
       "slug": "o-jogo",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/45/4138_45ca40f83eb122bcca4fe45ad4d4ac66.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/4/45/4138_45ca40f83eb122bcca4fe45ad4d4ac66.png&W=1200&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/45/4138_45ca40f83eb122bcca4fe45ad4d4ac66.png",
       "date": "2026-06-20"
-    }
-  ],
-  "2026-06-19": [
-    {
-      "name": "O Jogo",
-      "slug": "o-jogo",
-      "image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4138_116fcd2ebb1e643b77de314968c5c72d.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://thumbs.web.sapo.io/?pic=https%3A//ia.imgs.sapo.pt/01/images/1/11/4138_116fcd2ebb1e643b77de314968c5c72d.png&W=1200&delay_optim=1&webp=1",
-      "date": "2026-06-19"
     }
   ]
 }

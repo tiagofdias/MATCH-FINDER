@@ -30,7 +30,6 @@ EPG_FEEDS = [
     {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sic-pt.xml.xz", "format": "xz", "feed_type": "official"},
     {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-tvi-pt.xml.xz", "format": "xz", "feed_type": "official"},
     {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-rtp-pt.xml.xz", "format": "xz", "feed_type": "official"},
-    {"url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-sporttv-pt.xml.xz", "format": "xz", "feed_type": "official"},
 ]
 
 HEADERS = {

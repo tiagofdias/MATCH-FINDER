@@ -359,7 +359,9 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
             title_has_matchup = _has_match_pattern(title)
             desc_has_matchup = _has_match_pattern(desc) if desc else False
             if (title_has_matchup or desc_has_matchup) and dur >= 90:
-                has_live_indicator = True
+                # Only apply this fallback to the official Sport TV EPG feed
+                if extra.get("feed_type") == "official":
+                    has_live_indicator = True
 
         if not has_live_indicator:
             return False
