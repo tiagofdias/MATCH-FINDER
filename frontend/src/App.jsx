@@ -657,12 +657,14 @@ export default function App() {
         </header>
 
         <main className="mf-main" id="mf-main" tabIndex={-1}>
-          <div className="mf-page-head">
-            <h1 className="mf-page-title">{pageTitle}</h1>
-            <span className="mf-page-tz">
-              {lang === 'pt' ? 'Fuso' : 'TZ'}: {timezone.replace(/_/g, ' ')}
-            </span>
-          </div>
+          {view !== 'newspapers' && (
+            <div className="mf-page-head">
+              <h1 className="mf-page-title">{pageTitle}</h1>
+              <span className="mf-page-tz">
+                {lang === 'pt' ? 'Fuso' : 'TZ'}: {timezone.replace(/_/g, ' ')}
+              </span>
+            </div>
+          )}
 
           {!showMatches && (
             <div className="mf-toolbar">
