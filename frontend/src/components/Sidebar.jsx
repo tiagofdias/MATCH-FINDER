@@ -255,9 +255,9 @@ export default function Sidebar({
           <div className="mf-sidebar__section-title">{lang === 'pt' ? 'Jornais' : 'Newspapers'}</div>
           <div className="mf-sidebar__sports">
             {[
-              { id: 'a-bola', name: 'A Bola', icon: '⚽' },
-              { id: 'record', name: 'Record', icon: '🦅' },
-              { id: 'o-jogo', name: 'O Jogo', icon: '🐉' }
+              { id: 'a-bola', name: 'A Bola' },
+              { id: 'record', name: 'Record' },
+              { id: 'o-jogo', name: 'O Jogo' }
             ].map((paper) => {
               const isPaperActive = paper.id === activeNewspaper;
               return (
@@ -268,7 +268,6 @@ export default function Sidebar({
                   onClick={() => onSelectNewspaper(paper.id)}
                   aria-current={isPaperActive ? 'true' : undefined}
                 >
-                  <span className="mf-sidebar__sport-icon" aria-hidden="true">{paper.icon}</span>
                   {paper.name}
                 </button>
               );
