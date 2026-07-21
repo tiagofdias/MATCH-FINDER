@@ -2497,6 +2497,11 @@ button.mf-channel:active {
   padding: 0 var(--s-4);
   flex-wrap: wrap;
 }
+@media (min-width: 768px) {
+  .mf-newspapers-tabs {
+    display: none !important; /* Hide on desktop since they are already in the sidebar */
+  }
+}
 .mf-newspapers-tab {
   display: flex;
   align-items: center;
@@ -2557,13 +2562,12 @@ button.mf-channel:active {
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 900px;
+  max-width: 100%;
   margin: 0 auto;
-  height: 72vh;
-  border-radius: var(--r-3);
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--sh-2);
+  height: 82vh;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   overflow: hidden;
   animation: mf-fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -2594,8 +2598,8 @@ button.mf-channel:active {
   user-select: none;
   -webkit-user-drag: none;
   transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .mf-newspapers__viewer-img--zoomed {
   display: block;
@@ -2608,12 +2612,11 @@ button.mf-channel:active {
 }
 .mf-newspapers__viewer-skeleton {
   width: 100%;
-  max-width: 900px;
+  max-width: 100%;
   margin: 0 auto;
-  height: 72vh;
-  border-radius: var(--r-3);
-  background: var(--card);
-  border: 1px solid var(--border);
+  height: 82vh;
+  background: transparent;
+  border: none;
   display: grid;
   place-items: center;
   position: relative;
