@@ -18,8 +18,19 @@ const headers = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 };
 
-function slugify(name) {
-  return (name || '')
+function slugify(name, routeOrBlock = '') {
+  if (!name) return '';
+  const raw = name.trim();
+
+  // Distinguish Mexican Récord (accented é or id 1845) from Portuguese Record (id 4139)
+  if (raw === 'Récord' || routeOrBlock.includes('record-1845') || routeOrBlock.includes('record-mexico')) {
+    return 'record-mexico';
+  }
+  if (raw === 'Record' || routeOrBlock.includes('record-4139')) {
+    return 'record';
+  }
+
+  return raw
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -116,7 +127,7 @@ async function scrape() {
         const dParts = dateStr.split('/');
         if (dParts.length !== 3) continue;
         const isoDate = `${dParts[2]}-${dParts[1]}-${dParts[0]}`;
-        const slug = slugify(name);
+        const slug = slugify(name, block);
         const thumbUrl = `https://thumbs.web.sapo.io/?pic=${encodeURIComponent(picUrl)}&W=400&delay_optim=1&webp=1`;
 
         if (!newByDate[isoDate]) {

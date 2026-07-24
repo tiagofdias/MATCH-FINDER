@@ -335,10 +335,16 @@ async def scrape_and_export_newspapers():
         except Exception as e:
             logger.warning(f"Could not load existing newspapers.json: {e}")
 
-    def slugify(text):
+    def slugify(text, extra=""):
         if not text:
             return ""
-        text = text.lower().strip()
+        raw = text.strip()
+        if raw == "Récord" or "record-1845" in extra or "record-mexico" in extra:
+            return "record-mexico"
+        if raw == "Record" or "record-4139" in extra:
+            return "record"
+
+        text = raw.lower()
         import unicodedata
         text = unicodedata.normalize('NFD', text).encode('ascii', 'ignore').decode('utf-8')
         return re.sub(r'[^a-z0-9]+', '-', text).strip('-')
@@ -394,7 +400,7 @@ async def scrape_and_export_newspapers():
                         except Exception:
                             continue
 
-                        slug = slugify(title)
+                        slug = slugify(title, str(trigger) if trigger else "")
                         thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
 
                         cover_obj = {

@@ -479,6 +479,942 @@
       "original_image": "https://ia.imgs.sapo.pt/01/images/3/37/10315_370845cf3e5f7c75abe4f5f68617540a.png",
       "date": "2026-07-24",
       "category": "internacional"
+    },
+    {
+      "name": "La Gazzetta dello Sport",
+      "slug": "la-gazzetta-dello-sport",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F9%2F93%2F1471_93b8cefe6660249a283d4a7116b22168.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/93/1471_93b8cefe6660249a283d4a7116b22168.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Corriere dello Sport",
+      "slug": "corriere-dello-sport",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F2c%2F1474_2c79f1495b7aac0c15c2863d078c7bcd.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2c/1474_2c79f1495b7aac0c15c2863d078c7bcd.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Tuttosport",
+      "slug": "tuttosport",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8d%2F1485_8d255a601bb2665de8dafaf9634b8515.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8d/1485_8d255a601bb2665de8dafaf9634b8515.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Il Romanista",
+      "slug": "il-romanista",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F28%2F1559_281840ccf0f897a5b794bed736989960.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/28/1559_281840ccf0f897a5b794bed736989960.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Le Figaro Sport",
+      "slug": "le-figaro-sport",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fe%2Fe1%2F10284_e1758ad99b00cd3e162ea66ede589fda.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/e1/10284_e1758ad99b00cd3e162ea66ede589fda.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "JM - Desporto",
+      "slug": "jm-desporto",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb4%2F10325_b472331a2a1b5fbd04ba13d2a1c34646.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b4/10325_b472331a2a1b5fbd04ba13d2a1c34646.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "O Benfica",
+      "slug": "o-benfica",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fe%2Fed%2F4695_ede768025aeeb410cba14f65a181b93c.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/ed/4695_ede768025aeeb410cba14f65a181b93c.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Nemzeti Sport",
+      "slug": "nemzeti-sport",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fc7%2F5193_c7186f110a863acfb10a6f2d8f5d6b45.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c7/5193_c7186f110a863acfb10a6f2d8f5d6b45.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Olé",
+      "slug": "ole",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F26%2F10282_26b736bbae0dcdac9a32d2cac5cbfd43.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/26/10282_26b736bbae0dcdac9a32d2cac5cbfd43.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Líbero",
+      "slug": "libero",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F2d%2F1781_2dabcf5ed8d49bbd42ab6148a21643e5.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2d/1781_2dabcf5ed8d49bbd42ab6148a21643e5.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Récord",
+      "slug": "record-mexico",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F1c%2F1664_1cbbdde103634745ef08ae8200a38965.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1c/1664_1cbbdde103634745ef08ae8200a38965.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Kick Off",
+      "slug": "kick-off",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fd5%2F4877_d542aadee1616fe2f802ec5a538cc87c.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d5/4877_d542aadee1616fe2f802ec5a538cc87c.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Pro Runners Magazine",
+      "slug": "pro-runners-magazine",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F1a%2F10215_1a7fc903616b81d54afb4d40117e1035.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1a/10215_1a7fc903616b81d54afb4d40117e1035.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Equitação",
+      "slug": "equitacao",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Faa%2F4149_aae8f55e81cdf14b3bda65df2862e08b.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/aa/4149_aae8f55e81cdf14b3bda65df2862e08b.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Expresso",
+      "slug": "expresso",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fd9%2F4098_d9c205fd4ab7ccbd7be44b22c80859f1.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d9/4098_d9c205fd4ab7ccbd7be44b22c80859f1.png",
+      "date": "2026-07-24",
+      "category": "nacional"
+    },
+    {
+      "name": "Versa",
+      "slug": "versa",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fcf%2F10017_cf0407262f11927034994e8b549ef6e0.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/cf/10017_cf0407262f11927034994e8b549ef6e0.png",
+      "date": "2026-07-24",
+      "category": "nacional"
+    },
+    {
+      "name": "O Diabo",
+      "slug": "o-diabo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F18%2F4101_184ca88f56acd9179c40f0308a2e47b7.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/18/4101_184ca88f56acd9179c40f0308a2e47b7.png",
+      "date": "2026-07-24",
+      "category": "nacional"
+    },
+    {
+      "name": "Weekend/ Negócios",
+      "slug": "weekend-negocios",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa0%2F4112_a0257a7ebff04a06d2cb62f87940979e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a0/4112_a0257a7ebff04a06d2cb62f87940979e.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "Expansão",
+      "slug": "expansao",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F5%2F5c%2F4479_5c63e496c0b83795b8f7523d37b68d80.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/5c/4479_5c63e496c0b83795b8f7523d37b68d80.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Economia &amp; Finanças",
+      "slug": "economia-amp-financas",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F3a%2F6858_3aa380021b215390aaac158d155462ae.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/3a/6858_3aa380021b215390aaac158d155462ae.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O País - Económico",
+      "slug": "o-pais-economico",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fd1%2F10037_d1d649e6ca9ee0b643a3c4f133e00458.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d1/10037_d1d649e6ca9ee0b643a3c4f133e00458.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "El Economista",
+      "slug": "el-economista",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F4%2F4f%2F2699_4f1c12dd8a25d77c555e91e42947b766.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/4f/2699_4f1c12dd8a25d77c555e91e42947b766.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "Expansión",
+      "slug": "expansion",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F2a%2F1883_2a1641bd31e05290f83fa408ccb4bd85.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2a/1883_2a1641bd31e05290f83fa408ccb4bd85.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "Cinco Días",
+      "slug": "cinco-dias",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ff6%2F10310_f61b81f201f7b2d7007d9a0badb9548e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f6/10310_f61b81f201f7b2d7007d9a0badb9548e.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "Les Echos",
+      "slug": "les-echos",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F78%2F4528_781eaf54b7a0bb11c4748e002639c093.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/78/4528_781eaf54b7a0bb11c4748e002639c093.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "La Tribune",
+      "slug": "la-tribune",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb6%2F4527_b62694f6c0cd716e038463d9687d2f2a.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b6/4527_b62694f6c0cd716e038463d9687d2f2a.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "The Economist",
+      "slug": "the-economist",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8f%2F3146_8f5909be192e4e47f9fe336eebbdfe66.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8f/3146_8f5909be192e4e47f9fe336eebbdfe66.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "Valor Econômico",
+      "slug": "valor-economico",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F2e%2F1355_2e9fed808f0cea8975ee33a079f6896f.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2e/1355_2e9fed808f0cea8975ee33a079f6896f.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "Diário Indústria &amp; Comércio",
+      "slug": "diario-industria-amp-comercio",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F33%2F4385_3351f2a173e0f146b8e4effaa5b7993c.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/33/4385_3351f2a173e0f146b8e4effaa5b7993c.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La República",
+      "slug": "la-republica",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F5%2F5a%2F1754_5a9553ecbfce641714c27107b9d96cea.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/5a/1754_5a9553ecbfce641714c27107b9d96cea.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Boa Onda - CM",
+      "slug": "boa-onda-cm",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa3%2F10266_a3d93d5a292dabee04f8073f16765f4a.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a3/10266_a3d93d5a292dabee04f8073f16765f4a.png",
+      "date": "2026-07-24",
+      "category": "revistas"
+    },
+    {
+      "name": "Time Out | Portugal",
+      "slug": "time-out-portugal",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa3%2F1941_a3dd8d4185e42a2c56fc025125ae49f5.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a3/1941_a3dd8d4185e42a2c56fc025125ae49f5.png",
+      "date": "2026-07-24",
+      "category": "revistas"
+    },
+    {
+      "name": "El País",
+      "slug": "el-pais",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8f%2F4404_8f9c615cfa7e7403ca47fa6509326171.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8f/4404_8f9c615cfa7e7403ca47fa6509326171.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Mundo",
+      "slug": "el-mundo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Faa%2F1844_aae7cd857073b730bef15d2414174cc8.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/aa/1844_aae7cd857073b730bef15d2414174cc8.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "ABC",
+      "slug": "abc",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F28%2F1845_287759cd52efd67d656e6e62987aebac.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/28/1845_287759cd52efd67d656e6e62987aebac.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Razón",
+      "slug": "la-razon",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fcf%2F1850_cf2f703a8bbe8290f79c084892f20c86.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/cf/1850_cf2f703a8bbe8290f79c084892f20c86.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Correo Digital",
+      "slug": "el-correo-digital",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fc0%2F1851_c0dd0788978c7e805e302e4fad506c3d.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c0/1851_c0dd0788978c7e805e302e4fad506c3d.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Correo de Gallego",
+      "slug": "el-correo-de-gallego",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F9%2F99%2F1881_99d65a70a18b505a4a09a4dd09955556.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/99/1881_99d65a70a18b505a4a09a4dd09955556.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Voz de Galicia",
+      "slug": "la-voz-de-galicia",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F5%2F52%2F1854_52ce129d7ba420fe3bf6f9ba19df9c4d.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/52/1854_52ce129d7ba420fe3bf6f9ba19df9c4d.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Comercio La Voz de Avilés",
+      "slug": "el-comercio-la-voz-de-aviles",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8e%2F4818_8e2a9721b809d07ba291047691c5add6.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8e/4818_8e2a9721b809d07ba291047691c5add6.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Periódico de  Català",
+      "slug": "el-periodico-de-catala",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F77%2F1848_7753ef4af037acd7871a987062686f27.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/77/1848_7753ef4af037acd7871a987062686f27.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Periódico de Extremadura",
+      "slug": "el-periodico-de-extremadura",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F1b%2F1865_1b7fa0b02e3e6a6d0430f4fbc4981256.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1b/1865_1b7fa0b02e3e6a6d0430f4fbc4981256.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Periódico de Aragón",
+      "slug": "el-periodico-de-aragon",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ff9%2F1864_f9fed8279a88fcd802ed854e1283f954.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f9/1864_f9fed8279a88fcd802ed854e1283f954.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diario de Burgos",
+      "slug": "diario-de-burgos",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fba%2F1886_ba30c1a86567715afe300f1c084477b6.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/ba/1886_ba30c1a86567715afe300f1c084477b6.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diario de Cádiz",
+      "slug": "diario-de-cadiz",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa0%2F4560_a0c1b417759a6001b1e9be706206f794.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a0/4560_a0c1b417759a6001b1e9be706206f794.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diario de Jerez",
+      "slug": "diario-de-jerez",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F1c%2F4563_1ceed245e38a041620e0d6d9af5dea9f.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1c/4563_1ceed245e38a041620e0d6d9af5dea9f.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Europa Sur",
+      "slug": "europa-sur",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F9%2F90%2F4565_90de3b66738e9683a6869fab0955609e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/90/4565_90de3b66738e9683a6869fab0955609e.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diario de Sevilla",
+      "slug": "diario-de-sevilla",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa0%2F1859_a074c6176dc49f66bc8038ad8475da8b.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a0/1859_a074c6176dc49f66bc8038ad8475da8b.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Granada Hoy",
+      "slug": "granada-hoy",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ff2%2F1888_f2bba3c2cdd3ffd140287e3522c2b011.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f2/1888_f2bba3c2cdd3ffd140287e3522c2b011.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diario de Almería",
+      "slug": "diario-de-almeria",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fc4%2F4566_c4efd15542939fc36a6d451ac3115212.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c4/4566_c4efd15542939fc36a6d451ac3115212.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Huelva Información",
+      "slug": "huelva-informacion",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb7%2F4561_b76e83ba462b2fd7e812b780e10dbe5a.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b7/4561_b76e83ba462b2fd7e812b780e10dbe5a.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Málaga Hoy",
+      "slug": "malaga-hoy",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F33%2F4562_333f087512fe2486cc9f65a392e7c38c.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/33/4562_333f087512fe2486cc9f65a392e7c38c.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Día de Córdoba",
+      "slug": "el-dia-de-cordoba",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa3%2F4564_a35fa0a9cbfed6272fda294ead83abba.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a3/4564_a35fa0a9cbfed6272fda294ead83abba.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Punt Avui | Nacional",
+      "slug": "el-punt-avui-nacional",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ff1%2F1879_f172a8474e7e8303459cdb65ff5203ed.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f1/1879_f172a8474e7e8303459cdb65ff5203ed.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Libération",
+      "slug": "liberation",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F7a%2F1635_7af930cc5f3d50036b9df0578125b389.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/7a/1635_7af930cc5f3d50036b9df0578125b389.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Le Figaro Magazine",
+      "slug": "le-figaro-magazine",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F9%2F97%2F10314_972de472ec89365728e0d1971c8717b7.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/97/10314_972de472ec89365728e0d1971c8717b7.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Le Monde",
+      "slug": "le-monde",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F88%2F4542_882bdaeb3ee023abd24c4a4b19028bb8.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/88/4542_882bdaeb3ee023abd24c4a4b19028bb8.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "L&#39;Humanité",
+      "slug": "l-39-humanite",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F2d%2F4543_2de08486a868dd7b6a5f704b8b97e76c.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/2d/4543_2de08486a868dd7b6a5f704b8b97e76c.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Libre Belgique",
+      "slug": "la-libre-belgique",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F36%2F4668_369fbc7fbb448927d762beecb5ce3505.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/36/4668_369fbc7fbb448927d762beecb5ce3505.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Le Soir",
+      "slug": "le-soir",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fe%2Fe5%2F2365_e5f4be1aa74fe5efc7b06d0b90ef8e0e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/e5/2365_e5f4be1aa74fe5efc7b06d0b90ef8e0e.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Le Temps",
+      "slug": "le-temps",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ff8%2F4784_f817eb5d3bfcd90c41fa62af40c6242d.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f8/4784_f817eb5d3bfcd90c41fa62af40c6242d.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Le Quotidien",
+      "slug": "le-quotidien",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F21%2F1603_2101b3966b68a4f8fc2eef97647b3188.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/21/1603_2101b3966b68a4f8fc2eef97647b3188.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Corriere della Sera",
+      "slug": "corriere-della-sera",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fbf%2F10311_bf62777b94f844ec37919a0fbc1ecea5.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/bf/10311_bf62777b94f844ec37919a0fbc1ecea5.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Repubblica",
+      "slug": "la-repubblica",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F78%2F1470_780d47bfc1b489d2507dc9bbc896db85.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/78/1470_780d47bfc1b489d2507dc9bbc896db85.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Stampa",
+      "slug": "la-stampa",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F4%2F47%2F1473_47b1c92dff0980076f9c24668f929973.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/47/1473_47b1c92dff0980076f9c24668f929973.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Il Giornale",
+      "slug": "il-giornale",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F5%2F52%2F1502_52ddccafa2990816d8bb800feace6136.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/52/1502_52ddccafa2990816d8bb800feace6136.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Il Messaggero",
+      "slug": "il-messaggero",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F3e%2F1475_3ee570a773f84c732ce8f70d9885190b.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/3e/1475_3ee570a773f84c732ce8f70d9885190b.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Il Tempo",
+      "slug": "il-tempo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ff1%2F1526_f1aecbb8ad4d95efb73a5fc86b51f3c1.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f1/1526_f1aecbb8ad4d95efb73a5fc86b51f3c1.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Il Sannio Quotidiano",
+      "slug": "il-sannio-quotidiano",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ff3%2F1560_f32ff3a53e1c03d3a4cc845294078069.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/f3/1560_f32ff3a53e1c03d3a4cc845294078069.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Nazione",
+      "slug": "la-nazione",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F3d%2F1477_3d97f41587f4d387c674a338e2fef860.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/3d/1477_3d97f41587f4d387c674a338e2fef860.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Corriere dell&#39;Umbria",
+      "slug": "corriere-dell-39-umbria",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fbb%2F1511_bb9fbb28956ebbaa148fde734d1d3249.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/bb/1511_bb9fbb28956ebbaa148fde734d1d3249.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "L&#39;Espresso",
+      "slug": "l-39-espresso",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fdc%2F1564_dc1ebdc553f995fb8f3885b59def4a19.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/dc/1564_dc1ebdc553f995fb8f3885b59def4a19.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Daily Express",
+      "slug": "daily-express",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fe%2Fea%2F3116_ea76d9e536e5b00425f67018dfb412a7.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/ea/3116_ea76d9e536e5b00425f67018dfb412a7.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Daily Mirror",
+      "slug": "daily-mirror",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F6b%2F3114_6b450f9c79127ff519fafd57db31fbb6.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/6b/3114_6b450f9c79127ff519fafd57db31fbb6.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Daily Mail",
+      "slug": "daily-mail",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F6b%2F3113_6b284cdbb05de98bf4b49b9ec158fe3d.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/6b/3113_6b284cdbb05de98bf4b49b9ec158fe3d.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "The Daily Telegraph",
+      "slug": "the-daily-telegraph",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F3f%2F3115_3f2a4cbc0870baf387501cb7c66ce414.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/3f/3115_3f2a4cbc0870baf387501cb7c66ce414.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "The Guardian",
+      "slug": "the-guardian",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F6b%2F3120_6b7abcf898b2024e165defb3e4d3a758.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/6b/3120_6b7abcf898b2024e165defb3e4d3a758.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "The Independent",
+      "slug": "the-independent",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F79%2F3122_793402e66d27bf94d20b2a6b52a76e6d.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/79/3122_793402e66d27bf94d20b2a6b52a76e6d.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Metro London",
+      "slug": "metro-london",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fcf%2F3132_cfb89b107a7c459154c1da5cc6210d8e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/cf/3132_cfb89b107a7c459154c1da5cc6210d8e.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "USA Today",
+      "slug": "usa-today",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F9%2F9b%2F3682_9ba375d340710acc7bb0a6cb42a342dc.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/9/9b/3682_9ba375d340710acc7bb0a6cb42a342dc.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Jornal de Angola",
+      "slug": "jornal-de-angola",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F10%2F3889_10ad0afd907cc4bacbb7f5c065fee6b1.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/10/3889_10ad0afd907cc4bacbb7f5c065fee6b1.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O País",
+      "slug": "o-pais",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb0%2F4172_b076816041f3dbfbd5d6b292c7c1a2bc.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b0/4172_b076816041f3dbfbd5d6b292c7c1a2bc.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Novo Jornal",
+      "slug": "novo-jornal",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F6e%2F4478_6e71854d2d5894104a96699a6c391a62.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/6e/4478_6e71854d2d5894104a96699a6c391a62.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Folha de S. Paulo",
+      "slug": "folha-de-s-paulo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8d%2F1349_8df36e5ffa266de6f22ee433381d62f3.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8d/1349_8df36e5ffa266de6f22ee433381d62f3.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O Estado de S. Paulo",
+      "slug": "o-estado-de-s-paulo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F4%2F42%2F1353_42c6762ae40b8a73310fbd4dc70006d9.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/42/1353_42c6762ae40b8a73310fbd4dc70006d9.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O Globo",
+      "slug": "o-globo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ffa%2F1354_fa2f0760f84d7020ec3d11d71864d00c.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/fa/1354_fa2f0760f84d7020ec3d11d71864d00c.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "A Tarde",
+      "slug": "a-tarde",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fd6%2F1358_d6c2833d63150eec89f486b205094ca1.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d6/1358_d6c2833d63150eec89f486b205094ca1.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Correio do Brasil",
+      "slug": "correio-do-brasil",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8c%2F4535_8c7b6f579d1837646a74846dfbaf8976.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8c/4535_8c7b6f579d1837646a74846dfbaf8976.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Extra",
+      "slug": "extra",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F70%2F1066_705279ab5c848a96fe680e7b3e10568a.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/70/1066_705279ab5c848a96fe680e7b3e10568a.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O Dia",
+      "slug": "o-dia",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F29%2F6585_291a012550dde5f18fafd006fa27a916.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/29/6585_291a012550dde5f18fafd006fa27a916.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Veja",
+      "slug": "veja",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F67%2F4384_6723d9fcb58a03a3e651731910647098.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/67/4384_6723d9fcb58a03a3e651731910647098.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Veja-São Paulo",
+      "slug": "veja-sao-paulo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F71%2F5223_71212af5e34a3ed7331c0f1931619493.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/71/5223_71212af5e34a3ed7331c0f1931619493.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Veja-Rio",
+      "slug": "veja-rio",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fc6%2F7175_c6094ec43a822466709f9bcc5f3fa897.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c6/7175_c6094ec43a822466709f9bcc5f3fa897.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "A Tribuna de Santos",
+      "slug": "a-tribuna-de-santos",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fe%2Fe0%2F1359_e0c520c036903553039b938a0752ba75.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/e/e0/1359_e0c520c036903553039b938a0752ba75.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diário da Manhã",
+      "slug": "diario-da-manha",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F6f%2F4358_6fb0012bf7a5c75b49f4fedf235217ff.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/6f/4358_6fb0012bf7a5c75b49f4fedf235217ff.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Correio do Povo",
+      "slug": "correio-do-povo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Ff%2Ffd%2F1366_fd9587ffb336b2bc73b17e7e8fd053e0.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/f/fd/1366_fd9587ffb336b2bc73b17e7e8fd053e0.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Correio Braziliense",
+      "slug": "correio-braziliense",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb8%2F1365_b82f8c10fe07d1ffea6e8ff4b65f1b44.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b8/1365_b82f8c10fe07d1ffea6e8ff4b65f1b44.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O Imparcial",
+      "slug": "o-imparcial",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fbb%2F4369_bb5856cf1221218b97aa1a2ac4823c12.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/bb/4369_bb5856cf1221218b97aa1a2ac4823c12.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O Povo",
+      "slug": "o-povo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fd3%2F1060_d3a3eb39a4fde679f6f15faad9e9c082.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d3/1060_d3a3eb39a4fde679f6f15faad9e9c082.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "O Tempo",
+      "slug": "o-tempo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F4%2F49%2F3908_49238c599dd2f3b5ada302379c83c90a.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/49/3908_49238c599dd2f3b5ada302379c83c90a.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diário de Taubaté",
+      "slug": "diario-de-taubate",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F1d%2F1415_1dbdc7036381c598cb9d4d08af61e049.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1d/1415_1dbdc7036381c598cb9d4d08af61e049.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Expreso",
+      "slug": "expreso",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fc8%2F1756_c861628648b6b35c978fe554a0a4003e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c8/1756_c861628648b6b35c978fe554a0a4003e.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Reforma",
+      "slug": "reforma",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fd4%2F1647_d4c712ddc3bb58dc4d025bd7211e2948.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d4/1647_d4c712ddc3bb58dc4d025bd7211e2948.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Últimas Noticias",
+      "slug": "ultimas-noticias",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F12%2F1997_12075be448f8fb5908c44f0f71a7e81f.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/12/1997_12075be448f8fb5908c44f0f71a7e81f.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "El Heraldo",
+      "slug": "el-heraldo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F78%2F1121_789b32c6a235cb9d52cc5e316e6a6d5f.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/78/1121_789b32c6a235cb9d52cc5e316e6a6d5f.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Clarín",
+      "slug": "clarin",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F5%2F5a%2F1054_5af6e4a8891eb6c095edf1e3058b68ba.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/5a/1054_5af6e4a8891eb6c095edf1e3058b68ba.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Capital",
+      "slug": "la-capital",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F20%2F1126_206e781d8721deebb29a4029b14e0073.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/20/1126_206e781d8721deebb29a4029b14e0073.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Rio Negro",
+      "slug": "rio-negro",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F71%2F4390_71ad8181a86883dc14fd2409a016bd9a.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/71/4390_71ad8181a86883dc14fd2409a016bd9a.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diario Correo",
+      "slug": "diario-correo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F24%2F1746_2430457c99e436188295354f547f15f7.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/24/1746_2430457c99e436188295354f547f15f7.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Perú 21",
+      "slug": "peru-21",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F5%2F58%2F1751_58689c09e02645b811cabad4450fc8e7.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/5/58/1751_58689c09e02645b811cabad4450fc8e7.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "L&#39;orient le jour",
+      "slug": "l-39-orient-le-jour",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F4%2F44%2F4534_44950d3f512b48fe18fe8618509e4a00.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/44/4534_44950d3f512b48fe18fe8618509e4a00.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Le Quotidien D’Oran",
+      "slug": "le-quotidien-d-oran",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8a%2F4686_8a969444f67d4b53a0d53ca208beca06.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8a/4686_8a969444f67d4b53a0d53ca208beca06.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "The Jakarta Post",
+      "slug": "the-jakarta-post",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fd4%2F2683_d433ba5a746c31121889cdae2d79db79.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/d4/2683_d433ba5a746c31121889cdae2d79db79.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "The Namibian",
+      "slug": "the-namibian",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa5%2F1691_a510f67b1813285d6b04ecab96ed8f98.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a5/1691_a510f67b1813285d6b04ecab96ed8f98.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "Diário do Sul",
+      "slug": "diario-do-sul",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F0%2F0b%2F3956_0bcf273d62de5fd6c115f0729b0f22dc.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/0/0b/3956_0bcf273d62de5fd6c115f0729b0f22dc.png",
+      "date": "2026-07-24",
+      "category": "local"
+    },
+    {
+      "name": "Jornal de Sintra",
+      "slug": "jornal-de-sintra",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa3%2F3991_a33c770156073de79325ef4db79f53da.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a3/3991_a33c770156073de79325ef4db79f53da.png",
+      "date": "2026-07-24",
+      "category": "local"
+    },
+    {
+      "name": "Brados do Alentejo",
+      "slug": "brados-do-alentejo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb6%2F3929_b6fcfae1d45f2563dc3c83c4481c01f3.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b6/3929_b6fcfae1d45f2563dc3c83c4481c01f3.png",
+      "date": "2026-07-24",
+      "category": "local"
     }
   ],
   "2026-07-23": [
@@ -1561,6 +2497,46 @@
       "original_image": "https://ia.imgs.sapo.pt/01/images/2/24/4082_248789b6285d92d6fc3a763b56125cb6.png",
       "date": "2026-07-23",
       "category": "local"
+    },
+    {
+      "name": "Tal &amp; Qual",
+      "slug": "tal-amp-qual",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F7f%2F10256_7f8d2338c8119e3fa37c9be2a91f5594.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/7f/10256_7f8d2338c8119e3fa37c9be2a91f5594.png",
+      "date": "2026-07-23",
+      "category": "nacional"
+    },
+    {
+      "name": "L&#39;Osservatore Romano",
+      "slug": "l-39-osservatore-romano",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb4%2F3180_b476eace8d25e8f9c85a2244382f2857.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/b/b4/3180_b476eace8d25e8f9c85a2244382f2857.png",
+      "date": "2026-07-23",
+      "category": "internacional"
+    },
+    {
+      "name": "Diario UNO - Lima Perú",
+      "slug": "diario-uno-lima-peru",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F65%2F7335_65f76fc01cc25eb11fcc4b380bff1f6e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/65/7335_65f76fc01cc25eb11fcc4b380bff1f6e.png",
+      "date": "2026-07-23",
+      "category": "internacional"
+    },
+    {
+      "name": "El Watan",
+      "slug": "el-watan",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fa%2Fa6%2F4894_a69ac7c77e96e9769bf6a848be9c4cc4.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/a/a6/4894_a69ac7c77e96e9769bf6a848be9c4cc4.png",
+      "date": "2026-07-23",
+      "category": "internacional"
+    },
+    {
+      "name": "A voz de Loulé",
+      "slug": "a-voz-de-loule",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F28%2F10132_28fd7f06591a5e61c0ec54850c48df47.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/28/10132_28fd7f06591a5e61c0ec54850c48df47.png",
+      "date": "2026-07-23",
+      "category": "local"
     }
   ],
   "2026-07-22": [
@@ -2403,6 +3379,14 @@
       "slug": "o-almeirinense",
       "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fb%2Fb2%2F4031_b29f220de0f7d9c0b56d5ee6f73f5d83.png&W=400&delay_optim=1&webp=1",
       "original_image": "https://ia.imgs.sapo.pt/02/images/b/b2/4031_b29f220de0f7d9c0b56d5ee6f73f5d83.png",
+      "date": "2026-07-21",
+      "category": "local"
+    },
+    {
+      "name": "Correio de Azeméis",
+      "slug": "correio-de-azemeis",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F4%2F44%2F4569_44c5259c2b96d0d4da9f40c4f67ff574.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/4/44/4569_44c5259c2b96d0d4da9f40c4f67ff574.png",
       "date": "2026-07-21",
       "category": "local"
     }
