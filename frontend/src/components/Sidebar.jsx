@@ -36,6 +36,9 @@ export default function Sidebar({
   sportMatchesCount = 0,
   activeNewspaper = 'a-bola',
   onSelectNewspaper = () => {},
+  activeNewspaperCategory = 'desporto',
+  onSelectNewspaperCategory = () => {},
+  availableNewspapers = [],
 }) {
   const [expandedCountries, setExpandedCountries] = useState({});
 
@@ -252,23 +255,26 @@ export default function Sidebar({
       )}
       {view === 'newspapers' && (
         <div className="mf-sidebar__section">
-          <div className="mf-sidebar__section-title">{lang === 'pt' ? 'Jornais' : 'Newspapers'}</div>
-          <div className="mf-sidebar__sports">
+          <div className="mf-sidebar__section-title">{lang === 'pt' ? 'Categorias' : 'Categories'}</div>
+          <div className="mf-sidebar__cat-list">
             {[
-              { id: 'a-bola', name: 'A Bola' },
-              { id: 'record', name: 'Record' },
-              { id: 'o-jogo', name: 'O Jogo' }
-            ].map((paper) => {
-              const isPaperActive = paper.id === activeNewspaper;
+              { id: 'desporto', labelPt: 'Desporto', labelEn: 'Sports' },
+              { id: 'nacional', labelPt: 'Nacional', labelEn: 'National' },
+              { id: 'economia', labelPt: 'Economia', labelEn: 'Economy' },
+              { id: 'revistas', labelPt: 'Revistas', labelEn: 'Magazines' },
+              { id: 'internacional', labelPt: 'Internacional', labelEn: 'International' },
+              { id: 'local', labelPt: 'Local', labelEn: 'Regional' },
+            ].map((cat) => {
+              const isCatActive = cat.id === activeNewspaperCategory;
               return (
                 <button
-                  key={paper.id}
+                  key={cat.id}
                   type="button"
-                  className={`mf-sidebar__sport ${isPaperActive ? 'mf-sidebar__sport--active' : ''}`}
-                  onClick={() => onSelectNewspaper(paper.id)}
-                  aria-current={isPaperActive ? 'true' : undefined}
+                  className={`mf-sidebar__sport ${isCatActive ? 'mf-sidebar__sport--active' : ''}`}
+                  onClick={() => onSelectNewspaperCategory(cat.id)}
+                  aria-current={isCatActive ? 'true' : undefined}
                 >
-                  {paper.name}
+                  {lang === 'pt' ? cat.labelPt : cat.labelEn}
                 </button>
               );
             })}

@@ -7,6 +7,7 @@
     "build": "npm run build --prefix frontend",
     "preview": "npm run preview --prefix frontend",
     "cap:sync": "npm run cap:sync --prefix frontend",
+    "update:newspapers": "node scripts/update_newspapers.js",
     "apk:debug": "npm run apk:debug --prefix frontend",
     "apk:release": "npm run apk:release --prefix frontend"
   }

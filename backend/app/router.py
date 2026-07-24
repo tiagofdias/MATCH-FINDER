@@ -268,9 +268,21 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
         date = now.strftime("%Y-%m-%d")
 
     papers = [
+        # Portuguese (First)
         {"name": "A Bola", "slug": "a-bola", "id_str": "a-bola-4137"},
         {"name": "Record", "slug": "record", "id_str": "record-4139"},
         {"name": "O Jogo", "slug": "o-jogo", "id_str": "o-jogo-4138"},
+        {"name": "JM Desporto", "slug": "jm-desporto", "id_str": "jm-desporto-10325"},
+        # International Sports
+        {"name": "Marca", "slug": "marca", "id_str": "marca-1843"},
+        {"name": "AS", "slug": "as", "id_str": "as-1846"},
+        {"name": "Mundo Deportivo", "slug": "mundo-deportivo", "id_str": "mundo-deportivo-1890"},
+        {"name": "Sport", "slug": "sport", "id_str": "sport-1852"},
+        {"name": "La Gazzetta dello Sport", "slug": "gazzetta-dello-sport", "id_str": "gazzetta-dello-sport-1471"},
+        {"name": "Corriere dello Sport", "slug": "corriere-dello-sport", "id_str": "corriere-dello-sport-1474"},
+        {"name": "Tuttosport", "slug": "tuttosport", "id_str": "tuttosport-1485"},
+        {"name": "L'Équipe", "slug": "l-equipe", "id_str": "l-equipe-4521"},
+        {"name": "France Football", "slug": "france-football", "id_str": "france-football-4522"},
     ]
     
     headers = {
@@ -349,9 +361,9 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
                 except Exception as paper_err:
                     logger.error(f"Error fetching sapo cover for {paper['name']}: {paper_err}")
                     
-        # Sort: A Bola, Record, O Jogo
-        order = {"a-bola": 0, "record": 1, "o-jogo": 2}
-        covers.sort(key=lambda c: order.get(c["slug"], 9))
+        # Sort using paper order definition (Portuguese papers first)
+        order = {paper["slug"]: idx for idx, paper in enumerate(papers)}
+        covers.sort(key=lambda c: order.get(c["slug"], 99))
     except Exception as e:
         logger.error(f"Error fetching front pages from SAPO: {e}")
         

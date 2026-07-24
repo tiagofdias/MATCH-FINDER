@@ -21,28 +21,38 @@ export function useMatches() {
 
     try {
       let response;
+      let usedApi = false;
       if (!import.meta.env.PROD) {
-        // In local development, query the live FastAPI dev backend
-        const params = new URLSearchParams({ days: '7' });
-        if (filters.channel) params.set('channel', filters.channel);
-        if (filters.competition) params.set('competition', filters.competition);
-        response = await fetch(`${API_BASE}/matches?${params}`);
-      } else if (window.Capacitor?.isNativePlatform()) {
-        // Inside the native APK, fetch live data from GitHub Pages
-        // so the app always has fresh match schedules (updated every 4h).
-        // Falls back to the locally bundled copy if the device is offline.
         try {
-          response = await fetch(`https://tiagofdias.github.io/MATCH-FINDER/matches.json?t=${Date.now()}`);
-        } catch {
-          response = await fetch(`${import.meta.env.BASE_URL}matches.json?t=${Date.now()}`);
+          const params = new URLSearchParams({ days: '7' });
+          if (filters.channel) params.set('channel', filters.channel);
+          if (filters.competition) params.set('competition', filters.competition);
+          const apiRes = await fetch(`${API_BASE}/matches?${params}`);
+          if (apiRes.ok) {
+            response = apiRes;
+            usedApi = true;
+          } else {
+            console.warn(`Backend API returned status ${apiRes.status}, falling back to static matches.json`);
+          }
+        } catch (e) {
+          console.warn('Backend API not available, falling back to static matches.json:', e);
         }
-      } else {
-        // On the web (GitHub Pages), load the co-deployed static JSON file
-        response = await fetch(`${import.meta.env.BASE_URL}matches.json?t=${Date.now()}`);
       }
 
-      if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
+      if (!usedApi) {
+        if (window.Capacitor?.isNativePlatform()) {
+          try {
+            response = await fetch(`https://tiagofdias.github.io/MATCH-FINDER/matches.json?t=${Date.now()}`);
+          } catch {
+            response = await fetch(`${import.meta.env.BASE_URL}matches.json?t=${Date.now()}`);
+          }
+        } else {
+          response = await fetch(`${import.meta.env.BASE_URL}matches.json?t=${Date.now()}`);
+        }
+      }
+
+      if (!response || !response.ok) {
+        throw new Error(`API error: ${response ? response.status : 'No response'}`);
       }
 
       const json = await response.json();
