@@ -14,6 +14,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  deployments: write
 
 jobs:
   build-and-scrape:
@@ -79,6 +80,29 @@ jobs:
       group: 'pages'
       cancel-in-progress: false
     steps:
+      - name: Clear stuck GitHub Pages deployments
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const deployments = await github.rest.repos.listDeployments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                environment: 'github-pages'
+              });
+              for (const d of deployments.data) {
+                await github.rest.repos.createDeploymentStatus({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  deployment_id: d.id,
+                  state: 'inactive'
+                });
+                console.log(`Marked deployment ${d.id} as inactive`);
+              }
+            } catch (e) {
+              console.log('Error clearing deployments:', e.message);
+            }
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
