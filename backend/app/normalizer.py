@@ -488,7 +488,16 @@ MATCH_CORRECTIONS = {
     "sporting x celtic": {
         "kickoff_time_lisbon": "17:30",  # Correct local Lisbon time (16:30 UTC in summer DST)
         "channels": ["TVI", "Sporting TV", "DAZN 1"],
-    }
+    },
+    "benfica x cf os belenenses": {
+        "kickoff_time_lisbon": "18:00",  # EPG starts pre-game broadcast at 17:00, match kicks off at 18:00
+    },
+    "benfica x os belenenses": {
+        "kickoff_time_lisbon": "18:00",
+    },
+    "benfica x belenenses": {
+        "kickoff_time_lisbon": "18:00",
+    },
 }
 
 
