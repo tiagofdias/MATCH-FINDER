@@ -304,91 +304,126 @@ async def main():
 
 async def scrape_and_export_newspapers():
     import urllib.parse
+    import re
     from bs4 import BeautifulSoup
     import httpx
     
-    logger.info("Scraping newspaper front pages from SAPO...")
-    papers = [
-        # Portuguese (First)
-        {"name": "A Bola", "slug": "a-bola", "id_str": "a-bola-4137"},
-        {"name": "Record", "slug": "record", "id_str": "record-4139"},
-        {"name": "O Jogo", "slug": "o-jogo", "id_str": "o-jogo-4138"},
-        {"name": "JM Desporto", "slug": "jm-desporto", "id_str": "jm-desporto-10325"},
-        # International Sports
-        {"name": "Marca", "slug": "marca", "id_str": "marca-1843"},
-        {"name": "AS", "slug": "as", "id_str": "as-1846"},
-        {"name": "Mundo Deportivo", "slug": "mundo-deportivo", "id_str": "mundo-deportivo-1890"},
-        {"name": "Sport", "slug": "sport", "id_str": "sport-1852"},
-        {"name": "La Gazzetta dello Sport", "slug": "gazzetta-dello-sport", "id_str": "gazzetta-dello-sport-1471"},
-        {"name": "Corriere dello Sport", "slug": "corriere-dello-sport", "id_str": "corriere-dello-sport-1474"},
-        {"name": "Tuttosport", "slug": "tuttosport", "id_str": "tuttosport-1485"},
-        {"name": "L'Équipe", "slug": "l-equipe", "id_str": "l-equipe-4521"},
-        {"name": "France Football", "slug": "france-football", "id_str": "france-football-4522"},
+    logger.info("Scraping newspaper front pages across all categories from SAPO...")
+    categories = [
+        {"id": "desporto", "name": "Desporto", "url": "https://sapo.pt/noticias/jornais/desporto"},
+        {"id": "nacional", "name": "Nacional", "url": "https://sapo.pt/noticias/jornais/nacional"},
+        {"id": "economia", "name": "Economia", "url": "https://sapo.pt/noticias/jornais/economia"},
+        {"id": "revistas", "name": "Revistas", "url": "https://sapo.pt/noticias/jornais/revistas"},
+        {"id": "internacional", "name": "Internacional", "url": "https://sapo.pt/noticias/jornais/internacional"},
+        {"id": "local", "name": "Local", "url": "https://sapo.pt/noticias/jornais/local"},
     ]
     
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
     
-    # Structure: { "YYYY-MM-DD": [ {name, slug, image, original_image, date}, ... ] }
-    newspapers_by_date = defaultdict(list)
+    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend/public"))
+    output_path = os.path.join(output_dir, "newspapers.json")
     
+    existing_data = defaultdict(list)
+    if os.path.exists(output_path):
+        try:
+            with open(output_path, "r", encoding="utf-8") as f:
+                raw_existing = json.load(f)
+                for date_k, items in raw_existing.items():
+                    existing_data[date_k] = items
+        except Exception as e:
+            logger.warning(f"Could not load existing newspapers.json: {e}")
+
+    def slugify(text):
+        if not text:
+            return ""
+        text = text.lower().strip()
+        import unicodedata
+        text = unicodedata.normalize('NFD', text).encode('ascii', 'ignore').decode('utf-8')
+        return re.sub(r'[^a-z0-9]+', '-', text).strip('-')
+
     async with httpx.AsyncClient() as client:
-        for paper in papers:
-            archive_url = f"https://sapo.pt/noticias/jornais/desporto/{paper['id_str']}/arquivo"
+        for cat in categories:
             try:
-                response = await client.get(archive_url, headers=headers, timeout=10)
+                logger.info(f"Scraping category: {cat['name']}")
+                response = await client.get(cat["url"], headers=headers, timeout=15)
                 if response.status_code == 200:
                     soup = BeautifulSoup(response.text, "html.parser")
-                    triggers = soup.find_all("a", class_="trigger")
+                    articles = soup.find_all("article", class_="article-newspaper")
                     
-                    for trigger in triggers:
-                        t_date = trigger.get("data-date", "").strip()
-                        href = trigger.get("href", "").strip()
+                    for article in articles:
+                        trigger = article.find("a", class_="trigger")
+                        title = None
+                        date_str = None
+                        pic_url = None
                         
-                        pic_url = href
-                        if "pic=" in href:
-                            parsed = urllib.parse.urlparse(href)
-                            params = urllib.parse.parse_qs(parsed.query)
-                            if "pic" in params and params["pic"]:
-                                pic_url = params["pic"][0]
-                                
+                        if trigger:
+                            title = trigger.get("data-title")
+                            date_str = trigger.get("data-date")
+                            href = trigger.get("href", "")
+                            if "pic=" in href:
+                                parsed = urllib.parse.urlparse(href)
+                                params = urllib.parse.parse_qs(parsed.query)
+                                if "pic" in params and params["pic"]:
+                                    pic_url = params["pic"][0]
+                            elif href:
+                                pic_url = href
+
+                        h3 = article.find("h3")
+                        if not title and h3:
+                            title = h3.get_text(strip=True)
+
+                        p = article.find("p")
+                        if not date_str and p:
+                            date_str = p.get_text(strip=True)
+
+                        img = article.find("img")
+                        if not pic_url and img:
+                            pic_url = img.get("src") or img.get("data-src")
+
+                        if not title or not date_str or not pic_url:
+                            continue
+
                         if pic_url.startswith("http://"):
                             pic_url = pic_url.replace("http://", "https://")
-                            
-                        # Format t_date (DD/MM/YYYY) to YYYY-MM-DD
+
                         try:
-                            d_parts = t_date.split("/")
+                            d_parts = date_str.strip().split("/")
                             iso_date = f"{d_parts[2]}-{d_parts[1]}-{d_parts[0]}"
                         except Exception:
                             continue
-                            
+
+                        slug = slugify(title)
                         thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
-                        
-                        newspapers_by_date[iso_date].append({
-                            "name": paper["name"],
-                            "slug": paper["slug"],
+
+                        cover_obj = {
+                            "name": title,
+                            "slug": slug,
                             "image": thumb_url,
                             "original_image": pic_url,
-                            "date": iso_date
-                        })
-            except Exception as e:
-                logger.error(f"Failed to scrape archive for {paper['name']}: {e}")
-                
-    # Sort the list for each date by paper order definition (Portuguese papers first)
-    order = {paper["slug"]: idx for idx, paper in enumerate(papers)}
-    for date_key in newspapers_by_date:
-        newspapers_by_date[date_key].sort(key=lambda c: order.get(c["slug"], 99))
+                            "date": iso_date,
+                            "category": cat["id"]
+                        }
+
+                        day_list = existing_data[iso_date]
+                        idx = next((i for i, item in enumerate(day_list) if item.get("slug") == slug), -1)
+                        if idx >= 0:
+                            day_list[idx] = cover_obj
+                        else:
+                            day_list.append(cover_obj)
+            except Exception as cat_err:
+                logger.error(f"Failed to scrape category {cat['name']}: {cat_err}")
+
+    sorted_data = {}
+    for d_k in sorted(existing_data.keys(), reverse=True):
+        sorted_data[d_k] = existing_data[d_k]
         
-    # Write to frontend/public/newspapers.json
-    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend/public"))
     os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "newspapers.json")
-    
     with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(newspapers_by_date, f, ensure_ascii=False, indent=2)
+        json.dump(sorted_data, f, ensure_ascii=False, indent=2)
         
-    logger.info(f"Successfully exported newspaper archive to {output_path}")
+    logger.info(f"Successfully exported newspaper archive across all categories to {output_path}")
 
 
 if __name__ == "__main__":

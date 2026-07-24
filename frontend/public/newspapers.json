@@ -347,10 +347,138 @@
     {
       "name": "Tribuna das Ilhas",
       "slug": "tribuna-das-ilhas",
-      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F9%2F95%2F5430_9566a8ef831b0d97662494fc1f661959.png&W=400&delay_optim=1&webp=1",
-      "original_image": "https://ia.imgs.sapo.pt/02/images/9/95/5430_9566a8ef831b0d97662494fc1f661959.png",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F2%2F21%2F5430_2156bf3bf33b012721bcdceb50076194.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/2/21/5430_2156bf3bf33b012721bcdceb50076194.png",
       "date": "2026-07-24",
       "category": "local"
+    },
+    {
+      "name": "Marca",
+      "slug": "marca",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F1b%2F1843_1b57de0821a80a744d9d27263a15f1d5.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1b/1843_1b57de0821a80a744d9d27263a15f1d5.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Mundo Deportivo",
+      "slug": "mundo-deportivo",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8c%2F1890_8c7379f374be5e0bd8579158f49bca99.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8c/1890_8c7379f374be5e0bd8579158f49bca99.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Mundo Deportivo (Gipuzkoa)",
+      "slug": "mundo-deportivo-gipuzkoa",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F0%2F00%2F1894_00e989f7c78d72643a99f7093eff9212.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/0/00/1894_00e989f7c78d72643a99f7093eff9212.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Mundo Deportivo (Bizkaia-Araba)",
+      "slug": "mundo-deportivo-bizkaia-araba",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fd%2Fdc%2F2891_dc3f9166bfb352665371c694f715409e.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/d/dc/2891_dc3f9166bfb352665371c694f715409e.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Mundo Deportivo (Madrid)",
+      "slug": "mundo-deportivo-madrid",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F12%2F1892_12a4bb2d7997837d3aa6ed096a98c89f.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/12/1892_12a4bb2d7997837d3aa6ed096a98c89f.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Sport",
+      "slug": "sport",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fc4%2F1852_c4824b121ed413ad17e3024dd835b0fb.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/c4/1852_c4824b121ed413ad17e3024dd835b0fb.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "L&#39;esportiu",
+      "slug": "l-39-esportiu",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F8d%2F1896_8d465b83f9b14859e46fb097c88cf171.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/8d/1896_8d465b83f9b14859e46fb097c88cf171.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Super Deporte",
+      "slug": "super-deporte",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F7%2F78%2F1895_78fa9737570ed12540d1880addd30ada.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/7/78/1895_78fa9737570ed12540d1880addd30ada.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "L&#39;Équipe",
+      "slug": "l-39-equipe",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F6%2F65%2F4521_6536a6d67b26f9375670610a69f067f2.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/6/65/4521_6536a6d67b26f9375670610a69f067f2.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Star Sport",
+      "slug": "star-sport",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2Fc%2Fce%2F7158_ce691d6497e5508d2ec9d5eccf9b0905.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/c/ce/7158_ce691d6497e5508d2ec9d5eccf9b0905.png",
+      "date": "2026-07-24",
+      "category": "desporto"
+    },
+    {
+      "name": "Vida Económica",
+      "slug": "vida-economica",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F02%2Fimages%2F8%2F80%2F4110_8010f93b1ef29f82ca917fbe5b26f1ef.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/02/images/8/80/4110_8010f93b1ef29f82ca917fbe5b26f1ef.png",
+      "date": "2026-07-24",
+      "category": "economia"
+    },
+    {
+      "name": "Evasões | JN",
+      "slug": "evasoes-jn",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F0%2F0b%2F10046_0b58a4dbeb5061870f4259ad87980dce.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/0/0b/10046_0b58a4dbeb5061870f4259ad87980dce.png",
+      "date": "2026-07-24",
+      "category": "revistas"
+    },
+    {
+      "name": "Ípsilon-Público",
+      "slug": "ipsilon-publico",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F35%2F6288_35e699642799e93002b28e43de0caa7f.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/35/6288_35e699642799e93002b28e43de0caa7f.png",
+      "date": "2026-07-24",
+      "category": "revistas"
+    },
+    {
+      "name": "Notícias do Mar",
+      "slug": "noticias-do-mar",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F1a%2F10326_1a8e1029724733850c65cfa42a0b1c0f.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/1a/10326_1a8e1029724733850c65cfa42a0b1c0f.png",
+      "date": "2026-07-24",
+      "category": "revistas"
+    },
+    {
+      "name": "La Dépêche du Midi",
+      "slug": "la-depeche-du-midi",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F1%2F11%2F4693_11fe1a7abd29c45c45f65f172d2ef2a9.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/1/11/4693_11fe1a7abd29c45c45f65f172d2ef2a9.png",
+      "date": "2026-07-24",
+      "category": "internacional"
+    },
+    {
+      "name": "La Croix",
+      "slug": "la-croix",
+      "image": "https://thumbs.web.sapo.io/?pic=https%3A%2F%2Fia.imgs.sapo.pt%2F01%2Fimages%2F3%2F37%2F10315_370845cf3e5f7c75abe4f5f68617540a.png&W=400&delay_optim=1&webp=1",
+      "original_image": "https://ia.imgs.sapo.pt/01/images/3/37/10315_370845cf3e5f7c75abe4f5f68617540a.png",
+      "date": "2026-07-24",
+      "category": "internacional"
     }
   ],
   "2026-07-23": [

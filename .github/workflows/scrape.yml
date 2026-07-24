@@ -59,6 +59,9 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      - name: Update Newspaper Covers
+        run: node scripts/update_newspapers.js
+
       - name: Build React application
         working-directory: frontend
         run: npm run build
