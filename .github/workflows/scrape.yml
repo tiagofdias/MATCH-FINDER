@@ -57,7 +57,7 @@ jobs:
 
       - name: Update Newspaper Covers & LiveModeTV Streams
         run: |
-          node scripts/update_newspapers.js
+          node scripts/scrape_all_frontpages.js
           node scripts/fetch_livemode.js
 
       - name: Build React application
