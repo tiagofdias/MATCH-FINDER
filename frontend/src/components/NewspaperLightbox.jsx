@@ -1,21 +1,29 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { COUNTRY_META, getCountryName } from '../utils/newspaperConstants';
 
 const NEWSPAPERS = [
-  // Portuguese Sports Newspapers (First)
+  // Portuguese Sports
   { slug: 'a-bola', name: 'A Bola' },
   { slug: 'record', name: 'Record' },
   { slug: 'o-jogo', name: 'O Jogo' },
-  { slug: 'jm-desporto', name: 'JM Desporto' },
-  // International Sports Newspapers
+  // International Sports — Spain
   { slug: 'marca', name: 'Marca' },
   { slug: 'as', name: 'AS' },
   { slug: 'mundo-deportivo', name: 'Mundo Deportivo' },
-  { slug: 'sport', name: 'Sport' },
-  { slug: 'gazzetta-dello-sport', name: 'Gazzetta dello Sport' },
+  { slug: 'sport', name: 'SPORT' },
+  { slug: 'superdeporte', name: 'Superdeporte' },
+  { slug: 'l-esportiu', name: "L'Esportiu" },
+  // International Sports — Italy
+  { slug: 'gazzetta-dello-sport', name: 'La Gazzetta dello Sport' },
   { slug: 'corriere-dello-sport', name: 'Corriere dello Sport' },
   { slug: 'tuttosport', name: 'Tuttosport' },
+  // International Sports — France
   { slug: 'l-equipe', name: "L'Équipe" },
-  { slug: 'france-football', name: 'France Football' },
+  // Portuguese National
+  { slug: 'correio-da-manha', name: 'Correio da Manhã' },
+  { slug: 'jornal-de-noticias', name: 'Jornal de Notícias' },
+  { slug: 'publico', name: 'Público' },
+  { slug: 'diario-de-noticias', name: 'Diário de Notícias' },
 ];
 
 function decodeHtmlEntities(str) {
@@ -265,15 +273,54 @@ export default function NewspaperLightbox({
   };
 
   const handleTouchEnd = () => {
+    if (isDragging && scale <= 1.05) {
+      const dx = position.x - posStartRef.current.x;
+      if (dx < -50 && nextPaper) {
+        onChangeNewspaper(nextPaper.slug);
+      } else if (dx > 50 && prevPaper) {
+        onChangeNewspaper(prevPaper.slug);
+      }
+    }
     setIsDragging(false);
     touchStartDistRef.current = null;
   };
 
+  const coversByCountryInDropdown = useMemo(() => {
+    const map = {};
+    for (const c of availableCovers) {
+      const code = c.country || 'PT';
+      if (!map[code]) map[code] = [];
+      map[code].push(c);
+    }
+    return map;
+  }, [availableCovers]);
+
+  const sortedDropdownCountryCodes = useMemo(() => {
+    return Object.keys(coversByCountryInDropdown).sort((codeA, codeB) => {
+      if (codeA === 'PT') return -1;
+      if (codeB === 'PT') return 1;
+      const nameA = lang === 'pt' ? COUNTRY_META[codeA]?.namePt : COUNTRY_META[codeA]?.nameEn;
+      const nameB = lang === 'pt' ? COUNTRY_META[codeB]?.namePt : COUNTRY_META[codeB]?.nameEn;
+      return (nameA || codeA).localeCompare(nameB || codeB, lang);
+    });
+  }, [coversByCountryInDropdown, lang]);
+
+  const orderedCovers = useMemo(() => {
+    const list = [];
+    for (const code of sortedDropdownCountryCodes) {
+      const papers = coversByCountryInDropdown[code] || [];
+      for (const p of papers) {
+        list.push(p);
+      }
+    }
+    return list.length > 0 ? list : availableCovers;
+  }, [sortedDropdownCountryCodes, coversByCountryInDropdown, availableCovers]);
+
   if (!isOpen) return null;
 
-  const paperIndex = availableCovers.findIndex((p) => p.slug === (activeCover ? activeCover.slug : activeNewspaper));
-  const prevPaper = availableCovers.length > 0 ? availableCovers[(paperIndex - 1 + availableCovers.length) % availableCovers.length] : null;
-  const nextPaper = availableCovers.length > 0 ? availableCovers[(paperIndex + 1) % availableCovers.length] : null;
+  const paperIndex = orderedCovers.findIndex((p) => p.slug === (activeCover ? activeCover.slug : activeNewspaper));
+  const prevPaper = orderedCovers.length > 0 ? orderedCovers[(paperIndex - 1 + orderedCovers.length) % orderedCovers.length] : null;
+  const nextPaper = orderedCovers.length > 0 ? orderedCovers[(paperIndex + 1) % orderedCovers.length] : null;
 
   const imageSrc = activeCover ? activeCover.original_image || activeCover.image : null;
 
@@ -303,27 +350,50 @@ export default function NewspaperLightbox({
 
             {isDropdownOpen && (
               <div className="mf-lightbox-dropdown-menu">
-                <div className="mf-lightbox-dropdown-header">
-                  {lang === 'pt' ? 'Selecionar Jornal' : 'Select Newspaper'} ({availableCovers.length})
+                <div className="mf-lightbox-dropdown-topbar">
+                  <span className="mf-lightbox-dropdown-title">
+                    {lang === 'pt' ? 'Selecionar Jornal' : 'Select Newspaper'} ({availableCovers.length})
+                  </span>
+                  <button
+                    type="button"
+                    className="mf-lightbox-dropdown-close"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsDropdownOpen(false);
+                    }}
+                  >
+                    ✕
+                  </button>
                 </div>
                 <div className="mf-lightbox-dropdown-list">
-                  {availableCovers.map((paper) => {
-                    const isActive = paper.slug === (activeCover ? activeCover.slug : activeNewspaper);
-                    const displayName = decodeHtmlEntities(paper.name);
+                  {sortedDropdownCountryCodes.map((code) => {
+                    const countryName = getCountryName(code, lang);
+                    const papers = coversByCountryInDropdown[code] || [];
                     return (
-                      <button
-                        key={paper.slug}
-                        type="button"
-                        className={`mf-lightbox-dropdown-item ${isActive ? 'mf-lightbox-dropdown-item--active' : ''}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onChangeNewspaper(paper.slug);
-                          setIsDropdownOpen(false);
-                        }}
-                      >
-                        <span className="mf-lightbox-dropdown-item-name">{displayName}</span>
-                        {isActive && <span className="mf-lightbox-dropdown-item-check">✓</span>}
-                      </button>
+                      <div key={code} className="mf-lightbox-dropdown-group">
+                        <div className="mf-lightbox-dropdown-group-header">
+                          {countryName} ({papers.length})
+                        </div>
+                        {papers.map((paper) => {
+                          const isActive = paper.slug === (activeCover ? activeCover.slug : activeNewspaper);
+                          const displayName = decodeHtmlEntities(paper.name);
+                          return (
+                            <button
+                              key={paper.slug}
+                              type="button"
+                              className={`mf-lightbox-dropdown-item ${isActive ? 'mf-lightbox-dropdown-item--active' : ''}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onChangeNewspaper(paper.slug);
+                                setIsDropdownOpen(false);
+                              }}
+                            >
+                              <span className="mf-lightbox-dropdown-item-name">{displayName}</span>
+                              {isActive && <span className="mf-lightbox-dropdown-item-check">✓</span>}
+                            </button>
+                          );
+                        })}
+                      </div>
                     );
                   })}
                 </div>
@@ -370,20 +440,20 @@ export default function NewspaperLightbox({
             </button>
           </div>
 
-          {/* Fit vs Actual Toggle */}
+          {/* Zoom Toggle */}
           <button
             type="button"
             className="mf-lightbox-btn mf-lightbox-btn--toggle"
             onClick={toggleFitMode}
             title={
               fitMode === 'fit'
-                ? lang === 'pt' ? 'Tamanho de Leitura / Zoom' : 'Reading Zoom'
+                ? lang === 'pt' ? 'Zoom / Leitura' : 'Zoom'
                 : lang === 'pt' ? 'Ajustar ao ecrã' : 'Fit to screen'
             }
           >
             {fitMode === 'fit'
-              ? lang === 'pt' ? '🔍 Zoom' : '🔍 Zoom'
-              : lang === 'pt' ? '↔️ Ajustar' : '↔️ Fit'}
+              ? 'Zoom'
+              : lang === 'pt' ? 'Ajustar' : 'Fit'}
           </button>
 
           {/* Zoom In/Out Buttons */}
@@ -471,6 +541,7 @@ export default function NewspaperLightbox({
             src={imageSrc}
             alt={activeCover ? activeCover.name : 'Capa de Jornal'}
             className="mf-lightbox-img"
+            referrerPolicy="no-referrer"
             style={{
               transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
               cursor: isDragging ? 'grabbing' : scale > 1 ? 'grab' : 'zoom-in',

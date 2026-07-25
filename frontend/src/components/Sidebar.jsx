@@ -6,6 +6,7 @@
 import { useState, useEffect } from 'react';
 import { SPORT_ICONS } from './SportTabs';
 import { sportLabel, translateCompetition, getCompetitionCountry, translateCountry, getCountryFlag } from '../utils/translate';
+import { COUNTRY_META, SUBCATEGORY_META } from '../utils/newspaperConstants';
 import GenderToggle from './GenderToggle';
 
 export default function Sidebar({
@@ -36,11 +37,15 @@ export default function Sidebar({
   sportMatchesCount = 0,
   activeNewspaper = 'a-bola',
   onSelectNewspaper = () => {},
-  activeNewspaperCategory = 'desporto',
+  activeNewspaperCountry = 'all',
+  onSelectNewspaperCountry = () => {},
+  activeNewspaperCategory = 'all',
   onSelectNewspaperCategory = () => {},
   availableNewspapers = [],
+  availableNewspaperCountries = [],
 }) {
   const [expandedCountries, setExpandedCountries] = useState({});
+  const [expandedNewspaperCountries, setExpandedNewspaperCountries] = useState({ PT: true });
 
   useEffect(() => {
     if (activeCompetition) {
@@ -255,29 +260,51 @@ export default function Sidebar({
       )}
       {view === 'newspapers' && (
         <div className="mf-sidebar__section">
-          <div className="mf-sidebar__section-title">{lang === 'pt' ? 'Categorias' : 'Categories'}</div>
-          <div className="mf-sidebar__cat-list">
-            {[
-              { id: 'desporto', labelPt: 'Desporto', labelEn: 'Sports' },
-              { id: 'nacional', labelPt: 'Nacional', labelEn: 'National' },
-              { id: 'economia', labelPt: 'Economia', labelEn: 'Economy' },
-              { id: 'revistas', labelPt: 'Revistas', labelEn: 'Magazines' },
-              { id: 'internacional', labelPt: 'Internacional', labelEn: 'International' },
-              { id: 'local', labelPt: 'Local', labelEn: 'Regional' },
-            ].map((cat) => {
-              const isCatActive = cat.id === activeNewspaperCategory;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  className={`mf-sidebar__sport ${isCatActive ? 'mf-sidebar__sport--active' : ''}`}
-                  onClick={() => onSelectNewspaperCategory(cat.id)}
-                  aria-current={isCatActive ? 'true' : undefined}
-                >
-                  {lang === 'pt' ? cat.labelPt : cat.labelEn}
-                </button>
-              );
-            })}
+          <div className="mf-sidebar__section-title">{lang === 'pt' ? 'Países' : 'Countries'}</div>
+          <div className="mf-sidebar__subcats">
+            <button
+              type="button"
+              className={`mf-sidebar__subcat ${activeNewspaperCountry === 'all' ? 'mf-sidebar__subcat--active' : ''}`}
+              onClick={() => {
+                onSelectNewspaperCountry('all');
+                onSelectNewspaperCategory('all');
+              }}
+            >
+              <span className="mf-sidebar__subcat-label">{lang === 'pt' ? 'Todos os Jornais' : 'All Newspapers'}</span>
+            </button>
+
+            {Object.keys(COUNTRY_META)
+              .filter((code) => {
+                if (!availableNewspaperCountries || availableNewspaperCountries.length === 0) return true;
+                return availableNewspaperCountries.includes(code);
+              })
+              .sort((codeA, codeB) => {
+                if (codeA === 'PT') return -1;
+                if (codeB === 'PT') return 1;
+                const nameA = lang === 'pt' ? COUNTRY_META[codeA]?.namePt : COUNTRY_META[codeA]?.nameEn;
+                const nameB = lang === 'pt' ? COUNTRY_META[codeB]?.namePt : COUNTRY_META[codeB]?.nameEn;
+                return (nameA || codeA).localeCompare(nameB || codeB, lang);
+              })
+              .map((code) => {
+                const country = COUNTRY_META[code];
+                const isCountryActive = activeNewspaperCountry === code;
+
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    className={`mf-sidebar__subcat ${isCountryActive ? 'mf-sidebar__subcat--active' : ''}`}
+                    onClick={() => {
+                      onSelectNewspaperCountry(code);
+                      onSelectNewspaperCategory('all');
+                    }}
+                  >
+                    <span className="mf-sidebar__subcat-label">
+                      {lang === 'pt' ? country.namePt : country.nameEn}
+                    </span>
+                  </button>
+                );
+              })}
           </div>
         </div>
       )}

@@ -55,8 +55,10 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Update Newspaper Covers
-        run: node scripts/update_newspapers.js
+      - name: Update Newspaper Covers & LiveModeTV Streams
+        run: |
+          node scripts/update_newspapers.js
+          node scripts/fetch_livemode.js
 
       - name: Build React application
         working-directory: frontend

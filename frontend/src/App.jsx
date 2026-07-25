@@ -69,8 +69,10 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [view, setView] = useState('matches'); // 'matches' | 'favourites'
   const [activeNewspaper, setActiveNewspaper] = useState('a-bola');
-  const [activeNewspaperCategory, setActiveNewspaperCategory] = useState('desporto');
+  const [activeNewspaperCountry, setActiveNewspaperCountry] = useState('all');
+  const [activeNewspaperCategory, setActiveNewspaperCategory] = useState('all');
   const [availableNewspapers, setAvailableNewspapers] = useState([]);
+  const [availableNewspaperCountries, setAvailableNewspaperCountries] = useState([]);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [sportSheetOpen, setSportSheetOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -492,9 +494,12 @@ export default function App() {
         timezone={timezone}
         activeNewspaper={activeNewspaper}
         onChangeNewspaper={setActiveNewspaper}
+        activeCountry={activeNewspaperCountry}
+        onSelectCountry={setActiveNewspaperCountry}
         activeCategory={activeNewspaperCategory}
         onSelectCategory={setActiveNewspaperCategory}
         onAvailableNewspapersChange={setAvailableNewspapers}
+        onAvailableCountriesChange={setAvailableNewspaperCountries}
       />
     );
   } else if (error && !data) {
@@ -604,9 +609,12 @@ export default function App() {
         onView={setView}
         activeNewspaper={activeNewspaper}
         onSelectNewspaper={setActiveNewspaper}
+        activeNewspaperCountry={activeNewspaperCountry}
+        onSelectNewspaperCountry={setActiveNewspaperCountry}
         activeNewspaperCategory={activeNewspaperCategory}
         onSelectNewspaperCategory={setActiveNewspaperCategory}
         availableNewspapers={availableNewspapers}
+        availableNewspaperCountries={availableNewspaperCountries}
         favTotal={favTotal}
         liveCount={liveCount}
         availableGenders={availableGenders}

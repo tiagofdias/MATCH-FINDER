@@ -1,13 +1,12 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import CalendarModal from './CalendarModal';
+import DateNavigator from './DateNavigator';
 import NewspaperLightbox from './NewspaperLightbox';
-
-const PT_SPORTS_SLUGS = [
-  'a-bola', 'record', 'o-jogo', 'jm-desporto', 'jm-desporto-10325',
-  'o-benfica', 'jornal-sporting', 'dragoes', 'revista-liga-te',
-  'desportivo-de-guimaraes', 'ataque-jn', 'mais-sport-cm', 'dn-sport',
-  'pro-runners-magazine', 'equitacao'
-];
+import {
+  COUNTRY_META,
+  SUBCATEGORY_META,
+  getCountryName,
+} from '../utils/newspaperConstants';
 
 function decodeHtmlEntities(str) {
   if (!str) return '';
@@ -19,23 +18,17 @@ function decodeHtmlEntities(str) {
     .replace(/&gt;/g, ">");
 }
 
-export const NEWSPAPER_CATEGORIES = [
-  { id: 'desporto', labelPt: 'Desporto', labelEn: 'Sports', icon: '🏆' },
-  { id: 'nacional', labelPt: 'Nacional', labelEn: 'National', icon: '📰' },
-  { id: 'economia', labelPt: 'Economia', labelEn: 'Economy', icon: '📈' },
-  { id: 'revistas', labelPt: 'Revistas', labelEn: 'Magazines', icon: '📖' },
-  { id: 'internacional', labelPt: 'Internacional', labelEn: 'International', icon: '🌍' },
-  { id: 'local', labelPt: 'Local', labelEn: 'Regional', icon: '📍' },
-];
-
 export default function NewspapersView({
   lang = 'pt',
   timezone,
   activeNewspaper = 'a-bola',
   onChangeNewspaper,
-  activeCategory = 'desporto',
+  activeCountry = 'all',
+  onSelectCountry = () => {},
+  activeCategory = 'all',
   onSelectCategory = () => {},
   onAvailableNewspapersChange,
+  onAvailableCountriesChange,
 }) {
   const [selectedDate, setSelectedDate] = useState(() => {
     const now = new Date();
@@ -50,7 +43,6 @@ export default function NewspapersView({
   const [error, setError] = useState(null);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [allCoversData, setAllCoversData] = useState(null);
-  const [staticLoadFailed, setStaticLoadFailed] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const containerRef = useRef(null);
@@ -71,9 +63,6 @@ export default function NewspapersView({
         }
       } catch (err) {
         console.warn('Failed to load static newspapers.json, falling back to API:', err);
-        if (active) {
-          setStaticLoadFailed(true);
-        }
       }
     }
     loadStaticCovers();
@@ -110,18 +99,37 @@ export default function NewspapersView({
             }
           }
           if (staticData && active) {
-            let dateCovers = staticData[selectedDate] || [];
-            if (dateCovers.length === 0) {
+            const aggregatedCovers = [];
+            const seenSlugs = new Set();
+            const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+            const isTodaySelected = selectedDate === todayStr;
+
+            // 1. Direct covers for selectedDate
+            const directList = staticData[selectedDate] || [];
+            for (const paper of directList) {
+              if (!seenSlugs.has(paper.slug)) {
+                seenSlugs.add(paper.slug);
+                aggregatedCovers.push(paper);
+              }
+            }
+
+            // 2. If viewing Today, include active weekend weekly publications (e.g., Friday weekly editions)
+            if (isTodaySelected) {
               const availableDates = Object.keys(staticData).sort((a, b) => b.localeCompare(a));
-              for (const d of availableDates) {
-                if (staticData[d] && staticData[d].length > 0) {
-                  dateCovers = staticData[d];
-                  setSelectedDate(d);
-                  break;
+              for (const dateStr of availableDates) {
+                if (dateStr <= selectedDate) {
+                  const list = staticData[dateStr] || [];
+                  for (const paper of list) {
+                    if (!seenSlugs.has(paper.slug)) {
+                      seenSlugs.add(paper.slug);
+                      aggregatedCovers.push(paper);
+                    }
+                  }
                 }
               }
             }
-            setCovers(dateCovers);
+
+            setCovers(aggregatedCovers);
             setError(null);
           } else if (active) {
             setError(lang === 'pt' ? 'Erro ao carregar capas de jornais.' : 'Failed to load newspaper covers.');
@@ -180,12 +188,17 @@ export default function NewspapersView({
 
   const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
 
+  const availableDates = allCoversData ? Object.keys(allCoversData).sort((a, b) => b.localeCompare(a)) : [];
+  const oldestDate = availableDates.length > 0 ? availableDates[availableDates.length - 1] : null;
+
   const prevEnabled = (() => {
+    if (!oldestDate) return false;
     try {
       const parts = selectedDate.split('-');
       const d = new Date(parts[0], parts[1] - 1, parts[2]);
       d.setDate(d.getDate() - 1);
-      return (new Date(todayStr).getTime() - d.getTime()) <= 30 * 24 * 60 * 60 * 1000;
+      const prevStr = d.toLocaleDateString('en-CA');
+      return prevStr >= oldestDate;
     } catch {
       return false;
     }
@@ -210,23 +223,59 @@ export default function NewspapersView({
     setIsLightboxOpen(true);
   };
 
-  // Filter covers for the selected date matching the active category
-  const validCovers = (covers || [])
-    .filter((c) => {
+const PT_SLUGS_SET = new Set([
+  'a-bola',
+  'record',
+  'record-pt',
+  'o-jogo',
+  'correio-da-manha',
+  'jornal-de-noticias',
+  'publico',
+  'diario-de-noticias',
+  'expresso',
+  'expresso-pt',
+  'nascer-do-sol',
+  'o-jornal-economico',
+  'jornal-de-negocios'
+]);
+
+  // Filter covers by selected date and country (deduplicating by normalized paper name)
+  const validCovers = useMemo(() => {
+    const raw = (covers || []).filter((c) => {
       if (!c || (!c.image && !c.original_image)) return false;
-      const cat = c.category || 'desporto';
-      return cat === activeCategory;
-    })
-    .sort((a, b) => {
-      if (activeCategory === 'desporto') {
-        const idxA = PT_SPORTS_SLUGS.indexOf(a.slug);
-        const idxB = PT_SPORTS_SLUGS.indexOf(b.slug);
-        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-        if (idxA !== -1) return -1;
-        if (idxB !== -1) return 1;
+      if (activeCountry === 'PT' && !PT_SLUGS_SET.has(c.slug)) return false;
+      const countryMatch = activeCountry === 'all' || c.country === activeCountry;
+      return countryMatch;
+    });
+
+    const seenNames = new Set();
+    const unique = [];
+    for (const c of raw) {
+      const norm = (c.name || '').toLowerCase().trim();
+      if (!seenNames.has(norm)) {
+        seenNames.add(norm);
+        unique.push(c);
       }
+    }
+
+    const categoryPriority = {
+      desporto: 1,
+      geral: 2,
+      economia: 3,
+    };
+
+    return unique.sort((a, b) => {
+      const countryOrderA = COUNTRY_META[a.country]?.order || 99;
+      const countryOrderB = COUNTRY_META[b.country]?.order || 99;
+      if (countryOrderA !== countryOrderB) return countryOrderA - countryOrderB;
+
+      const catOrderA = categoryPriority[a.category] || 99;
+      const catOrderB = categoryPriority[b.category] || 99;
+      if (catOrderA !== catOrderB) return catOrderA - catOrderB;
+
       return (a.name || '').localeCompare(b.name || '');
     });
+  }, [covers, activeCountry]);
 
   const validCoversKey = validCovers.map((c) => c.slug).join(',');
   useEffect(() => {
@@ -235,136 +284,103 @@ export default function NewspapersView({
     }
   }, [validCoversKey, onAvailableNewspapersChange]);
 
+  useEffect(() => {
+    if (onAvailableCountriesChange && covers && covers.length > 0) {
+      const presentCountries = Array.from(new Set(covers.map((c) => c.country).filter(Boolean)));
+      onAvailableCountriesChange(presentCountries);
+    }
+  }, [covers, onAvailableCountriesChange]);
+
+  // Group covers by country for section headers
+  const coversByCountry = useMemo(() => {
+    const map = {};
+    for (const c of validCovers) {
+      const countryCode = c.country || 'PT';
+      if (!map[countryCode]) map[countryCode] = [];
+      map[countryCode].push(c);
+    }
+    return map;
+  }, [validCovers]);
+
+  const sortedCountryCodes = useMemo(() => {
+    return Object.keys(coversByCountry).sort((a, b) => {
+      const orderA = COUNTRY_META[a]?.order || 99;
+      const orderB = COUNTRY_META[b]?.order || 99;
+      return orderA - orderB;
+    });
+  }, [coversByCountry]);
+  const newspaperCounts = useMemo(() => {
+    if (!allCoversData) return {};
+    const map = {};
+    for (const d of Object.keys(allCoversData)) {
+      map[d] = (allCoversData[d] || []).length;
+    }
+    return map;
+  }, [allCoversData]);
+
   return (
-    <div className="mf-newspapers">
-      {/* Modern Newsstand Top Header */}
-      <div className="mf-newsstand-header">
-        {/* Date Navigator */}
-        <div className="mf-date-navigator-container">
-          <div className="mf-date-navigator">
-            <button
-              type="button"
-              className="mf-date-nav-arrow"
-              disabled={!prevEnabled}
-              onClick={() => changeDate(-1)}
-              aria-label={lang === 'pt' ? 'Dia anterior' : 'Previous day'}
-            >
-              ◂
-            </button>
+    <div className="mf-newspapers" ref={containerRef}>
+      {/* ─── Same Date Navigator from Matches Screen ─── */}
+      <DateNavigator
+        dates={availableDates}
+        selectedDate={selectedDate}
+        onSelectDate={setSelectedDate}
+        lang={lang}
+        timezone={timezone}
+        gameCounts={newspaperCounts}
+        itemType="newspapers"
+      />
 
-            <button
-              type="button"
-              className="mf-date-display-btn"
-              onClick={() => setIsCalendarOpen(true)}
-            >
-              <span className="mf-date-display-text">
-                {formatSelectedDate(selectedDate)}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              className="mf-date-nav-arrow"
-              disabled={!nextEnabled}
-              onClick={() => changeDate(1)}
-              aria-label={lang === 'pt' ? 'Próximo dia' : 'Next day'}
-            >
-              ▸
-            </button>
-          </div>
-
-          <CalendarModal
-            isOpen={isCalendarOpen}
-            onClose={() => setIsCalendarOpen(false)}
-            selectedDate={selectedDate}
-            onSelectDate={setSelectedDate}
-            lang={lang}
-            timezone={timezone}
-            gameCounts={{}}
-            disableEmptyDays={false}
-          />
-        </div>
-
-        {/* Paper Filter Pills (Showing sports papers available for selected date) */}
-        {validCovers.length > 0 && (
-          <div className="mf-newsstand-toolbar">
-            <div className="mf-newspapers-tabs">
-              {validCovers.map((cover) => {
-                const isActive = cover.slug === activeNewspaper;
-                return (
-                  <button
-                    key={cover.slug}
-                    type="button"
-                    className={`mf-newspapers-tab mf-newspapers-tab--${cover.slug} ${
-                      isActive ? 'mf-newspapers-tab--active' : ''
-                    }`}
-                    onClick={() => handleOpenPaperLightbox(cover.slug)}
-                  >
-                    <span
-                      className={`mf-newspapers-tab-bullet mf-newspapers-tab-bullet--${cover.slug}`}
-                    />
-                    {decodeHtmlEntities(cover.name)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Newsstand Interactive Studio Container */}
+      {/* ─── Content Area ─── */}
       {loading ? (
-        <div className="mf-newspapers__viewer-skeleton">
-          <div className="mf-newspapers__card-spinner" />
+        <div className="mf-news-loading">
+          <div className="mf-news-spinner" />
+          <p>{lang === 'pt' ? 'A carregar capas…' : 'Loading covers…'}</p>
         </div>
       ) : error ? (
-        <div className="mf-newspapers__error">
-          <span className="mf-newspapers__error-icon">⚠️</span>
+        <div className="mf-news-error">
+          <span className="mf-news-error-icon">⚠️</span>
           <p>{error}</p>
-          <button className="mf-newspapers__retry-btn" onClick={() => setSelectedDate(selectedDate)}>
+          <button className="mf-news-retry-btn" onClick={() => setSelectedDate(selectedDate)}>
             {lang === 'pt' ? 'Tentar novamente' : 'Try again'}
           </button>
         </div>
       ) : validCovers.length === 0 ? (
-        <div className="mf-newspapers__empty">
-          <span className="mf-newspapers__empty-icon">📰</span>
+        <div className="mf-news-empty">
+          <span className="mf-news-empty-icon">📰</span>
           <h3>{lang === 'pt' ? 'Capas indisponíveis' : 'Covers unavailable'}</h3>
-          <p>{lang === 'pt' ? 'Não existem capas desportivas para a data selecionada.' : 'No sports covers available for this date.'}</p>
+          <p>
+            {lang === 'pt'
+              ? 'Não existem capas com os filtros selecionados para a data atual.'
+              : 'No covers available matching selected filters for this date.'}
+          </p>
         </div>
       ) : (
-        /* ================= Modern Sports Newsstand Grid ================= */
-        <div className="mf-newsstand-grid">
-          {validCovers.map((cover) => {
-            const isSelected = cover.slug === activeNewspaper;
+        /* ─── Grouped by Country Section View ─── */
+        <div className="mf-news-country-sections">
+          {sortedCountryCodes.map((code) => {
+            const countryCovers = coversByCountry[code] || [];
+            if (countryCovers.length === 0) return null;
 
             return (
-              <div
-                key={cover.slug}
-                className={`mf-newsstand-card mf-newsstand-card--${cover.slug} ${
-                  isSelected ? 'mf-newsstand-card--selected' : ''
-                }`}
-                onClick={() => handleOpenPaperLightbox(cover.slug)}
-              >
-                {/* Paper Brand Top Banner */}
-                <div className="mf-newsstand-card__header">
-                  <span className="mf-newsstand-card__title">{decodeHtmlEntities(cover.name)}</span>
+              <div key={code} className="mf-news-country-section">
+                {/* Country Section Header */}
+                <div className="mf-news-country-header">
+                  <h2 className="mf-news-country-title">{getCountryName(code, lang)}</h2>
+                  <span className="mf-news-country-count">({countryCovers.length})</span>
                 </div>
 
-                {/* Paper Image Frame */}
-                <div className="mf-newsstand-card__img-wrap">
-                  <img
-                    src={cover.original_image || cover.image}
-                    alt={cover.name}
-                    className="mf-newsstand-card__img"
-                    loading="lazy"
-                  />
-
-                  {/* Hover Overlay Button */}
-                  <div className="mf-newsstand-card__hover-overlay">
-                    <span className="mf-newsstand-card__read-btn">
-                      🔍 {lang === 'pt' ? 'Abrir Leitor Interativo' : 'Open Reader'}
-                    </span>
-                  </div>
+                {/* Grid of covers for this country */}
+                <div className="mf-news-grid">
+                  {countryCovers.map((cover) => (
+                    <NewspaperCard
+                      key={cover.slug}
+                      cover={cover}
+                      isSelected={cover.slug === activeNewspaper}
+                      onOpen={() => handleOpenPaperLightbox(cover.slug)}
+                      lang={lang}
+                    />
+                  ))}
                 </div>
               </div>
             );
@@ -372,7 +388,7 @@ export default function NewspapersView({
         </div>
       )}
 
-      {/* Interactive Lightbox / Reading Modal */}
+      {/* ─── Lightbox Reader ─── */}
       <NewspaperLightbox
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
@@ -387,6 +403,50 @@ export default function NewspapersView({
         onOpenCalendar={() => setIsCalendarOpen(true)}
         lang={lang}
       />
+    </div>
+  );
+}
+
+// ─── Individual Newspaper Card Component ───
+function NewspaperCard({ cover, isSelected, onOpen, lang }) {
+  return (
+    <div
+      className={`mf-news-card mf-news-card--${cover.slug} ${
+        isSelected ? 'mf-news-card--selected' : ''
+      }`}
+      onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      aria-label={`${lang === 'pt' ? 'Abrir' : 'Open'} ${cover.name}`}
+    >
+      {/* Cover Image */}
+      <div className="mf-news-card__img-wrap">
+        <img
+          src={cover.original_image || cover.image}
+          alt={cover.name}
+          className="mf-news-card__img"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+
+        {/* Hover/Tap Overlay */}
+        <div className="mf-news-card__overlay">
+          <span className="mf-news-card__read-btn">
+            {lang === 'pt' ? 'Ler' : 'Read'}
+          </span>
+        </div>
+      </div>
+
+      {/* Newspaper Name Label */}
+      <div className="mf-news-card__label">
+        <span className="mf-news-card__name">{decodeHtmlEntities(cover.name)}</span>
+      </div>
     </div>
   );
 }

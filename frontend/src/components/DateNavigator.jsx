@@ -36,7 +36,15 @@ function formatSelectedDate(dateStr, lang = 'pt', timezone) {
   return `${prefix}, ${dayAndMonth}`;
 }
 
-export default function DateNavigator({ dates, selectedDate, onSelectDate, lang = 'pt', timezone, gameCounts }) {
+export default function DateNavigator({
+  dates,
+  selectedDate,
+  onSelectDate,
+  lang = 'pt',
+  timezone,
+  gameCounts = {},
+  itemType = 'matches',
+}) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
   const currentIndex = dates.indexOf(selectedDate);
@@ -58,9 +66,16 @@ export default function DateNavigator({ dates, selectedDate, onSelectDate, lang 
   const displayLabel = formatSelectedDate(selectedDate, lang, timezone);
   const currentCount = gameCounts[selectedDate] || 0;
 
-  const countSuffixPT = currentCount === 1 ? '1 jogo' : `${currentCount} jogos`;
-  const countSuffixEN = currentCount === 1 ? '1 match' : `${currentCount} matches`;
-  const countLabel = lang === 'pt' ? countSuffixPT : countSuffixEN;
+  let countLabel = '';
+  if (itemType === 'newspapers') {
+    const countSuffixPT = currentCount === 1 ? '1 jornal' : `${currentCount} jornais`;
+    const countSuffixEN = currentCount === 1 ? '1 newspaper' : `${currentCount} newspapers`;
+    countLabel = lang === 'pt' ? countSuffixPT : countSuffixEN;
+  } else {
+    const countSuffixPT = currentCount === 1 ? '1 jogo' : `${currentCount} jogos`;
+    const countSuffixEN = currentCount === 1 ? '1 match' : `${currentCount} matches`;
+    countLabel = lang === 'pt' ? countSuffixPT : countSuffixEN;
+  }
 
   return (
     <div className="mf-date-navigator-container">
