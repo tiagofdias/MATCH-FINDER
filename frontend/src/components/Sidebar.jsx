@@ -11,7 +11,7 @@ import GenderToggle from './GenderToggle';
 
 export default function Sidebar({
   lang,
-  onToggleLang,
+  onOpenLang,
   onOpenSearch,
   searchQuery,
   onSearchChange,
@@ -43,6 +43,9 @@ export default function Sidebar({
   onSelectNewspaperCategory = () => {},
   availableNewspapers = [],
   availableNewspaperCountries = [],
+  activeNewsSource = 'all',
+  onSelectNewsSource = () => {},
+  availableNewsSources = [],
 }) {
   const [expandedCountries, setExpandedCountries] = useState({});
   const [expandedNewspaperCountries, setExpandedNewspaperCountries] = useState({ PT: true });
@@ -136,6 +139,15 @@ export default function Sidebar({
         >
           <span className="mf-sidebar__view-icon" aria-hidden="true">📰</span>
           {lang === 'pt' ? 'Jornais' : 'Newspapers'}
+        </button>
+        <button
+          type="button"
+          className={`mf-sidebar__view ${view === 'news' ? 'mf-sidebar__view--active' : ''}`}
+          onClick={() => onView('news')}
+          aria-current={view === 'news' ? 'page' : undefined}
+        >
+          <span className="mf-sidebar__view-icon" aria-hidden="true">📣</span>
+          {lang === 'pt' ? 'Notícias' : 'News'}
         </button>
         <button
           type="button"
@@ -309,6 +321,36 @@ export default function Sidebar({
         </div>
       )}
 
+      {view === 'news' && (
+        <div className="mf-sidebar__section">
+          <div className="mf-sidebar__section-title">{lang === 'pt' ? 'Fontes de Notícias' : 'News Sources'}</div>
+          <div className="mf-sidebar__subcats">
+            <button
+              type="button"
+              className={`mf-sidebar__subcat ${activeNewsSource === 'all' ? 'mf-sidebar__subcat--active' : ''}`}
+              onClick={() => onSelectNewsSource('all')}
+            >
+              <span className="mf-sidebar__subcat-label">
+                {lang === 'pt' ? 'Todas as Fontes' : 'All Sources'}
+              </span>
+            </button>
+            {availableNewsSources.map((src) => {
+              const isSourceActive = activeNewsSource === src.id;
+              return (
+                <button
+                  key={src.id}
+                  type="button"
+                  className={`mf-sidebar__subcat ${isSourceActive ? 'mf-sidebar__subcat--active' : ''}`}
+                  onClick={() => onSelectNewsSource(src.id)}
+                >
+                  <span className="mf-sidebar__subcat-label">{src.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="mf-sidebar__footer">
         {isDev && (
           <button className="mf-sidebar__foot-btn" onClick={onRefresh} disabled={refreshing}>
@@ -317,10 +359,10 @@ export default function Sidebar({
         )}
         <button
           className="mf-sidebar__foot-btn"
-          onClick={onToggleLang}
-          aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para Português'}
+          onClick={onOpenLang}
+          aria-label={lang === 'pt' ? 'Selecionar idioma' : 'Select language'}
         >
-          <span aria-hidden="true">{lang === 'pt' ? '🇬🇧' : '🇵🇹'}</span> {lang === 'pt' ? 'English' : 'Português'}
+          <span aria-hidden="true">🌐</span> {lang === 'pt' ? 'Idioma' : 'Language'}
         </button>
         <a
           className="mf-sidebar__foot-btn"

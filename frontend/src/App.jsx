@@ -30,6 +30,8 @@ import Skeleton from './components/Skeleton';
 import EmptyState from './components/EmptyState';
 import DateNavigator from './components/DateNavigator';
 import NewspapersView from './components/NewspapersView';
+import NewsView from './components/NewsView';
+import LanguageModal from './components/LanguageModal';
 
 function groupByDate(matches, timezone) {
   const map = {};
@@ -73,8 +75,11 @@ export default function App() {
   const [activeNewspaperCategory, setActiveNewspaperCategory] = useState('all');
   const [availableNewspapers, setAvailableNewspapers] = useState([]);
   const [availableNewspaperCountries, setAvailableNewspaperCountries] = useState([]);
+  const [activeNewsSource, setActiveNewsSource] = useState('all');
+  const [availableNewsSources, setAvailableNewsSources] = useState([]);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [sportSheetOpen, setSportSheetOpen] = useState(false);
+  const [langModalOpen, setLangModalOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [timeTrigger, setTimeTrigger] = useState(Date.now());
   const [selectedDate, setSelectedDate] = useState(null);
@@ -469,6 +474,10 @@ export default function App() {
       ? lang === 'pt'
         ? 'Jornais'
         : 'Newspapers'
+      : view === 'news'
+      ? lang === 'pt'
+        ? 'Notícias'
+        : 'News'
       : sportLabel(activeTab.sport, lang);
 
   const pageTitle =
@@ -480,6 +489,10 @@ export default function App() {
       ? lang === 'pt'
         ? 'Jornais Desportivos'
         : 'Sports Newspapers'
+      : view === 'news'
+      ? lang === 'pt'
+        ? 'Notícias Desportivas'
+        : 'Sports News'
       : activeTab.sport
       ? `${sportLabel(activeTab.sport, lang)} · ${genderLabel(activeTab.gender, lang)}`
       : genderLabel(activeTab.gender, lang);
@@ -500,6 +513,16 @@ export default function App() {
         onSelectCategory={setActiveNewspaperCategory}
         onAvailableNewspapersChange={setAvailableNewspapers}
         onAvailableCountriesChange={setAvailableNewspaperCountries}
+      />
+    );
+  } else if (view === 'news') {
+    content = (
+      <NewsView
+        lang={lang}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        activeSource={activeNewsSource}
+        onAvailableSourcesChange={setAvailableNewsSources}
       />
     );
   } else if (error && !data) {
@@ -598,10 +621,7 @@ export default function App() {
 
       <Sidebar
         lang={lang}
-        onToggleLang={() => {
-          langManuallySet.current = true;
-          setLang((l) => (l === 'pt' ? 'en' : 'pt'));
-        }}
+        onOpenLang={() => setLangModalOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -615,6 +635,9 @@ export default function App() {
         onSelectNewspaperCategory={setActiveNewspaperCategory}
         availableNewspapers={availableNewspapers}
         availableNewspaperCountries={availableNewspaperCountries}
+        activeNewsSource={activeNewsSource}
+        onSelectNewsSource={setActiveNewsSource}
+        availableNewsSources={availableNewsSources}
         favTotal={favTotal}
         liveCount={liveCount}
         availableGenders={availableGenders}
@@ -639,10 +662,7 @@ export default function App() {
         <header className="mf-header">
           <AppBar
             lang={lang}
-            onToggleLang={() => {
-              langManuallySet.current = true;
-              setLang((l) => (l === 'pt' ? 'en' : 'pt'));
-            }}
+            onOpenLang={() => setLangModalOpen(true)}
             onOpenSearch={() => setSearchOpen(true)}
             searchQuery={searchQuery}
             isDev={isDev}
@@ -673,7 +693,7 @@ export default function App() {
         </header>
 
         <main className="mf-main" id="mf-main" tabIndex={-1}>
-          {view !== 'newspapers' && (
+          {view !== 'newspapers' && view !== 'news' && (
             <div className="mf-page-head">
               <h1 className="mf-page-title">{pageTitle}</h1>
               <span className="mf-page-tz">
@@ -682,7 +702,7 @@ export default function App() {
             </div>
           )}
 
-          {!showMatches && (
+          {!showMatches && view !== 'news' && view !== 'newspapers' && (
             <div className="mf-toolbar">
               <h1 className="mf-toolbar__title">{viewTitle}</h1>
             </div>
@@ -751,6 +771,16 @@ export default function App() {
         onChange={setSearchQuery}
         onClose={() => setSearchOpen(false)}
         lang={lang}
+      />
+
+      <LanguageModal
+        isOpen={langModalOpen}
+        onClose={() => setLangModalOpen(false)}
+        lang={lang}
+        onSelectLang={(newLang) => {
+          setLang(newLang);
+          langManuallySet.current = true;
+        }}
       />
 
       {toast && (

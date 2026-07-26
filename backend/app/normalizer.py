@@ -19,6 +19,7 @@ import xml.etree.ElementTree as ET
 import httpx
 import zoneinfo
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from app.models import MATCHES, Match
 from app.config import settings

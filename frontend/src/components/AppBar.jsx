@@ -1,6 +1,6 @@
 export default function AppBar({
   lang,
-  onToggleLang,
+  onOpenLang,
   onOpenSearch,
   searchQuery,
   isDev,
@@ -53,10 +53,11 @@ export default function AppBar({
         </a>
         <button
           className="mf-iconbtn"
-          onClick={onToggleLang}
-          aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para Português'}
+          onClick={onOpenLang}
+          aria-label={lang === 'pt' ? 'Selecionar idioma' : 'Select language'}
+          title={lang === 'pt' ? 'Idioma' : 'Language'}
         >
-          {lang === 'pt' ? '🇬🇧' : '🇵🇹'}
+          🌐
         </button>
       </div>
     </div>
