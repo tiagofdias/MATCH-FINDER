@@ -1,11 +1,361 @@
 {
-  "2026-07-25": [
+  "2026-07-26": [
+    {
+      "name": "A Bola",
+      "slug": "a-bola",
+      "image": "https://www.frontpages.com/t/2026/07/26/a-bola-041809wg6.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/a-bola-041809wg64f92.webp",
+      "date": "2026-07-26",
+      "country": "PT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Record",
+      "slug": "record",
+      "image": "https://www.frontpages.com/t/2026/07/26/record-pt-044542lkk.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/record-pt-044542lkk2q9o.webp",
+      "date": "2026-07-26",
+      "country": "PT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "O Jogo",
+      "slug": "o-jogo",
+      "image": "https://www.frontpages.com/t/2026/07/26/o-jogo-041427p4x.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/o-jogo-041427p4xbfm7.webp",
+      "date": "2026-07-26",
+      "country": "PT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Jornal de Notícias",
+      "slug": "jornal-de-noticias",
+      "image": "https://www.frontpages.com/t/2026/07/26/jornal-de-noticias-042316w2o.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/jornal-de-noticias-042316w2o2dnq.webp",
+      "date": "2026-07-26",
+      "country": "PT",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Público",
+      "slug": "publico",
+      "image": "https://www.frontpages.com/t/2026/07/26/publico-004501dzl.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/publico-004501dzl7xb8.webp",
+      "date": "2026-07-26",
+      "country": "PT",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Marca",
+      "slug": "marca",
+      "image": "https://www.frontpages.com/t/2026/07/26/marca-01104678j.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/marca-01104678jdys1.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "AS",
+      "slug": "as",
+      "image": "https://www.frontpages.com/t/2026/07/26/as-002305v8b.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/as-002305v8bc4qp.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Mundo Deportivo",
+      "slug": "mundo-deportivo",
+      "image": "https://www.frontpages.com/t/2026/07/26/mundo-deportivo-0323072fm.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/mundo-deportivo-0323072fm3jk3.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "SPORT",
+      "slug": "sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/sport-es-002122o9d.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/sport-es-002122o9d9ti7.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "El País",
+      "slug": "el-pais",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-pais-001934i2g.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-pais-001934i2g388i.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Mundo",
+      "slug": "el-mundo",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-mundo-091421xlg.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-mundo-091421xlg4few.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "ABC",
+      "slug": "abc-es",
+      "image": "https://www.frontpages.com/t/2026/07/26/abc-es-034051xhf.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/abc-es-034051xhf9z04.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "La Vanguardia",
+      "slug": "la-vanguardia",
+      "image": "https://www.frontpages.com/t/2026/07/26/la-vanguardia-020030mf6.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/la-vanguardia-020030mf62czi.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Periódico",
+      "slug": "el-periodico-de-catalunya",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-periodico-de-catalunya-130853u2q.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-periodico-de-catalunya-130853u2qaq0x.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "La Gazzetta dello Sport",
+      "slug": "la-gazzetta-dello-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/la-gazzetta-dello-sport-033801g1q.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/la-gazzetta-dello-sport-033801g1qdtar.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corriere dello Sport",
+      "slug": "corriere-dello-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/corriere-dello-sport-0205267d4.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corriere-dello-sport-0205267d46mox.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Tuttosport",
+      "slug": "tuttosport",
+      "image": "https://www.frontpages.com/t/2026/07/26/tuttosport-020339kmt.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/tuttosport-020339kmtaf6q.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "QS Quotidiano Sportivo",
+      "slug": "qs-quotidiano-sportivo",
+      "image": "https://www.frontpages.com/t/2026/07/26/qs-quotidiano-sportivo-055812can.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/qs-quotidiano-sportivo-055812can5k13.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Il Romanista",
+      "slug": "il-romanista",
+      "image": "https://www.frontpages.com/t/2026/07/26/il-romanista-000136ehl.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/il-romanista-000136ehlf4kz.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "L'Équipe",
+      "slug": "l-equipe",
+      "image": "https://www.frontpages.com/t/2026/07/26/l-equipe-002323lai.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/l-equipe-002323laidxj7.webp",
+      "date": "2026-07-26",
+      "country": "FR",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Le Parisien",
+      "slug": "le-parisien",
+      "image": "https://www.frontpages.com/t/2026/07/26/le-parisien-091407mww.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/le-parisien-091407mwwe0qq.webp",
+      "date": "2026-07-26",
+      "country": "FR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Les Échos",
+      "slug": "les-echos",
+      "image": "https://www.frontpages.com/t/2026/07/26/les-echos-0725065um.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/les-echos-0725065um8hdb.webp",
+      "date": "2026-07-26",
+      "country": "FR",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "NY Post Sports",
+      "slug": "new-york-post-sports",
+      "image": "https://www.frontpages.com/t/2026/07/26/new-york-post-sports-064950s97.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/new-york-post-sports-064950s974eha.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Chicago Trib. Sports",
+      "slug": "chicago-tribune-sports",
+      "image": "https://www.frontpages.com/t/2026/07/26/chicago-tribune-sports-091807ky8.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/chicago-tribune-sports-091807ky8j3hs.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "The New York Times",
+      "slug": "the-new-york-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-new-york-times-0701494b9.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-new-york-times-0701494b98r8i.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Washington Post",
+      "slug": "the-washington-post",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-washington-post-063734jh3.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-washington-post-063734jh3ckgs.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Los Angeles Times",
+      "slug": "los-angeles-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/los-angeles-times-101821ch1.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/los-angeles-times-101821ch11lpy.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "New York Post",
+      "slug": "new-york-post",
+      "image": "https://www.frontpages.com/t/2026/07/26/new-york-post-10381806c.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/new-york-post-10381806c4xxt.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Folha de S.Paulo",
+      "slug": "folha-de-s-paulo",
+      "image": "https://www.frontpages.com/t/2026/07/26/folha-de-s-paulo-001739gen.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/folha-de-s-paulo-001739gen48mj.webp",
+      "date": "2026-07-26",
+      "country": "BR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "O Globo",
+      "slug": "o-globo",
+      "image": "https://www.frontpages.com/t/2026/07/26/o-globo-064942tku.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/o-globo-064942tkuejfc.webp",
+      "date": "2026-07-26",
+      "country": "BR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "O Estado de S.Paulo",
+      "slug": "o-estado-de-s-paulo",
+      "image": "https://www.frontpages.com/t/2026/07/26/o-estado-de-s-paulo-062333n8a.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/o-estado-de-s-paulo-062333n8aaz7s.webp",
+      "date": "2026-07-26",
+      "country": "BR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Kicker",
+      "slug": "kicker",
+      "image": "https://www.frontpages.com/t/2026/07/26/kicker-05480668i.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/kicker-05480668i405n.webp",
+      "date": "2026-07-26",
+      "country": "DE",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Bild",
+      "slug": "bild",
+      "image": "https://www.frontpages.com/t/2026/07/26/bild-091412ihw.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/bild-091412ihwepv7.webp",
+      "date": "2026-07-26",
+      "country": "DE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Die Welt",
+      "slug": "die-welt",
+      "image": "https://www.frontpages.com/t/2026/07/26/die-welt-001729qav.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/die-welt-001729qavdkbu.webp",
+      "date": "2026-07-26",
+      "country": "DE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Olé",
+      "slug": "ole-ar",
+      "image": "https://www.frontpages.com/t/2026/07/26/ole-ar-064105b3y.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/ole-ar-064105b3y9ctn.webp",
+      "date": "2026-07-26",
+      "country": "AR",
+      "category": "desporto",
+      "source": "frontpages"
+    },
     {
       "name": "Clarín",
       "slug": "clarin",
-      "image": "https://www.frontpages.com/t/2026/07/25/clarin-0638521iy.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/clarin-0638521iyeyhh.webp",
-      "date": "2026-07-25",
+      "image": "https://www.frontpages.com/t/2026/07/26/clarin-063928e80.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/clarin-063928e80boqd.webp",
+      "date": "2026-07-26",
       "country": "AR",
       "category": "geral",
       "source": "frontpages"
@@ -13,28 +363,1290 @@
     {
       "name": "La Nación",
       "slug": "la-nacion",
-      "image": "https://www.frontpages.com/t/2026/07/25/la-nacion-111814hyu.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/la-nacion-111814hyu7lcf.webp",
-      "date": "2026-07-25",
+      "image": "https://www.frontpages.com/t/2026/07/26/la-nacion-100824o08.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/la-nacion-100824o08e9qs.webp",
+      "date": "2026-07-26",
       "country": "AR",
       "category": "geral",
       "source": "frontpages"
     },
     {
-      "name": "Olé",
-      "slug": "ole-ar",
-      "image": "https://www.frontpages.com/t/2026/07/25/ole-ar-063415c52.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/ole-ar-063415c5270hk.webp",
-      "date": "2026-07-25",
-      "country": "AR",
+      "name": "Esto",
+      "slug": "esto",
+      "image": "https://www.frontpages.com/t/2026/07/26/esto-1013191wo.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/esto-1013191wodchs.webp",
+      "date": "2026-07-26",
+      "country": "MX",
       "category": "desporto",
       "source": "frontpages"
     },
     {
       "name": "Herald Sun",
       "slug": "herald-sun",
-      "image": "https://www.frontpages.com/t/2026/07/25/herald-sun-010728pga.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/herald-sun-010728pgadpjk.webp",
+      "image": "https://www.frontpages.com/t/2026/07/26/herald-sun-012333xhg.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/herald-sun-012333xhg4lfv.webp",
+      "date": "2026-07-26",
+      "country": "AU",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Daily Telegraph | Sydney",
+      "slug": "the-daily-telegraph-sydney",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-daily-telegraph-sydney-0122365i4.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-daily-telegraph-sydney-0122365i47n6y.webp",
+      "date": "2026-07-26",
+      "country": "AU",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Courier-Mail",
+      "slug": "the-courier-mail",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-courier-mail-01243121n.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-courier-mail-01243121ncr73.webp",
+      "date": "2026-07-26",
+      "country": "AU",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The West Australian",
+      "slug": "the-west-australian",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-west-australian-012451xk6.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-west-australian-012451xk6r6ud.webp",
+      "date": "2026-07-26",
+      "country": "AU",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Kronen Zeitung",
+      "slug": "kronen-zeitung",
+      "image": "https://www.frontpages.com/t/2026/07/26/kronen-zeitung-001733rwi.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/kronen-zeitung-001733rwibzwo.webp",
+      "date": "2026-07-26",
+      "country": "AT",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Die Presse",
+      "slug": "die-presse",
+      "image": "https://www.frontpages.com/t/2026/07/26/die-presse-100410yw8.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/die-presse-100410yw8ew26.webp",
+      "date": "2026-07-26",
+      "country": "AT",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Toronto Star",
+      "slug": "toronto-star",
+      "image": "https://www.frontpages.com/t/2026/07/26/toronto-star-0833386yu.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/toronto-star-0833386yu9zlm.webp",
+      "date": "2026-07-26",
+      "country": "CA",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Toronto Sun",
+      "slug": "toronto-sun",
+      "image": "https://www.frontpages.com/t/2026/07/26/toronto-sun-094916l1i.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/toronto-sun-094916l1i9c12.webp",
+      "date": "2026-07-26",
+      "country": "CA",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Province",
+      "slug": "the-province",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-province-085404c83.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-province-085404c8375zl.webp",
+      "date": "2026-07-26",
+      "country": "CA",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "South China Morning Post",
+      "slug": "south-china-morning-post",
+      "image": "https://www.frontpages.com/t/2026/07/26/south-china-morning-post-0016437ar.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/south-china-morning-post-0016437ar3ian.webp",
+      "date": "2026-07-26",
+      "country": "CN",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "People's Daily | Renmin Ribao",
+      "slug": "people-s-daily",
+      "image": "https://www.frontpages.com/t/2026/07/26/people-s-daily-080706mtf.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/people-s-daily-080706mtf2i7v.webp",
+      "date": "2026-07-26",
+      "country": "CN",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Ekstra Bladet",
+      "slug": "ekstra-bladet",
+      "image": "https://www.frontpages.com/t/2026/07/26/ekstra-bladet-014658uwg.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/ekstra-bladet-014658uwg485o.webp",
+      "date": "2026-07-26",
+      "country": "DK",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Manchester Evening News",
+      "slug": "manchester-evening-news",
+      "image": "https://www.frontpages.com/t/2026/07/26/manchester-evening-news-100422eo1.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/manchester-evening-news-100422eo173tp.webp",
+      "date": "2026-07-26",
+      "country": "UK",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Hufvudstadsbladet",
+      "slug": "hufvudstadsbladet",
+      "image": "https://www.frontpages.com/t/2026/07/26/hufvudstadsbladet-045408sq9.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/hufvudstadsbladet-045408sq99xv7.webp",
+      "date": "2026-07-26",
+      "country": "FI",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "La Tribune",
+      "slug": "la-tribune",
+      "image": "https://www.frontpages.com/t/2026/07/26/la-tribune-001112ojq.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/la-tribune-001112ojq2ec5.webp",
+      "date": "2026-07-26",
+      "country": "FR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corse-Matin",
+      "slug": "corse-matin",
+      "image": "https://www.frontpages.com/t/2026/07/26/corse-matin-001618kkj.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corse-matin-001618kkj5yx7.webp",
+      "date": "2026-07-26",
+      "country": "FR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Le Figaro SPORT",
+      "slug": "le-figaro-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/le-figaro-sport-0339301jj.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/le-figaro-sport-0339301jjapp8.webp",
+      "date": "2026-07-26",
+      "country": "FR",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Der Tagesspiegel",
+      "slug": "der-tagesspiegel",
+      "image": "https://www.frontpages.com/t/2026/07/26/der-tagesspiegel-011550vkc.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/der-tagesspiegel-011550vkc782p.webp",
+      "date": "2026-07-26",
+      "country": "DE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Kathimerini",
+      "slug": "kathimerini",
+      "image": "https://www.frontpages.com/t/2026/07/26/kathimerini-043600c1u.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/kathimerini-043600c1u2ix7.webp",
+      "date": "2026-07-26",
+      "country": "GR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "To Vima",
+      "slug": "to-vima",
+      "image": "https://www.frontpages.com/t/2026/07/26/to-vima-0549436iu.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/to-vima-0549436iu1rsa.webp",
+      "date": "2026-07-26",
+      "country": "GR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Times of India",
+      "slug": "the-times-of-india",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-times-of-india-054134s9x.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-times-of-india-054134s9x4xcz.webp",
+      "date": "2026-07-26",
+      "country": "IN",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Hindu",
+      "slug": "the-hindu",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-hindu-014755y0a.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-hindu-014755y0ad8sp.webp",
+      "date": "2026-07-26",
+      "country": "IN",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Hindustan Times",
+      "slug": "hindustan-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/hindustan-times-053905qny.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/hindustan-times-053905qny92n3.webp",
+      "date": "2026-07-26",
+      "country": "IN",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Economic Times",
+      "slug": "the-economic-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-economic-times-053940sfm.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-economic-times-053940sfm4ha2.webp",
+      "date": "2026-07-26",
+      "country": "IN",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "Dainik Jagran",
+      "slug": "dainik-jagran",
+      "image": "https://www.frontpages.com/t/2026/07/26/dainik-jagran-095412ex9.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/dainik-jagran-095412ex94tjb.webp",
+      "date": "2026-07-26",
+      "country": "IN",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Kompas",
+      "slug": "kompas",
+      "image": "https://www.frontpages.com/t/2026/07/26/kompas-001719dnw.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/kompas-001719dnw6qfz.webp",
+      "date": "2026-07-26",
+      "country": "ID",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Irish Daily Mail",
+      "slug": "irish-daily-mail",
+      "image": "https://www.frontpages.com/t/2026/07/26/irish-daily-mail-034522xf0.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/irish-daily-mail-034522xf0411n.webp",
+      "date": "2026-07-26",
+      "country": "IE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Irish Daily Mirror",
+      "slug": "irish-daily-mirror",
+      "image": "https://www.frontpages.com/t/2026/07/26/irish-daily-mirror-054522eil.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/irish-daily-mirror-054522eil5oca.webp",
+      "date": "2026-07-26",
+      "country": "IE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Jerusalem Post",
+      "slug": "the-jerusalem-post",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-jerusalem-post-045247ao0.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-jerusalem-post-045247ao03fv6.webp",
+      "date": "2026-07-26",
+      "country": "IL",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Haaretz",
+      "slug": "haaretz",
+      "image": "https://www.frontpages.com/t/2026/07/26/haaretz-051304wcj.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/haaretz-051304wcj9ze1.webp",
+      "date": "2026-07-26",
+      "country": "IL",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Il Mattino SPORT",
+      "slug": "il-mattino-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/il-mattino-sport-074529d8z.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/il-mattino-sport-074529d8ze0ie.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Il Gazzettino SPORT",
+      "slug": "il-gazzettino-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/il-gazzettino-sport-012011e1u.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/il-gazzettino-sport-012011e1uca62.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corriere Adriatico SPORT",
+      "slug": "corriere-adriatico-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/corriere-adriatico-sport-074258fev.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corriere-adriatico-sport-074258fev3zeo.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corriere dello Sport | Roma",
+      "slug": "corriere-dello-sport-roma",
+      "image": "https://www.frontpages.com/t/2026/07/26/corriere-dello-sport-roma-063744fst.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corriere-dello-sport-roma-063744fst4ksl.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corriere dello Sport | Lombardia",
+      "slug": "corriere-dello-sport-lombardia",
+      "image": "https://www.frontpages.com/t/2026/07/26/corriere-dello-sport-lombardia-0629057iq.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corriere-dello-sport-lombardia-0629057iqdnyd.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corriere dello Sport | Bologna",
+      "slug": "corriere-dello-sport-bologna",
+      "image": "https://www.frontpages.com/t/2026/07/26/corriere-dello-sport-bologna-063732bpj.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corriere-dello-sport-bologna-063732bpj6nlw.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corriere dello Sport | Firenze",
+      "slug": "corriere-dello-sport-firenze",
+      "image": "https://www.frontpages.com/t/2026/07/26/corriere-dello-sport-firenze-0633029ql.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corriere-dello-sport-firenze-0633029ql2gan.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Corriere dello Sport | Campania",
+      "slug": "corriere-dello-sport-campania",
+      "image": "https://www.frontpages.com/t/2026/07/26/corriere-dello-sport-campania-0637369o9.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/corriere-dello-sport-campania-0637369o9ecfi.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Il Foglio Sportivo",
+      "slug": "il-foglio-sportivo",
+      "image": "https://www.frontpages.com/t/2026/07/26/il-foglio-sportivo-054728kn7.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/il-foglio-sportivo-054728kn7eg4a.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Yomiuri Shinbun",
+      "slug": "yomiuri-shinbun",
+      "image": "https://www.frontpages.com/t/2026/07/26/yomiuri-shinbun-001341f5d.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/yomiuri-shinbun-001341f5dbrcj.webp",
+      "date": "2026-07-26",
+      "country": "JP",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Mainichi Shinbun",
+      "slug": "mainichi-shinbun",
+      "image": "https://www.frontpages.com/t/2026/07/26/mainichi-shinbun-001704bo3.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/mainichi-shinbun-001704bo36trx.webp",
+      "date": "2026-07-26",
+      "country": "JP",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Daily Nation",
+      "slug": "daily-nation-kenya",
+      "image": "https://www.frontpages.com/t/2026/07/26/daily-nation-kenya-001825muc.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/daily-nation-kenya-001825muc41wo.webp",
+      "date": "2026-07-26",
+      "country": "KE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "New Straits Times",
+      "slug": "new-straits-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/new-straits-times-001804i6a.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/new-straits-times-001804i6a1bop.webp",
+      "date": "2026-07-26",
+      "country": "MY",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Star",
+      "slug": "the-star-malaysia",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-star-malaysia-0013089vp.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-star-malaysia-0013089vp5hr5.webp",
+      "date": "2026-07-26",
+      "country": "MY",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Sin Chew Daily",
+      "slug": "sin-chew-daily",
+      "image": "https://www.frontpages.com/t/2026/07/26/sin-chew-daily-001833t25.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/sin-chew-daily-001833t25dv9m.webp",
+      "date": "2026-07-26",
+      "country": "MY",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Sun | Malaysia",
+      "slug": "the-sun-malaysia",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-sun-malaysia-001833qj2.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-sun-malaysia-001833qj2dhjy.webp",
+      "date": "2026-07-26",
+      "country": "MY",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Berita Harian",
+      "slug": "berita-harian-malaysia",
+      "image": "https://www.frontpages.com/t/2026/07/26/berita-harian-malaysia-001834tu1.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/berita-harian-malaysia-001834tu15z9m.webp",
+      "date": "2026-07-26",
+      "country": "MY",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Harian Metro",
+      "slug": "harian-metro",
+      "image": "https://www.frontpages.com/t/2026/07/26/harian-metro-0017427rg.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/harian-metro-0017427rg6w82.webp",
+      "date": "2026-07-26",
+      "country": "MY",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Diario de Juárez",
+      "slug": "el-diario-de-juarez",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-diario-de-juarez-093835i59.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-diario-de-juarez-093835i59ctrz.webp",
+      "date": "2026-07-26",
+      "country": "MX",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Sol de México",
+      "slug": "el-sol-de-mexico",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-sol-de-mexico-090847d3q.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-sol-de-mexico-090847d3qecta.webp",
+      "date": "2026-07-26",
+      "country": "MX",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Punch",
+      "slug": "the-punch",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-punch-0639519hv.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-punch-0639519hv9imm.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Vanguard",
+      "slug": "vanguard-nigeria",
+      "image": "https://www.frontpages.com/t/2026/07/26/vanguard-nigeria-07275940n.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/vanguard-nigeria-07275940n1scg.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "ThisDay",
+      "slug": "thisday",
+      "image": "https://www.frontpages.com/t/2026/07/26/thisday-0752184mk.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/thisday-0752184mkc7nd.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Nigerian Tribune",
+      "slug": "nigerian-tribune",
+      "image": "https://www.frontpages.com/t/2026/07/26/nigerian-tribune-075530zg6.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/nigerian-tribune-075530zg64gvn.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Nation (Nigeria)",
+      "slug": "the-nation-nigeria",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-nation-nigeria-075349txh.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-nation-nigeria-075349txha240.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "BusinessDay",
+      "slug": "businessday",
+      "image": "https://www.frontpages.com/t/2026/07/26/businessday-071350q86.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/businessday-071350q8651m9.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Sun (Nigeria)",
+      "slug": "the-sun-nigeria",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-sun-nigeria-075423iu3.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-sun-nigeria-075423iu345rw.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Daily Times (Nigeria)",
+      "slug": "the-daily-times-nigeria",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-daily-times-nigeria-075446o56.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-daily-times-nigeria-075446o56bq52.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Punch Sports Extra",
+      "slug": "punch-sports-extra",
+      "image": "https://www.frontpages.com/t/2026/07/26/punch-sports-extra-075557d81.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/punch-sports-extra-075557d818wdd.webp",
+      "date": "2026-07-26",
+      "country": "NG",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Dagens Næringsliv | DN",
+      "slug": "dagens-naeringsliv",
+      "image": "https://www.frontpages.com/t/2026/07/26/dagens-naeringsliv-001820yrs.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/dagens-naeringsliv-001820yrsasu3.webp",
+      "date": "2026-07-26",
+      "country": "NO",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Aftenposten",
+      "slug": "aftenposten",
+      "image": "https://www.frontpages.com/t/2026/07/26/aftenposten-0017215d8.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/aftenposten-0017215d8bxl8.webp",
+      "date": "2026-07-26",
+      "country": "NO",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Verdens Gang | VG",
+      "slug": "verdens-gang",
+      "image": "https://www.frontpages.com/t/2026/07/26/verdens-gang-02233443x.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/verdens-gang-02233443x91jt.webp",
+      "date": "2026-07-26",
+      "country": "NO",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Bergens Tidende",
+      "slug": "bergens-tidende",
+      "image": "https://www.frontpages.com/t/2026/07/26/bergens-tidende-0744074i9.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/bergens-tidende-0744074i94va7.webp",
+      "date": "2026-07-26",
+      "country": "NO",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Philippine Daily Inquirer",
+      "slug": "philippine-daily-inquirer",
+      "image": "https://www.frontpages.com/t/2026/07/26/philippine-daily-inquirer-001808jve.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/philippine-daily-inquirer-001808jvehcs9.webp",
+      "date": "2026-07-26",
+      "country": "PH",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Philippine Star",
+      "slug": "the-philippine-star",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-philippine-star-0018011yl.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-philippine-star-0018011ylf5fn.webp",
+      "date": "2026-07-26",
+      "country": "PH",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Gulf Times",
+      "slug": "gulf-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/gulf-times-062343c1s.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/gulf-times-062343c1s75k7.webp",
+      "date": "2026-07-26",
+      "country": "QA",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Gulf Times Business",
+      "slug": "gulf-times-business",
+      "image": "https://www.frontpages.com/t/2026/07/26/gulf-times-business-1038317ba.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/gulf-times-business-1038317ba5jy2.webp",
+      "date": "2026-07-26",
+      "country": "QA",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "Gulf Times Sport",
+      "slug": "gulf-times-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/gulf-times-sport-103350y8i.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/gulf-times-sport-103350y8i4rx6.webp",
+      "date": "2026-07-26",
+      "country": "QA",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Sunday Mail",
+      "slug": "sunday-mail",
+      "image": "https://www.frontpages.com/t/2026/07/26/sunday-mail-005550go4.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/sunday-mail-005550go47f10.webp",
+      "date": "2026-07-26",
+      "country": "UK",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Straits Times",
+      "slug": "the-straits-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-straits-times-001334pti.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-straits-times-001334ptieryu.webp",
+      "date": "2026-07-26",
+      "country": "SG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Lianhe Zaobao",
+      "slug": "lianhe-zaobao",
+      "image": "https://www.frontpages.com/t/2026/07/26/lianhe-zaobao-001809dbg.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/lianhe-zaobao-001809dbg9sn6.webp",
+      "date": "2026-07-26",
+      "country": "SG",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "La Razón",
+      "slug": "la-razon",
+      "image": "https://www.frontpages.com/t/2026/07/26/la-razon-023417hxg.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/la-razon-023417hxgkr5e.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Diario Vasco",
+      "slug": "el-diario-vasco",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-diario-vasco-051705o9a.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-diario-vasco-051705o9a9yar.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Diario de Ibiza",
+      "slug": "diario-de-ibiza",
+      "image": "https://www.frontpages.com/t/2026/07/26/diario-de-ibiza-015918hkf.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/diario-de-ibiza-015918hkf988r.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Correo",
+      "slug": "el-correo",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-correo-045256osk.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-correo-045256osk8y45.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Diario SUR",
+      "slug": "diario-sur",
+      "image": "https://www.frontpages.com/t/2026/07/26/diario-sur-0254342g3.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/diario-sur-0254342g3b9rf.webp",
+      "date": "2026-07-26",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Dagens Nyheter",
+      "slug": "dagens-nyheter",
+      "image": "https://www.frontpages.com/t/2026/07/26/dagens-nyheter-0543015st.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/dagens-nyheter-0543015st2daw.webp",
+      "date": "2026-07-26",
+      "country": "SE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Svenska Dagbladet",
+      "slug": "svenska-dagbladet",
+      "image": "https://www.frontpages.com/t/2026/07/26/svenska-dagbladet-061226ta5.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/svenska-dagbladet-061226ta58dcg.webp",
+      "date": "2026-07-26",
+      "country": "SE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Aftonbladet",
+      "slug": "aftonbladet",
+      "image": "https://www.frontpages.com/t/2026/07/26/aftonbladet-0504428dc.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/aftonbladet-0504428dc2dxw.webp",
+      "date": "2026-07-26",
+      "country": "SE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Sportbladet",
+      "slug": "sportbladet",
+      "image": "https://www.frontpages.com/t/2026/07/26/sportbladet-040912uce.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/sportbladet-040912ucef328.webp",
+      "date": "2026-07-26",
+      "country": "SE",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Blick",
+      "slug": "blick",
+      "image": "https://www.frontpages.com/t/2026/07/26/blick-013449736.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/blick-0134497363qxt.webp",
+      "date": "2026-07-26",
+      "country": "CH",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Bangkok Post",
+      "slug": "bangkok-post",
+      "image": "https://www.frontpages.com/t/2026/07/26/bangkok-post-001829502.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/bangkok-post-0018295028z90.webp",
+      "date": "2026-07-26",
+      "country": "TH",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Newsday",
+      "slug": "newsday",
+      "image": "https://www.frontpages.com/t/2026/07/26/newsday-0002145e9.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/newsday-0002145e9bu72.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Arizona Republic",
+      "slug": "the-arizona-republic",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-arizona-republic-100901bm2.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-arizona-republic-100901bm2af03.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Houston Chronicle",
+      "slug": "houston-chronicle",
+      "image": "https://www.frontpages.com/t/2026/07/26/houston-chronicle-083847fo1.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/houston-chronicle-083847fo1b1we.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "NY Daily News",
+      "slug": "new-york-daily-news",
+      "image": "https://www.frontpages.com/t/2026/07/26/new-york-daily-news-091433meb.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/new-york-daily-news-091433meb1uk7.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Chicago Tribune",
+      "slug": "chicago-tribune",
+      "image": "https://www.frontpages.com/t/2026/07/26/chicago-tribune-09173174z.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/chicago-tribune-09173174zbcvt.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Miami Herald",
+      "slug": "miami-herald",
+      "image": "https://www.frontpages.com/t/2026/07/26/miami-herald-025310y6j.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/miami-herald-025310y6jdpy0.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Minnesota Star Tribune",
+      "slug": "star-tribune",
+      "image": "https://www.frontpages.com/t/2026/07/26/star-tribune-0848410cl.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/star-tribune-0848410clvgvd.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Dallas Morning News",
+      "slug": "the-dallas-morning-news",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-dallas-morning-news-092347k8i.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-dallas-morning-news-092347k8i2xy2.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Chicago Sun-Times",
+      "slug": "chicago-sun-times",
+      "image": "https://www.frontpages.com/t/2026/07/26/chicago-sun-times-085351ci9.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/chicago-sun-times-085351ci93z27.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Charlotte Observer",
+      "slug": "the-charlotte-observer",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-charlotte-observer-0533072yg.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-charlotte-observer-0533072yg6qfd.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Philadelphia Inquirer",
+      "slug": "the-philadelphia-inquirer",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-philadelphia-inquirer-085411aw3.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-philadelphia-inquirer-085411aw313a1.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Kansas City Star",
+      "slug": "the-kansas-city-star",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-kansas-city-star-074925rzb.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-kansas-city-star-074925rzb7om6.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Oklahoman",
+      "slug": "the-oklahoman",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-oklahoman-1013502vp.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-oklahoman-1013502vp8vi8.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Sacramento Bee",
+      "slug": "the-sacramento-bee",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-sacramento-bee-064837pjk.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-sacramento-bee-064837pjk2zov.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Milwaukee Journal Sentinel",
+      "slug": "milwaukee-journal-sentinel",
+      "image": "https://www.frontpages.com/t/2026/07/26/milwaukee-journal-sentinel-0823446hy.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/milwaukee-journal-sentinel-0823446hyc5d2.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Palm Beach Post",
+      "slug": "the-palm-beach-post",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-palm-beach-post-02413004w.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-palm-beach-post-02413004wdh31.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Columbus Dispatch",
+      "slug": "the-columbus-dispatch",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-columbus-dispatch-090922te2.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-columbus-dispatch-090922te27okj.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Austin American-Statesman",
+      "slug": "austin-american-statesman",
+      "image": "https://www.frontpages.com/t/2026/07/26/austin-american-statesman-0339287yk.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/austin-american-statesman-0339287yk388d.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Fort Worth Star-Telegram",
+      "slug": "fort-worth-star-telegram",
+      "image": "https://www.frontpages.com/t/2026/07/26/fort-worth-star-telegram-073509j5u.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/fort-worth-star-telegram-073509j5udsew.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Commercial Appeal",
+      "slug": "the-commercial-appeal",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-commercial-appeal-0758580gj.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-commercial-appeal-0758580gjdmyh.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "La Opinión",
+      "slug": "la-opinion",
+      "image": "https://www.frontpages.com/t/2026/07/26/la-opinion-092341dxw.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/la-opinion-092341dxw35n3.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Nuevo Herald",
+      "slug": "el-nuevo-herald",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-nuevo-herald-092353tog.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-nuevo-herald-092353tog2tur.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Atlanta Journal-Constitution",
+      "slug": "the-atlanta-journal-constitution",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-atlanta-journal-constitution-0854246aw.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-atlanta-journal-constitution-0854246awcjmc.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Diario NY",
+      "slug": "el-diario-ny",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-diario-ny-083855827.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-diario-ny-0838558275yq8.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Washington Post SPORTS",
+      "slug": "the-washington-post-sports",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-washington-post-sports-063757biv.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-washington-post-sports-063757biv5jdz.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "NY Daily News SPORTS",
+      "slug": "new-york-daily-news-sports",
+      "image": "https://www.frontpages.com/t/2026/07/26/new-york-daily-news-sports-091509dpv.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/new-york-daily-news-sports-091509dpv4r7s.webp",
+      "date": "2026-07-26",
+      "country": "US",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "Hürriyet",
+      "slug": "hurriyet",
+      "image": "https://www.frontpages.com/t/2026/07/26/hurriyet-042353jiw.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/hurriyet-042353jiwaaqn.webp",
+      "date": "2026-07-26",
+      "country": "TR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Nhân Dân",
+      "slug": "nhan-dan",
+      "image": "https://www.frontpages.com/t/2026/07/26/nhan-dan-021836faw.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/nhan-dan-021836faw1whl.webp",
+      "date": "2026-07-26",
+      "country": "VN",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "La Gazzetta dello Sport",
+      "slug": "gazzetta-dello-sport",
+      "image": "https://www.frontpages.com/t/2026/07/26/la-gazzetta-dello-sport-033801g1q.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/la-gazzetta-dello-sport-033801g1qdtar.webp",
+      "date": "2026-07-26",
+      "country": "IT",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Universal (MX)",
+      "slug": "el-universal-mexico",
+      "image": "https://www.frontpages.com/t/2026/07/26/el-universal-mexico-1054014pq.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/el-universal-mexico-1054014pq429p.webp",
+      "date": "2026-07-26",
+      "country": "MX",
+      "category": "geral",
+      "source": "frontpages"
+    }
+  ],
+  "2026-07-25": [
+    {
+      "name": "Correio da Manhã",
+      "slug": "correio-da-manha",
+      "image": "https://www.frontpages.com/t/2026/07/25/correio-da-manha-050913rxb.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/correio-da-manha-050913rxb85cw.webp",
+      "date": "2026-07-25",
+      "country": "PT",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Superdeporte",
+      "slug": "superdeporte",
+      "image": "https://www.frontpages.com/t/2026/07/25/superdeporte-232020c3h.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/superdeporte-232020c3h2821.webp",
+      "date": "2026-07-25",
+      "country": "ES",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "L'Esportiu",
+      "slug": "l-esportiu",
+      "image": "https://www.frontpages.com/t/2026/07/25/l-esportiu-234259pt6.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/l-esportiu-234259pt6c6fq.webp",
+      "date": "2026-07-25",
+      "country": "ES",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Economista",
+      "slug": "el-economista",
+      "image": "https://www.frontpages.com/t/2026/07/25/el-economista-000801jz6.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/el-economista-000801jz66xge.webp",
+      "date": "2026-07-25",
+      "country": "ES",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "Le Monde",
+      "slug": "le-monde",
+      "image": "https://www.frontpages.com/t/2026/07/25/le-monde-2325137tu.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/le-monde-2325137tu4t8o.webp",
+      "date": "2026-07-25",
+      "country": "FR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Le Figaro",
+      "slug": "le-figaro",
+      "image": "https://www.frontpages.com/t/2026/07/25/le-figaro-014910hpc.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/le-figaro-014910hpcdnsz.webp",
+      "date": "2026-07-25",
+      "country": "FR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Libération",
+      "slug": "liberation",
+      "image": "https://www.frontpages.com/t/2026/07/25/liberation-0934095p6.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/liberation-0934095p623xx.webp",
+      "date": "2026-07-25",
+      "country": "FR",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Financial Times",
+      "slug": "financial-times",
+      "image": "https://www.frontpages.com/t/2026/07/25/financial-times-004353957.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/financial-times-004353957apyj.webp",
+      "date": "2026-07-25",
+      "country": "UK",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "Süddeutsche Zeitung",
+      "slug": "suddeutsche-zeitung",
+      "image": "https://www.frontpages.com/t/2026/07/25/suddeutsche-zeitung-065445fwq.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/suddeutsche-zeitung-065445fwq4em8.webp",
+      "date": "2026-07-25",
+      "country": "DE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Frankfurter Allgemeine",
+      "slug": "frankfurter-allgemeine-zeitung",
+      "image": "https://www.frontpages.com/t/2026/07/25/frankfurter-allgemeine-zeitung-233456lgz.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/frankfurter-allgemeine-zeitung-233456lgz9d08.webp",
+      "date": "2026-07-25",
+      "country": "DE",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Reforma",
+      "slug": "reforma",
+      "image": "https://www.frontpages.com/t/2026/07/25/reforma-121738tt4.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/reforma-121738tt4djyg.webp",
+      "date": "2026-07-25",
+      "country": "MX",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "El Universal (Mexico)",
+      "slug": "el-universal-mexico",
+      "image": "https://www.frontpages.com/t/2026/07/25/el-universal-mexico-105329w0n.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/el-universal-mexico-105329w0n8bmt.webp",
+      "date": "2026-07-25",
+      "country": "MX",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Milenio",
+      "slug": "milenio",
+      "image": "https://www.frontpages.com/t/2026/07/25/milenio-140318uoa.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/milenio-140318uoak1kw.webp",
+      "date": "2026-07-25",
+      "country": "MX",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Sydney Morning Herald",
+      "slug": "the-sydney-morning-herald",
+      "image": "https://www.frontpages.com/t/2026/07/25/the-sydney-morning-herald-232203p2z.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/the-sydney-morning-herald-232203p2zdp97.webp",
+      "date": "2026-07-25",
+      "country": "AU",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "The Age",
+      "slug": "the-age",
+      "image": "https://www.frontpages.com/t/2026/07/25/the-age-232114b0t.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/the-age-232114b0t9t8n.webp",
       "date": "2026-07-25",
       "country": "AU",
       "category": "geral",
@@ -61,26 +1673,6 @@
       "source": "frontpages"
     },
     {
-      "name": "The Daily Telegraph | Sydney",
-      "slug": "the-daily-telegraph-sydney",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-daily-telegraph-sydney-010801014.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-daily-telegraph-sydney-010801014ea5d.webp",
-      "date": "2026-07-25",
-      "country": "AU",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Courier-Mail",
-      "slug": "the-courier-mail",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-courier-mail-010708dhk.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-courier-mail-010708dhk87vg.webp",
-      "date": "2026-07-25",
-      "country": "AU",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Advertiser",
       "slug": "the-advertiser",
       "image": "https://www.frontpages.com/t/2026/07/25/the-advertiser-000246jpa.webp",
@@ -91,20 +1683,10 @@
       "source": "frontpages"
     },
     {
-      "name": "The West Australian",
-      "slug": "the-west-australian",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-west-australian-010653jjd.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-west-australian-010653jjdc28g.webp",
-      "date": "2026-07-25",
-      "country": "AU",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Canberra Times",
       "slug": "the-canberra-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-canberra-times-000508rt2.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-canberra-times-000508rt2cgz2.webp",
+      "image": "https://www.frontpages.com/t/2026/07/25/the-canberra-times-232225cof.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/the-canberra-times-232225cof4xni.webp",
       "date": "2026-07-25",
       "country": "AU",
       "category": "geral",
@@ -117,26 +1699,6 @@
       "original_image": "https://www.frontpages.com/g/2026/07/25/geelong-advertiser-0107437u42nbd.webp",
       "date": "2026-07-25",
       "country": "AU",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Kronen Zeitung",
-      "slug": "kronen-zeitung",
-      "image": "https://www.frontpages.com/t/2026/07/25/kronen-zeitung-0017367lv.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/kronen-zeitung-0017367lv7uwr.webp",
-      "date": "2026-07-25",
-      "country": "AT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Die Presse",
-      "slug": "die-presse",
-      "image": "https://www.frontpages.com/t/2026/07/25/die-presse-0904454r5.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/die-presse-0904454r59v69.webp",
-      "date": "2026-07-25",
-      "country": "AT",
       "category": "geral",
       "source": "frontpages"
     },
@@ -171,46 +1733,6 @@
       "source": "frontpages"
     },
     {
-      "name": "O Globo",
-      "slug": "o-globo",
-      "image": "https://www.frontpages.com/t/2026/07/25/o-globo-065831veo.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/o-globo-065831veobsci.webp",
-      "date": "2026-07-25",
-      "country": "BR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Folha de S.Paulo",
-      "slug": "folha-de-s-paulo",
-      "image": "https://www.frontpages.com/t/2026/07/25/folha-de-s-paulo-001742c1s.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/folha-de-s-paulo-001742c1s7ps1.webp",
-      "date": "2026-07-25",
-      "country": "BR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "O Estado de S. Paulo",
-      "slug": "o-estado-de-s-paulo",
-      "image": "https://www.frontpages.com/t/2026/07/25/o-estado-de-s-paulo-0622282cd.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/o-estado-de-s-paulo-0622282cd8t66.webp",
-      "date": "2026-07-25",
-      "country": "BR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Toronto Star",
-      "slug": "toronto-star",
-      "image": "https://www.frontpages.com/t/2026/07/25/toronto-star-0828277iu.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/toronto-star-0828277iu6z1a.webp",
-      "date": "2026-07-25",
-      "country": "CA",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Globe and Mail",
       "slug": "the-globe-and-mail",
       "image": "https://www.frontpages.com/t/2026/07/25/the-globe-and-mail-0803056ov.webp",
@@ -225,16 +1747,6 @@
       "slug": "national-post",
       "image": "https://www.frontpages.com/t/2026/07/25/national-post-0803542v6.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/national-post-0803542v6cq40.webp",
-      "date": "2026-07-25",
-      "country": "CA",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Toronto Sun",
-      "slug": "toronto-sun",
-      "image": "https://www.frontpages.com/t/2026/07/25/toronto-sun-094307ej1.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/toronto-sun-094307ej1cvuv.webp",
       "date": "2026-07-25",
       "country": "CA",
       "category": "geral",
@@ -331,30 +1843,10 @@
       "source": "frontpages"
     },
     {
-      "name": "South China Morning Post",
-      "slug": "south-china-morning-post",
-      "image": "https://www.frontpages.com/t/2026/07/25/south-china-morning-post-000651n9c.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/south-china-morning-post-000651n9c439s.webp",
-      "date": "2026-07-25",
-      "country": "CN",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "China Daily",
       "slug": "china-daily",
       "image": "https://www.frontpages.com/t/2026/07/25/china-daily-00074258b.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/china-daily-00074258bck2u.webp",
-      "date": "2026-07-25",
-      "country": "CN",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "People's Daily | Renmin Ribao",
-      "slug": "people-s-daily",
-      "image": "https://www.frontpages.com/t/2026/07/25/people-s-daily-0025283g0.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/people-s-daily-0025283g0awqt.webp",
       "date": "2026-07-25",
       "country": "CN",
       "category": "geral",
@@ -368,26 +1860,6 @@
       "date": "2026-07-25",
       "country": "HR",
       "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Ekstra Bladet",
-      "slug": "ekstra-bladet",
-      "image": "https://www.frontpages.com/t/2026/07/25/ekstra-bladet-02190377z.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/ekstra-bladet-02190377z8q1j.webp",
-      "date": "2026-07-25",
-      "country": "DK",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Financial Times",
-      "slug": "financial-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/financial-times-004353957.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/financial-times-004353957apyj.webp",
-      "date": "2026-07-25",
-      "country": "UK",
-      "category": "economia",
       "source": "frontpages"
     },
     {
@@ -471,56 +1943,6 @@
       "source": "frontpages"
     },
     {
-      "name": "Hufvudstadsbladet",
-      "slug": "hufvudstadsbladet",
-      "image": "https://www.frontpages.com/t/2026/07/25/hufvudstadsbladet-05220446f.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/hufvudstadsbladet-05220446f9cup.webp",
-      "date": "2026-07-25",
-      "country": "FI",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Le Figaro",
-      "slug": "le-figaro",
-      "image": "https://www.frontpages.com/t/2026/07/25/le-figaro-014910hpc.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/le-figaro-014910hpcdnsz.webp",
-      "date": "2026-07-25",
-      "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Le Parisien",
-      "slug": "le-parisien",
-      "image": "https://www.frontpages.com/t/2026/07/25/le-parisien-090420de0.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/le-parisien-090420de01r4j.webp",
-      "date": "2026-07-25",
-      "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Libération",
-      "slug": "liberation",
-      "image": "https://www.frontpages.com/t/2026/07/25/liberation-0934095p6.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/liberation-0934095p623xx.webp",
-      "date": "2026-07-25",
-      "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "La Tribune",
-      "slug": "la-tribune",
-      "image": "https://www.frontpages.com/t/2026/07/25/la-tribune-001256b38.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/la-tribune-001256b38dbo2.webp",
-      "date": "2026-07-25",
-      "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "La Croix",
       "slug": "la-croix",
       "image": "https://www.frontpages.com/t/2026/07/25/la-croix-072453w43.webp",
@@ -537,86 +1959,6 @@
       "original_image": "https://www.frontpages.com/g/2026/07/25/ouest-france-041445e967bfi.webp",
       "date": "2026-07-25",
       "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corse-Matin",
-      "slug": "corse-matin",
-      "image": "https://www.frontpages.com/t/2026/07/25/corse-matin-000728o28.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corse-matin-000728o288iaq.webp",
-      "date": "2026-07-25",
-      "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "L'Équipe",
-      "slug": "l-equipe",
-      "image": "https://www.frontpages.com/t/2026/07/25/l-equipe-001555qec.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/l-equipe-001555qec3im9.webp",
-      "date": "2026-07-25",
-      "country": "FR",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Le Figaro SPORT",
-      "slug": "le-figaro-sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/le-figaro-sport-034714q4r.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/le-figaro-sport-034714q4r6p81.webp",
-      "date": "2026-07-25",
-      "country": "FR",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Bild",
-      "slug": "bild",
-      "image": "https://www.frontpages.com/t/2026/07/25/bild-001657dk4.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/bild-001657dk4diwk.webp",
-      "date": "2026-07-25",
-      "country": "DE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Süddeutsche Zeitung",
-      "slug": "suddeutsche-zeitung",
-      "image": "https://www.frontpages.com/t/2026/07/25/suddeutsche-zeitung-065445fwq.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/suddeutsche-zeitung-065445fwq4em8.webp",
-      "date": "2026-07-25",
-      "country": "DE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Frankfurter Allgemeine Zeitung",
-      "slug": "frankfurter-allgemeine-zeitung",
-      "image": "https://www.frontpages.com/t/2026/07/25/frankfurter-allgemeine-zeitung-091406f61.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/frankfurter-allgemeine-zeitung-091406f6111mn.webp",
-      "date": "2026-07-25",
-      "country": "DE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Die Welt",
-      "slug": "die-welt",
-      "image": "https://www.frontpages.com/t/2026/07/25/die-welt-001731nxy.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/die-welt-001731nxyajcp.webp",
-      "date": "2026-07-25",
-      "country": "DE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Der Tagesspiegel",
-      "slug": "der-tagesspiegel",
-      "image": "https://www.frontpages.com/t/2026/07/25/der-tagesspiegel-011423vgu.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/der-tagesspiegel-011423vgueeec.webp",
-      "date": "2026-07-25",
-      "country": "DE",
       "category": "geral",
       "source": "frontpages"
     },
@@ -661,72 +2003,12 @@
       "source": "frontpages"
     },
     {
-      "name": "Kathimerini",
-      "slug": "kathimerini",
-      "image": "https://www.frontpages.com/t/2026/07/25/kathimerini-043404r7l.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/kathimerini-043404r7lepwa.webp",
-      "date": "2026-07-25",
-      "country": "GR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "Naftemporiki",
       "slug": "naftemporiki",
       "image": "https://www.frontpages.com/t/2026/07/25/naftemporiki-053847jjy.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/naftemporiki-053847jjy42n7.webp",
       "date": "2026-07-25",
       "country": "GR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Times of India",
-      "slug": "the-times-of-india",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-times-of-india-0821450f6.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-times-of-india-0821450f6a9gu.webp",
-      "date": "2026-07-25",
-      "country": "IN",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Hindu",
-      "slug": "the-hindu",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-hindu-015346kaq.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-hindu-015346kaqbra9.webp",
-      "date": "2026-07-25",
-      "country": "IN",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Hindustan Times",
-      "slug": "hindustan-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/hindustan-times-020622vj5.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/hindustan-times-020622vj58b6u.webp",
-      "date": "2026-07-25",
-      "country": "IN",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Economic Times",
-      "slug": "the-economic-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-economic-times-082057yk0.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-economic-times-082057yk0281e.webp",
-      "date": "2026-07-25",
-      "country": "IN",
-      "category": "economia",
-      "source": "frontpages"
-    },
-    {
-      "name": "Dainik Jagran",
-      "slug": "dainik-jagran",
-      "image": "https://www.frontpages.com/t/2026/07/25/dainik-jagran-094340zbg.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/dainik-jagran-094340zbg5egf.webp",
-      "date": "2026-07-25",
-      "country": "IN",
       "category": "geral",
       "source": "frontpages"
     },
@@ -741,30 +2023,10 @@
       "source": "frontpages"
     },
     {
-      "name": "Kompas",
-      "slug": "kompas",
-      "image": "https://www.frontpages.com/t/2026/07/25/kompas-000546blx.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/kompas-000546blxb5sr.webp",
-      "date": "2026-07-25",
-      "country": "ID",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Irish Times",
       "slug": "the-irish-times",
       "image": "https://www.frontpages.com/t/2026/07/25/the-irish-times-000613b6u.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/the-irish-times-000613b6ulq5m.webp",
-      "date": "2026-07-25",
-      "country": "IE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Irish Daily Mail",
-      "slug": "irish-daily-mail",
-      "image": "https://www.frontpages.com/t/2026/07/25/irish-daily-mail-0303158nh.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/irish-daily-mail-0303158nh8pgg.webp",
       "date": "2026-07-25",
       "country": "IE",
       "category": "geral",
@@ -791,16 +2053,6 @@
       "source": "frontpages"
     },
     {
-      "name": "Irish Daily Mirror",
-      "slug": "irish-daily-mirror",
-      "image": "https://www.frontpages.com/t/2026/07/25/irish-daily-mirror-043417wpi.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/irish-daily-mirror-043417wpic01f.webp",
-      "date": "2026-07-25",
-      "country": "IE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Herald | Ireland",
       "slug": "the-herald-ireland",
       "image": "https://www.frontpages.com/t/2026/07/25/the-herald-ireland-0318318cj.webp",
@@ -821,130 +2073,20 @@
       "source": "frontpages"
     },
     {
-      "name": "La Gazzetta dello Sport",
-      "slug": "la-gazzetta-dello-sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/la-gazzetta-dello-sport-033733cn1.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/la-gazzetta-dello-sport-033733cn1b5e9.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corriere dello Sport",
-      "slug": "corriere-dello-sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/corriere-dello-sport-0206137af.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corriere-dello-sport-0206137af3lt1.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Tuttosport",
-      "slug": "tuttosport",
-      "image": "https://www.frontpages.com/t/2026/07/25/tuttosport-020618o39.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/tuttosport-020618o39cr0o.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "QS Quotidiano Sportivo",
-      "slug": "qs-quotidiano-sportivo",
-      "image": "https://www.frontpages.com/t/2026/07/25/qs-quotidiano-sportivo-053806xv0.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/qs-quotidiano-sportivo-053806xv08lzv.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Il Romanista",
-      "slug": "il-romanista",
-      "image": "https://www.frontpages.com/t/2026/07/25/il-romanista-000139m0h.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/il-romanista-000139m0hbiio.webp",
+      "name": "Il Laziale",
+      "slug": "il-laziale",
+      "image": "https://www.frontpages.com/t/2026/07/25/il-laziale-231538onz.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/il-laziale-231538onzbf2g.webp",
       "date": "2026-07-25",
       "country": "IT",
       "category": "geral",
       "source": "frontpages"
     },
     {
-      "name": "Il Mattino SPORT",
-      "slug": "il-mattino-sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/il-mattino-sport-072530cke.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/il-mattino-sport-072530cke80oy.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Il Gazzettino SPORT",
-      "slug": "il-gazzettino-sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/il-gazzettino-sport-0019444uz.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/il-gazzettino-sport-0019444uzb4ws.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corriere Adriatico SPORT",
-      "slug": "corriere-adriatico-sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/corriere-adriatico-sport-072203sff.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corriere-adriatico-sport-072203sff4dn1.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corriere dello Sport | Roma",
-      "slug": "corriere-dello-sport-roma",
-      "image": "https://www.frontpages.com/t/2026/07/25/corriere-dello-sport-roma-063937i9k.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corriere-dello-sport-roma-063937i9kavhd.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corriere dello Sport | Lombardia",
-      "slug": "corriere-dello-sport-lombardia",
-      "image": "https://www.frontpages.com/t/2026/07/25/corriere-dello-sport-lombardia-06350438w.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corriere-dello-sport-lombardia-06350438w9jd1.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corriere dello Sport | Bologna",
-      "slug": "corriere-dello-sport-bologna",
-      "image": "https://www.frontpages.com/t/2026/07/25/corriere-dello-sport-bologna-063813lte.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corriere-dello-sport-bologna-063813lte33nn.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corriere dello Sport | Firenze",
-      "slug": "corriere-dello-sport-firenze",
-      "image": "https://www.frontpages.com/t/2026/07/25/corriere-dello-sport-firenze-063817ea8.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corriere-dello-sport-firenze-063817ea84ujs.webp",
-      "date": "2026-07-25",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Corriere dello Sport | Campania",
-      "slug": "corriere-dello-sport-campania",
-      "image": "https://www.frontpages.com/t/2026/07/25/corriere-dello-sport-campania-06375931j.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/corriere-dello-sport-campania-06375931jdabl.webp",
+      "name": "Il Messaggero SPORT",
+      "slug": "il-messaggero-sport",
+      "image": "https://www.frontpages.com/t/2026/07/25/il-messaggero-sport-234456rug.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/il-messaggero-sport-234456rug1hov.webp",
       "date": "2026-07-25",
       "country": "IT",
       "category": "desporto",
@@ -971,140 +2113,10 @@
       "source": "frontpages"
     },
     {
-      "name": "Yomiuri Shinbun",
-      "slug": "yomiuri-shinbun",
-      "image": "https://www.frontpages.com/t/2026/07/25/yomiuri-shinbun-000450gll.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/yomiuri-shinbun-000450gll6u3q.webp",
-      "date": "2026-07-25",
-      "country": "JP",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Mainichi Shinbun",
-      "slug": "mainichi-shinbun",
-      "image": "https://www.frontpages.com/t/2026/07/25/mainichi-shinbun-000608310.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/mainichi-shinbun-0006083101yti.webp",
-      "date": "2026-07-25",
-      "country": "JP",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Daily Nation",
-      "slug": "daily-nation-kenya",
-      "image": "https://www.frontpages.com/t/2026/07/25/daily-nation-kenya-000435pzi.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/daily-nation-kenya-000435pzi5ooq.webp",
-      "date": "2026-07-25",
-      "country": "KE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "New Straits Times",
-      "slug": "new-straits-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/new-straits-times-0003056e4.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/new-straits-times-0003056e43xtk.webp",
-      "date": "2026-07-25",
-      "country": "MY",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Star",
-      "slug": "the-star-malaysia",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-star-malaysia-000359fws.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-star-malaysia-000359fwsb8di.webp",
-      "date": "2026-07-25",
-      "country": "MY",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Sin Chew Daily",
-      "slug": "sin-chew-daily",
-      "image": "https://www.frontpages.com/t/2026/07/25/sin-chew-daily-000423n69.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/sin-chew-daily-000423n697zcm.webp",
-      "date": "2026-07-25",
-      "country": "MY",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Sun | Malaysia",
-      "slug": "the-sun-malaysia",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-sun-malaysia-000418fpf.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-sun-malaysia-000418fpfdtqt.webp",
-      "date": "2026-07-25",
-      "country": "MY",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Berita Harian",
-      "slug": "berita-harian-malaysia",
-      "image": "https://www.frontpages.com/t/2026/07/25/berita-harian-malaysia-000339774.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/berita-harian-malaysia-000339774f23x.webp",
-      "date": "2026-07-25",
-      "country": "MY",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Harian Metro",
-      "slug": "harian-metro",
-      "image": "https://www.frontpages.com/t/2026/07/25/harian-metro-000536imy.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/harian-metro-000536imy4lqh.webp",
-      "date": "2026-07-25",
-      "country": "MY",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Universal (Mexico)",
-      "slug": "el-universal-mexico",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-universal-mexico-105329w0n.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-universal-mexico-105329w0n8bmt.webp",
-      "date": "2026-07-25",
-      "country": "MX",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "La Jornada",
       "slug": "la-jornada",
       "image": "https://www.frontpages.com/t/2026/07/25/la-jornada-131806u3h.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/la-jornada-131806u3h989m.webp",
-      "date": "2026-07-25",
-      "country": "MX",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Reforma",
-      "slug": "reforma",
-      "image": "https://www.frontpages.com/t/2026/07/25/reforma-121738tt4.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/reforma-121738tt4djyg.webp",
-      "date": "2026-07-25",
-      "country": "MX",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Milenio",
-      "slug": "milenio",
-      "image": "https://www.frontpages.com/t/2026/07/25/milenio-140318uoa.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/milenio-140318uoak1kw.webp",
-      "date": "2026-07-25",
-      "country": "MX",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Diario de Juárez",
-      "slug": "el-diario-de-juarez",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-diario-de-juarez-0953570uf.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-diario-de-juarez-0953570ufd4jm.webp",
       "date": "2026-07-25",
       "country": "MX",
       "category": "geral",
@@ -1121,30 +2133,10 @@
       "source": "frontpages"
     },
     {
-      "name": "El Sol de México",
-      "slug": "el-sol-de-mexico",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-sol-de-mexico-092838cbg.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-sol-de-mexico-092838cbgacmo.webp",
-      "date": "2026-07-25",
-      "country": "MX",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "Noroeste",
       "slug": "noroeste",
       "image": "https://www.frontpages.com/t/2026/07/25/noroeste-123026t5e.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/noroeste-123026t5epbgs.webp",
-      "date": "2026-07-25",
-      "country": "MX",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Esto",
-      "slug": "esto",
-      "image": "https://www.frontpages.com/t/2026/07/25/esto-101806078.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/esto-101806078bqn3.webp",
       "date": "2026-07-25",
       "country": "MX",
       "category": "geral",
@@ -1251,90 +2243,10 @@
       "source": "frontpages"
     },
     {
-      "name": "The Punch",
-      "slug": "the-punch",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-punch-095334fzd.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-punch-095334fzdep42.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "Daily Trust",
       "slug": "daily-trust",
       "image": "https://www.frontpages.com/t/2026/07/25/daily-trust-165814iec.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/daily-trust-165814iec5601.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Vanguard",
-      "slug": "vanguard-nigeria",
-      "image": "https://www.frontpages.com/t/2026/07/25/vanguard-nigeria-0215543do.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/vanguard-nigeria-0215543do6wok.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "ThisDay",
-      "slug": "thisday",
-      "image": "https://www.frontpages.com/t/2026/07/25/thisday-082352gql.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/thisday-082352gql2onc.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Nigerian Tribune",
-      "slug": "nigerian-tribune",
-      "image": "https://www.frontpages.com/t/2026/07/25/nigerian-tribune-071332nkz.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/nigerian-tribune-071332nkz1bbm.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Nation (Nigeria)",
-      "slug": "the-nation-nigeria",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-nation-nigeria-071008o9d.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-nation-nigeria-071008o9dkgpk.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "BusinessDay",
-      "slug": "businessday",
-      "image": "https://www.frontpages.com/t/2026/07/25/businessday-164310s6o.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/businessday-164310s6o3ebk.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "economia",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Sun (Nigeria)",
-      "slug": "the-sun-nigeria",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-sun-nigeria-082455vx9.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-sun-nigeria-082455vx94wy5.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Daily Times (Nigeria)",
-      "slug": "the-daily-times-nigeria",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-daily-times-nigeria-0824294la.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-daily-times-nigeria-0824294laa3qs.webp",
       "date": "2026-07-25",
       "country": "NG",
       "category": "geral",
@@ -1348,16 +2260,6 @@
       "date": "2026-07-25",
       "country": "NG",
       "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Punch Sports Extra",
-      "slug": "punch-sports-extra",
-      "image": "https://www.frontpages.com/t/2026/07/25/punch-sports-extra-1003207gy.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/punch-sports-extra-1003207gyaxhs.webp",
-      "date": "2026-07-25",
-      "country": "NG",
-      "category": "desporto",
       "source": "frontpages"
     },
     {
@@ -1381,36 +2283,6 @@
       "source": "frontpages"
     },
     {
-      "name": "Dagens Næringsliv | DN",
-      "slug": "dagens-naeringsliv",
-      "image": "https://www.frontpages.com/t/2026/07/25/dagens-naeringsliv-000630fug.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/dagens-naeringsliv-000630fugests.webp",
-      "date": "2026-07-25",
-      "country": "NO",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Aftenposten",
-      "slug": "aftenposten",
-      "image": "https://www.frontpages.com/t/2026/07/25/aftenposten-002915hev.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/aftenposten-002915hevf1n0.webp",
-      "date": "2026-07-25",
-      "country": "NO",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Verdens Gang | VG",
-      "slug": "verdens-gang",
-      "image": "https://www.frontpages.com/t/2026/07/25/verdens-gang-0330159ow.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/verdens-gang-0330159owdv3b.webp",
-      "date": "2026-07-25",
-      "country": "NO",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "Dagbladet",
       "slug": "dagbladet",
       "image": "https://www.frontpages.com/t/2026/07/25/dagbladet-012834kos.webp",
@@ -1425,16 +2297,6 @@
       "slug": "klassekampen",
       "image": "https://www.frontpages.com/t/2026/07/25/klassekampen-041509f8w.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/klassekampen-041509f8wb5ob.webp",
-      "date": "2026-07-25",
-      "country": "NO",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Bergens Tidende",
-      "slug": "bergens-tidende",
-      "image": "https://www.frontpages.com/t/2026/07/25/bergens-tidende-074831i3b.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/bergens-tidende-074831i3b1ngi.webp",
       "date": "2026-07-25",
       "country": "NO",
       "category": "geral",
@@ -1511,120 +2373,20 @@
       "source": "frontpages"
     },
     {
-      "name": "Philippine Daily Inquirer",
-      "slug": "philippine-daily-inquirer",
-      "image": "https://www.frontpages.com/t/2026/07/25/philippine-daily-inquirer-000503dkt.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/philippine-daily-inquirer-000503dktd6ot.webp",
+      "name": "Arab News",
+      "slug": "arab-news",
+      "image": "https://www.frontpages.com/t/2026/07/25/arab-news-234051674.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/arab-news-2340516746jn2.webp",
       "date": "2026-07-25",
-      "country": "PH",
+      "country": "SA",
       "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Philippine Star",
-      "slug": "the-philippine-star",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-philippine-star-000516t05.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-philippine-star-000516t058puc.webp",
-      "date": "2026-07-25",
-      "country": "PH",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Público",
-      "slug": "publico",
-      "image": "https://www.frontpages.com/t/2026/07/25/publico-004220o7o.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/publico-004220o7orsb9.webp",
-      "date": "2026-07-25",
-      "country": "PT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Correio da Manhã",
-      "slug": "correio-da-manha",
-      "image": "https://www.frontpages.com/t/2026/07/25/correio-da-manha-050913rxb.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/correio-da-manha-050913rxb85cw.webp",
-      "date": "2026-07-25",
-      "country": "PT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Jornal de Notícias",
-      "slug": "jornal-de-noticias",
-      "image": "https://www.frontpages.com/t/2026/07/25/jornal-de-noticias-041438jfm.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/jornal-de-noticias-041438jfm2ow3.webp",
-      "date": "2026-07-25",
-      "country": "PT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Record",
-      "slug": "record",
-      "image": "https://www.frontpages.com/t/2026/07/25/record-pt-045739awy.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/record-pt-045739awy1npb.webp",
-      "date": "2026-07-25",
-      "country": "PT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "A Bola",
-      "slug": "a-bola",
-      "image": "https://www.frontpages.com/t/2026/07/25/a-bola-040949sv4.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/a-bola-040949sv49493.webp",
-      "date": "2026-07-25",
-      "country": "PT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "O Jogo",
-      "slug": "o-jogo",
-      "image": "https://www.frontpages.com/t/2026/07/25/o-jogo-042417qar.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/o-jogo-042417qarafft.webp",
-      "date": "2026-07-25",
-      "country": "PT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Gulf Times",
-      "slug": "gulf-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/gulf-times-062628vfv.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/gulf-times-062628vfv5q1b.webp",
-      "date": "2026-07-25",
-      "country": "QA",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Gulf Times Business",
-      "slug": "gulf-times-business",
-      "image": "https://www.frontpages.com/t/2026/07/25/gulf-times-business-1623144nt.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/gulf-times-business-1623144nt9vqm.webp",
-      "date": "2026-07-25",
-      "country": "QA",
-      "category": "economia",
-      "source": "frontpages"
-    },
-    {
-      "name": "Gulf Times Sport",
-      "slug": "gulf-times-sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/gulf-times-sport-165305hdw.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/gulf-times-sport-165305hdwb6sh.webp",
-      "date": "2026-07-25",
-      "country": "QA",
-      "category": "desporto",
       "source": "frontpages"
     },
     {
       "name": "The Herald | Scotland",
       "slug": "the-herald-scotland",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-herald-scotland-0509095av.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-herald-scotland-0509095av5tfn.webp",
+      "image": "https://www.frontpages.com/t/2026/07/25/the-herald-scotland-233902ask.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/the-herald-scotland-233902ask7xuo.webp",
       "date": "2026-07-25",
       "country": "UK",
       "category": "geral",
@@ -1651,16 +2413,6 @@
       "source": "frontpages"
     },
     {
-      "name": "The Straits Times",
-      "slug": "the-straits-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-straits-times-000641wcg.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-straits-times-000641wcgd1gg.webp",
-      "date": "2026-07-25",
-      "country": "SG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Business Times | Singapore",
       "slug": "the-business-times",
       "image": "https://www.frontpages.com/t/2026/07/25/the-business-times-000734pu4.webp",
@@ -1671,200 +2423,10 @@
       "source": "frontpages"
     },
     {
-      "name": "Lianhe Zaobao",
-      "slug": "lianhe-zaobao",
-      "image": "https://www.frontpages.com/t/2026/07/25/lianhe-zaobao-000312xzv.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/lianhe-zaobao-000312xzvckmc.webp",
-      "date": "2026-07-25",
-      "country": "SG",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El País",
-      "slug": "el-pais",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-pais-0031230o0.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-pais-0031230o0dp8f.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "La Vanguardia",
-      "slug": "la-vanguardia",
-      "image": "https://www.frontpages.com/t/2026/07/25/la-vanguardia-020033elm.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/la-vanguardia-020033elm11vs.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "ABC",
-      "slug": "abc-es",
-      "image": "https://www.frontpages.com/t/2026/07/25/abc-es-033717p6j.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/abc-es-033717p6j2vod.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "La Razón",
-      "slug": "la-razon",
-      "image": "https://www.frontpages.com/t/2026/07/25/la-razon-0234540x9.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/la-razon-0234540x96yvz.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Periódico de Catalunya",
-      "slug": "el-periodico-de-catalunya",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-periodico-de-catalunya-025100gfe.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-periodico-de-catalunya-025100gfe4o59.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Diario Vasco",
-      "slug": "el-diario-vasco",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-diario-vasco-051851cc5.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-diario-vasco-051851cc57nj6.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Economista",
-      "slug": "el-economista",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-economista-000801jz6.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-economista-000801jz66xge.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "economia",
-      "source": "frontpages"
-    },
-    {
-      "name": "Diario de Ibiza",
-      "slug": "diario-de-ibiza",
-      "image": "https://www.frontpages.com/t/2026/07/25/diario-de-ibiza-021926ug5.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/diario-de-ibiza-021926ug597h4.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Correo",
-      "slug": "el-correo",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-correo-050845vlo.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-correo-050845vlodwjl.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Diario SUR",
-      "slug": "diario-sur",
-      "image": "https://www.frontpages.com/t/2026/07/25/diario-sur-024648u42.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/diario-sur-024648u42endm.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Marca",
-      "slug": "marca",
-      "image": "https://www.frontpages.com/t/2026/07/25/marca-001839857.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/marca-001839857d85s.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "AS",
-      "slug": "as",
-      "image": "https://www.frontpages.com/t/2026/07/25/as-0348058jp.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/as-0348058jp3wez.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Mundo Deportivo",
-      "slug": "mundo-deportivo",
-      "image": "https://www.frontpages.com/t/2026/07/25/mundo-deportivo-031956ukx.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/mundo-deportivo-031956ukx3odk.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "SPORT",
-      "slug": "sport",
-      "image": "https://www.frontpages.com/t/2026/07/25/sport-es-001747cdf.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/sport-es-001747cdf2dxj.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Superdeporte",
-      "slug": "superdeporte",
-      "image": "https://www.frontpages.com/t/2026/07/25/superdeporte-002113tf1.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/superdeporte-002113tf1pibk.webp",
-      "date": "2026-07-25",
-      "country": "ES",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Dagens Nyheter",
-      "slug": "dagens-nyheter",
-      "image": "https://www.frontpages.com/t/2026/07/25/dagens-nyheter-082254c8y.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/dagens-nyheter-082254c8y6d55.webp",
-      "date": "2026-07-25",
-      "country": "SE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Svenska Dagbladet",
-      "slug": "svenska-dagbladet",
-      "image": "https://www.frontpages.com/t/2026/07/25/svenska-dagbladet-0608392zc.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/svenska-dagbladet-0608392zc3zv6.webp",
-      "date": "2026-07-25",
-      "country": "SE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "SvD Näringsliv",
       "slug": "svd-naringsliv",
       "image": "https://www.frontpages.com/t/2026/07/25/svd-naringsliv-081852396.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/svd-naringsliv-0818523964ss6.webp",
-      "date": "2026-07-25",
-      "country": "SE",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Aftonbladet",
-      "slug": "aftonbladet",
-      "image": "https://www.frontpages.com/t/2026/07/25/aftonbladet-051929c25.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/aftonbladet-051929c25bgw6.webp",
       "date": "2026-07-25",
       "country": "SE",
       "category": "geral",
@@ -1881,30 +2443,10 @@
       "source": "frontpages"
     },
     {
-      "name": "Sportbladet",
-      "slug": "sportbladet",
-      "image": "https://www.frontpages.com/t/2026/07/25/sportbladet-060749kqf.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/sportbladet-060749kqfdhau.webp",
-      "date": "2026-07-25",
-      "country": "SE",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
       "name": "NZZ | Neue Zürcher Zeitung",
       "slug": "neue-zurcher-zeitung",
-      "image": "https://www.frontpages.com/t/2026/07/25/neue-zurcher-zeitung-000335qwi.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/neue-zurcher-zeitung-000335qwi4m2b.webp",
-      "date": "2026-07-25",
-      "country": "CH",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Blick",
-      "slug": "blick",
-      "image": "https://www.frontpages.com/t/2026/07/25/blick-00301285q.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/blick-00301285q7i8t.webp",
+      "image": "https://www.frontpages.com/t/2026/07/25/neue-zurcher-zeitung-235700jm2.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/25/neue-zurcher-zeitung-235700jm2cubn.webp",
       "date": "2026-07-25",
       "country": "CH",
       "category": "geral",
@@ -1971,16 +2513,6 @@
       "source": "frontpages"
     },
     {
-      "name": "Bangkok Post",
-      "slug": "bangkok-post",
-      "image": "https://www.frontpages.com/t/2026/07/25/bangkok-post-000334zxv.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/bangkok-post-000334zxv91y2.webp",
-      "date": "2026-07-25",
-      "country": "TH",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "Western Mail | Wales",
       "slug": "western-mail-wales",
       "image": "https://www.frontpages.com/t/2026/07/25/western-mail-wales-001906rx7.webp",
@@ -1991,80 +2523,10 @@
       "source": "frontpages"
     },
     {
-      "name": "The New York Times",
-      "slug": "the-new-york-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-new-york-times-071342iin.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-new-york-times-071342iinat1m.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Los Angeles Times",
-      "slug": "los-angeles-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/los-angeles-times-095310plt.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/los-angeles-times-095310plteapi.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Washington Post",
-      "slug": "the-washington-post",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-washington-post-0714106bi.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-washington-post-0714106bi8v32.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "New York Post",
-      "slug": "new-york-post",
-      "image": "https://www.frontpages.com/t/2026/07/25/new-york-post-070017lsm.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/new-york-post-070017lsm3yv1.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Newsday",
-      "slug": "newsday",
-      "image": "https://www.frontpages.com/t/2026/07/25/newsday-0002043a3.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/newsday-0002043a3azb3.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Boston Globe",
       "slug": "the-boston-globe",
       "image": "https://www.frontpages.com/t/2026/07/25/the-boston-globe-1033388ea.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/the-boston-globe-1033388ea206y.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Arizona Republic",
-      "slug": "the-arizona-republic",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-arizona-republic-093848w7o.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-arizona-republic-093848w7o96ha.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Houston Chronicle",
-      "slug": "houston-chronicle",
-      "image": "https://www.frontpages.com/t/2026/07/25/houston-chronicle-074900r70.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/houston-chronicle-074900r70e6c3.webp",
       "date": "2026-07-25",
       "country": "US",
       "category": "geral",
@@ -2091,116 +2553,6 @@
       "source": "frontpages"
     },
     {
-      "name": "NY Daily News",
-      "slug": "new-york-daily-news",
-      "image": "https://www.frontpages.com/t/2026/07/25/new-york-daily-news-121846zfj.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/new-york-daily-news-121846zfj4hc7.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Chicago Tribune",
-      "slug": "chicago-tribune",
-      "image": "https://www.frontpages.com/t/2026/07/25/chicago-tribune-121857rby.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/chicago-tribune-121857rby9vvm.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Minnesota Star Tribune",
-      "slug": "star-tribune",
-      "image": "https://www.frontpages.com/t/2026/07/25/star-tribune-12175561t.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/star-tribune-12175561t8jkt.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Dallas Morning News",
-      "slug": "the-dallas-morning-news",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-dallas-morning-news-095350xmg.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-dallas-morning-news-095350xmg8w57.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Chicago Sun-Times",
-      "slug": "chicago-sun-times",
-      "image": "https://www.frontpages.com/t/2026/07/25/chicago-sun-times-074843u1i.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/chicago-sun-times-074843u1i57wd.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Philadelphia Inquirer",
-      "slug": "the-philadelphia-inquirer",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-philadelphia-inquirer-091330lyq.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-philadelphia-inquirer-091330lyq3nl1.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Oklahoman",
-      "slug": "the-oklahoman",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-oklahoman-125833gsr.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-oklahoman-125833gsr7roc.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Milwaukee Journal Sentinel",
-      "slug": "milwaukee-journal-sentinel",
-      "image": "https://www.frontpages.com/t/2026/07/25/milwaukee-journal-sentinel-081845fj4.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/milwaukee-journal-sentinel-081845fj48udr.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Palm Beach Post",
-      "slug": "the-palm-beach-post",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-palm-beach-post-021810f67.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-palm-beach-post-021810f673f6w.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Columbus Dispatch",
-      "slug": "the-columbus-dispatch",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-columbus-dispatch-091318vud.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-columbus-dispatch-091318vudbflu.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Austin American-Statesman",
-      "slug": "austin-american-statesman",
-      "image": "https://www.frontpages.com/t/2026/07/25/austin-american-statesman-035424pbz.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/austin-american-statesman-035424pbz6dcd.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "Las Vegas Review-Journal",
       "slug": "las-vegas-review-journal",
       "image": "https://www.frontpages.com/t/2026/07/25/las-vegas-review-journal-0953426g3.webp",
@@ -2208,26 +2560,6 @@
       "date": "2026-07-25",
       "country": "US",
       "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Commercial Appeal",
-      "slug": "the-commercial-appeal",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-commercial-appeal-080348zp0.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-commercial-appeal-080348zp096wt.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "La Opinión",
-      "slug": "la-opinion",
-      "image": "https://www.frontpages.com/t/2026/07/25/la-opinion-093842h80.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/la-opinion-093842h809e9k.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
       "source": "frontpages"
     },
     {
@@ -2251,82 +2583,12 @@
       "source": "frontpages"
     },
     {
-      "name": "The Atlanta Journal-Constitution",
-      "slug": "the-atlanta-journal-constitution",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-atlanta-journal-constitution-090828815.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-atlanta-journal-constitution-0908288151egw.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Diario NY",
-      "slug": "el-diario-ny",
-      "image": "https://www.frontpages.com/t/2026/07/25/el-diario-ny-0813442fy.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/el-diario-ny-0813442fy32na.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The San Diego Union-Tribune",
       "slug": "the-san-diego-union-tribune",
       "image": "https://www.frontpages.com/t/2026/07/25/the-san-diego-union-tribune-121813mrl.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/25/the-san-diego-union-tribune-121813mrl5b86.webp",
       "date": "2026-07-25",
       "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Washington Post SPORTS",
-      "slug": "the-washington-post-sports",
-      "image": "https://www.frontpages.com/t/2026/07/25/the-washington-post-sports-123048i3l.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/the-washington-post-sports-123048i3l1ttq.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "NY Daily News SPORTS",
-      "slug": "new-york-daily-news-sports",
-      "image": "https://www.frontpages.com/t/2026/07/25/new-york-daily-news-sports-120753ktu.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/new-york-daily-news-sports-120753ktu1nwu.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "New York Post SPORTS",
-      "slug": "new-york-post-sports",
-      "image": "https://www.frontpages.com/t/2026/07/25/new-york-post-sports-071432ydm.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/new-york-post-sports-071432ydmtu52.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Chicago Tribune SPORTS",
-      "slug": "chicago-tribune-sports",
-      "image": "https://www.frontpages.com/t/2026/07/25/chicago-tribune-sports-120718wsc.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/chicago-tribune-sports-120718wscdula.webp",
-      "date": "2026-07-25",
-      "country": "US",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Hürriyet",
-      "slug": "hurriyet",
-      "image": "https://www.frontpages.com/t/2026/07/25/hurriyet-043450w1d.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/hurriyet-043450w1d8z0o.webp",
-      "date": "2026-07-25",
-      "country": "TR",
       "category": "geral",
       "source": "frontpages"
     },
@@ -2351,35 +2613,115 @@
       "source": "frontpages"
     },
     {
-      "name": "Nhân Dân",
-      "slug": "nhan-dan",
-      "image": "https://www.frontpages.com/t/2026/07/25/nhan-dan-000441z38.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/25/nhan-dan-000441z3870ux.webp",
+      "name": "The National | Scotland",
+      "slug": "the-national-scotland",
+      "image": "https://www.frontpages.com/t/2026/07/26/the-national-scotland-001757t92.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/26/the-national-scotland-001757t923mva.webp",
       "date": "2026-07-25",
-      "country": "VN",
+      "country": "UK",
       "category": "geral",
       "source": "frontpages"
     }
   ],
   "2026-07-24": [
     {
-      "name": "The Sydney Morning Herald",
-      "slug": "the-sydney-morning-herald",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-sydney-morning-herald-231224bsp.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-sydney-morning-herald-231224bspeo7l.webp",
+      "name": "Diário de Notícias",
+      "slug": "diario-de-noticias",
+      "image": "https://www.frontpages.com/t/2026/07/24/diario-de-noticias-0244223fr.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/diario-de-noticias-0244223fr1rfn.webp",
       "date": "2026-07-24",
-      "country": "AU",
+      "country": "PT",
       "category": "geral",
       "source": "frontpages"
     },
     {
-      "name": "The Age",
-      "slug": "the-age",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-age-232014ltk.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-age-232014ltk1wcy.webp",
+      "name": "Expresso",
+      "slug": "expresso",
+      "image": "https://www.frontpages.com/t/2026/07/24/expresso-pt-07201840f.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/expresso-pt-07201840fefvi.webp",
       "date": "2026-07-24",
-      "country": "AU",
+      "country": "PT",
       "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Nascer do Sol",
+      "slug": "nascer-do-sol",
+      "image": "https://www.frontpages.com/t/2026/07/24/nascer-do-sol-0721475gi.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/nascer-do-sol-0721475gi6ehq.webp",
+      "date": "2026-07-24",
+      "country": "PT",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "O Jornal Económico",
+      "slug": "o-jornal-economico",
+      "image": "https://www.frontpages.com/t/2026/07/24/o-jornal-economico-070343sa7.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/o-jornal-economico-070343sa78s4a.webp",
+      "date": "2026-07-24",
+      "country": "PT",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "20 minutos",
+      "slug": "20-minutos",
+      "image": "https://www.frontpages.com/t/2026/07/24/20-minutos-033255xou.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/20-minutos-033255xou68dk.webp",
+      "date": "2026-07-24",
+      "country": "ES",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Expansión",
+      "slug": "expansion",
+      "image": "https://www.frontpages.com/t/2026/07/24/expansion-093812m13.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/expansion-093812m132dqb.webp",
+      "date": "2026-07-24",
+      "country": "ES",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "Morning Star Sport",
+      "slug": "morning-star-sport",
+      "image": "https://www.frontpages.com/t/2026/07/24/morning-star-sport-231144or5.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/morning-star-sport-231144or5bgen.webp",
+      "date": "2026-07-24",
+      "country": "UK",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
+      "name": "USA Today",
+      "slug": "usa-today",
+      "image": "https://www.frontpages.com/t/2026/07/24/usa-today-071311iv5.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/usa-today-071311iv5asw0.webp",
+      "date": "2026-07-24",
+      "country": "US",
+      "category": "geral",
+      "source": "frontpages"
+    },
+    {
+      "name": "Valor Econômico",
+      "slug": "valor-economico",
+      "image": "https://www.frontpages.com/t/2026/07/24/valor-economico-063734trd.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/valor-economico-063734trdbiqj.webp",
+      "date": "2026-07-24",
+      "country": "BR",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "Handelsblatt",
+      "slug": "handelsblatt",
+      "image": "https://www.frontpages.com/t/2026/07/24/handelsblatt-083430la3.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/24/handelsblatt-083430la38z3p.webp",
+      "date": "2026-07-24",
+      "country": "DE",
+      "category": "economia",
       "source": "frontpages"
     },
     {
@@ -2399,26 +2741,6 @@
       "original_image": "https://www.frontpages.com/g/2026/07/24/the-saturday-paper-232558rgtew4m.webp",
       "date": "2026-07-24",
       "country": "AU",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Valor Econômico",
-      "slug": "valor-economico",
-      "image": "https://www.frontpages.com/t/2026/07/24/valor-economico-063734trd.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/valor-economico-063734trdbiqj.webp",
-      "date": "2026-07-24",
-      "country": "BR",
-      "category": "economia",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Province",
-      "slug": "the-province",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-province-090852onb.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-province-090852onbcba4.webp",
-      "date": "2026-07-24",
-      "country": "CA",
       "category": "geral",
       "source": "frontpages"
     },
@@ -2453,16 +2775,6 @@
       "source": "frontpages"
     },
     {
-      "name": "Manchester Evening News",
-      "slug": "manchester-evening-news",
-      "image": "https://www.frontpages.com/t/2026/07/24/manchester-evening-news-083504m3i.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/manchester-evening-news-083504m3i70a6.webp",
-      "date": "2026-07-24",
-      "country": "UK",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "Bristol Post",
       "slug": "bristol-post",
       "image": "https://www.frontpages.com/t/2026/07/24/bristol-post-002011umf.webp",
@@ -2470,46 +2782,6 @@
       "date": "2026-07-24",
       "country": "UK",
       "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Morning Star Sport",
-      "slug": "morning-star-sport",
-      "image": "https://www.frontpages.com/t/2026/07/24/morning-star-sport-231144or5.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/morning-star-sport-231144or5bgen.webp",
-      "date": "2026-07-24",
-      "country": "UK",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Le Monde",
-      "slug": "le-monde",
-      "image": "https://www.frontpages.com/t/2026/07/24/le-monde-233106741.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/le-monde-233106741rn6q.webp",
-      "date": "2026-07-24",
-      "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Les Échos",
-      "slug": "les-echos",
-      "image": "https://www.frontpages.com/t/2026/07/24/les-echos-1014121p7.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/les-echos-1014121p7aroq.webp",
-      "date": "2026-07-24",
-      "country": "FR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Handelsblatt",
-      "slug": "handelsblatt",
-      "image": "https://www.frontpages.com/t/2026/07/24/handelsblatt-083430la3.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/handelsblatt-083430la38z3p.webp",
-      "date": "2026-07-24",
-      "country": "DE",
-      "category": "economia",
       "source": "frontpages"
     },
     {
@@ -2543,26 +2815,6 @@
       "source": "frontpages"
     },
     {
-      "name": "The Jerusalem Post",
-      "slug": "the-jerusalem-post",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-jerusalem-post-043843y5m.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-jerusalem-post-043843y5m7cqy.webp",
-      "date": "2026-07-24",
-      "country": "IL",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Haaretz",
-      "slug": "haaretz",
-      "image": "https://www.frontpages.com/t/2026/07/24/haaretz-050521wz8.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/haaretz-050521wz8dtxc.webp",
-      "date": "2026-07-24",
-      "country": "IL",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Jewish Chronicle",
       "slug": "the-jewish-chronicle",
       "image": "https://www.frontpages.com/t/2026/07/24/the-jewish-chronicle-001422e27.webp",
@@ -2570,26 +2822,6 @@
       "date": "2026-07-24",
       "country": "IL",
       "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Il Laziale",
-      "slug": "il-laziale",
-      "image": "https://www.frontpages.com/t/2026/07/24/il-laziale-2315351jx.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/il-laziale-2315351jx4622.webp",
-      "date": "2026-07-24",
-      "country": "IT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Il Messaggero SPORT",
-      "slug": "il-messaggero-sport",
-      "image": "https://www.frontpages.com/t/2026/07/24/il-messaggero-sport-234930ba7.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/il-messaggero-sport-234930ba7dbeq.webp",
-      "date": "2026-07-24",
-      "country": "IT",
-      "category": "desporto",
       "source": "frontpages"
     },
     {
@@ -2683,46 +2915,6 @@
       "source": "frontpages"
     },
     {
-      "name": "Diário de Notícias",
-      "slug": "diario-de-noticias",
-      "image": "https://www.frontpages.com/t/2026/07/24/diario-de-noticias-0244223fr.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/diario-de-noticias-0244223fr1rfn.webp",
-      "date": "2026-07-24",
-      "country": "PT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Expresso",
-      "slug": "expresso",
-      "image": "https://www.frontpages.com/t/2026/07/24/expresso-pt-07201840f.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/expresso-pt-07201840fefvi.webp",
-      "date": "2026-07-24",
-      "country": "PT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Nascer do Sol",
-      "slug": "nascer-do-sol",
-      "image": "https://www.frontpages.com/t/2026/07/24/nascer-do-sol-0721475gi.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/nascer-do-sol-0721475gi6ehq.webp",
-      "date": "2026-07-24",
-      "country": "PT",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "O Jornal Económico",
-      "slug": "o-jornal-economico",
-      "image": "https://www.frontpages.com/t/2026/07/24/o-jornal-economico-070343sa7.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/o-jornal-economico-070343sa78s4a.webp",
-      "date": "2026-07-24",
-      "country": "PT",
-      "category": "economia",
-      "source": "frontpages"
-    },
-    {
       "name": "Adevarul",
       "slug": "adevarul",
       "image": "https://www.frontpages.com/t/2026/07/24/adevarul-0015016qh.webp",
@@ -2759,26 +2951,6 @@
       "original_image": "https://www.frontpages.com/g/2026/07/24/ziarul-financiar-001739h98c3hz.webp",
       "date": "2026-07-24",
       "country": "RO",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Arab News",
-      "slug": "arab-news",
-      "image": "https://www.frontpages.com/t/2026/07/24/arab-news-2308120t2.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/arab-news-2308120t23gc6.webp",
-      "date": "2026-07-24",
-      "country": "SA",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The National | Scotland",
-      "slug": "the-national-scotland",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-national-scotland-230900my2.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-national-scotland-230900my2c2wv.webp",
-      "date": "2026-07-24",
-      "country": "UK",
       "category": "geral",
       "source": "frontpages"
     },
@@ -2863,36 +3035,6 @@
       "source": "frontpages"
     },
     {
-      "name": "El Mundo",
-      "slug": "el-mundo",
-      "image": "https://www.frontpages.com/t/2026/07/24/el-mundo-231944q47.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/el-mundo-231944q471d4e.webp",
-      "date": "2026-07-24",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Expansión",
-      "slug": "expansion",
-      "image": "https://www.frontpages.com/t/2026/07/24/expansion-093812m13.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/expansion-093812m132dqb.webp",
-      "date": "2026-07-24",
-      "country": "ES",
-      "category": "economia",
-      "source": "frontpages"
-    },
-    {
-      "name": "20 minutos | Madrid",
-      "slug": "20-minutos",
-      "image": "https://www.frontpages.com/t/2026/07/24/20-minutos-033255xou.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/20-minutos-033255xou68dk.webp",
-      "date": "2026-07-24",
-      "country": "ES",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "20 minutos | Barcelona",
       "slug": "20-minutos-barcelona",
       "image": "https://www.frontpages.com/t/2026/07/24/20-minutos-barcelona-033248zaz.webp",
@@ -2900,16 +3042,6 @@
       "date": "2026-07-24",
       "country": "ES",
       "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "L'Esportiu",
-      "slug": "l-esportiu",
-      "image": "https://www.frontpages.com/t/2026/07/24/l-esportiu-234753ldc.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/l-esportiu-234753ldcbe5m.webp",
-      "date": "2026-07-24",
-      "country": "ES",
-      "category": "desporto",
       "source": "frontpages"
     },
     {
@@ -2943,80 +3075,10 @@
       "source": "frontpages"
     },
     {
-      "name": "USA Today",
-      "slug": "usa-today",
-      "image": "https://www.frontpages.com/t/2026/07/24/usa-today-071311iv5.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/usa-today-071311iv5asw0.webp",
-      "date": "2026-07-24",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
       "name": "The Washington Times",
       "slug": "the-washington-times",
       "image": "https://www.frontpages.com/t/2026/07/24/the-washington-times-0711245jq.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/24/the-washington-times-0711245jqd8mu.webp",
-      "date": "2026-07-24",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Miami Herald",
-      "slug": "miami-herald",
-      "image": "https://www.frontpages.com/t/2026/07/24/miami-herald-025246yu4.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/miami-herald-025246yu498i2.webp",
-      "date": "2026-07-24",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Charlotte Observer",
-      "slug": "the-charlotte-observer",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-charlotte-observer-0644189bk.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-charlotte-observer-0644189bk54rr.webp",
-      "date": "2026-07-24",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Kansas City Star",
-      "slug": "the-kansas-city-star",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-kansas-city-star-060950x5h.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-kansas-city-star-060950x5h5fz5.webp",
-      "date": "2026-07-24",
-      "country": "US",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "The Sacramento Bee",
-      "slug": "the-sacramento-bee",
-      "image": "https://www.frontpages.com/t/2026/07/24/the-sacramento-bee-062154ybi.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/the-sacramento-bee-062154ybipv2z.webp",
-      "date": "2026-07-24",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Fort Worth Star-Telegram",
-      "slug": "fort-worth-star-telegram",
-      "image": "https://www.frontpages.com/t/2026/07/24/fort-worth-star-telegram-064657r5u.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/fort-worth-star-telegram-064657r5u4wky.webp",
-      "date": "2026-07-24",
-      "country": "US",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "El Nuevo Herald",
-      "slug": "el-nuevo-herald",
-      "image": "https://www.frontpages.com/t/2026/07/24/el-nuevo-herald-074315kmj.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/24/el-nuevo-herald-074315kmj3fby.webp",
       "date": "2026-07-24",
       "country": "US",
       "category": "geral",
@@ -3045,13 +3107,13 @@
   ],
   "2026-07-23": [
     {
-      "name": "Liverpool Echo",
-      "slug": "liverpool-echo",
-      "image": "https://www.frontpages.com/t/2026/07/23/liverpool-echo-083513kd3.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/23/liverpool-echo-083513kd37ww5.webp",
+      "name": "La Voix des Sports",
+      "slug": "la-voix-des-sports",
+      "image": "https://www.frontpages.com/t/2026/07/23/la-voix-des-sports-0718577eu.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/23/la-voix-des-sports-0718577eu552c.webp",
       "date": "2026-07-23",
-      "country": "UK",
-      "category": "geral",
+      "country": "FR",
+      "category": "desporto",
       "source": "frontpages"
     },
     {
@@ -3059,6 +3121,16 @@
       "slug": "city-am",
       "image": "https://www.frontpages.com/t/2026/07/23/city-am-065048pn4.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/23/city-am-065048pn4ccxc.webp",
+      "date": "2026-07-23",
+      "country": "UK",
+      "category": "economia",
+      "source": "frontpages"
+    },
+    {
+      "name": "Liverpool Echo",
+      "slug": "liverpool-echo",
+      "image": "https://www.frontpages.com/t/2026/07/23/liverpool-echo-083513kd3.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/23/liverpool-echo-083513kd37ww5.webp",
       "date": "2026-07-23",
       "country": "UK",
       "category": "geral",
@@ -3085,16 +3157,6 @@
       "source": "frontpages"
     },
     {
-      "name": "La Voix des Sports",
-      "slug": "la-voix-des-sports",
-      "image": "https://www.frontpages.com/t/2026/07/23/la-voix-des-sports-0718577eu.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/23/la-voix-des-sports-0718577eu552c.webp",
-      "date": "2026-07-23",
-      "country": "FR",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
       "name": "Romania Libera",
       "slug": "romania-libera",
       "image": "https://www.frontpages.com/t/2026/07/23/romania-libera-001806jwg.webp",
@@ -3107,22 +3169,22 @@
   ],
   "2026-07-22": [
     {
+      "name": "USA Today Sports",
+      "slug": "usa-today-sports",
+      "image": "https://www.frontpages.com/t/2026/07/22/usa-today-sports-000421ora.webp",
+      "original_image": "https://www.frontpages.com/g/2026/07/22/usa-today-sports-000421ora59so.webp",
+      "date": "2026-07-22",
+      "country": "US",
+      "category": "desporto",
+      "source": "frontpages"
+    },
+    {
       "name": "Sport Bild",
       "slug": "sport-bild",
       "image": "https://www.frontpages.com/t/2026/07/22/sport-bild-000856e1m.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/22/sport-bild-000856e1m13lu.webp",
       "date": "2026-07-22",
       "country": "DE",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "USA Today SPORTS",
-      "slug": "usa-today-sports",
-      "image": "https://www.frontpages.com/t/2026/07/22/usa-today-sports-000421ora.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/22/usa-today-sports-000421ora59so.webp",
-      "date": "2026-07-22",
-      "country": "US",
       "category": "desporto",
       "source": "frontpages"
     }
@@ -3171,48 +3233,6 @@
       "source": "frontpages"
     }
   ],
-  "2026-07-19": [
-    {
-      "name": "Kicker",
-      "slug": "kicker",
-      "image": "https://www.frontpages.com/t/2026/07/19/kicker-070236gdl.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/19/kicker-070236gdl90gg.webp",
-      "date": "2026-07-19",
-      "country": "DE",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "To Vima",
-      "slug": "to-vima",
-      "image": "https://www.frontpages.com/t/2026/07/19/to-vima-070336pcq.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/19/to-vima-070336pcqbork.webp",
-      "date": "2026-07-19",
-      "country": "GR",
-      "category": "geral",
-      "source": "frontpages"
-    },
-    {
-      "name": "Il Foglio Sportivo",
-      "slug": "il-foglio-sportivo",
-      "image": "https://www.frontpages.com/t/2026/07/19/il-foglio-sportivo-065706m2i.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/19/il-foglio-sportivo-065706m2i5c6c.webp",
-      "date": "2026-07-19",
-      "country": "IT",
-      "category": "desporto",
-      "source": "frontpages"
-    },
-    {
-      "name": "Sunday Mail",
-      "slug": "sunday-mail",
-      "image": "https://www.frontpages.com/t/2026/07/19/sunday-mail-010813962.webp",
-      "original_image": "https://www.frontpages.com/g/2026/07/19/sunday-mail-0108139625x0o.webp",
-      "date": "2026-07-19",
-      "country": "UK",
-      "category": "geral",
-      "source": "frontpages"
-    }
-  ],
   "2026-07-18": [
     {
       "name": "Sportstar",
@@ -3227,7 +3247,7 @@
   ],
   "2026-07-17": [
     {
-      "name": "Sports Illustrated | SI",
+      "name": "Sports Illustrated",
       "slug": "sports-illustrated",
       "image": "https://www.frontpages.com/t/2026/07/17/sports-illustrated-071831oh8.webp",
       "original_image": "https://www.frontpages.com/g/2026/07/17/sports-illustrated-071831oh8jji4.webp",

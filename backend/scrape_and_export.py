@@ -57,25 +57,27 @@ def group_by_date(matches: list) -> list:
 def deduplicate_matches(matches: list) -> list:
     """
     Final safety-net deduplication pass on exported matches.
-    Groups by (cleaned home+away set, date) and within 3 hours,
-    keeps the richer entry (more channels, higher-priority source).
-    Also rejects matches where both teams clean to the same name.
+    Ensures:
+    1. Rejects matches where home_team == away_team.
+    2. Merges duplicate matches (same teams, fuzzy team names, or alias match) within 10 days.
+    3. Strict Single-Match-Per-Team-Per-Day Validation: No team can play more than 1 match on the same calendar date.
+       If a team appears in 2 matches on the same date, they are merged or deduplicated.
     """
-    from app.normalizer import clean_team_name_for_matching, get_source_priority
+    from app.normalizer import clean_team_name_for_matching, get_source_priority, are_teams_similar
 
     # First pass: reject same-team matches
     valid = []
     for m in matches:
         h_clean = clean_team_name_for_matching(m["home_team"])
         a_clean = clean_team_name_for_matching(m["away_team"])
-        if h_clean == a_clean:
+        if not h_clean or not a_clean or h_clean == a_clean:
             logger.warning(
-                f"Dedup: Removed same-team match: '{m['home_team']}' vs '{m['away_team']}'"
+                f"Dedup: Removed invalid/same-team match: '{m['home_team']}' vs '{m['away_team']}'"
             )
             continue
         valid.append(m)
 
-    # Second pass: merge duplicates
+    # Second pass: merge duplicate matches
     deduped = []
     used = set()  # indices already merged
 
@@ -85,7 +87,6 @@ def deduplicate_matches(matches: list) -> list:
 
         h1 = clean_team_name_for_matching(m1["home_team"])
         a1 = clean_team_name_for_matching(m1["away_team"])
-        key1 = frozenset({h1, a1})
         dt1 = datetime.fromisoformat(m1["kickoff_time"])
 
         best = m1
@@ -95,60 +96,73 @@ def deduplicate_matches(matches: list) -> list:
 
             h2 = clean_team_name_for_matching(m2["home_team"])
             a2 = clean_team_name_for_matching(m2["away_team"])
-            key2 = frozenset({h2, a2})
-
-            if key1 != key2:
-                continue
 
             # Must be same sport and gender
             if m1.get("sport") != m2.get("sport") or m1.get("gender") != m2.get("gender"):
                 continue
 
             dt2 = datetime.fromisoformat(m2["kickoff_time"])
-            if abs((dt1 - dt2).total_seconds()) > 10 * 24 * 60 * 60:
+            time_diff_sec = abs((dt1 - dt2).total_seconds())
+
+            # Check if matchups represent the same match:
+            # 1. Exact match of cleaned team sets
+            # 2. Fuzzy match of team pairs
+            is_same_matchup = False
+            if {h1, a1} == {h2, a2}:
+                is_same_matchup = True
+            elif (are_teams_similar(h1, h2) and are_teams_similar(a1, a2)) or (are_teams_similar(h1, a2) and are_teams_similar(a1, h2)):
+                is_same_matchup = True
+
+            # Check for same calendar day team collision (e.g. Palmeiras playing twice on same day)
+            date1 = dt1.strftime("%Y-%m-%d")
+            date2 = dt2.strftime("%Y-%m-%d")
+            is_same_day = (date1 == date2) or (time_diff_sec <= 14 * 3600)
+            has_shared_team = bool({h1, a1} & {h2, a2})
+
+            if not is_same_matchup and not (is_same_day and has_shared_team):
                 continue
 
-            # Duplicate found — merge channels and keep richer entry
+            if time_diff_sec > 10 * 24 * 3600:
+                continue
+
+            # Duplicate or same-day team collision found — merge into a single match!
             used.add(j)
-            
-            # Determine the earlier kickoff time
+
+            # Choose cleanest display names (longer, more complete name)
+            if len(m2["home_team"]) > len(best["home_team"]) and not m2["home_team"].isupper():
+                best["home_team"] = m2["home_team"]
+            if len(m2["away_team"]) > len(best["away_team"]) and not m2["away_team"].isupper():
+                best["away_team"] = m2["away_team"]
+
             is_earlier = dt2 < dt1
             earlier_time = m2["kickoff_time"] if is_earlier else best["kickoff_time"]
-            is_replay_merge = abs((dt1 - dt2).total_seconds()) > 3 * 60 * 60
+            is_replay_merge = time_diff_sec > 3 * 3600
             dt1 = min(dt1, dt2)
 
-            if is_replay_merge:
-                # Replay merge: keep only the channels of the earlier (live) match
+            if is_replay_merge and not (is_same_day and not is_same_matchup):
                 if is_earlier:
                     best = m2
-                else:
-                    pass
             else:
-                # Concurrent merge: merge channels and keep the higher priority/richer match
                 best_prio = get_source_priority(best.get("source"))
                 m2_prio = get_source_priority(m2.get("source"))
 
                 if m2_prio > best_prio or (
                     m2_prio == best_prio and len(m2.get("channels", [])) > len(best.get("channels", []))
                 ):
-                    # Merge channels from best into m2
                     merged_channels = list(
                         dict.fromkeys(m2.get("channels", []) + best.get("channels", []))
                     )
                     m2["channels"] = merged_channels
                     best = m2
                 else:
-                    # Merge channels from m2 into best
                     merged_channels = list(
                         dict.fromkeys(best.get("channels", []) + m2.get("channels", []))
                     )
                     best["channels"] = merged_channels
 
-            # Always ensure the best match dict has the earliest kickoff time (live match)
             best["kickoff_time"] = earlier_time
-
             logger.info(
-                f"Dedup: Merged duplicate match: '{m2['home_team']}' vs '{m2['away_team']}'"
+                f"Dedup: Merged duplicate/same-day team match: '{m2['home_team']}' vs '{m2['away_team']}' into '{best['home_team']}' vs '{best['away_team']}'"
             )
 
         deduped.append(best)

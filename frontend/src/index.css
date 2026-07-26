@@ -586,27 +586,35 @@ body {
    ============================================================ */
 .mf-card {
   position: relative;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-3);
-  padding: var(--s-5);
+  background: rgba(18, 26, 44, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
-  transition: transform var(--t-fast), border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  gap: 14px;
+  transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 .mf-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-2);
-  background: var(--card-2);
-  box-shadow: var(--sh-1);
+  transform: translateY(-3px);
+  border-color: rgba(62, 233, 160, 0.35);
+  background: rgba(22, 32, 58, 0.85);
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65), 0 0 25px rgba(62, 233, 160, 0.12);
 }
 .mf-card--live {
-  border-color: var(--live-ring);
-  background: linear-gradient(180deg, var(--live-soft), var(--card));
+  border-color: rgba(255, 84, 120, 0.45);
+  background: linear-gradient(135deg, rgba(255, 84, 120, 0.12) 0%, rgba(18, 26, 44, 0.75) 100%);
+  box-shadow: 0 14px 40px -10px rgba(255, 84, 120, 0.25), inset 0 1px 0 0 rgba(255, 84, 120, 0.2);
+}
+.mf-card--live:hover {
+  border-color: rgba(255, 84, 120, 0.65);
+  box-shadow: 0 20px 45px -10px rgba(255, 84, 120, 0.35), 0 0 30px rgba(255, 84, 120, 0.2);
 }
 .mf-card--fav {
-  border-color: rgba(255, 207, 92, 0.3);
+  border-color: rgba(255, 207, 92, 0.4);
 }
 
 .mf-card__head {
@@ -714,19 +722,25 @@ body {
   gap: var(--s-2) var(--s-3);
 }
 .mf-team__name {
-  font-size: var(--fs-lg);
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.25rem;
   font-weight: 800;
-  color: var(--text);
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 .mf-vs {
-  font-size: var(--fs-xs);
-  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
-  background: var(--card-3);
-  padding: 3px 9px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 3px 10px;
   border-radius: var(--pill);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 /* Meta */
@@ -745,6 +759,18 @@ body {
 }
 .mf-meta__dot {
   opacity: 0.5;
+}
+.mf-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(96, 165, 250, 0.3);
 }
 
 /* Channels */
@@ -1828,16 +1854,19 @@ button.mf-channel:active {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 54px;
-  background: var(--card);
-  border: 1px solid var(--border);
+  min-height: 52px;
+  background: rgba(18, 26, 44, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--pill);
-  padding: 0 4px;
-  transition: all var(--t-fast);
+  padding: 4px 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .mf-date-navigator:hover {
-  border-color: var(--border-2);
-  background: var(--card-2);
+  border-color: rgba(62, 233, 160, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(62, 233, 160, 0.08);
 }
 .mf-date-nav-arrow {
   display: flex;
@@ -1855,7 +1884,8 @@ button.mf-channel:active {
   border-radius: 50%;
 }
 .mf-date-nav-arrow:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(62, 233, 160, 0.15);
+  transform: scale(1.1);
 }
 .mf-date-nav-arrow:disabled {
   opacity: 0.15;
@@ -1872,17 +1902,20 @@ button.mf-channel:active {
   color: var(--text);
   cursor: pointer;
   padding: 8px 0;
-  font-family: var(--font);
+  font-family: 'Outfit', var(--font);
   font-size: var(--fs-md);
   font-weight: 800;
   transition: all var(--t-fast);
 }
+.mf-date-display-btn:hover {
+  color: var(--primary);
+}
 .mf-date-display-text {
-  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 .mf-date-display-sep {
-  color: var(--text-3);
-  opacity: 0.5;
+  opacity: 0.3;
 }
 .mf-date-display-count {
   color: var(--primary);

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { deduplicateFrontendMatches } from '../utils/matchUtils';
 
 const API_BASE = '/api';
 
@@ -56,6 +57,9 @@ export function useMatches() {
       }
 
       const json = await response.json();
+      if (json && Array.isArray(json.groups)) {
+        json.groups = deduplicateFrontendMatches(json.groups);
+      }
       setData(json);
     } catch (err) {
       console.error('Failed to fetch matches:', err);

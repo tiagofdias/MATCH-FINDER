@@ -101,31 +101,13 @@ export default function NewspapersView({
           if (staticData && active) {
             const aggregatedCovers = [];
             const seenSlugs = new Set();
-            const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
-            const isTodaySelected = selectedDate === todayStr;
 
-            // 1. Direct covers for selectedDate
+            // Direct covers for selectedDate ONLY
             const directList = staticData[selectedDate] || [];
             for (const paper of directList) {
               if (!seenSlugs.has(paper.slug)) {
                 seenSlugs.add(paper.slug);
                 aggregatedCovers.push(paper);
-              }
-            }
-
-            // 2. If viewing Today, include active weekend weekly publications (e.g., Friday weekly editions)
-            if (isTodaySelected) {
-              const availableDates = Object.keys(staticData).sort((a, b) => b.localeCompare(a));
-              for (const dateStr of availableDates) {
-                if (dateStr <= selectedDate) {
-                  const list = staticData[dateStr] || [];
-                  for (const paper of list) {
-                    if (!seenSlugs.has(paper.slug)) {
-                      seenSlugs.add(paper.slug);
-                      aggregatedCovers.push(paper);
-                    }
-                  }
-                }
               }
             }
 
@@ -152,13 +134,22 @@ export default function NewspapersView({
     };
   }, [selectedDate, lang, allCoversData]);
 
-  const changeDate = (days) => {
-    const current = new Date(selectedDate);
-    current.setDate(current.getDate() + days);
-    const year = current.getFullYear();
-    const month = String(current.getMonth() + 1).padStart(2, '0');
-    const day = String(current.getDate()).padStart(2, '0');
-    setSelectedDate(`${year}-${month}-${day}`);
+  const changeDate = (step) => {
+    const idx = availableDates.indexOf(selectedDate);
+    if (idx !== -1) {
+      const newIdx = idx + step;
+      if (newIdx >= 0 && newIdx < availableDates.length) {
+        setSelectedDate(availableDates[newIdx]);
+        return;
+      }
+    }
+    const [y, m, d] = selectedDate.split('-').map(Number);
+    const dateObj = new Date(y, m - 1, d);
+    dateObj.setDate(dateObj.getDate() + step);
+    const newY = dateObj.getFullYear();
+    const newM = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const newD = String(dateObj.getDate()).padStart(2, '0');
+    setSelectedDate(`${newY}-${newM}-${newD}`);
   };
 
   const formatSelectedDate = (dateStr) => {
@@ -186,37 +177,20 @@ export default function NewspapersView({
     return `${prefix}, ${dayAndMonth}`;
   };
 
-  const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+  const todayStr = useMemo(() => {
+    return new Date().toLocaleDateString('en-CA', { timeZone: timezone });
+  }, [timezone]);
 
-  const availableDates = allCoversData ? Object.keys(allCoversData).sort((a, b) => b.localeCompare(a)) : [];
-  const oldestDate = availableDates.length > 0 ? availableDates[availableDates.length - 1] : null;
+  const availableDates = useMemo(() => {
+    const datesSet = new Set(allCoversData ? Object.keys(allCoversData) : []);
+    datesSet.add(todayStr);
+    if (selectedDate) datesSet.add(selectedDate);
+    return Array.from(datesSet).sort((a, b) => a.localeCompare(b));
+  }, [allCoversData, todayStr, selectedDate]);
 
-  const prevEnabled = (() => {
-    if (!oldestDate) return false;
-    try {
-      const parts = selectedDate.split('-');
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      d.setDate(d.getDate() - 1);
-      const prevStr = d.toLocaleDateString('en-CA');
-      return prevStr >= oldestDate;
-    } catch {
-      return false;
-    }
-  })();
-
-  const nextEnabled = (() => {
-    try {
-      const parts = selectedDate.split('-');
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      d.setDate(d.getDate() + 1);
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}` <= todayStr;
-    } catch {
-      return false;
-    }
-  })();
+  const currentIndex = availableDates.indexOf(selectedDate);
+  const prevEnabled = currentIndex > 0;
+  const nextEnabled = currentIndex !== -1 && currentIndex < availableDates.length - 1;
 
   const handleOpenPaperLightbox = (slug) => {
     onChangeNewspaper(slug);

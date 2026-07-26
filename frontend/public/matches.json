@@ -1,5 +1,5 @@
 {
-  "total": 126,
+  "total": 119,
   "groups": [
     {
       "date": "2026-08-17",
@@ -1014,25 +1014,9 @@
         },
         {
           "id": 1677919089,
-          "home_team": "Lens",
-          "away_team": "Crystal Palace",
-          "kickoff_time": "2026-07-28T17:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Como Cup",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 25490200,
           "home_team": "FC Famalicão",
           "away_team": "Crystal Palace",
-          "kickoff_time": "2026-07-28T18:30:00+00:00",
+          "kickoff_time": "2026-07-28T17:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
@@ -1053,22 +1037,6 @@
             "SPORT TV 2"
           ],
           "competition": "Jogo Particular",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 673786084,
-          "home_team": "FC Famalicão",
-          "away_team": "Lens",
-          "kickoff_time": "2026-07-28T20:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Como Cup",
           "status": "scheduled",
           "source": "zerozero",
           "sport": "Futebol",
@@ -1103,32 +1071,34 @@
       "date": "2026-07-26",
       "matches": [
         {
-          "id": 1141452167,
-          "home_team": "Melhor 1.º Classificado",
-          "away_team": "2 Melhor Classificado",
+          "id": 202607261100,
+          "home_team": "Casa Pia AC",
+          "away_team": "FC Felgueiras",
           "kickoff_time": "2026-07-26T10:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
+          "stage": "Meia-Final",
           "status": "scheduled",
-          "source": "zerozero",
+          "source": "xmltv",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
           "stadium": null
         },
         {
-          "id": 1668082440,
-          "home_team": "Semifinalista 3",
-          "away_team": "Semifinalista 4",
+          "id": 202607261200,
+          "home_team": "FC Porto",
+          "away_team": "Benfica",
           "kickoff_time": "2026-07-26T11:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
+          "stage": "Meia-Final",
           "status": "scheduled",
-          "source": "zerozero",
+          "source": "xmltv",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
@@ -1152,15 +1122,33 @@
         },
         {
           "id": 1806075383,
-          "home_team": "Derrotado MF1",
-          "away_team": "Derrotado MF2",
+          "home_team": "Por Definir",
+          "away_team": "Por Definir",
           "kickoff_time": "2026-07-26T14:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
           "competition": "Liga Portugal Legends",
+          "stage": "Apuramento 3.º/4.º Lugar",
           "status": "scheduled",
-          "source": "zerozero",
+          "source": "xmltv",
+          "sport": "Futebol",
+          "gender": "Masculino",
+          "stream_url": null,
+          "stadium": null
+        },
+        {
+          "id": 202607261600,
+          "home_team": "Por Definir",
+          "away_team": "Por Definir",
+          "kickoff_time": "2026-07-26T15:00:00+00:00",
+          "channels": [
+            "SPORT TV 1"
+          ],
+          "competition": "Liga Portugal Legends",
+          "stage": "Grande Final",
+          "status": "scheduled",
+          "source": "xmltv",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
@@ -1217,7 +1205,7 @@
         {
           "id": 875332061,
           "home_team": "Palmeiras",
-          "away_team": "Atlético-MG",
+          "away_team": "Atlético Mineiro",
           "kickoff_time": "2026-07-26T21:30:00+00:00",
           "channels": [
             "Canal 11"
@@ -1241,22 +1229,6 @@
           "competition": "Campeonato Argentino",
           "status": "scheduled",
           "source": "xmltv",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 15299235,
-          "home_team": "Palmeiras",
-          "away_team": "Atlético Mineiro",
-          "kickoff_time": "2026-07-26T22:30:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "Campeonato Brasileiro",
-          "status": "scheduled",
-          "source": "zerozero",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
@@ -1417,7 +1389,9 @@
           "away_team": "Gil Vicente",
           "kickoff_time": "2026-07-25T17:00:00+00:00",
           "channels": [
-            "SPORT TV 3"
+            "SPORT TV 3",
+            "SPORT TV 1",
+            "Sporting TV"
           ],
           "competition": "Liga Portugal Legends",
           "status": "scheduled",
@@ -1444,36 +1418,19 @@
           "stadium": null
         },
         {
-          "id": "yt_cGKxF5Jh8zs",
-          "home_team": "Standard de Liège",
-          "away_team": "Juventus",
+          "id": "yt_RaCL53YmPz4",
+          "home_team": "Standard Liège 0",
+          "away_team": "1 Juventus",
           "competition": "Pré-Época",
           "sport": "Futebol",
           "gender": "Masculino",
-          "kickoff_time": "2026-07-25T18:00:00+00:00",
+          "kickoff_time": "2026-07-25T19:58:25+00:00",
           "channels": [
             "LivemodeTV"
           ],
-          "is_live": true,
-          "external_url": "https://www.youtube.com/watch?v=cGKxF5Jh8zs",
-          "title": "STANDARD DE LIÈGE x JUVENTUS EM DIRETO | PRÉ-ÉPOCA 26/27"
-        },
-        {
-          "id": 2000384315,
-          "home_team": "Sporting",
-          "away_team": "As Mónaco",
-          "kickoff_time": "2026-07-25T18:30:00+00:00",
-          "channels": [
-            "SPORT TV 1",
-            "Sporting TV"
-          ],
-          "competition": "Troféu Cinco Violinos",
-          "status": "scheduled",
-          "source": "xmltv",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
+          "is_live": false,
+          "external_url": "https://www.youtube.com/watch?v=RaCL53YmPz4",
+          "title": "HIGHLIGHTS: Standard Liège 0 X 1 Juventus | Amigável Pré-Época"
         },
         {
           "id": "yt_Ym7IiP1ZDL4",
@@ -1492,7 +1449,7 @@
         },
         {
           "id": 1283026119,
-          "home_team": "Pr",
+          "home_team": "Athletico Paranaense",
           "away_team": "Internacional",
           "kickoff_time": "2026-07-25T20:30:00+00:00",
           "channels": [
@@ -1507,20 +1464,19 @@
           "stadium": null
         },
         {
-          "id": 2028053569,
-          "home_team": "Athletico Paranaense",
-          "away_team": "Internacional",
-          "kickoff_time": "2026-07-25T21:30:00+00:00",
-          "channels": [
-            "Canal 11"
-          ],
-          "competition": "Campeonato Brasileiro",
-          "status": "scheduled",
-          "source": "zerozero",
+          "id": "yt_cGKxF5Jh8zs",
+          "home_team": "Standard de Liège",
+          "away_team": "Juventus",
+          "competition": "Pré-Época",
           "sport": "Futebol",
           "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
+          "kickoff_time": "2026-07-25T21:11:03+00:00",
+          "channels": [
+            "LivemodeTV"
+          ],
+          "is_live": false,
+          "external_url": "https://www.youtube.com/watch?v=cGKxF5Jh8zs",
+          "title": "JOGO COMPLETO: Standard de Liège x Juventus | PRÉ-ÉPOCA 26/27"
         },
         {
           "id": 429375018,
@@ -1592,54 +1548,6 @@
           "stadium": null
         },
         {
-          "id": 1086276780,
-          "home_team": "Estrela Amadora",
-          "away_team": "Casa Pia AC",
-          "kickoff_time": "2026-07-24T08:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "xmltv",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 68759218,
-          "home_team": "Est. Amadora",
-          "away_team": "Casa Pia AC",
-          "kickoff_time": "2026-07-24T09:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 778756703,
-          "home_team": "Académico",
-          "away_team": "Torreense",
-          "kickoff_time": "2026-07-24T10:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
           "id": 1960704986,
           "home_team": "Udinese",
           "away_team": "Swansea",
@@ -1648,22 +1556,6 @@
             "SPORT TV 2"
           ],
           "competition": "Jogo Particular",
-          "status": "scheduled",
-          "source": "xmltv",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1024642205,
-          "home_team": "Leixões SC",
-          "away_team": "Estrela Amadora",
-          "kickoff_time": "2026-07-24T12:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
           "status": "scheduled",
           "source": "xmltv",
           "sport": "Futebol",
@@ -1704,42 +1596,10 @@
           "stadium": null
         },
         {
-          "id": 1639657894,
-          "home_team": "SCU Torreense",
-          "away_team": "Torreense",
-          "kickoff_time": "2026-07-24T14:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
           "id": 921372369,
           "home_team": "FC Felgueiras",
-          "away_team": "Vitória SC",
+          "away_team": "Estoril Praia",
           "kickoff_time": "2026-07-24T15:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1395841668,
-          "home_team": "Leixões",
-          "away_team": "Casa Pia AC",
-          "kickoff_time": "2026-07-24T16:00:00+00:00",
           "channels": [
             "SPORT TV 1"
           ],
@@ -1762,38 +1622,6 @@
           "competition": "Jogo Particular",
           "status": "scheduled",
           "source": "xmltv",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 2146286325,
-          "home_team": "Farense",
-          "away_team": "Académico",
-          "kickoff_time": "2026-07-24T17:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "stream_url": null,
-          "stadium": null
-        },
-        {
-          "id": 1505559734,
-          "home_team": "Vitória SC",
-          "away_team": "Estoril Praia",
-          "kickoff_time": "2026-07-24T18:00:00+00:00",
-          "channels": [
-            "SPORT TV 1"
-          ],
-          "competition": "Liga Portugal Legends",
-          "status": "scheduled",
-          "source": "zerozero",
           "sport": "Futebol",
           "gender": "Masculino",
           "stream_url": null,
@@ -1822,36 +1650,6 @@
         },
         {
           "id": "lm_1785005094886",
-          "home_team": "LiveModeTV",
-          "away_team": "Broadcast",
-          "competition": "Amigável",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "kickoff_time": "2026-07-23T16:43:52+00:00",
-          "channels": [
-            "LivemodeTV"
-          ],
-          "is_live": false,
-          "external_url": "https://www.youtube.com/shorts/1_Aw6rO-mFE",
-          "title": "JÁ CONHECIAS ALGUNS PRESIDENTES QUE VÃO FAZER PARTE DO MUNDIAL DE CLUBES DA KINGS LEAGUE? 👀🤩"
-        },
-        {
-          "id": "lm_1785005387305",
-          "home_team": "LiveModeTV",
-          "away_team": "Broadcast",
-          "competition": "Amigável",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "kickoff_time": "2026-07-23T16:43:52+00:00",
-          "channels": [
-            "LivemodeTV"
-          ],
-          "is_live": false,
-          "external_url": "https://www.youtube.com/shorts/1_Aw6rO-mFE",
-          "title": "JÁ CONHECIAS ALGUNS PRESIDENTES QUE VÃO FAZER PARTE DO MUNDIAL DE CLUBES DA KINGS LEAGUE? 👀🤩"
-        },
-        {
-          "id": "lm_1785005455553",
           "home_team": "LiveModeTV",
           "away_team": "Broadcast",
           "competition": "Amigável",
@@ -2032,36 +1830,6 @@
         },
         {
           "id": "lm_1785005094886",
-          "home_team": "LiveModeTV",
-          "away_team": "Broadcast",
-          "competition": "Amigável",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "kickoff_time": "2026-07-22T12:01:50+00:00",
-          "channels": [
-            "LivemodeTV"
-          ],
-          "is_live": false,
-          "external_url": "https://www.youtube.com/shorts/_OLeOVXlMbQ",
-          "title": "Um mundial. Mil histórias.Eis o documentário que todos esperavam. 🎬"
-        },
-        {
-          "id": "lm_1785005387305",
-          "home_team": "LiveModeTV",
-          "away_team": "Broadcast",
-          "competition": "Amigável",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "kickoff_time": "2026-07-22T12:01:50+00:00",
-          "channels": [
-            "LivemodeTV"
-          ],
-          "is_live": false,
-          "external_url": "https://www.youtube.com/shorts/_OLeOVXlMbQ",
-          "title": "Um mundial. Mil histórias.Eis o documentário que todos esperavam. 🎬"
-        },
-        {
-          "id": "lm_1785005455553",
           "home_team": "LiveModeTV",
           "away_team": "Broadcast",
           "competition": "Amigável",
@@ -2290,51 +2058,6 @@
           "is_live": false,
           "external_url": "https://www.youtube.com/watch?v=9H0quDhcql4",
           "title": "JOGO COMPLETO: ESPANHA X ARGENTINA | FINAL DO MUNDIAL FIFA 2026"
-        },
-        {
-          "id": "lm_1785005094886",
-          "home_team": "LiveModeTV",
-          "away_team": "Broadcast",
-          "competition": "Amigável",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "kickoff_time": "2026-07-20T14:44:51+00:00",
-          "channels": [
-            "LivemodeTV"
-          ],
-          "is_live": false,
-          "external_url": "https://www.youtube.com/shorts/nb_INhYt3PQ",
-          "title": "UM MUNDIAL PARA RECORDAR ❤️🏆"
-        },
-        {
-          "id": "lm_1785005387305",
-          "home_team": "LiveModeTV",
-          "away_team": "Broadcast",
-          "competition": "Amigável",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "kickoff_time": "2026-07-20T14:44:51+00:00",
-          "channels": [
-            "LivemodeTV"
-          ],
-          "is_live": false,
-          "external_url": "https://www.youtube.com/shorts/nb_INhYt3PQ",
-          "title": "UM MUNDIAL PARA RECORDAR ❤️🏆"
-        },
-        {
-          "id": "lm_1785005455553",
-          "home_team": "LiveModeTV",
-          "away_team": "Broadcast",
-          "competition": "Amigável",
-          "sport": "Futebol",
-          "gender": "Masculino",
-          "kickoff_time": "2026-07-20T14:44:51+00:00",
-          "channels": [
-            "LivemodeTV"
-          ],
-          "is_live": false,
-          "external_url": "https://www.youtube.com/shorts/nb_INhYt3PQ",
-          "title": "UM MUNDIAL PARA RECORDAR ❤️🏆"
         }
       ]
     },

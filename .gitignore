@@ -22,6 +22,7 @@ frontend/android/.gradle/
 backend/.env
 frontend/.env
 *.local
+start_local.*
 
 # Python caches and compiles
 __pycache__/

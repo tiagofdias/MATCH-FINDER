@@ -29,109 +29,20 @@ logger = logging.getLogger(__name__)
 # --- Team name normalization ---
 
 # Common team name variants in Portuguese football broadcasts
-TEAM_ALIASES: dict[str, str] = {
-    "SPORTING CP": "SPORTING",
-    "SPORTING CLUBE DE PORTUGAL": "SPORTING",
-    "SPORT LISBOA E BENFICA": "BENFICA",
-    "SL BENFICA": "BENFICA",
-    "SLB": "BENFICA",
-    "FUTEBOL CLUBE DO PORTO": "FC PORTO",
-    "FCP": "FC PORTO",
-    "PORTO": "FC PORTO",
-    "SPORTING CLUBE DE BRAGA": "SC BRAGA",
-    "SP. BRAGA": "SC BRAGA",
-    "VITÓRIA SC": "VITÓRIA DE GUIMARÃES",
-    "VITÓRIA SPORT CLUBE": "VITÓRIA DE GUIMARÃES",
-    # Keeping original names for consistency instead of translation
-    "ALEMANHA": "ALEMANHA",
-    "FRANÇA": "FRANÇA",
-    "ESPANHA": "ESPANHA",
-    "HOLANDA": "HOLANDA",
-    "INGLATERRA": "INGLATERRA",
-    "ITÁLIA": "ITÁLIA",
-    "EUA": "ESTADOS UNIDOS",
-    "E.U.A.": "ESTADOS UNIDOS",
-    "USA": "ESTADOS UNIDOS",
-    "CR FLAMENGO": "FLAMENGO",
-    "C. R. FLAMENGO": "FLAMENGO",
-    "C.R. FLAMENGO": "FLAMENGO",
-    "AT. MADRID": "ATLETICO MADRID",
-    "ATLETICO DE MADRID": "ATLETICO MADRID",
-    "REAL MADRID CF": "REAL MADRID",
-    # Known abbreviation/variant aliases
-    "B. DORTMUND": "BORUSSIA DORTMUND",
-    "BVB": "BORUSSIA DORTMUND",
-    "BVB 09": "BORUSSIA DORTMUND",
-    "CELTA VIGO": "CELTA DE VIGO",
-    "RC CELTA": "CELTA DE VIGO",
-    "RC CELTA DE VIGO": "CELTA DE VIGO",
-    "RW OBERHAUSEN": "ROT-WEISS OBERHAUSEN",
-    "SC ROT-WEISS OBERHAUSEN": "ROT-WEISS OBERHAUSEN",
-    "AJAX": "AJAX AMSTERDAM",
-    "AFC AJAX": "AJAX AMSTERDAM",
-    "INTER": "INTERNAZIONALE",
-    "INTER MILAN": "INTERNAZIONALE",
-    "INTER DE MILAO": "INTERNAZIONALE",
-    "BETIS": "REAL BETIS",
-    "BAYER 04 LEVERKUSEN": "BAYER LEVERKUSEN",
-    "OLYMPIAKOS": "OLYMPIACOS",
-    "OLYMPIAKOS PIRAEUS": "OLYMPIACOS",
-}
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
+def _load_json_data(filename: str) -> dict:
+    path = DATA_DIR / filename
+    if path.exists():
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            logger.error(f"Normalizer: Failed to load {filename}: {e}")
+    return {}
 
-def normalize_team_name(name: str) -> str:
-    """
-    Normalize a team name for consistent matching.
-
-    Steps:
-    1. Strip leading/trailing whitespace
-    2. Uppercase
-    3. Remove accents (NFD decomposition)
-    4. Collapse multiple spaces
-    5. Apply known aliases
-    """
-    if not name:
-        return ""
-
-    # Uppercase and strip
-    result = name.upper().strip()
-
-    # Remove accents
-    nfkd = unicodedata.normalize("NFKD", result)
-    result = "".join(c for c in nfkd if not unicodedata.combining(c))
-
-    # Collapse whitespace
-    result = re.sub(r"\s+", " ", result).strip()
-
-    # Apply aliases
-    return TEAM_ALIASES.get(result, result)
-
-
-STANDARDIZED_DISPLAY_NAMES: dict[str, str] = {
-    "SPORTING": "Sporting",
-    "BENFICA": "Benfica",
-    "FC PORTO": "FC Porto",
-    "SC BRAGA": "SC Braga",
-    "VITÓRIA DE GUIMARÃES": "Vitória de Guimarães",
-    "ESTADOS UNIDOS": "Estados Unidos",
-    "ALEMANHA": "Alemanha",
-    "FRANÇA": "França",
-    "ESPANHA": "Espanha",
-    "HOLANDA": "Holanda",
-    "INGLATERRA": "Inglaterra",
-    "ITÁLIA": "Itália",
-    "BORUSSIA DORTMUND": "Borussia Dortmund",
-    "CELTA DE VIGO": "Celta de Vigo",
-    "ROT-WEISS OBERHAUSEN": "Rot-Weiss Oberhausen",
-    "AJAX AMSTERDAM": "Ajax",
-    "INTERNAZIONALE": "Internazionale",
-    "REAL BETIS": "Real Betis",
-    "BAYER LEVERKUSEN": "Bayer Leverkusen",
-    "OLYMPIACOS": "Olympiacos",
-    "ATLETICO MADRID": "Atlético Madrid",
-    "FLAMENGO": "Flamengo",
-    "REAL MADRID": "Real Madrid",
-}
+TEAM_ALIASES: dict[str, str] = _load_json_data("team_aliases.json")
+STANDARDIZED_DISPLAY_NAMES: dict[str, str] = _load_json_data("team_display_names.json")
 
 
 def format_display_name(name: str) -> str:
@@ -254,7 +165,6 @@ def normalize_channel_name(channel: str) -> str:
     return channel.strip()
 
 
-
 def compute_match_hash(home_team: str, away_team: str, kickoff_time: datetime) -> str:
     """
     Compute a unique SHA256 hash for a match based on normalized
@@ -269,6 +179,29 @@ def compute_match_hash(home_team: str, away_team: str, kickoff_time: datetime) -
     fingerprint = f"{teams[0]}|{teams[1]}|{time_str}"
 
     return hashlib.sha256(fingerprint.encode("utf-8")).hexdigest()
+
+
+def is_generic_placeholder_team(name: str) -> bool:
+    if not name:
+        return True
+    u = name.upper().strip()
+    if u in ("A DEFINIR", "TBD", "TBA", "EQUIPA A", "EQUIPA B", "EQUIPE A", "EQUIPE B"):
+        return True
+    patterns = [
+        r"\bSEMIFINALISTA\b",
+        r"\bFINALISTA\b",
+        r"\bCLASSIFICAD[OA]S?\b",
+        r"\bVENCEDOR\b",
+        r"\bPERDEDOR\b",
+        r"\bWINNER\b",
+        r"\bLOSER\b",
+        r"\bMEIA-FINALISTA\b",
+        r"\bQUARTO-FINALISTA\b",
+    ]
+    for p in patterns:
+        if re.search(p, u):
+            return True
+    return False
 
 
 def parse_teams_from_title(title: str) -> tuple[str, str] | None:
@@ -484,21 +417,7 @@ def are_teams_similar(t1: str, t2: str) -> bool:
         return True
     return False
 # Manual corrections for known EPG/ZeroZero scheduling errors
-MATCH_CORRECTIONS = {
-    "sporting x celtic": {
-        "kickoff_time_lisbon": "17:30",  # Correct local Lisbon time (16:30 UTC in summer DST)
-        "channels": ["TVI", "Sporting TV", "DAZN 1"],
-    },
-    "benfica x cf os belenenses": {
-        "kickoff_time_lisbon": "18:00",  # EPG starts pre-game broadcast at 17:00, match kicks off at 18:00
-    },
-    "benfica x os belenenses": {
-        "kickoff_time_lisbon": "18:00",
-    },
-    "benfica x belenenses": {
-        "kickoff_time_lisbon": "18:00",
-    },
-}
+MATCH_CORRECTIONS: dict[str, dict] = _load_json_data("match_corrections.json")
 
 
 async def upsert_match(
@@ -944,69 +863,25 @@ def get_fifa_calendar() -> list:
     return _FIFA_CALENDAR_CACHE
 
 
-TEAM_MAP_EN_TO_PT = {
-    "england": "Inglaterra",
-    "congo dr": "RD do Congo",
-    "denmark": "Dinamarca",
-    "spain": "Espanha",
-    "belgium": "Bélgica",
-    "senegal": "Senegal",
-    "portugal": "Portugal",
-    "croatia": "Croácia",
-    "switzerland": "Suíça",
-    "algeria": "Argélia",
-    "australia": "Austrália",
-    "egypt": "Egito",
-    "usa": "Estados Unidos",
-    "bosnia and herzegovina": "Bósnia-Herzegovina",
-    "italy": "Itália",
-    "mexico": "México",
-    "south africa": "África do Sul",
-    "brazil": "Brasil",
-    "morocco": "Marrocos",
-    "colombia": "Colômbia",
-    "canada": "Canadá",
-    "ghana": "Gana",
-    "france": "França",
-    "japan": "Japão",
-    "germany": "Alemanha",
-    "ecuador": "Equador",
-    "haiti": "Haiti",
-    "iraq": "Iraque",
-    "jordan": "Jordânia",
-    "qatar": "Catar",
-    "sweden": "Suécia",
-    "tunisia": "Tunísia",
-    "türkiye": "Turquia",
-    "uruguay": "Uruguai",
-    "uzbekistan": "Usbequistão",
-    "korea republic": "Coreia do Sul",
-    "netherlands": "Holanda",
-    "new zealand": "Nova Zelândia",
-    "panama": "Panamá",
-    "paraguay": "Paraguai",
-    "saudi arabia": "Arábia Saudita",
-    "scotland": "Escócia",
-    "austria": "Áustria",
-    "czechia": "República Checa",
-    "czech republic": "República Checa",
-    "côte d'ivoire": "Costa do Marfim",
-    "curaçao": "Curaçau",
-    "norway": "Noruega"
-}
+TEAM_MAP_EN_TO_PT: dict[str, str] = _load_json_data("team_map_en_to_pt.json")
 
 def clean_team_name_for_matching(name: str) -> str:
+    if not name:
+        return ""
     n = name.lower().strip()
     n = re.sub(r"\s+", " ", n)
     pt_name = TEAM_MAP_EN_TO_PT.get(n, n)
     norm = normalize_team_name(pt_name).lower()
     
-    # Strip dots from abbreviations (e.g. "B." -> "B", "F.C." -> "FC")
-    norm = norm.replace(".", "")
+    # Strip dots and hyphens
+    norm = norm.replace(".", "").replace("-", " ")
+    
+    # Strip common Brazilian state acronyms (e.g. "atletico mg" -> "atletico", "botafogo sp" -> "botafogo")
+    norm = re.sub(r'\b(mg|pr|sp|rj|rs|sc|go|ba|pe|ce)\b', '', norm)
     
     # Strip common prefixes/suffixes/acronyms for robust matching comparison
-    # e.g., 'fc', 'sc', 'sl', 'cr', 'cf', 'cd', 'gd', 'ud', 'ad', 'rc', 'ac', 'slb', 'fcp', 'scp', 'cp'
-    norm = re.sub(r'\b(fc|sc|sl|cr|cf|cd|gd|ud|ad|rc|ac|slb|fcp|scp|cp)\b', '', norm)
+    # e.g., 'fc', 'sc', 'sl', 'cr', 'cf', 'cd', 'gd', 'ud', 'ad', 'rc', 'ac', 'slb', 'fcp', 'scp', 'cp', 'est', 'scu'
+    norm = re.sub(r'\b(fc|sc|sl|cr|cf|cd|gd|ud|ad|rc|ac|slb|fcp|scp|cp|est|scu)\b', '', norm)
     
     # Strip common Portuguese filler words (prepositions/articles)
     # e.g. "Celta de Vigo" -> "Celta Vigo", "Estrela da Amadora" -> "Estrela Amadora"

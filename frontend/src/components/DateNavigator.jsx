@@ -119,6 +119,7 @@ export default function DateNavigator({
         lang={lang}
         timezone={timezone}
         gameCounts={gameCounts}
+        disableEmptyDays={itemType === 'matches'}
       />
     </div>
   );

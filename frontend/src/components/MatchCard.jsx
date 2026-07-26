@@ -117,13 +117,25 @@ function MatchCard({ match, timezone, lang = 'pt', isStarred, onToggleStar, hide
       </div>
 
       <div className="mf-teams">
-        <span className="mf-team__name">{homeTeam}</span>
-        <span className="mf-vs" aria-hidden="true">vs</span>
-        <span className="mf-team__name">{awayTeam}</span>
+        {homeTeam && !awayTeam ? (
+          <span className="mf-team__name mf-team__name--single">{homeTeam}</span>
+        ) : (
+          <>
+            <span className="mf-team__name">{homeTeam}</span>
+            <span className="mf-vs" aria-hidden="true">vs</span>
+            <span className="mf-team__name">{awayTeam}</span>
+          </>
+        )}
       </div>
 
       <div className="mf-meta">
         <span className="mf-meta__comp">{compLabel}</span>
+        {match.stage && (
+          <>
+            <span className="mf-meta__dot" aria-hidden="true">·</span>
+            <span className="mf-stage-badge">{match.stage}</span>
+          </>
+        )}
         {match.stadium && (
           <>
             <span className="mf-meta__dot" aria-hidden="true">·</span>

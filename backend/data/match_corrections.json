@@ -1,0 +1,31 @@
+{
+  "sporting x celtic": {
+    "kickoff_time_lisbon": "17:30",
+    "channels": ["TVI", "Sporting TV", "DAZN 1"]
+  },
+  "benfica x cf os belenenses": {
+    "kickoff_time_lisbon": "18:00"
+  },
+  "benfica x os belenenses": {
+    "kickoff_time_lisbon": "18:00"
+  },
+  "benfica x belenenses": {
+    "kickoff_time_lisbon": "18:00"
+  },
+  "melhor 1.º classificado x 2 melhor classificado": {
+    "home_team": "Casa Pia AC",
+    "away_team": "FC Felgueiras"
+  },
+  "semifinalista 3 x semifinalista 4": {
+    "home_team": "FC Porto",
+    "away_team": "Benfica"
+  },
+  "derrotado mf1 x derrotado mf2": {
+    "home_team": "Apuramento 3.º/4.º Lugar",
+    "away_team": ""
+  },
+  "vencedor mf1 x vencedor mf2": {
+    "home_team": "Grande Final",
+    "away_team": ""
+  }
+}

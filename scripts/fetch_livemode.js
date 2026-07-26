@@ -98,6 +98,10 @@ export async function fetchLiveModeTV() {
           away = parts[1].replace(/\|.*$/i, '').replace(/EM DIRETO.*$/i, '').trim();
         }
 
+        if (home === 'LiveModeTV' && away === 'Broadcast') {
+          continue;
+        }
+
         if (/pré-época|pre-epoca/i.test(title)) competition = 'Pré-Época';
         else if (/kings world cup/i.test(title)) competition = 'Kings World Cup Clubs';
         else if (/mundial fifa/i.test(title)) competition = 'Mundial FIFA 2026';
