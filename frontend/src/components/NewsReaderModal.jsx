@@ -106,11 +106,6 @@ function cleanText(raw) {
     str = str.slice(match.index).trim();
   }
 
-  // 2. Insert space after HTML drop caps or glued Portuguese articles (O, A, E, É) at sentence/paragraph start
-  str = str.replace(/^([OAEÉ])([a-zàáâãéêíóôõúç]{2,})\b/g, '$1 $2');
-  str = str.replace(/([.!?]\s+)([OAEÉ])([a-zàáâãéêíóôõúç]{2,})\b/g, '$1$2 $3');
-  str = str.replace(/([“"«'])([OAEÉ])([a-zàáâãéêíóôõúç]{2,})\b/g, '$1$2 $3');
-
   return str.trim();
 }
 
