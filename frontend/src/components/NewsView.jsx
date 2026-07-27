@@ -58,7 +58,22 @@ export default function NewsView({
     const now = Date.now();
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
+    const BETTING_KEYWORDS = [
+      'betano', 'solverde', 'betclic', 'bwin', 'placard', 'estoril sol', 'esc online',
+      'luckia', 'leovegas', 'pokerstars', 'bacana', 'casinoportugal', '888casino',
+      '888.pt', 'moosh', 'bet365', 'betfair', '1xbet', 'casino', 'casinos',
+      'mercados de aposta', 'mercado de apostas', 'casa de apostas', 'casas de apostas',
+      'jogos de casino', 'slots', 'roleta', 'blackjack', 'poker', 'freebets', 'free bets',
+      'bónus de boas-vindas', 'odds', 'odd', 'bookmaker', 'gambling', 'betting'
+    ];
+
     return articles.filter((art) => {
+      // Casino & Betting Sponsor Filter Guardrail
+      const fullText = `${art.title || ''} ${art.snippet || ''} ${art.link || ''} ${art.image || ''}`.toLowerCase();
+      if (BETTING_KEYWORDS.some((kw) => fullText.includes(kw))) {
+        return false;
+      }
+
       // Paywall / Subscriber-only filter guardrail
       if (art.isPaywalled) return false;
       const titleLower = (art.title || '').toLowerCase();

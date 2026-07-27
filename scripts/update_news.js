@@ -264,6 +264,20 @@ function isAdOrNoiseParagraph(text) {
   return false;
 }
 
+function isBettingOrCasinoContent(title = '', snippet = '', url = '', image = '') {
+  const text = `${title || ''} ${snippet || ''} ${url || ''} ${image || ''}`.toLowerCase();
+  const keywords = [
+    'betano', 'solverde', 'betclic', 'bwin', 'placard', 'estoril sol', 'esc online',
+    'luckia', 'leovegas', 'pokerstars', 'bacana', 'casinoportugal', '888casino',
+    '888.pt', 'moosh', 'bet365', 'betfair', '1xbet', 'casino', 'casinos',
+    'mercados de aposta', 'mercado de apostas', 'casa de apostas', 'casas de apostas',
+    'jogos de casino', 'slots', 'roleta', 'blackjack', 'poker', 'freebets', 'free bets',
+    'bónus de boas-vindas', 'odds', 'odd', 'bookmaker', 'gambling', 'betting', 'publieditorial',
+    'patrocinado'
+  ];
+  return keywords.some((kw) => text.includes(kw));
+}
+
 function parsePortugueseDate(dateStr) {
   if (!dateStr) return null;
   let str = dateStr.trim();
@@ -494,7 +508,7 @@ async function fetchABolaDirect() {
     });
 
     for (const { cand, meta } of resolved) {
-      if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
+      if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link) || isBettingOrCasinoContent(cand.title, '', cand.link, cand.image || meta.image)) {
         continue;
       }
       let image = meta.image || cand.image;
@@ -570,7 +584,7 @@ async function fetchOJogoDirect() {
     });
 
     for (const { cand, meta } of resolved) {
-      if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
+      if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link) || isBettingOrCasinoContent(cand.title, '', cand.link, cand.img || meta.image)) {
         continue;
       }
       const image = cand.img && !cand.img.includes('logo') ? cand.img.replace(/&amp;/g, '&') : meta.image;
@@ -646,7 +660,7 @@ async function parseItemsFromXml(xmlText, sourceConfig) {
 
   const items = [];
   for (const { cand, meta } of resolved) {
-    if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
+    if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link) || isBettingOrCasinoContent(cand.title, cand.snippet, cand.link, cand.image || meta.image)) {
       continue;
     }
     const image = meta.image || cand.image;
