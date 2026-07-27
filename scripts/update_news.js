@@ -348,7 +348,7 @@ function isPaywalledArticle(html = '', title = '', url = '') {
 }
 
 async function resolveArticleMeta(link, title = '') {
-  if (!link) return { image: null, pubDate: null, isPaywalled: false };
+  if (!link) return null;
   try {
     const res = await fetch(link, {
       headers: {
@@ -357,7 +357,7 @@ async function resolveArticleMeta(link, title = '') {
       },
       signal: AbortSignal.timeout(10000),
     });
-    if (!res.ok) return { image: null, pubDate: null, isPaywalled: false };
+    if (!res.ok) return null;
 
     const html = await res.text();
     const isPaywalled = isPaywalledArticle(html, title, link);
@@ -442,7 +442,7 @@ async function resolveArticleMeta(link, title = '') {
 
     return { image, pubDate, isPaywalled, paragraphs };
   } catch {}
-  return { image: null, pubDate: null, isPaywalled: false, paragraphs: [] };
+  return null;
 }
 
 async function mapConcurrent(items, limit, fn) {
@@ -494,7 +494,7 @@ async function fetchABolaDirect() {
     });
 
     for (const { cand, meta } of resolved) {
-      if (meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
+      if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
         continue;
       }
       let image = meta.image || cand.image;
@@ -570,7 +570,7 @@ async function fetchOJogoDirect() {
     });
 
     for (const { cand, meta } of resolved) {
-      if (meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
+      if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
         continue;
       }
       const image = cand.img && !cand.img.includes('logo') ? cand.img.replace(/&amp;/g, '&') : meta.image;
@@ -646,7 +646,7 @@ async function parseItemsFromXml(xmlText, sourceConfig) {
 
   const items = [];
   for (const { cand, meta } of resolved) {
-    if (meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
+    if (!meta || meta.isPaywalled || isPaywalledArticle(null, cand.title, cand.link)) {
       continue;
     }
     const image = meta.image || cand.image;
