@@ -20,6 +20,28 @@ for (const n of MASTER_NEWSPAPERS) {
   }
 }
 
+const COUNTRY_PAGE_MAP = {
+  'portugal-newspapers': { code: 'PT', name: 'Portugal' },
+  'spain-newspapers': { code: 'ES', name: 'Spain' },
+  'italy-newspapers': { code: 'IT', name: 'Italy' },
+  'france-newspapers': { code: 'FR', name: 'France' },
+  'uk-newspapers': { code: 'UK', name: 'United Kingdom' },
+  'us-newspapers': { code: 'US', name: 'United States' },
+  'brazil-newspapers': { code: 'BR', name: 'Brazil' },
+  'germany-newspapers': { code: 'DE', name: 'Germany' },
+  'argentina-newspapers': { code: 'AR', name: 'Argentina' },
+  'mexico-newspapers': { code: 'MX', name: 'Mexico' },
+};
+
+const SLUG_COUNTRY_OVERRIDE = {
+  'record-pt': 'PT',
+  'expresso-pt': 'PT',
+  'sport-es': 'ES',
+  'abc-es': 'ES',
+  'ole-ar': 'AR',
+  'el-universal-mexico': 'MX',
+};
+
 const headers = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
   'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
