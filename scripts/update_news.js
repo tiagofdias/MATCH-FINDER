@@ -324,9 +324,6 @@ function isPaywalledArticle(html = '', title = '', url = '') {
   if (
     htmlLower.includes('exclusivo para assinantes') ||
     htmlLower.includes('conteúdo exclusivo para assinantes') ||
-    htmlLower.includes('conteúdo exclusivo') ||
-    htmlLower.includes('assine já') ||
-    htmlLower.includes('já é assinante') ||
     htmlLower.includes('exclusivo assinante') ||
     htmlLower.includes('artigo exclusivo') ||
     htmlLower.includes('reservado a assinantes') ||
