@@ -3,6 +3,9 @@
   "appName": "Match Finder",
   "webDir": "dist",
   "server": {
-    "androidScheme": "https"
+    "url": "https://tiagofdias.github.io/MATCH-FINDER/",
+    "androidScheme": "https",
+    "allowNavigation": ["tiagofdias.github.io"],
+    "errorPath": "offline.html"
   }
 }
