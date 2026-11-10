@@ -1,6 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { articleMatchesTeams, isFavoriteMatch, isFollowedMatch, isVisibleMatch, mergePreferences, withDefaults } from '../frontend/src/utils/preferences.js';
+import { loadDevicePreferences, PREFERENCES_KEY } from '../frontend/src/utils/devicePreferences.js';
+
+test('device preferences preserve existing teams, nations and legacy saved games', () => {
+  const stored = {
+    [PREFERENCES_KEY]: JSON.stringify({ favoriteTeams: ['Benfica'], favoriteNations: ['Portugal'], starredMatches: [7] }),
+    starred_matches: '[7,8]',
+  };
+  const prefs = loadDevicePreferences({ getItem: key => stored[key] || null });
+  assert.deepEqual(prefs.favoriteTeams, ['Benfica']);
+  assert.deepEqual(prefs.favoriteNations, ['Portugal']);
+  assert.deepEqual(prefs.starredMatches, [7, 8]);
+});
+test('broken legacy storage does not discard current device favourites', () => {
+  const prefs = loadDevicePreferences({ getItem: key => key === PREFERENCES_KEY ? JSON.stringify({ favoriteTeams: ['Benfica'] }) : '{broken' });
+  assert.deepEqual(prefs.favoriteTeams, ['Benfica']);
+  assert.deepEqual(prefs.starredMatches, []);
+  assert.deepEqual(loadDevicePreferences({ getItem: () => { throw new Error('unavailable'); } }), withDefaults(null));
+});
 
 test('favorite fixtures require a selected team, respecting accents and full names', () => {
   assert.ok(isFavoriteMatch({home_team:'Vitória SC',away_team:'Benfica'}, ['Vitoria SC']));

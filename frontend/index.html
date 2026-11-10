@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="MATCH FINDER — Descobre onde dá a bola hoje. Programação de futebol na TV portuguesa." />
-  <meta name="theme-color" content="#0a0d16" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Match Finder — em que canal dá o jogo hoje, notícias de desporto completas e as capas dos jornais." />
+  <meta name="theme-color" content="#080e17" />
   <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="no-referrer" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <title>MATCH FINDER</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Match Finder — Onde dá o jogo</title>
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
-
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2315130f'/><path d='M12 9.5v13l11-6.5z' fill='%23e8431a'/></svg>" />
+  <script>
+    // Apply the saved text size before the page draws, so it does not jump.
+    try {
+      var s = JSON.parse(localStorage.getItem('matchfinder_settings_v2') || '{}');
+      document.documentElement.setAttribute('data-text', s.textSize || 'normal');
+    } catch (e) { document.documentElement.setAttribute('data-text', 'normal'); }
+  </script>
 </head>
 
 <body>
   <div id="root"></div>
+  <noscript>Este site precisa de JavaScript. / This site needs JavaScript.</noscript>
   <script type="module" src="/src/index.jsx"></script>
 </body>
 

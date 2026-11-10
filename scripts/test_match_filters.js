@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { filterMatches } from '../frontend/src/utils/matchFilters.js';
+import { isFollowedMatch, withDefaults } from '../frontend/src/utils/preferences.js';
+import { competitionColor } from '../frontend/src/utils/sports.js';
+import { guideDays } from '../frontend/src/utils/guideDays.js';
+
+const fixtures = [
+  { id: 1, home_team: 'Benfica', away_team: 'Porto', sport: 'Futebol', competition: 'Liga Portugal', channels: ['BTV'] },
+  { id: 2, home_team: 'Benfica', away_team: 'Sporting', sport: 'Futsal', competition: 'Liga Placard', channels: ['RTP 2'] },
+  { id: 3, home_team: 'Benfica', away_team: 'Braga', sport: 'Futebol', competition: 'Taça de Portugal', channels: ['RTP 1'] },
+  { id: 4, home_team: 'Ajax', away_team: 'PSV', sport: 'Futebol', competition: 'Eredivisie', channels: ['DAZN'] },
+];
+test('Benfica favourites can show only football without including unrelated fixtures', () => {
+  const prefs = withDefaults({ favoriteTeams: ['Benfica'] });
+  const followed = fixtures.filter(m => isFollowedMatch(m, prefs));
+  assert.deepEqual(filterMatches(followed, { sport: 'Futebol' }).map(m => m.id), [1, 3]);
+  assert.equal(filterMatches(followed).length, 3);
+});
+test('sport, competition, broadcast and query filters intersect', () => {
+  assert.deepEqual(filterMatches(fixtures, { sport: 'Futebol', channelMode: 'free', query: 'Benfica', competition: 'Taça de Portugal' }).map(m => m.id), [3]);
+  assert.deepEqual(filterMatches(fixtures, { sport: 'Futsal', competition: 'Liga Portugal' }), []);
+  assert.equal(filterMatches(fixtures, { query: '   ' }).length, 4);
+});
+test('competition colours remain consistent and separate common leagues', () => {
+  assert.equal(competitionColor('Liga Portugal'), competitionColor('Liga Portugal'));
+  assert.notEqual(competitionColor('Liga Portugal'), competitionColor('Liga Placard'));
+  assert.match(competitionColor(), /^#[a-f0-9]{6}$/i);
+});
+
+test('calendar starts today and keeps empty days in seven-day pages', () => {
+  const days = guideDays('2026-11-10', { '2026-11-10': 3, '2026-11-19': 2 });
+  assert.equal(days.length, 14);
+  assert.equal(days[0].key, '2026-11-10');
+  assert.equal(days[6].key, '2026-11-16');
+  assert.equal(days[7].key, '2026-11-17');
+  assert.equal(days[1].count, 0);
+  assert.equal(days[9].count, 2);
+  assert.equal(guideDays('2026-11-10', {}).length, 7);
+});
+test('calendar pages cross month and year boundaries without gaps', () => {
+  const days = guideDays('2026-12-29', { '2027-01-08': 1 });
+  assert.equal(days[3].key, '2027-01-01');
+  assert.equal(days[7].key, '2027-01-05');
+  assert.equal(days[10].count, 1);
+});

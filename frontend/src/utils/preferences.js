@@ -1,8 +1,8 @@
 /**
- * What a person follows. Stored on the device and, when signed in, in their account.
+ * What a person follows. Stored on this device.
  *   favoriteTeams    clubs, exact names as they appear in the guide
  *   favoriteNations  national teams ("Portugal"), which also covers youth sides
- *   starredMatches   individual games saved with the star
+ *   starredMatches   individually saved games retained from older versions
  */
 export const emptyPreferences = {
   favoriteTeams: [], favoriteNations: [], starredMatches: [], hiddenSports: [], hiddenCompetitions: [],
