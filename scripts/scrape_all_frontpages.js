@@ -1,3 +1,4 @@
+import { extractCountryListings } from './newspaper_sections.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -7,10 +8,8 @@ const __dirname = path.dirname(__filename);
 
 const masterPath = path.resolve(__dirname, '../config/newspapers_master.json');
 const MASTER_NEWSPAPERS = JSON.parse(fs.readFileSync(masterPath, 'utf8'));
-
-const PT_SLUGS = new Set(
-  MASTER_NEWSPAPERS.filter(n => n.country === 'PT').flatMap(n => [n.slug, n.fpSlug]).filter(Boolean)
-);
+const catalog = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../frontend/src/data/newspaper_catalog.json'), 'utf8'));
+MASTER_NEWSPAPERS.push(...catalog.filter(p => !MASTER_NEWSPAPERS.some(m => m.slug === p.slug)));
 
 const CANONICAL_MAP = {};
 for (const n of MASTER_NEWSPAPERS) {
@@ -31,15 +30,6 @@ const COUNTRY_PAGE_MAP = {
   'germany-newspapers': { code: 'DE', name: 'Germany' },
   'argentina-newspapers': { code: 'AR', name: 'Argentina' },
   'mexico-newspapers': { code: 'MX', name: 'Mexico' },
-};
-
-const SLUG_COUNTRY_OVERRIDE = {
-  'record-pt': 'PT',
-  'expresso-pt': 'PT',
-  'sport-es': 'ES',
-  'abc-es': 'ES',
-  'ole-ar': 'AR',
-  'el-universal-mexico': 'MX',
 };
 
 const headers = {
@@ -84,41 +74,17 @@ async function scrapeAll() {
   }
   const discovered = new Map();
 
-  const parsePageSections = (html, defaultCountryCode = null) => {
-    const chunks = html.split(/<a[^>]+href=\x22\/([a-z-]+-newspapers)\/\x22[^>]*>/gi);
-    for (let i = 1; i < chunks.length; i += 2) {
-      const countryPageSlug = chunks[i];
-      const countryMeta = COUNTRY_PAGE_MAP[countryPageSlug];
-      const countryCode = countryMeta ? countryMeta.code : defaultCountryCode;
-
-      const sectionHtml = chunks[i + 1] || '';
-      const thumbs = sectionHtml.match(/href=\x22\/([^\x22\/]+)\/\x22[^>]*class=\x22[^\x22]*thumb[^\x22]*\x22/gi) || [];
-
-      for (const t of thumbs) {
-        const slugMatch = t.match(/href=\x22\/([^\x22\/]+)\/\x22/);
-        if (!slugMatch) continue;
-        const rawSlug = slugMatch[1];
-        if (rawSlug.endsWith('-newspapers') || rawSlug === 'newspaper-list' || rawSlug === 'world-newspapers') continue;
-
-        const canon = CANONICAL_MAP[rawSlug];
-        const finalSlug = canon ? canon.canonicalSlug : rawSlug;
-
-        let finalCountry = SLUG_COUNTRY_OVERRIDE[rawSlug] || SLUG_COUNTRY_OVERRIDE[finalSlug] || (canon ? canon.country : countryCode);
-
-        // Never fallback to US for unmapped papers!
-        if (!finalCountry) continue;
-
-        const finalCategory = canon ? canon.category : detectCategory(rawSlug, rawSlug);
-
-        if (!discovered.has(finalSlug) && finalCountry) {
-          discovered.set(finalSlug, {
-            fpSlug: rawSlug,
-            slug: finalSlug,
-            country: finalCountry,
-            category: finalCategory,
-          });
-        }
-      }
+  const parsePageSections = (html) => {
+    for (const { slug: rawSlug, country: code } of extractCountryListings(html)) {
+      const canon = CANONICAL_MAP[rawSlug];
+      const country = code || canon?.country;
+      if (!country) continue;
+      const slug = canon?.canonicalSlug || rawSlug;
+      const previous = discovered.get(slug);
+      // A category section may repeat a paper; country headings have authority.
+      if (previous && !code) continue;
+      discovered.set(slug, { fpSlug: rawSlug, slug, country,
+        category: canon?.category || detectCategory(rawSlug, rawSlug) });
     }
   };
 
@@ -128,19 +94,18 @@ async function scrapeAll() {
       const res = await fetch(`https://www.frontpages.com/${page}/`, { headers });
       if (!res.ok) continue;
       const html = await res.text();
-      const defaultCountry = COUNTRY_PAGE_MAP[page] ? COUNTRY_PAGE_MAP[page].code : null;
-      parsePageSections(html, defaultCountry);
+      parsePageSections(html);
     } catch (e) {}
   }
 
-  // Guarantee Portuguese papers
-  for (const ptSlug of PT_SLUGS) {
+  // Guarantee every configured paper, including sports-only sections.
+  for (const ptSlug of Object.keys(CANONICAL_MAP)) {
     const canon = CANONICAL_MAP[ptSlug];
     if (canon && !discovered.has(canon.canonicalSlug)) {
       discovered.set(canon.canonicalSlug, {
         fpSlug: ptSlug,
         slug: canon.canonicalSlug,
-        country: 'PT',
+        country: canon.country,
         category: canon.category,
       });
     }
@@ -157,11 +122,10 @@ async function scrapeAll() {
       const seenDayNames = new Set();
 
       for (const paper of byDate[d]) {
-        if (paper.country === 'PT' && !PT_SLUGS.has(paper.slug)) {
-          continue;
-        }
+        const metadata = discovered.get(paper.slug) || CANONICAL_MAP[paper.slug];
+        if (metadata) paper.country = metadata.country;
 
-        const normName = paper.name.toLowerCase().trim();
+        const normName = `${paper.country}:${paper.name.toLowerCase().trim()}`;
         if (!seenDaySlugs.has(paper.slug) && !seenDayNames.has(normName)) {
           seenDaySlugs.add(paper.slug);
           seenDayNames.add(normName);
@@ -173,7 +137,22 @@ async function scrapeAll() {
     fs.writeFileSync(publicPath, JSON.stringify(sortedByDate, null, 2), 'utf-8');
   };
 
+  saveIncremental();
   const allList = Array.from(discovered.values());
+  const catalogPath = path.resolve(__dirname, '../frontend/src/data/newspaper_catalog.json');
+  const updatedCatalog = new Map(catalog.map(p => [p.slug, p]));
+  for (const paper of allList) {
+    const previous = updatedCatalog.get(paper.slug);
+    updatedCatalog.set(paper.slug, { ...previous, slug: paper.slug,
+      name: CANONICAL_MAP[paper.slug]?.name || previous?.name || formatTitleFromSlug(paper.slug),
+      country: paper.country, category: paper.category });
+  }
+  fs.writeFileSync(catalogPath, JSON.stringify([...updatedCatalog.values()], null, 2) + '\n');
+
+  if (process.argv.includes('--classify-only')) {
+    console.log('Reclassified archive without fetching covers.');
+    return;
+  }
   let successCount = 0;
   let failCount = 0;
 
@@ -263,7 +242,7 @@ async function scrapeAll() {
           byDate[cover.date] = [];
         }
 
-        const existingIdx = byDate[cover.date].findIndex(c => c.slug === cover.slug || c.name.toLowerCase() === cover.name.toLowerCase());
+        const existingIdx = byDate[cover.date].findIndex(c => c.slug === cover.slug || (c.country === cover.country && c.name.toLowerCase() === cover.name.toLowerCase()));
         if (existingIdx >= 0) {
           byDate[cover.date][existingIdx] = cover;
         } else {

@@ -1,0 +1,254 @@
+[
+ {
+  "id": "2049613",
+  "kickOffTime": {
+   "date": "2026-11-03",
+   "dateTime": "2026-11-03T17:45:00Z",
+   "utcOffsetInHours": 0
+  },
+  "status": "FINISHED",
+  "competition": {
+   "age": "ADULT",
+   "code": "UCL",
+   "id": "1",
+   "metaData": {
+    "name": "UEFA Champions League"
+   },
+   "sex": "MALE",
+   "teamCategory": "CLUB"
+  },
+  "homeTeam": {
+   "id": "52707",
+   "internationalName": "Shakhtar",
+   "isPlaceHolder": false,
+   "teamCode": "SHK",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Shakhtar",
+     "PT": "Shakhtar"
+    },
+    "displayOfficialName": {
+     "EN": "FC Shakhtar Donetsk",
+     "PT": "FC Shakhtar Donetsk"
+    },
+    "shortName": {
+     "EN": "Shakhtar Donetsk",
+     "PT": "Shakhtar Donetsk"
+    }
+   }
+  },
+  "awayTeam": {
+   "id": "50149",
+   "internationalName": "Sporting CP",
+   "isPlaceHolder": false,
+   "teamCode": "SPO",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Sporting CP",
+     "PT": "Sporting CP"
+    },
+    "displayOfficialName": {
+     "EN": "Sporting Clube de Portugal",
+     "PT": "Sporting Clube de Portugal"
+    },
+    "shortName": {
+     "EN": "Sporting CP",
+     "PT": "Sporting CP"
+    }
+   }
+  }
+ },
+ {
+  "id": "2049608",
+  "kickOffTime": {
+   "date": "2026-11-03",
+   "dateTime": "2026-11-03T20:00:00Z",
+   "utcOffsetInHours": 1
+  },
+  "status": "FINISHED",
+  "competition": {
+   "age": "ADULT",
+   "code": "UCL",
+   "id": "1",
+   "metaData": {
+    "name": "UEFA Champions League"
+   },
+   "sex": "MALE",
+   "teamCategory": "CLUB"
+  },
+  "homeTeam": {
+   "id": "50124",
+   "internationalName": "Atleti",
+   "isPlaceHolder": false,
+   "teamCode": "ATM",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Atleti",
+     "PT": "Atleti"
+    },
+    "displayOfficialName": {
+     "EN": "Atlético de Madrid",
+     "PT": "Atlético de Madrid"
+    },
+    "shortName": {
+     "EN": "Atlético",
+     "PT": "Atlético"
+    }
+   }
+  },
+  "awayTeam": {
+   "id": "50037",
+   "internationalName": "Bayern München",
+   "isPlaceHolder": false,
+   "teamCode": "BAY",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Bayern München",
+     "PT": "Bayern München"
+    },
+    "displayOfficialName": {
+     "EN": "FC Bayern München",
+     "PT": "FC Bayern München"
+    },
+    "shortName": {
+     "EN": "Bayern",
+     "PT": "Bayern"
+    }
+   }
+  }
+ },
+ {
+  "id": "2049612",
+  "kickOffTime": {
+   "date": "2026-11-03",
+   "dateTime": "2026-11-03T20:00:00Z",
+   "utcOffsetInHours": 1
+  },
+  "status": "FINISHED",
+  "competition": {
+   "age": "ADULT",
+   "code": "UCL",
+   "id": "1",
+   "metaData": {
+    "name": "UEFA Champions League"
+   },
+   "sex": "MALE",
+   "teamCategory": "CLUB"
+  },
+  "homeTeam": {
+   "id": "70691",
+   "internationalName": "Villarreal",
+   "isPlaceHolder": false,
+   "teamCode": "VIL",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Villarreal",
+     "PT": "Villarreal"
+    },
+    "displayOfficialName": {
+     "EN": "Villarreal CF",
+     "PT": "Villarreal CF"
+    },
+    "shortName": {
+     "EN": "Villarreal",
+     "PT": "Villarreal"
+    }
+   }
+  },
+  "awayTeam": {
+   "id": "52747",
+   "internationalName": "Paris",
+   "isPlaceHolder": false,
+   "teamCode": "PSG",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Paris",
+     "PT": "Paris"
+    },
+    "displayOfficialName": {
+     "EN": "Paris Saint-Germain",
+     "PT": "Paris Saint-Germain"
+    },
+    "shortName": {
+     "EN": "Paris",
+     "PT": "Paris"
+    }
+   }
+  }
+ },
+ {
+  "id": "2049617",
+  "kickOffTime": {
+   "date": "2026-11-04",
+   "dateTime": "2026-11-04T20:00:00Z",
+   "utcOffsetInHours": 0
+  },
+  "status": "FINISHED",
+  "competition": {
+   "age": "ADULT",
+   "code": "UCL",
+   "id": "1",
+   "metaData": {
+    "name": "UEFA Champions League"
+   },
+   "sex": "MALE",
+   "teamCategory": "CLUB"
+  },
+  "homeTeam": {
+   "id": "50064",
+   "internationalName": "Porto",
+   "isPlaceHolder": false,
+   "teamCode": "POR",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Porto",
+     "PT": "Porto"
+    },
+    "displayOfficialName": {
+     "EN": "FC Porto",
+     "PT": "FC Porto"
+    },
+    "shortName": {
+     "EN": "Porto",
+     "PT": "Porto"
+    }
+   }
+  },
+  "awayTeam": {
+   "id": "50136",
+   "internationalName": "Napoli",
+   "isPlaceHolder": false,
+   "teamCode": "NAP",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_A",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Napoli",
+     "PT": "Napoli"
+    },
+    "displayOfficialName": {
+     "EN": "SSC Napoli",
+     "PT": "SSC Napoli"
+    },
+    "shortName": {
+     "EN": "Napoli",
+     "PT": "Napoli"
+    }
+   }
+  }
+ }
+]

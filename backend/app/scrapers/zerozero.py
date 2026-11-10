@@ -1,12 +1,15 @@
 import logging
+import asyncio
 import re
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from dataclasses import replace
 import zoneinfo
 import httpx
 from bs4 import BeautifulSoup
 
 from app.scrapers.base import BaseScraper, RawEvent
+from app.kickoff import extract_fixture_details, fixture_id_from_url, detect_squad, kickoff_on_url_date
 
 logger = logging.getLogger(__name__)
 
@@ -55,43 +58,15 @@ HEADERS = {
 
 def normalize_zerozero_channel(title: str, id_canal: int) -> str:
     t = title.upper().strip()
-    
-    if id_canal == 229:
-        return "Benfica TV"
-    if id_canal == 214:
-        return "Sporting TV"
-    if id_canal == 259:
-        return "Canal 11"
-    if id_canal == 228:
-        return "SPORT TV+"
-    if id_canal == 1:
-        return "SPORT TV1"
-    if id_canal == 26:
-        return "SPORT TV2"
-    if id_canal == 28:
-        return "SPORT TV3"
-    if id_canal == 115:
-        return "SPORT TV4"
-    if id_canal == 213:
-        return "SPORT TV5"
-    if id_canal == 282:
-        return "SPORT TV6"
-    if id_canal == 6:
-        return "TVI"
-    if id_canal == 5:
-        return "SIC"
-    if id_canal == 2:
-        return "RTP1"
-    if id_canal == 227:
-        return "RTP3"
-        
+    # A query filter is not evidence for a row's broadcaster. Rows can contain
+    # other channels; only their own logo/title is authoritative.
     if "BENFICA" in t:
         return "Benfica TV"
     if "SPORTING" in t:
         return "Sporting TV"
     if "CANAL 11" in t:
         return "Canal 11"
-    if "SPORTTV +" in t or "SPORT TV +" in t:
+    if "SPORTTV +" in t or "SPORT TV +" in t or "SPORT TV+" in t:
         return "SPORT TV+"
     if "SPORTTV 1" in t or "SPORT TV 1" in t:
         return "SPORT TV1"
@@ -111,7 +86,7 @@ def normalize_zerozero_channel(title: str, id_canal: int) -> str:
         m = re.search(r"(\d)", t)
         if m:
             return f"DAZN {m.group(1)}"
-        return "DAZN 1"
+        return "DAZN Online"
     if "TVI" in t:
         return "TVI"
     if "SIC" in t:
@@ -126,6 +101,30 @@ def normalize_zerozero_channel(title: str, id_canal: int) -> str:
     return title
 
 
+def kickoff_matches_url(kickoff, url):
+    """The fixture URL is dated (/jogo/YYYY-MM-DD-...); page data for another date is not this fixture."""
+    dated = re.search(r'/jogo/(\d{4}-\d{2}-\d{2})-', url or '')
+    if not dated:
+        return True
+    try:
+        local_day = kickoff.astimezone(zoneinfo.ZoneInfo('Europe/Lisbon')).date()
+        return local_day == datetime.strptime(dated.group(1), '%Y-%m-%d').date()
+    except ValueError:
+        return False
+
+
+def kickoff_from_url_and_page(local_kickoff, url, broadcast_start):
+    """Kickoff rebuilt from the URL date + page wall-clock time (see kickoff_on_url_date),
+    accepted only within 3 hours of the TV listing's start. UTC-aware or None."""
+    kickoff = kickoff_on_url_date(local_kickoff, url)
+    if kickoff is None:
+        return None
+    broadcast = broadcast_start.replace(tzinfo=timezone.utc) if broadcast_start.tzinfo is None else broadcast_start
+    if abs((kickoff - broadcast).total_seconds()) > 3 * 3600:
+        return None
+    return kickoff
+
+
 class ZeroZeroScraper(BaseScraper):
     name = "zerozero"
 
@@ -134,10 +133,12 @@ class ZeroZeroScraper(BaseScraper):
         lisbon_tz = zoneinfo.ZoneInfo("Europe/Lisbon")
 
         async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
-            for ch in ZEROZERO_CHANNELS:
+            # The unfiltered guide includes streaming platforms and newly added
+            # broadcasters absent from the legacy channel list.
+            for ch in [{"id": None, "name": "All broadcasters"}, *ZEROZERO_CHANNELS]:
                 cid = ch["id"]
                 cname = ch["name"]
-                url = f"https://www.zerozero.pt/zapping.php?id_canal={cid}"
+                url = "https://www.zerozero.pt/zapping.php" + (f"?id_canal={cid}" if cid else "")
                 logger.info(f"ZeroZero: Fetching schedule for {cname} from {url}")
                 
                 try:
@@ -206,11 +207,15 @@ class ZeroZeroScraper(BaseScraper):
                                 continue
                             home_team = home_td.text.strip()
                             away_team = away_td.text.strip()
+                            fixture_link = row.select_one('a[href*="/jogo/"]')
+                            fixture_url = urllib.parse.urljoin(url, fixture_link['href']) if fixture_link else None
                             
                             # Extract channel name from the TV logo
-                            img_el = cols[9].find("img")
-                            parsed_channel = img_el.get("title") or img_el.get("alt") if img_el else cname
-                            normalized_channel = normalize_zerozero_channel(parsed_channel, cid)
+                            logo_names = [img.get('title') or img.get('alt') or '' for img in cols[9].find_all('img')]
+                            row_channels = list(dict.fromkeys(normalize_zerozero_channel(name, 0) for name in logo_names if name.strip()))
+                            if not row_channels:
+                                continue
+                            normalized_channel = row_channels[0]
                             
                             # Extract competition name
                             comp_td = row.find("td", class_="text")
@@ -241,12 +246,70 @@ class ZeroZeroScraper(BaseScraper):
                                         "sub_title": "",
                                         "channel": normalized_channel,
                                         "source": "zerozero",
+                                        "source_url": url,
+                                        "original_row": row.get_text(' ', strip=True),
+                                        "programme_type": "fixture_listing",
                                         "start_time": start_time,
+                                        "fixture_url": fixture_url,
+                                        "fixture_id": fixture_id_from_url(fixture_url),
+                                        "home_team": home_team,
+                                        "away_team": away_team,
                                     }
                                 )
                             )
+                            first = events[-1]
+                            for other_channel in row_channels[1:]:
+                                events.append(replace(first, channel=other_channel,
+                                    extra={**first.extra, 'channel': other_channel}))
                 except Exception as e:
                     logger.error(f"ZeroZero: Error parsing channel {cname}: {e}")
 
-        logger.info(f"ZeroZero: Parsed {len(events)} events")
+        # A zapping row is a broadcast schedule. Only the actual fixture's
+        # SportsEvent startDate is accepted as kickoff evidence.
+        semaphore = asyncio.Semaphore(6)
+        cache = {}
+        now = datetime.now(timezone.utc)
+        async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
+            async def verify(url, event):
+                async with semaphore:
+                    try:
+                        response = await client.get(url, headers=HEADERS)
+                        response.raise_for_status()
+                        details = extract_fixture_details(response.text,
+                            event.extra['home_team'], event.extra['away_team'])
+                        if not details:
+                            return None
+                        kickoff = kickoff_from_url_and_page(details.get('local_kickoff'), url, event.start_time)
+                        if kickoff is None:
+                            logger.warning(f"ZeroZero: {url} kickoff time not consistent with its TV listing; ignored")
+                            return None
+                        return {**details, 'kickoff': kickoff}
+                    except (httpx.HTTPError, ValueError):
+                        return None
+            for event in events:
+                broadcast = event.start_time.replace(tzinfo=timezone.utc) if event.start_time.tzinfo is None else event.start_time
+                if not now - timedelta(days=1) <= broadcast <= now + timedelta(days=31):
+                    continue
+                url = event.extra.get('fixture_url')
+                if url and url not in cache:
+                    cache[url] = asyncio.create_task(verify(url, event))
+            if cache:
+                await asyncio.gather(*cache.values())
+            for event in events:
+                url = event.extra.get('fixture_url')
+                details = cache[url].result() if url in cache else None
+                if details:
+                    event.extra['broadcast_start_time'] = event.start_time.isoformat()
+                    event.start_time = details['kickoff']
+                    event.extra.update(kickoff_verified=True, kickoff_source_url=url)
+                    # Competition and squad come from the listing row: the page's
+                    # organizer field is scrambled per request.
+                    gender = details['gender']
+                    if re.search(r'\bliga\s+bpi\b', event.competition or '', re.I):
+                        gender = 'Feminino'
+                    event.extra.update(sport=details['sport'], gender=gender,
+                        squad=detect_squad(event.competition),
+                        classification_verified=bool(details['sport'] and gender))
+
+        logger.info(f"ZeroZero: Parsed {len(events)} events; fixture times independently checked")
         return events

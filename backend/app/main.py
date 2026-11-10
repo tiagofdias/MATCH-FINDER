@@ -34,13 +34,16 @@ async def lifespan(app: FastAPI):
 
     # Start scheduler
     try:
+        from app.schedule_store import restore
+        logger.info("Restored %s persisted fixtures", restore())
         from app.scheduler import start_scheduler, _run_scrape_cycle
         import asyncio
         start_scheduler()
         logger.info("✅ Scheduler started")
 
         # Run initial scrape in the background so in-memory DB is populated immediately on boot
-        asyncio.create_task(_run_scrape_cycle())
+        if os.environ.get('MATCH_FINDER_SCRAPE_ON_START', '1') != '0':
+            asyncio.create_task(_run_scrape_cycle())
         logger.info("🚀 Initial background scrape cycle launched")
     except Exception as e:
         logger.warning(f"⚠️ Scheduler failed to start: {e}")
@@ -78,6 +81,8 @@ app.add_middleware(
 
 # Mount router
 app.include_router(router)
+from app.accounts import router as accounts_router
+app.include_router(accounts_router)
 
 
 import os

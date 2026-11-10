@@ -1,5 +1,7 @@
 # ⚽ ONDEBOLA (MATCH FINDER)
 
+Contas SQLite, modo demo e personalização: [instruções de utilização](docs/accounts-and-personalization.md).
+
 ONDEBOLA is a premium Portuguese Football Broadcast Aggregator web application. It combines television guide data (EPG) from major Portuguese sports networks with live YouTube streaming schedules to provide a clean, real-time interface indicating exactly where and when football (and other sports) matches are broadcasting.
 
 ---
@@ -98,10 +100,39 @@ To isolate actual **live** broadcasts from studio debates, news, highlights, and
 
 ### 2. Normalization & Deduplication (`app/normalizer.py`)
 * **Alias Resolver**: Matches team acronym variants (e.g., `SLB`, `SL Benfica` ➔ `Benfica`).
-* **Kickoff Rounding**: Rounds EPG broadcast start times to the nearest 15-minute scheduled kickoff boundary.
+* **Schedule times**: Publishes only independently verified fixture kickoff times in UTC and renders them in the selected timezone. Broadcast start times cannot set or overwrite kickoff.
 * **Channel Merger**: Deduplicates matchups found across different channels and merges them into a single score card showing all broadcasters.
 * **Defensive Resolution**: Handles edge cases where external API responses (FIFA) contain null objects (`None`) for team listings.
 
 ### 3. Fallback Parsing & EPG Resolution
 * **EPG Description Scanning**: If the title of an EPG event is generic (e.g., TVI's listing for `Mundial 2026`), the parser automatically falls back to scanning the **description** and **sub-title** text for matchup patterns (e.g., `Argentina X Cabo Verde`) and maps it correctly.
 * **Knockout Stage Resolution**: When EPG schedules list generic placeholder stages (e.g., `Oitavos-de-Final 3`), the backend queries the official FIFA match calendar by date/time to dynamically resolve and overlay the qualified teams (e.g. `Brazil vs Norway`).
+
+
+Data integrity checks:
+```bash
+python -m unittest discover -s backend -p test_schedule_integrity.py
+node --test scripts/test_data_integrity.js
+```
+Newspaper imports use country headings and the shared newspaper catalog. The global
+crawler owns the archive; category-only SAPO imports must not overwrite it.
+Duplicate listings require both opponents, sport, gender,
+and start times within 90 minutes. Return fixtures remain separate. Channels and
+per-channel stream links are merged without assuming broadcaster exclusivity.
+The complete ZeroZero guide discovers fixtures and broadcasters. Each fixture's
+SportsEvent startDate is fetched independently and matched against both opponents;
+a timezone and a source URL are required. Unverified matches are excluded from
+the API, static export, and frontend. Broadcast starts remain separate metadata.
+The official @RTPDesporto YouTube channel (UCBNIdz-HDsv_qB_oW1B0Zyw) and
+Livemode supply broadcast links through their Streams tabs, RSS, and optional API.
+YouTube stream schedules and publication dates never establish kickoff times.
+
+Sport and gender are independently read from the matched fixture's structured
+sport field and page-level gender metadata. Unrecognised categories are withheld;
+they never default to men's football. A broadcaster without category information
+can enrich only one unambiguous verified fixture. Men, women, and different sports
+remain separate even when the clubs and start times coincide.
+
+Studio programmes are rejected before live/duration checks, including V+ Futebol
+when programme details appear only in the subtitle or description. Every refresh
+rebuilds channel claims; cached channel lists cannot preserve a previous mistake.

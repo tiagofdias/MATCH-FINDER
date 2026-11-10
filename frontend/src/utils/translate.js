@@ -365,6 +365,8 @@ const SPORT_EN = {
   Voleibol: 'Volleyball',
   Hóquei: 'Hockey',
   'Hóquei em Patins': 'Roller Hockey',
+  'Hóquei no Gelo': 'Ice Hockey',
+  'Futebol Americano': 'American Football',
   Rugby: 'Rugby',
   Râguebi: 'Rugby',
   UFC: 'UFC',

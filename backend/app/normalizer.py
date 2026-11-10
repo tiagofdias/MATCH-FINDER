@@ -18,6 +18,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 import httpx
 import zoneinfo
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -44,6 +45,19 @@ def _load_json_data(filename: str) -> dict:
 
 TEAM_ALIASES: dict[str, str] = _load_json_data("team_aliases.json")
 STANDARDIZED_DISPLAY_NAMES: dict[str, str] = _load_json_data("team_display_names.json")
+
+
+@lru_cache(maxsize=8192)
+def normalize_team_name(name: str) -> str:
+    """Resolve explicit aliases without removing squad or regional identities."""
+    from html import unescape
+    def key(value):
+        value = unicodedata.normalize('NFKD', unescape(value or ''))
+        value = ''.join(c for c in value if not unicodedata.combining(c))
+        return ' '.join(value.upper().split())
+    normalized = key(name)
+    aliases = {key(k): key(v) for k, v in TEAM_ALIASES.items()}
+    return aliases.get(normalized, normalized)
 
 
 def format_display_name(name: str) -> str:
@@ -87,6 +101,10 @@ def normalize_channel_name(channel: str) -> str:
         
     u = channel.upper().strip()
     
+    if re.fullmatch(r"RTP\s*(?:PLAY\s*)?DESPORTO(?:\s*\d+)?", u):
+        number = re.search(r"\d+$", u)
+        return "RTP Desporto" + (f" {number.group()}" if number else "")
+
     # 1. Normalize RTP channels
     if u in ["RTP1", "RTP 1", "RTP-1"]:
         return "RTP 1"
@@ -128,6 +146,8 @@ def normalize_channel_name(channel: str) -> str:
     sport_tv_match = re.match(r"^SPORT\s*TV\s*(\d|\+)?$", u)
     if sport_tv_match:
         suffix = sport_tv_match.group(1) or ""
+        if suffix == '+':
+            return 'SPORT TV+'
         return f"SPORT TV {suffix}".strip()
 
     # 5. Normalize Eleven / DAZN channels
@@ -299,10 +319,14 @@ def get_source_priority(source: str | None) -> int:
     if not source:
         return 0
     src = source.lower()
-    if src in ("xmltv", "loaded"):
+    if src == "zerozero":
+        return 30
+    if src in ("youtube", "livemode", "rtp"):
+        return 20
+    if src == "xmltv":
         return 10
-    if src in ("zerozero", "youtube", "livemode"):
-        return 5
+    if src == "loaded":
+        return 0
     return 1
 
 
@@ -315,56 +339,26 @@ async def _get_source_from_channels(channels: list[str]) -> str:
     return "sporttv"
 
 
-def round_to_next_kickoff(dt: datetime) -> datetime:
-    """
-    Round an EPG broadcast start time to the actual match kickoff time.
-    Football kickoffs in Portugal are scheduled on 15-minute boundaries (00, 15, 30, 45).
-    EPG broadcasts usually start 5 to 20 minutes early (e.g. 19:48 or 21:18).
-    If the time is already on a 15-minute boundary, we keep it; otherwise we round it UP
-    to the next 15-minute boundary.
-    """
-    minutes = dt.minute
-    seconds = dt.second
-    total_mins = minutes + (seconds / 60.0)
-
-    if total_mins in (0.0, 15.0, 30.0, 45.0):
-        return dt.replace(second=0, microsecond=0)
-
-    if total_mins < 15:
-        target_min = 15
-        hour_offset = 0
-    elif total_mins < 30:
-        target_min = 30
-        hour_offset = 0
-    elif total_mins < 45:
-        target_min = 45
-        hour_offset = 0
-    else:
-        target_min = 0
-        hour_offset = 1
-
-    new_dt = dt + timedelta(hours=hour_offset)
-    return new_dt.replace(minute=target_min, second=0, microsecond=0)
-
-
 def detect_sport_and_gender(title: str, competition: str | None = None) -> tuple[str, str]:
     """Detect the sport and gender of a match based on its title and competition."""
     title_upper = title.upper() if title else ""
     comp_upper = competition.upper() if competition else ""
     
-    # 1. Detect gender (default is Masculino)
-    gender = "Masculino"
-    fem_keywords = ["FEMININO", "FEMININA", "FEM.", "WOMEN", "WOMEN'S"]
+    # Unknown gender is withheld until the fixture establishes it.
+    gender = "Por confirmar"
+    fem_keywords = ["FEMININO", "FEMININA", "FEM.", "WOMEN", "WOMEN'S", "LIGA BPI", "UWCL", "WSL", "NWSL"]
     if any(k in title_upper for k in fem_keywords) or any(k in comp_upper for k in fem_keywords):
         gender = "Feminino"
+    elif any(k in title_upper or k in comp_upper for k in ['MASCULINO', 'MASCULINA', "MEN'S", ' MEN ']):
+        gender = 'Masculino'
         
-    # 2. Detect sport (default is Futebol)
-    sport = "Futebol"
+    # Unknown sports must never become football by default.
+    sport = "Por confirmar"
     if "FUTSAL" in title_upper or "FUTSAL" in comp_upper:
         sport = "Futsal"
-    elif any(k in title_upper for k in ["BASQUETEBOL", "BASQUETE"]) or any(k in comp_upper for k in ["BASQUETEBOL", "BASQUETE"]):
+    elif any(k in title_upper for k in ["BASQUETEBOL", "BASQUETE", "BASKETBALL", "NBA", "WNBA"]) or any(k in comp_upper for k in ["BASQUETEBOL", "BASQUETE", "BASKETBALL", "NBA", "WNBA"]):
         sport = "Basquetebol"
-    elif "ANDEBOL" in title_upper or "ANDEBOL" in comp_upper:
+    elif "ANDEBOL" in title_upper or "ANDEBOL" in comp_upper or "EHF" in title_upper or "EHF" in comp_upper:
         sport = "Andebol"
     elif any(k in title_upper for k in ["HÓQUEI", "HOQUEI"]) or any(k in comp_upper for k in ["HÓQUEI", "HOQUEI"]):
         sport = "Hóquei"
@@ -378,6 +372,9 @@ def detect_sport_and_gender(title: str, competition: str | None = None) -> tuple
         sport = "UFC"
     elif any(k in title_upper for k in ["E-SPORTS", "ESPORTS", "CS:GO", "COUNTER-STRIKE", "LEAGUE OF LEGENDS", "VALORANT", "EAFC"]) or any(k in comp_upper for k in ["E-SPORTS", "ESPORTS", "CS:GO", "COUNTER-STRIKE", "LEAGUE OF LEGENDS", "VALORANT", "EAFC"]):
         sport = "E-Sports"
+    elif any(k in f'{title_upper} {comp_upper}' for k in
+             ['FUTEBOL', 'SOCCER', 'UEFA', 'LIGA PORTUGAL', 'LIGA BPI', 'PREMIER LEAGUE', 'LALIGA', 'LA LIGA', 'SERIE A', 'BUNDESLIGA', 'LIGUE 1']):
+        sport = 'Futebol'
         
     return sport, gender
 
@@ -405,10 +402,9 @@ def are_teams_similar(t1: str, t2: str) -> bool:
     t2_clean = clean_team_name_for_matching(t2)
     if t1_clean == t2_clean:
         return True
-    # If one is substring of another and length is at least 4 (e.g. 'Villarrea' in 'Villarreal')
-    if len(t1_clean) >= 4 and len(t2_clean) >= 4:
-        if t1_clean in t2_clean or t2_clean in t1_clean:
-            return True
+    # Reserve/youth/regional suffixes identify different teams.
+    if len(t1_clean.split()) != len(t2_clean.split()):
+        return False
     # Levenshtein distance check:
     dist = levenshtein_distance(t1_clean, t2_clean)
     max_len = max(len(t1_clean), len(t2_clean))
@@ -417,8 +413,47 @@ def are_teams_similar(t1: str, t2: str) -> bool:
     if max_len >= 10 and dist <= 2:
         return True
     return False
+
+
+def teams_compatible(t1: str, t2: str) -> bool:
+    """Same club written shorter ("Shakhtar"/"Shakhtar Donetsk", "Atl. Madrid"/"Atlético Madrid").
+    Extra reserve/age tokens ("B", "II", "U19") still mean a different team."""
+    if are_teams_similar(t1, t2):
+        return True
+    short, long = sorted((clean_team_name_for_matching(t1).split(), clean_team_name_for_matching(t2).split()), key=len)
+    if not short:
+        return False
+    rest = list(long)
+    for token in short:
+        hit = next((x for x in rest if x == token or (len(token) >= 3 and x.startswith(token))), None)
+        if hit is None:
+            return False
+        rest.remove(hit)
+    return not any(len(x) == 1 or re.fullmatch(r'(?:i{2,3}|u\d{2}|sub|\d+)', x) for x in rest)
+
+
+def fixture_teams_fit(home: str, away: str, other_home: str, other_away: str) -> bool:
+    return (teams_compatible(home, other_home) and teams_compatible(away, other_away)) or (
+        teams_compatible(home, other_away) and teams_compatible(away, other_home))
 # Manual corrections for known EPG/ZeroZero scheduling errors
 MATCH_CORRECTIONS: dict[str, dict] = _load_json_data("match_corrections.json")
+
+
+class AmbiguousFixture(ValueError):
+    """A broadcast listing fits more than one fixture; attaching it to either would be a guess."""
+
+
+def fixture_key(url: str | None = None, fixture_id: str | None = None) -> str | None:
+    """Stable identity of a fixture page: zz:<zerozero id>, else the page URL itself."""
+    from app.kickoff import fixture_id_from_url
+    fixture_id = fixture_id or fixture_id_from_url(url)
+    return f'zz:{fixture_id}' if fixture_id else (f'url:{url}' if url else None)
+
+
+def _event_fixture_key(extra: dict | None) -> str | None:
+    extra = extra or {}
+    url = (extra.get('kickoff_source_url') if extra.get('kickoff_verified') else None) or extra.get('fixture_url')
+    return fixture_key(url, extra.get('fixture_id'))
 
 
 async def upsert_match(
@@ -434,13 +469,28 @@ async def upsert_match(
     stream_url: str | None = None,
     description: str | None = None,
     extra: dict | None = None,
+    squad: str | None = None,
 ) -> Match | None:
     """
-    Insert a match or merge the channel into an existing record.
+    Insert a fixture by its page identity, or attach a broadcast listing to the
+    single existing fixture it fits. Listings without a fixture page never create one.
     """
     # Format display names to avoid completely uppercase strings
     home_team = format_display_name(home_team)
     away_team = format_display_name(away_team)
+    if sport == 'Por confirmar' or gender == 'Por confirmar':
+        # A broadcaster's title may omit the category. Attach only when a unique,
+        # already verified fixture establishes it; never guess football or men.
+        incoming_time = kickoff_time.astimezone(timezone.utc).replace(tzinfo=None) if kickoff_time.tzinfo else kickoff_time
+        candidates = [m for m in MATCHES.values() if m.classification_verified and m.kickoff_verified
+            and fixture_teams_fit(home_team, away_team, m.home_team, m.away_team)
+            and abs((m.kickoff_time - incoming_time).total_seconds()) <= 90 * 60
+            and m.squad == squad
+            and (sport == 'Por confirmar' or sport == m.sport)
+            and (gender == 'Por confirmar' or gender == m.gender)]
+        if len(candidates) != 1:
+            return None
+        sport, gender = candidates[0].sport, candidates[0].gender
     raw_competition = competition
     from app.competition_classifier import classify_competition
     competition = classify_competition(competition)
@@ -454,12 +504,11 @@ async def upsert_match(
     if kickoff_time.tzinfo is not None:
         kickoff_time = kickoff_time.astimezone(timezone.utc).replace(tzinfo=None)
 
-    # Adjust early broadcast times to actual kickoff times
-    kickoff_time = round_to_next_kickoff(kickoff_time)
+    # Preserve source timestamps; broadcast starts are not inferred kickoffs.
 
     # Apply manual corrections if match matches
     match_key = f"{clean_team_name_for_matching(home_team)} x {clean_team_name_for_matching(away_team)}"
-    if match_key in MATCH_CORRECTIONS:
+    if match_key in MATCH_CORRECTIONS and MATCH_CORRECTIONS[match_key].get("date") == kickoff_time.strftime("%Y-%m-%d"):
         correction = MATCH_CORRECTIONS[match_key]
         if "kickoff_time_lisbon" in correction:
             lisbon_tz = zoneinfo.ZoneInfo("Europe/Lisbon")
@@ -508,186 +557,48 @@ async def upsert_match(
     # Discard matches with undecided opponents / placeholders
     if is_unresolved_team(home_team) or is_unresolved_team(away_team):
         return None
-    existing = None
-    h_clean = clean_team_name_for_matching(home_team)
-    a_clean = clean_team_name_for_matching(away_team)
-
-    # Channel collision resolution check:
-    # If there is another match on the same channel at the same time (within 15 minutes) but different teams:
-    # We resolve it based on source priorities.
-    def get_match_priority(src: str | None, match_extra: dict | None = None) -> int:
-        if not src:
-            return 0
-        s = src.lower()
-        if s == "loaded":
-            return 10
-        if s == "news":
-            return 20
-        if s == "youtube":
-            return 50
-        if s == "zerozero":
-            return 70
-        if s == "xmltv":
-            feed_type = (match_extra or {}).get("feed_type") if match_extra else None
-            if feed_type == "official":
-                return 100
-            if feed_type == "operator":
-                return 90
-            return 80
-        return 30
-
-    new_prio = get_match_priority(source, extra)
     norm_ch = normalize_channel_name(channel)
 
-    conflicts_to_remove = []
-    for k, m in list(MATCHES.items()):
-        if norm_ch in m.channels and abs((m.kickoff_time - kickoff_time).total_seconds()) < 15 * 60:
-            # Different matchup
-            m_h = clean_team_name_for_matching(m.home_team)
-            m_a = clean_team_name_for_matching(m.away_team)
-            if {h_clean, a_clean} != {m_h, m_a}:
-                m_feed_type = getattr(m, "feed_type", None)
-                m_prio = get_match_priority(m.source, {"feed_type": m_feed_type} if m_feed_type else None)
-                
-                if new_prio > m_prio:
-                    logger.info(
-                        f"Conflict Resolution: Removing channel {norm_ch} from conflicting match "
-                        f"'{m.home_team} vs {m.away_team}' (prio {m_prio}) in favor of "
-                        f"'{home_team} vs {away_team}' (prio {new_prio})"
-                    )
-                    if norm_ch in m.channels:
-                        m.channels.remove(norm_ch)
-                    if not m.channels:
-                        conflicts_to_remove.append(k)
-                else:
-                    logger.info(
-                        f"Conflict Resolution: Discarding channel {norm_ch} for new match "
-                        f"'{home_team} vs {away_team}' (prio {new_prio}) due to existing conflict "
-                        f"'{m.home_team} vs {m.away_team}' (prio {m_prio})"
-                    )
-                    return None
-
-    for k in conflicts_to_remove:
-        del MATCHES[k]
-
-    # Search in-memory matches for same/partial teams within 10 days to support replay merging
-    for m in MATCHES.values():
-        if m.sport != sport or m.gender != gender:
-            continue
-
-        time_diff = (m.kickoff_time - kickoff_time).total_seconds()
-        if abs(time_diff) <= 10 * 24 * 60 * 60:
-            m_h_clean = clean_team_name_for_matching(m.home_team)
-            m_a_clean = clean_team_name_for_matching(m.away_team)
-
-            # Scenario 1: Exact matchup match
-            if {h_clean, a_clean} == {m_h_clean, m_a_clean}:
-                existing = m
-                break
-
-            # Scenario 2: Smart merge for placeholder team names (e.g. "Bélgica vs Senegal" & "Bélgica vs A Definir")
-            # For placeholders, we restrict it to 3 hours to avoid incorrect merges across days
-            if abs(time_diff) <= 3 * 60 * 60:
-                h_unres = is_unresolved_team(home_team)
-                a_unres = is_unresolved_team(away_team)
-                m_h_unres = is_unresolved_team(m.home_team)
-                m_a_unres = is_unresolved_team(m.away_team)
-
-                shared_teams = {h_clean, a_clean} & {m_h_clean, m_a_clean}
-                shared_resolved = {t for t in shared_teams if not is_unresolved_team(t)}
-
-                if len(shared_resolved) >= 1:
-                    if (h_unres or a_unres) or (m_h_unres or m_a_unres):
-                        existing = m
-                        # Update placeholder team with the actual resolved team name
-                        if m_h_unres and not h_unres:
-                            m.home_team = home_team
-                        if m_a_unres and not a_unres:
-                            m.away_team = away_team
-                        break
-
-            # Scenario 3: Fuzzy matchup match (handles typos, abbreviations, spelling differences like Villarreal vs Villarrea)
-            h_sim_1 = are_teams_similar(h_clean, m_h_clean)
-            a_sim_1 = are_teams_similar(a_clean, m_a_clean)
-            h_sim_2 = are_teams_similar(h_clean, m_a_clean)
-            a_sim_2 = are_teams_similar(a_clean, m_h_clean)
-            
-            if (h_sim_1 and a_sim_1) or (h_sim_2 and a_sim_2):
-                existing = m
-                # Update existing match team name to the longer/correct one
-                if len(home_team) > len(existing.home_team):
-                    existing.home_team = home_team
-                if len(away_team) > len(existing.away_team):
-                    existing.away_team = away_team
-                break
-
-    if not existing and source == "news":
-        logger.info(f"Normalizer: Blocked creating new match '{home_team} x {away_team}' from news source")
-        return None
+    key = _event_fixture_key(extra)
+    if key:
+        # A fixture page is the identity; team names never merge two fixture IDs.
+        existing = MATCHES.get(key) or next((m for m in MATCHES.values()
+            if m.kickoff_source_url and fixture_key(m.kickoff_source_url) == key), None)
+    else:
+        # Broadcast listings may only attach to exactly one known fixture.
+        candidates = []
+        for m in MATCHES.values():
+            if m.sport != sport or m.gender != gender or m.squad != squad:
+                continue
+            if abs((m.kickoff_time - kickoff_time).total_seconds()) > 90 * 60:
+                continue
+            if fixture_teams_fit(home_team, away_team, m.home_team, m.away_team):
+                candidates.append(m)
+        if len(candidates) > 1:
+            raise AmbiguousFixture(f'{home_team} x {away_team} fits {len(candidates)} fixtures')
+        if not candidates:
+            if source == "news":
+                logger.info(f"Normalizer: Blocked creating new match '{home_team} x {away_team}' from news source")
+            return None
+        existing = candidates[0]
 
     if existing:
-        time_diff_sec = abs((existing.kickoff_time - kickoff_time).total_seconds())
-        if time_diff_sec > 3 * 60 * 60:
-            # Replay / different airing time resolution: keep the earlier time as the actual live kickoff time
-            if kickoff_time < existing.kickoff_time:
-                logger.info(
-                    f"Replay Resolution: Updating kickoff time for {home_team} vs {away_team} "
-                    f"to earlier live time {kickoff_time} (existing: {existing.kickoff_time})"
-                )
-                existing.kickoff_time = kickoff_time
-                existing.source = source
-                # Set channels to the live channel (evicting the replay channels)
-                existing.set_channels([channel])
-            else:
-                logger.info(
-                    f"Replay Resolution: Discarding later replay kickoff time {kickoff_time} for "
-                    f"{home_team} vs {away_team} in favor of live time {existing.kickoff_time}"
-                )
-                # Keep existing live channels, do not add the replay channel
-                pass
-            
-            existing.updated_at = datetime.utcnow()
-            return existing
-
-        # Overwrite kickoff_time if the new source provides the actual kickoff,
-        # or if the new time is later (since earlier times in TV feeds are usually pre-match shows).
+        if (extra or {}).get('fixture_url') and not (extra or {}).get('kickoff_verified'):
+            existing.kickoff_verified = False
+            existing.kickoff_source_url = None
+        broadcast_start = (extra or {}).get('broadcast_start_time')
+        if not (extra or {}).get('kickoff_verified'):
+            broadcast_start = kickoff_time.replace(tzinfo=timezone.utc).isoformat()
+        if broadcast_start:
+            existing.broadcast_start_times[norm_ch] = broadcast_start
         existing_src = existing.source or await _get_source_from_channels(existing.channels)
         
-        # Block adding EPG-covered channels from a lower-priority source if the match already has a higher-priority source.
-        # This prevents news crawlers/Gemini from incorrectly adding linear channels like RTP or TVI to matches
-        # that are already scheduled in the official EPG on other channels (like SIC/Sport TV).
-        is_epg_channel = norm_ch in EPG_CHANNELS
-        if is_epg_channel and get_source_priority(source) < get_source_priority(existing_src):
-            logger.info(
-                f"Normalizer: Blocked adding EPG channel {norm_ch} to match {existing.home_team} vs {existing.away_team} "
-                f"from lower-priority source {source} (existing source: {existing_src})"
-            )
-        else:
+        # Channel coverage and kickoff authority are independent.
+        if source != "news":
             existing.add_channel(channel)
-        
-        def is_match_info_source(src: str) -> bool:
-            return src in ("zerozero", "news", "loaded")
-            
-        should_update_time = False
-        if match_key in MATCH_CORRECTIONS:
-            should_update_time = True
-        
-        # If the new time is later, it is much more likely to be the actual kickoff (vs pre-match show)
-        if kickoff_time > existing.kickoff_time:
-            # We always prefer a later time if the current one is from EPG
-            if not is_match_info_source(existing_src) or is_match_info_source(source):
-                should_update_time = True
-        elif kickoff_time < existing.kickoff_time:
-            # If the new time is earlier, we only update if the existing time was EPG and the new one is closer to kickoff,
-            # but we protect against overwriting a later kickoff time with an earlier EPG time.
-            time_diff_earlier = (existing.kickoff_time - kickoff_time).total_seconds()
-            if time_diff_earlier <= 15 * 60:  # small differences are fine
-                if get_source_priority(source) > get_source_priority(existing_src):
-                    should_update_time = True
-        else:
-            # Exact same time, update source/metadata if priority is higher
-            if get_source_priority(source) > get_source_priority(existing_src):
-                should_update_time = True
+        verified = bool((extra or {}).get('kickoff_verified') and (extra or {}).get('kickoff_source_url'))
+        should_update_time = verified and (
+            not existing.kickoff_verified or get_source_priority(source) >= get_source_priority(existing_src))
 
         if should_update_time:
             logger.info(
@@ -696,7 +607,13 @@ async def upsert_match(
                 f"(source: {source} overrides {existing_src})"
             )
             existing.kickoff_time = kickoff_time
+            existing.kickoff_verified = True
+            existing.classification_verified = bool(extra.get('classification_verified'))
+            existing.kickoff_source_url = extra['kickoff_source_url']
             existing.source = source
+            existing.squad = squad
+            if competition:
+                existing.competition = competition  # The fixture page names its own competition.
             
         # Update team names to the version without acronyms if applicable (keeps display clean)
         if has_acronyms(existing.home_team) and not has_acronyms(home_team):
@@ -714,13 +631,14 @@ async def upsert_match(
         # Update stream_url if provided, or default for DAZN Online
         if stream_url:
             existing.stream_url = stream_url
+            existing.broadcast_urls[norm_ch] = stream_url
         elif "DAZN Online" in existing.channels and not existing.stream_url:
             existing.stream_url = "https://www.dazn.com/pt-PT/home"
 
         # Enrich match details (stadium, scores, and status) from API
         enrich_match_from_api(existing, competition, description)
 
-        if match_key in MATCH_CORRECTIONS:
+        if match_key in MATCH_CORRECTIONS and MATCH_CORRECTIONS[match_key].get("date") == kickoff_time.strftime("%Y-%m-%d"):
             correction = MATCH_CORRECTIONS[match_key]
             if "channels" in correction:
                 existing.set_channels(correction["channels"])
@@ -732,12 +650,17 @@ async def upsert_match(
         existing.updated_at = datetime.utcnow()
         return existing
     else:
-        # Create new match with a unique hash (which now includes hour/minute)
-        match_hash = compute_match_hash(home_team, away_team, kickoff_time)
+        match_hash = key  # Only a fixture page can create a fixture.
         match = Match(
             home_team=home_team,
             away_team=away_team,
             kickoff_time=kickoff_time,
+            kickoff_verified=bool((extra or {}).get('kickoff_verified') and (extra or {}).get('kickoff_source_url')),
+            kickoff_source_url=(extra or {}).get('kickoff_source_url'),
+            classification_verified=bool((extra or {}).get('classification_verified')),
+            broadcast_start_times={norm_ch: (extra or {}).get('broadcast_start_time') or
+                kickoff_time.replace(tzinfo=timezone.utc).isoformat()} if not (extra or {}).get('kickoff_verified')
+                or (extra or {}).get('broadcast_start_time') else {},
             channels=[channel],
             competition=competition,
             status="scheduled",
@@ -745,11 +668,12 @@ async def upsert_match(
             match_hash=match_hash,
             sport=sport,
             gender=gender,
+            squad=squad,
             stream_url=stream_url or ("https://www.dazn.com/pt-PT/home" if channel == "DAZN Online" else None),
             feed_type=extra.get("feed_type") if extra else None,
         )
         enrich_match_from_api(match, competition, description)
-        if match_key in MATCH_CORRECTIONS:
+        if match_key in MATCH_CORRECTIONS and MATCH_CORRECTIONS[match_key].get("date") == kickoff_time.strftime("%Y-%m-%d"):
             correction = MATCH_CORRECTIONS[match_key]
             if "channels" in correction:
                 match.set_channels(correction["channels"])
@@ -766,6 +690,8 @@ def normalize_competition_name(name: str | None) -> str | None:
         return None
 
     cleaned = " ".join(name.split()).strip()
+    # One canonical name per competition: the season suffix is not part of it.
+    cleaned = re.sub(r"\s+(?:19|20)?\d{2}/(?:19|20)?\d{2}$", "", cleaned) or cleaned
     lower = cleaned.lower()
 
     # Friendly / Particular / Preparação
@@ -785,7 +711,8 @@ def normalize_competition_name(name: str | None) -> str | None:
             return f"Mundial {year}"
 
     # UEFA Champions League
-    if "liga dos campeoes" in lower or "liga dos campeões" in lower or re.search(r"\bchampions\b", lower):
+    other_organiser = re.search(r"\b(afc|caf|concacaf|cev|ehf|fiba|basketball|volley\w*|volei\w*|andebol|handball|h[oó]quei|hockey|futsal)\b", lower)
+    if ("liga dos campeoes" in lower or "liga dos campeões" in lower or re.search(r"\bchampions\b", lower)) and not other_organiser:
         return "UEFA Champions League"
 
     # UEFA Europa League
@@ -797,7 +724,7 @@ def normalize_competition_name(name: str | None) -> str | None:
         return "UEFA Conference League"
 
     # UEFA Euro / Euros (using regex word boundary to prevent matching "Europa" / "Europa League")
-    if re.search(r"\beuros?\b", lower) or "campeonato da europa" in lower or "campeonato de europa" in lower:
+    if (re.search(r"\beuros?\b", lower) or "campeonato da europa" in lower or "campeonato de europa" in lower) and not other_organiser:
         year_match = re.search(r"\b(20\d{2})\b", lower)
         year = year_match.group(1) if year_match else ""
         suffix = f" {year}" if year else ""
@@ -838,7 +765,8 @@ def is_unresolved_team(name: str) -> bool:
         "grupo", "group", "a decidir", "por decidir", "designar",
         "adversario", "adversário"
     ]
-    return any(p in lower for p in placeholders)
+    # Bracket slots such as W45 (winner of match 45) or L46 are not teams.
+    return any(p in lower for p in placeholders) or bool(re.fullmatch(r"\s*[wl]\d+\s*", lower))
 
 
 # --- Universal Stadium Resolver ---
@@ -866,6 +794,7 @@ def get_fifa_calendar() -> list:
 
 TEAM_MAP_EN_TO_PT: dict[str, str] = _load_json_data("team_map_en_to_pt.json")
 
+@lru_cache(maxsize=8192)
 def clean_team_name_for_matching(name: str) -> str:
     if not name:
         return ""
@@ -877,9 +806,6 @@ def clean_team_name_for_matching(name: str) -> str:
     # Strip dots and hyphens
     norm = norm.replace(".", "").replace("-", " ")
     
-    # Strip common Brazilian state acronyms (e.g. "atletico mg" -> "atletico", "botafogo sp" -> "botafogo")
-    norm = re.sub(r'\b(mg|pr|sp|rj|rs|sc|go|ba|pe|ce)\b', '', norm)
-    
     # Strip common prefixes/suffixes/acronyms for robust matching comparison
     # e.g., 'fc', 'sc', 'sl', 'cr', 'cf', 'cd', 'gd', 'ud', 'ad', 'rc', 'ac', 'slb', 'fcp', 'scp', 'cp', 'est', 'scu'
     norm = re.sub(r'\b(fc|sc|sl|cr|cf|cd|gd|ud|ad|rc|ac|slb|fcp|scp|cp|est|scu)\b', '', norm)
@@ -889,7 +815,7 @@ def clean_team_name_for_matching(name: str) -> str:
     norm = re.sub(r'\b(de|do|da|dos|das|e)\b', '', norm)
     
     # Strip single-letter tokens (abbreviation leftovers like "B" in "B. Dortmund")
-    norm = re.sub(r'\b[a-z]\b', '', norm)
+    # Single letters identify reserve teams (B/C) and must remain.
     
     # Collapse multiple spaces and strip
     norm = re.sub(r"\s+", " ", norm).strip()

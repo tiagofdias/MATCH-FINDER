@@ -111,6 +111,19 @@ export default function DateNavigator({
         </button>
       </div>
 
+      <div className="mf-date-strip" aria-label={lang === 'pt' ? 'Selecionar dia' : 'Select day'}>
+        {dates.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(Math.max(0, currentIndex - 2), Math.max(0, currentIndex - 2) + 7).map(date => {
+          const day = new Date(`${date}T12:00:00`);
+          return <button type="button" key={date} onClick={() => onSelectDate(date)}
+            className={`mf-date-tile ${date === selectedDate ? 'is-selected' : ''}`}
+            aria-pressed={date === selectedDate} aria-label={day.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-GB', { dateStyle: 'full' })}>
+            <span>{day.toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-GB', { weekday: 'short' }).replace('.', '')}</span>
+            <strong>{day.getDate()}</strong>
+            <small>{gameCounts[date] || 0} {lang === 'pt' ? (itemType === 'newspapers' ? 'jornais' : 'jogos') : (itemType === 'newspapers' ? 'papers' : 'matches')}</small>
+          </button>;
+        })}
+      </div>
+
       <CalendarModal
         isOpen={isCalendarOpen}
         onClose={() => setIsCalendarOpen(false)}

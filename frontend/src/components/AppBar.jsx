@@ -1,3 +1,4 @@
+import Icon from './Icon';
 export default function AppBar({
   lang,
   onOpenLang,
@@ -10,7 +11,7 @@ export default function AppBar({
   return (
     <div className="mf-appbar">
       <div className="mf-brand">
-        <span className="mf-brand__logo" aria-hidden="true">⚽</span>
+        <span className="mf-brand__logo" aria-hidden="true"><Icon name="ball" /></span>
         <span className="mf-brand__text">
           <span className="mf-brand__name">MATCH FINDER</span>
           <span className="mf-brand__tag">{lang === 'pt' ? 'Onde dá a bola' : 'Where to watch'}</span>
@@ -23,7 +24,7 @@ export default function AppBar({
         onClick={onOpenSearch}
         aria-label={lang === 'pt' ? 'Pesquisar' : 'Search'}
       >
-        <span className="mf-searchbtn__icon" aria-hidden="true">🔍</span>
+        <span className="mf-searchbtn__icon" aria-hidden="true"><Icon name="search" /></span>
         <span className="mf-searchbtn__text">
           {searchQuery ||
             (lang === 'pt' ? 'Procurar equipas, ligas ou canais…' : 'Search teams, leagues or channels…')}
@@ -49,7 +50,7 @@ export default function AppBar({
           rel="noopener noreferrer"
           aria-label={lang === 'pt' ? 'Apoiar o projeto' : 'Support the project'}
         >
-          ☕
+          <Icon name="heart" />
         </a>
         <button
           className="mf-iconbtn"
@@ -57,7 +58,7 @@ export default function AppBar({
           aria-label={lang === 'pt' ? 'Selecionar idioma' : 'Select language'}
           title={lang === 'pt' ? 'Idioma' : 'Language'}
         >
-          🌐
+          <Icon name="globe" />
         </button>
       </div>
     </div>

@@ -23,9 +23,9 @@ export function useMatches() {
     try {
       let response;
       let usedApi = false;
-      if (!import.meta.env.PROD) {
+      {
         try {
-          const params = new URLSearchParams({ days: '7' });
+          const params = new URLSearchParams({ days: '30' });
           if (filters.channel) params.set('channel', filters.channel);
           if (filters.competition) params.set('competition', filters.competition);
           const apiRes = await fetch(`${API_BASE}/matches?${params}`);
@@ -59,6 +59,10 @@ export function useMatches() {
       const json = await response.json();
       if (json && Array.isArray(json.groups)) {
         json.groups = deduplicateFrontendMatches(json.groups);
+        json.groups = json.groups.map(g => ({ ...g, matches: g.matches.filter(m =>
+          m.kickoff_verified === true && m.classification_verified === true && m.kickoff_source_url &&
+          m.sport !== 'Por confirmar' && m.gender !== 'Por confirmar') }));
+        json.total = json.groups.reduce((sum, g) => sum + g.matches.length, 0);
       }
       setData(json);
     } catch (err) {

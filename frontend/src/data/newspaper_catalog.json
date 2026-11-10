@@ -1,0 +1,2222 @@
+[
+  {
+    "name": "A Bola",
+    "slug": "a-bola",
+    "country": "PT",
+    "category": "desporto"
+  },
+  {
+    "name": "Record",
+    "slug": "record",
+    "country": "PT",
+    "category": "desporto"
+  },
+  {
+    "name": "O Jogo",
+    "slug": "o-jogo",
+    "country": "PT",
+    "category": "desporto"
+  },
+  {
+    "name": "Jornal de Notícias",
+    "slug": "jornal-de-noticias",
+    "country": "PT",
+    "category": "geral"
+  },
+  {
+    "name": "Público",
+    "slug": "publico",
+    "country": "PT",
+    "category": "geral"
+  },
+  {
+    "name": "Marca",
+    "slug": "marca",
+    "country": "ES",
+    "category": "desporto"
+  },
+  {
+    "name": "AS",
+    "slug": "as",
+    "country": "ES",
+    "category": "desporto"
+  },
+  {
+    "name": "Mundo Deportivo",
+    "slug": "mundo-deportivo",
+    "country": "ES",
+    "category": "desporto"
+  },
+  {
+    "name": "SPORT",
+    "slug": "sport",
+    "country": "ES",
+    "category": "desporto"
+  },
+  {
+    "name": "El País",
+    "slug": "el-pais",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "El Mundo",
+    "slug": "el-mundo",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "ABC",
+    "slug": "abc-es",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "La Vanguardia",
+    "slug": "la-vanguardia",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "El Periódico",
+    "slug": "el-periodico-de-catalunya",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "La Gazzetta dello Sport",
+    "slug": "la-gazzetta-dello-sport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Corriere dello Sport",
+    "slug": "corriere-dello-sport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Tuttosport",
+    "slug": "tuttosport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "QS Quotidiano Sportivo",
+    "slug": "qs-quotidiano-sportivo",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Il Romanista",
+    "slug": "il-romanista",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "L'Équipe",
+    "slug": "l-equipe",
+    "country": "FR",
+    "category": "desporto"
+  },
+  {
+    "name": "Le Parisien",
+    "slug": "le-parisien",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Les Échos",
+    "slug": "les-echos",
+    "country": "FR",
+    "category": "economia"
+  },
+  {
+    "name": "NY Post Sports",
+    "slug": "new-york-post-sports",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "Chicago Trib. Sports",
+    "slug": "chicago-tribune-sports",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "The New York Times",
+    "slug": "the-new-york-times",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Washington Post",
+    "slug": "the-washington-post",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Los Angeles Times",
+    "slug": "los-angeles-times",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "New York Post",
+    "slug": "new-york-post",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Folha de S.Paulo",
+    "slug": "folha-de-s-paulo",
+    "country": "BR",
+    "category": "geral"
+  },
+  {
+    "name": "O Globo",
+    "slug": "o-globo",
+    "country": "BR",
+    "category": "geral"
+  },
+  {
+    "name": "O Estado de S.Paulo",
+    "slug": "o-estado-de-s-paulo",
+    "country": "BR",
+    "category": "geral"
+  },
+  {
+    "name": "Kicker",
+    "slug": "kicker",
+    "country": "DE",
+    "category": "desporto"
+  },
+  {
+    "name": "Bild",
+    "slug": "bild",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Die Welt",
+    "slug": "die-welt",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Olé",
+    "slug": "ole-ar",
+    "country": "AR",
+    "category": "desporto"
+  },
+  {
+    "name": "Clarín",
+    "slug": "clarin",
+    "country": "AR",
+    "category": "geral"
+  },
+  {
+    "name": "La Nación",
+    "slug": "la-nacion",
+    "country": "AR",
+    "category": "geral"
+  },
+  {
+    "name": "Esto",
+    "slug": "esto",
+    "country": "MX",
+    "category": "desporto"
+  },
+  {
+    "name": "Herald Sun",
+    "slug": "herald-sun",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The Daily Telegraph | Sydney",
+    "slug": "the-daily-telegraph-sydney",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The Courier-Mail",
+    "slug": "the-courier-mail",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The West Australian",
+    "slug": "the-west-australian",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "Kronen Zeitung",
+    "slug": "kronen-zeitung",
+    "country": "AT",
+    "category": "geral"
+  },
+  {
+    "name": "Die Presse",
+    "slug": "die-presse",
+    "country": "AT",
+    "category": "geral"
+  },
+  {
+    "name": "Toronto Star",
+    "slug": "toronto-star",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Toronto Sun",
+    "slug": "toronto-sun",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "The Province",
+    "slug": "the-province",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "South China Morning Post",
+    "slug": "south-china-morning-post",
+    "country": "CN",
+    "category": "geral"
+  },
+  {
+    "name": "People's Daily | Renmin Ribao",
+    "slug": "people-s-daily",
+    "country": "CN",
+    "category": "geral"
+  },
+  {
+    "name": "Ekstra Bladet",
+    "slug": "ekstra-bladet",
+    "country": "DK",
+    "category": "geral"
+  },
+  {
+    "name": "Manchester Evening News",
+    "slug": "manchester-evening-news",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Hufvudstadsbladet",
+    "slug": "hufvudstadsbladet",
+    "country": "FI",
+    "category": "geral"
+  },
+  {
+    "name": "La Tribune",
+    "slug": "la-tribune",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Corse-Matin",
+    "slug": "corse-matin",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Le Figaro SPORT",
+    "slug": "le-figaro-sport",
+    "country": "FR",
+    "category": "desporto"
+  },
+  {
+    "name": "Der Tagesspiegel",
+    "slug": "der-tagesspiegel",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Kathimerini",
+    "slug": "kathimerini",
+    "country": "GR",
+    "category": "geral"
+  },
+  {
+    "name": "To Vima",
+    "slug": "to-vima",
+    "country": "GR",
+    "category": "geral"
+  },
+  {
+    "name": "The Times of India",
+    "slug": "the-times-of-india",
+    "country": "IN",
+    "category": "geral"
+  },
+  {
+    "name": "The Hindu",
+    "slug": "the-hindu",
+    "country": "IN",
+    "category": "geral"
+  },
+  {
+    "name": "Hindustan Times",
+    "slug": "hindustan-times",
+    "country": "IN",
+    "category": "geral"
+  },
+  {
+    "name": "The Economic Times",
+    "slug": "the-economic-times",
+    "country": "IN",
+    "category": "economia"
+  },
+  {
+    "name": "Dainik Jagran",
+    "slug": "dainik-jagran",
+    "country": "IN",
+    "category": "geral"
+  },
+  {
+    "name": "Kompas",
+    "slug": "kompas",
+    "country": "ID",
+    "category": "geral"
+  },
+  {
+    "name": "Irish Daily Mail",
+    "slug": "irish-daily-mail",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "name": "Irish Daily Mirror",
+    "slug": "irish-daily-mirror",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "name": "The Jerusalem Post",
+    "slug": "the-jerusalem-post",
+    "country": "IL",
+    "category": "geral"
+  },
+  {
+    "name": "Haaretz",
+    "slug": "haaretz",
+    "country": "IL",
+    "category": "geral"
+  },
+  {
+    "name": "Il Mattino SPORT",
+    "slug": "il-mattino-sport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Il Gazzettino SPORT",
+    "slug": "il-gazzettino-sport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Corriere Adriatico SPORT",
+    "slug": "corriere-adriatico-sport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Corriere dello Sport | Roma",
+    "slug": "corriere-dello-sport-roma",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Corriere dello Sport | Lombardia",
+    "slug": "corriere-dello-sport-lombardia",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Corriere dello Sport | Bologna",
+    "slug": "corriere-dello-sport-bologna",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Corriere dello Sport | Firenze",
+    "slug": "corriere-dello-sport-firenze",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Corriere dello Sport | Campania",
+    "slug": "corriere-dello-sport-campania",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Il Foglio Sportivo",
+    "slug": "il-foglio-sportivo",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Yomiuri Shinbun",
+    "slug": "yomiuri-shinbun",
+    "country": "JP",
+    "category": "geral"
+  },
+  {
+    "name": "Mainichi Shinbun",
+    "slug": "mainichi-shinbun",
+    "country": "JP",
+    "category": "geral"
+  },
+  {
+    "name": "Daily Nation",
+    "slug": "daily-nation-kenya",
+    "country": "KE",
+    "category": "geral"
+  },
+  {
+    "name": "New Straits Times",
+    "slug": "new-straits-times",
+    "country": "MY",
+    "category": "geral"
+  },
+  {
+    "name": "The Star",
+    "slug": "the-star-malaysia",
+    "country": "MY",
+    "category": "geral"
+  },
+  {
+    "name": "Sin Chew Daily",
+    "slug": "sin-chew-daily",
+    "country": "MY",
+    "category": "geral"
+  },
+  {
+    "name": "The Sun | Malaysia",
+    "slug": "the-sun-malaysia",
+    "country": "MY",
+    "category": "geral"
+  },
+  {
+    "name": "Berita Harian",
+    "slug": "berita-harian-malaysia",
+    "country": "MY",
+    "category": "geral"
+  },
+  {
+    "name": "Harian Metro",
+    "slug": "harian-metro",
+    "country": "MY",
+    "category": "geral"
+  },
+  {
+    "name": "El Diario de Juárez",
+    "slug": "el-diario-de-juarez",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "El Sol de México",
+    "slug": "el-sol-de-mexico",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "The Punch",
+    "slug": "the-punch",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "Vanguard",
+    "slug": "vanguard-nigeria",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "ThisDay",
+    "slug": "thisday",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "Nigerian Tribune",
+    "slug": "nigerian-tribune",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "The Nation (Nigeria)",
+    "slug": "the-nation-nigeria",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "BusinessDay",
+    "slug": "businessday",
+    "country": "NG",
+    "category": "economia"
+  },
+  {
+    "name": "The Sun (Nigeria)",
+    "slug": "the-sun-nigeria",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "The Daily Times (Nigeria)",
+    "slug": "the-daily-times-nigeria",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "Punch Sports Extra",
+    "slug": "punch-sports-extra",
+    "country": "NG",
+    "category": "desporto"
+  },
+  {
+    "name": "Dagens Næringsliv | DN",
+    "slug": "dagens-naeringsliv",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Aftenposten",
+    "slug": "aftenposten",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Verdens Gang | VG",
+    "slug": "verdens-gang",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Bergens Tidende",
+    "slug": "bergens-tidende",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Philippine Daily Inquirer",
+    "slug": "philippine-daily-inquirer",
+    "country": "PH",
+    "category": "geral"
+  },
+  {
+    "name": "The Philippine Star",
+    "slug": "the-philippine-star",
+    "country": "PH",
+    "category": "geral"
+  },
+  {
+    "name": "Gulf Times",
+    "slug": "gulf-times",
+    "country": "QA",
+    "category": "geral"
+  },
+  {
+    "name": "Gulf Times Business",
+    "slug": "gulf-times-business",
+    "country": "QA",
+    "category": "economia"
+  },
+  {
+    "name": "Gulf Times Sport",
+    "slug": "gulf-times-sport",
+    "country": "QA",
+    "category": "desporto"
+  },
+  {
+    "name": "Sunday Mail",
+    "slug": "sunday-mail",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "The Straits Times",
+    "slug": "the-straits-times",
+    "country": "SG",
+    "category": "geral"
+  },
+  {
+    "name": "Lianhe Zaobao",
+    "slug": "lianhe-zaobao",
+    "country": "SG",
+    "category": "geral"
+  },
+  {
+    "name": "La Razón",
+    "slug": "la-razon",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "El Diario Vasco",
+    "slug": "el-diario-vasco",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "Diario de Ibiza",
+    "slug": "diario-de-ibiza",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "El Correo",
+    "slug": "el-correo",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "Diario SUR",
+    "slug": "diario-sur",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "Dagens Nyheter",
+    "slug": "dagens-nyheter",
+    "country": "SE",
+    "category": "geral"
+  },
+  {
+    "name": "Svenska Dagbladet",
+    "slug": "svenska-dagbladet",
+    "country": "SE",
+    "category": "geral"
+  },
+  {
+    "name": "Aftonbladet",
+    "slug": "aftonbladet",
+    "country": "SE",
+    "category": "geral"
+  },
+  {
+    "name": "Sportbladet",
+    "slug": "sportbladet",
+    "country": "SE",
+    "category": "desporto"
+  },
+  {
+    "name": "Blick",
+    "slug": "blick",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "Bangkok Post",
+    "slug": "bangkok-post",
+    "country": "TH",
+    "category": "geral"
+  },
+  {
+    "name": "Newsday",
+    "slug": "newsday",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Arizona Republic",
+    "slug": "the-arizona-republic",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Houston Chronicle",
+    "slug": "houston-chronicle",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "NY Daily News",
+    "slug": "new-york-daily-news",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Chicago Tribune",
+    "slug": "chicago-tribune",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Miami Herald",
+    "slug": "miami-herald",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Minnesota Star Tribune",
+    "slug": "star-tribune",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Dallas Morning News",
+    "slug": "the-dallas-morning-news",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "Chicago Sun-Times",
+    "slug": "chicago-sun-times",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Charlotte Observer",
+    "slug": "the-charlotte-observer",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Philadelphia Inquirer",
+    "slug": "the-philadelphia-inquirer",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Kansas City Star",
+    "slug": "the-kansas-city-star",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "The Oklahoman",
+    "slug": "the-oklahoman",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Sacramento Bee",
+    "slug": "the-sacramento-bee",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Milwaukee Journal Sentinel",
+    "slug": "milwaukee-journal-sentinel",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Palm Beach Post",
+    "slug": "the-palm-beach-post",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Columbus Dispatch",
+    "slug": "the-columbus-dispatch",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Austin American-Statesman",
+    "slug": "austin-american-statesman",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Fort Worth Star-Telegram",
+    "slug": "fort-worth-star-telegram",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Commercial Appeal",
+    "slug": "the-commercial-appeal",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "La Opinión",
+    "slug": "la-opinion",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "El Nuevo Herald",
+    "slug": "el-nuevo-herald",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Atlanta Journal-Constitution",
+    "slug": "the-atlanta-journal-constitution",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "El Diario NY",
+    "slug": "el-diario-ny",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Washington Post SPORTS",
+    "slug": "the-washington-post-sports",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "NY Daily News SPORTS",
+    "slug": "new-york-daily-news-sports",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "Hürriyet",
+    "slug": "hurriyet",
+    "country": "TR",
+    "category": "geral"
+  },
+  {
+    "name": "Nhân Dân",
+    "slug": "nhan-dan",
+    "country": "VN",
+    "category": "geral"
+  },
+  {
+    "name": "La Gazzetta dello Sport",
+    "slug": "gazzetta-dello-sport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "El Universal (MX)",
+    "slug": "el-universal-mexico",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "Correio da Manhã",
+    "slug": "correio-da-manha",
+    "country": "PT",
+    "category": "geral"
+  },
+  {
+    "name": "Superdeporte",
+    "slug": "superdeporte",
+    "country": "ES",
+    "category": "desporto"
+  },
+  {
+    "name": "L'Esportiu",
+    "slug": "l-esportiu",
+    "country": "ES",
+    "category": "desporto"
+  },
+  {
+    "name": "El Economista",
+    "slug": "el-economista",
+    "country": "ES",
+    "category": "economia"
+  },
+  {
+    "name": "Le Monde",
+    "slug": "le-monde",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Le Figaro",
+    "slug": "le-figaro",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Libération",
+    "slug": "liberation",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Financial Times",
+    "slug": "financial-times",
+    "country": "UK",
+    "category": "economia"
+  },
+  {
+    "name": "Süddeutsche Zeitung",
+    "slug": "suddeutsche-zeitung",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Frankfurter Allgemeine",
+    "slug": "frankfurter-allgemeine-zeitung",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Reforma",
+    "slug": "reforma",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "Milenio",
+    "slug": "milenio",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "The Sydney Morning Herald",
+    "slug": "the-sydney-morning-herald",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The Age",
+    "slug": "the-age",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The Australian",
+    "slug": "the-australian",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The Australian Financial Review | AFR",
+    "slug": "australian-financial-review",
+    "country": "AU",
+    "category": "economia"
+  },
+  {
+    "name": "The Advertiser",
+    "slug": "the-advertiser",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The Canberra Times",
+    "slug": "the-canberra-times",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "Geelong Advertiser",
+    "slug": "geelong-advertiser",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "Der Standard",
+    "slug": "der-standard",
+    "country": "AT",
+    "category": "geral"
+  },
+  {
+    "name": "Österreich",
+    "slug": "oesterreich",
+    "country": "AT",
+    "category": "geral"
+  },
+  {
+    "name": "Le Soir",
+    "slug": "le-soir",
+    "country": "BE",
+    "category": "geral"
+  },
+  {
+    "name": "The Globe and Mail",
+    "slug": "the-globe-and-mail",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "National Post | The Post",
+    "slug": "national-post",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Vancouver Sun",
+    "slug": "vancouver-sun",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Ottawa Citizen",
+    "slug": "ottawa-citizen",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "The Chronicle Herald",
+    "slug": "the-chronicle-herald",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "The Gazette (Montreal)",
+    "slug": "the-gazette-montreal",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Calgary Herald",
+    "slug": "calgary-herald",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Winnipeg Free Press",
+    "slug": "winnipeg-free-press",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Edmonton Journal",
+    "slug": "edmonton-journal",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Le Journal de Montréal",
+    "slug": "le-journal-de-montreal",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Le Devoir",
+    "slug": "le-devoir",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "China Daily",
+    "slug": "china-daily",
+    "country": "CN",
+    "category": "geral"
+  },
+  {
+    "name": "La Voce del popolo",
+    "slug": "la-voce-del-popolo",
+    "country": "HR",
+    "category": "geral"
+  },
+  {
+    "name": "Hull Daily Mail",
+    "slug": "hull-daily-mail",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Burton Mail",
+    "slug": "burton-mail",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Leicester Mercury",
+    "slug": "leicester-mercury",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Derby Telegraph",
+    "slug": "derby-telegraph",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "The Journal | Newcastle",
+    "slug": "the-journal-newcastle",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Oxford Mail",
+    "slug": "oxford-mail",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Birmingham Mail",
+    "slug": "birmingham-mail",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Cambridge News",
+    "slug": "cambridge-news",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "La Croix",
+    "slug": "la-croix",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Ouest France",
+    "slug": "ouest-france",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "B.Z. - Die Stimme Berlins",
+    "slug": "bz-berlin",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Rheinische Post",
+    "slug": "rheinische-post",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Welt am Sonntag",
+    "slug": "welt-am-sonntag",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Ta Nea",
+    "slug": "ta-nea",
+    "country": "GR",
+    "category": "geral"
+  },
+  {
+    "name": "Naftemporiki",
+    "slug": "naftemporiki",
+    "country": "GR",
+    "category": "geral"
+  },
+  {
+    "name": "The Jakarta Post",
+    "slug": "the-jakarta-post",
+    "country": "ID",
+    "category": "geral"
+  },
+  {
+    "name": "The Irish Times",
+    "slug": "the-irish-times",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "name": "Irish Daily Star",
+    "slug": "irish-daily-star",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "name": "Irish Examiner",
+    "slug": "irish-examiner",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "name": "The Herald | Ireland",
+    "slug": "the-herald-ireland",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "name": "Irish Examiner Sport",
+    "slug": "irish-examiner-sport",
+    "country": "IE",
+    "category": "desporto"
+  },
+  {
+    "name": "Il Laziale",
+    "slug": "il-laziale",
+    "country": "IT",
+    "category": "geral"
+  },
+  {
+    "name": "Il Messaggero SPORT",
+    "slug": "il-messaggero-sport",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Sportweek | La Gazzetta Dello Sport",
+    "slug": "sportweek",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "The Japan Times",
+    "slug": "the-japan-times",
+    "country": "JP",
+    "category": "geral"
+  },
+  {
+    "name": "La Jornada",
+    "slug": "la-jornada",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "Vanguardia",
+    "slug": "vanguardia-mx",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "Noroeste",
+    "slug": "noroeste",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "De Telegraaf",
+    "slug": "de-telegraaf",
+    "country": "NL",
+    "category": "geral"
+  },
+  {
+    "name": "Algemeen Dagblad | AD",
+    "slug": "algemeen-dagblad",
+    "country": "NL",
+    "category": "geral"
+  },
+  {
+    "name": "de Volkskrant",
+    "slug": "de-volkskrant",
+    "country": "NL",
+    "category": "geral"
+  },
+  {
+    "name": "NRC Handelsblad",
+    "slug": "nrc-handelsblad",
+    "country": "NL",
+    "category": "geral"
+  },
+  {
+    "name": "Het Financieele Dagblad | FD",
+    "slug": "het-financieele-dagblad",
+    "country": "NL",
+    "category": "geral"
+  },
+  {
+    "name": "Het Parool",
+    "slug": "het-parool",
+    "country": "NL",
+    "category": "geral"
+  },
+  {
+    "name": "Trouw",
+    "slug": "trouw",
+    "country": "NL",
+    "category": "geral"
+  },
+  {
+    "name": "The Southland Times",
+    "slug": "the-southland-times-nz",
+    "country": "NZ",
+    "category": "geral"
+  },
+  {
+    "name": "The Post | NZ",
+    "slug": "the-post-nz",
+    "country": "NZ",
+    "category": "geral"
+  },
+  {
+    "name": "The Press | NZ",
+    "slug": "the-press-nz",
+    "country": "NZ",
+    "category": "geral"
+  },
+  {
+    "name": "Daily Trust",
+    "slug": "daily-trust",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "Leadership",
+    "slug": "leadership-nigeria",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "The Irish News",
+    "slug": "the-irish-news",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Adresseavisen",
+    "slug": "adresseavisen",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Dagbladet",
+    "slug": "dagbladet",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Klassekampen",
+    "slug": "klassekampen",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Stavanger Aftenblad",
+    "slug": "stavanger-aftenblad",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Fædrelandsvennen",
+    "slug": "faedrelandsvennen",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Dagsavisen",
+    "slug": "dagsavisen",
+    "country": "NO",
+    "category": "geral"
+  },
+  {
+    "name": "Gazeta Wyborcza",
+    "slug": "gazeta-wyborcza",
+    "country": "PL",
+    "category": "geral"
+  },
+  {
+    "name": "Super Express",
+    "slug": "super-express",
+    "country": "PL",
+    "category": "geral"
+  },
+  {
+    "name": "Rzeczpospolita",
+    "slug": "rzeczpospolita",
+    "country": "PL",
+    "category": "geral"
+  },
+  {
+    "name": "Fakt",
+    "slug": "fakt",
+    "country": "PL",
+    "category": "geral"
+  },
+  {
+    "name": "Arab News",
+    "slug": "arab-news",
+    "country": "SA",
+    "category": "geral"
+  },
+  {
+    "name": "The Herald | Scotland",
+    "slug": "the-herald-scotland",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Glasgow Times",
+    "slug": "glasgow-times",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "The Herald SPORT | Scotland",
+    "slug": "the-herald-sport-scotland",
+    "country": "UK",
+    "category": "desporto"
+  },
+  {
+    "name": "The Business Times | Singapore",
+    "slug": "the-business-times",
+    "country": "SG",
+    "category": "economia"
+  },
+  {
+    "name": "SvD Näringsliv",
+    "slug": "svd-naringsliv",
+    "country": "SE",
+    "category": "geral"
+  },
+  {
+    "name": "Expressen",
+    "slug": "expressen",
+    "country": "SE",
+    "category": "geral"
+  },
+  {
+    "name": "NZZ | Neue Zürcher Zeitung",
+    "slug": "neue-zurcher-zeitung",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "Tages-Anzeiger | Tagi TA",
+    "slug": "tages-anzeiger",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "Le Temps",
+    "slug": "le-temps",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "Tribune de Genève",
+    "slug": "tribune-de-geneve",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "laRegione",
+    "slug": "la-regione-svizzera",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "Corriere del Ticino",
+    "slug": "corriere-del-ticino",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "Ticino 7 | laRegione",
+    "slug": "ticino-7-laregione",
+    "country": "CH",
+    "category": "geral"
+  },
+  {
+    "name": "Western Mail | Wales",
+    "slug": "western-mail-wales",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "The Boston Globe",
+    "slug": "the-boston-globe",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "San Francisco Chronicle",
+    "slug": "san-francisco-chronicle",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Mercury News",
+    "slug": "the-mercury-news",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Las Vegas Review-Journal",
+    "slug": "las-vegas-review-journal",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "East Bay Times",
+    "slug": "east-bay-times",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Detroit Free Press",
+    "slug": "detroit-free-press",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The San Diego Union-Tribune",
+    "slug": "the-san-diego-union-tribune",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "L'Osservatore Romano",
+    "slug": "l-osservatore-romano",
+    "country": "VA",
+    "category": "geral"
+  },
+  {
+    "name": "Viet Nam News",
+    "slug": "viet-nam-news",
+    "country": "VN",
+    "category": "geral"
+  },
+  {
+    "name": "The National | Scotland",
+    "slug": "the-national-scotland",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Diário de Notícias",
+    "slug": "diario-de-noticias",
+    "country": "PT",
+    "category": "geral"
+  },
+  {
+    "name": "Expresso",
+    "slug": "expresso",
+    "country": "PT",
+    "category": "geral"
+  },
+  {
+    "name": "Nascer do Sol",
+    "slug": "nascer-do-sol",
+    "country": "PT",
+    "category": "geral"
+  },
+  {
+    "name": "O Jornal Económico",
+    "slug": "o-jornal-economico",
+    "country": "PT",
+    "category": "economia"
+  },
+  {
+    "name": "20 minutos",
+    "slug": "20-minutos",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "Expansión",
+    "slug": "expansion",
+    "country": "ES",
+    "category": "economia"
+  },
+  {
+    "name": "Morning Star Sport",
+    "slug": "morning-star-sport",
+    "country": "UK",
+    "category": "desporto"
+  },
+  {
+    "name": "USA Today",
+    "slug": "usa-today",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Valor Econômico",
+    "slug": "valor-economico",
+    "country": "BR",
+    "category": "economia"
+  },
+  {
+    "name": "Handelsblatt",
+    "slug": "handelsblatt",
+    "country": "DE",
+    "category": "economia"
+  },
+  {
+    "name": "The Guardian Australia",
+    "slug": "the-guardian-australia",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "The Saturday Paper",
+    "slug": "the-saturday-paper",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "name": "Corriere Canadese",
+    "slug": "corriere-canadese",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "name": "Global Times",
+    "slug": "global-times",
+    "country": "CN",
+    "category": "geral"
+  },
+  {
+    "name": "Morning Star",
+    "slug": "morning-star",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Bristol Post",
+    "slug": "bristol-post",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Der Spiegel",
+    "slug": "der-spiegel",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "Hamburger Morgenpost",
+    "slug": "hamburger-morgenpost",
+    "country": "DE",
+    "category": "geral"
+  },
+  {
+    "name": "The Echo | Cork",
+    "slug": "the-echo-cork",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "name": "The Jewish Chronicle",
+    "slug": "the-jewish-chronicle",
+    "country": "IL",
+    "category": "geral"
+  },
+  {
+    "name": "El Financiero",
+    "slug": "el-financiero-mexico",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "El Economista (Mexico)",
+    "slug": "el-economista-mexico",
+    "country": "MX",
+    "category": "economia"
+  },
+  {
+    "name": "Termómetro Económico (El Economista)",
+    "slug": "ermometro-economico",
+    "country": "MX",
+    "category": "economia"
+  },
+  {
+    "name": "Proceso",
+    "slug": "proceso",
+    "country": "MX",
+    "category": "geral"
+  },
+  {
+    "name": "AD Sportwereld",
+    "slug": "ad-sportwereld",
+    "country": "NL",
+    "category": "desporto"
+  },
+  {
+    "name": "The New Zealand Herald",
+    "slug": "the-new-zealand-herald",
+    "country": "NZ",
+    "category": "geral"
+  },
+  {
+    "name": "The Guardian (Nigeria)",
+    "slug": "the-guardian-nigeria",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "Nigerian NewsDirect",
+    "slug": "nigerian-newsdirect",
+    "country": "NG",
+    "category": "geral"
+  },
+  {
+    "name": "Gazeta Wyborcza Stoleczna",
+    "slug": "gazeta-wyborcza-stoleczna",
+    "country": "PL",
+    "category": "desporto"
+  },
+  {
+    "name": "Adevarul",
+    "slug": "adevarul",
+    "country": "RO",
+    "category": "geral"
+  },
+  {
+    "name": "Bursa",
+    "slug": "bursa",
+    "country": "RO",
+    "category": "geral"
+  },
+  {
+    "name": "Nine O'Clock",
+    "slug": "nine-o-clock",
+    "country": "RO",
+    "category": "geral"
+  },
+  {
+    "name": "Ziarul Financiar",
+    "slug": "ziarul-financiar",
+    "country": "RO",
+    "category": "geral"
+  },
+  {
+    "name": "Business Day",
+    "slug": "business-day-za",
+    "country": "ZA",
+    "category": "economia"
+  },
+  {
+    "name": "Cape Times",
+    "slug": "cape-times",
+    "country": "ZA",
+    "category": "geral"
+  },
+  {
+    "name": "The Star",
+    "slug": "the-star-za",
+    "country": "ZA",
+    "category": "geral"
+  },
+  {
+    "name": "The Mercury",
+    "slug": "the-mercury-za",
+    "country": "ZA",
+    "category": "geral"
+  },
+  {
+    "name": "Mail & Guardian",
+    "slug": "mail-and-guardian",
+    "country": "ZA",
+    "category": "geral"
+  },
+  {
+    "name": "Pretoria News",
+    "slug": "pretoria-news",
+    "country": "ZA",
+    "category": "geral"
+  },
+  {
+    "name": "The Korea Herald",
+    "slug": "the-korea-herald",
+    "country": "KR",
+    "category": "geral"
+  },
+  {
+    "name": "The Korea Times",
+    "slug": "the-korea-times",
+    "country": "KR",
+    "category": "geral"
+  },
+  {
+    "name": "20 minutos | Barcelona",
+    "slug": "20-minutos-barcelona",
+    "country": "ES",
+    "category": "geral"
+  },
+  {
+    "name": "Gulf News",
+    "slug": "gulf-news",
+    "country": "AE",
+    "category": "geral"
+  },
+  {
+    "name": "Khaleej Times",
+    "slug": "khaleej-times",
+    "country": "AE",
+    "category": "geral"
+  },
+  {
+    "name": "The National (Abu Dhabi)",
+    "slug": "the-national-abu-dhabi",
+    "country": "AE",
+    "category": "geral"
+  },
+  {
+    "name": "The Washington Times",
+    "slug": "the-washington-times",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Newsweek",
+    "slug": "newsweek",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Oakland Tribune",
+    "slug": "oakland-tribune",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "La Voix des Sports",
+    "slug": "la-voix-des-sports",
+    "country": "FR",
+    "category": "desporto"
+  },
+  {
+    "name": "City A.M.",
+    "slug": "city-am",
+    "country": "UK",
+    "category": "economia"
+  },
+  {
+    "name": "Liverpool Echo",
+    "slug": "liverpool-echo",
+    "country": "UK",
+    "category": "geral"
+  },
+  {
+    "name": "Actualité Juive | ActuJ",
+    "slug": "actualite-juive",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Le Point",
+    "slug": "le-point",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Romania Libera",
+    "slug": "romania-libera",
+    "country": "RO",
+    "category": "geral"
+  },
+  {
+    "name": "USA Today Sports",
+    "slug": "usa-today-sports",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "Sport Bild",
+    "slug": "sport-bild",
+    "country": "DE",
+    "category": "desporto"
+  },
+  {
+    "name": "The New Yorker",
+    "slug": "the-new-yorker",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "India Today",
+    "slug": "india-today",
+    "country": "IN",
+    "category": "geral"
+  },
+  {
+    "name": "Time",
+    "slug": "time",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Vietnam Investment Review",
+    "slug": "vietnam-investment-review",
+    "country": "VN",
+    "category": "geral"
+  },
+  {
+    "name": "Sportstar",
+    "slug": "sportstar",
+    "country": "IN",
+    "category": "desporto"
+  },
+  {
+    "name": "Sports Illustrated",
+    "slug": "sports-illustrated",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "name": "New York Magazine",
+    "slug": "new-york-magazine",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Jerusalem Report",
+    "slug": "the-jerusalem-report",
+    "country": "IL",
+    "category": "geral"
+  },
+  {
+    "name": "Le Monde des Livres",
+    "slug": "le-monde-des-livres",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Le Nouvel Économiste",
+    "slug": "le-nouvel-economiste",
+    "country": "FR",
+    "category": "economia"
+  },
+  {
+    "name": "Le Monde diplomatique",
+    "slug": "le-monde-diplomatique",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "name": "Guerin Sportivo",
+    "slug": "guerin-sportivo",
+    "country": "IT",
+    "category": "desporto"
+  },
+  {
+    "name": "Vanity Fair | US",
+    "slug": "vanity-fair",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Rolling Stone",
+    "slug": "rolling-stone-usa",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "The Atlantic",
+    "slug": "the-atlantic",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "name": "Économie | Le Parisien",
+    "slug": "economie-le-parisien",
+    "country": "FR",
+    "category": "economia"
+  },
+  {
+    "name": "Forbes",
+    "slug": "forbes",
+    "country": "US",
+    "category": "geral"
+  },
+  {
+    "slug": "the-business-standard",
+    "name": "The Business Standard",
+    "country": "BD",
+    "category": "economia"
+  },
+  {
+    "slug": "prothom-alo",
+    "name": "Prothom Alo",
+    "country": "BD",
+    "category": "geral"
+  },
+  {
+    "slug": "jugantor",
+    "name": "Jugantor",
+    "country": "BD",
+    "category": "geral"
+  },
+  {
+    "slug": "the-daily-ittefaq",
+    "name": "The Daily Ittefaq",
+    "country": "BD",
+    "category": "geral"
+  },
+  {
+    "slug": "samakal",
+    "name": "Samakal",
+    "country": "BD",
+    "category": "geral"
+  },
+  {
+    "slug": "entreprise-le-parisien",
+    "name": "Entreprise Le Parisien",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "slug": "hong-kong-economic-journal",
+    "name": "Hong Kong Economic Journal",
+    "country": "HK",
+    "category": "economia"
+  },
+  {
+    "slug": "oriental-daily-news",
+    "name": "Oriental Daily News",
+    "country": "HK",
+    "category": "geral"
+  },
+  {
+    "slug": "the-jordan-times",
+    "name": "The Jordan Times",
+    "country": "JO",
+    "category": "geral"
+  },
+  {
+    "slug": "times-of-malta",
+    "name": "Times Of Malta",
+    "country": "MT",
+    "category": "geral"
+  },
+  {
+    "slug": "the-malta-independent",
+    "name": "The Malta Independent",
+    "country": "MT",
+    "category": "geral"
+  },
+  {
+    "slug": "malta-today",
+    "name": "Malta Today",
+    "country": "MT",
+    "category": "geral"
+  },
+  {
+    "slug": "malta-business-weekly",
+    "name": "Malta Business Weekly",
+    "country": "MT",
+    "category": "economia"
+  },
+  {
+    "slug": "gozo-today",
+    "name": "Gozo Today",
+    "country": "MT",
+    "category": "geral"
+  },
+  {
+    "slug": "illum",
+    "name": "Illum",
+    "country": "MT",
+    "category": "geral"
+  },
+  {
+    "slug": "termometro-economico",
+    "name": "Termometro Economico",
+    "country": "MX",
+    "category": "economia"
+  },
+  {
+    "slug": "dawn",
+    "name": "Dawn",
+    "country": "PK",
+    "category": "geral"
+  },
+  {
+    "slug": "daily-jang",
+    "name": "Daily Jang",
+    "country": "PK",
+    "category": "geral"
+  },
+  {
+    "slug": "al-quds",
+    "name": "Al Quds",
+    "country": "PS",
+    "category": "geral"
+  },
+  {
+    "slug": "l-informazione-di-san-marino",
+    "name": "L Informazione Di San Marino",
+    "country": "SM",
+    "category": "geral"
+  },
+  {
+    "slug": "primorske-novice",
+    "name": "Primorske Novice",
+    "country": "SI",
+    "category": "geral"
+  },
+  {
+    "slug": "united-daily-news",
+    "name": "United Daily News",
+    "country": "TW",
+    "category": "geral"
+  },
+  {
+    "slug": "china-times",
+    "name": "China Times",
+    "country": "TW",
+    "category": "geral"
+  },
+  {
+    "slug": "liberty-times",
+    "name": "Liberty Times",
+    "country": "TW",
+    "category": "geral"
+  },
+  {
+    "slug": "taipei-times",
+    "name": "Taipei Times",
+    "country": "TW",
+    "category": "geral"
+  },
+  {
+    "slug": "commercial-times",
+    "name": "Commercial Times",
+    "country": "TW",
+    "category": "geral"
+  },
+  {
+    "slug": "economic-daily-news",
+    "name": "Economic Daily News",
+    "country": "TW",
+    "category": "economia"
+  },
+  {
+    "slug": "the-merit-times",
+    "name": "The Merit Times",
+    "country": "TW",
+    "category": "geral"
+  },
+  {
+    "slug": "star-tribune-sports",
+    "name": "Star Tribune Sports",
+    "country": "US",
+    "category": "desporto"
+  },
+  {
+    "slug": "gazeta-panorama",
+    "name": "Gazeta Panorama",
+    "country": "AL",
+    "category": "geral"
+  },
+  {
+    "slug": "il-globo-australia",
+    "name": "Il Globo Australia",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "slug": "allora",
+    "name": "Allora",
+    "country": "AU",
+    "category": "geral"
+  },
+  {
+    "slug": "le-journal-de-quebec",
+    "name": "Le Journal De Quebec",
+    "country": "CA",
+    "category": "geral"
+  },
+  {
+    "slug": "aujourd-hui-en-france",
+    "name": "Aujourd Hui En France",
+    "country": "FR",
+    "category": "geral"
+  },
+  {
+    "slug": "irish-independent",
+    "name": "Irish Independent",
+    "country": "IE",
+    "category": "geral"
+  },
+  {
+    "slug": "volkskrant-magazine",
+    "name": "Volkskrant Magazine",
+    "country": "NL",
+    "category": "geral"
+  }
+]

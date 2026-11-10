@@ -32,6 +32,11 @@ import DateNavigator from './components/DateNavigator';
 import NewspapersView from './components/NewspapersView';
 import NewsView from './components/NewsView';
 import LanguageModal from './components/LanguageModal';
+import MatchOverview from './components/MatchOverview';
+import Icon from './components/Icon';
+import AccountPanel from './components/AccountPanel';
+import useAccount from './hooks/useAccount';
+import { isFavoriteMatch, isVisibleMatch } from './utils/preferences';
 
 function groupByDate(matches, timezone) {
   const map = {};
@@ -49,6 +54,8 @@ function groupByDate(matches, timezone) {
 }
 
 export default function App() {
+  const account = useAccount();
+  const [accountOpen, setAccountOpen] = useState(false);
   const { data, loading, error, refetch, triggerScrape } = useMatches();
 
   const [lang, setLang] = useState(() => {
@@ -77,6 +84,7 @@ export default function App() {
   const [availableNewspaperCountries, setAvailableNewspaperCountries] = useState([]);
   const [activeNewsSource, setActiveNewsSource] = useState('all');
   const [availableNewsSources, setAvailableNewsSources] = useState([]);
+  useEffect(() => { setActiveNewsSource('all'); }, [account.user?.id, account.user?.demo, account.preferences.favoriteTeams]);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [sportSheetOpen, setSportSheetOpen] = useState(false);
   const [langModalOpen, setLangModalOpen] = useState(false);
@@ -129,7 +137,17 @@ export default function App() {
     return arr;
   }, [data]);
 
+  const displayStarred = useMemo(() => account.user
+    ? allMatches.filter(match => isFavoriteMatch(match, account.preferences.favoriteTeams)).map(match => match.id)
+    : starred, [allMatches, account.user, account.preferences.favoriteTeams, starred]);
+
   const toggleStar = useCallback((matchId) => {
+    if (account.user) {
+      setAccountOpen(true);
+      setToast('Escolhe as tuas equipas em Personalizar. Os seus jogos aparecem automaticamente nos Favoritos.');
+      document.querySelector('.account-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     setStarred((prev) => {
       const isRemoving = prev.includes(matchId);
       const next = isRemoving
@@ -170,7 +188,7 @@ export default function App() {
 
       return next;
     });
-  }, [allMatches, lang]);
+  }, [allMatches, lang, account.user]);
 
   // Dev-only manual refresh
   useEffect(() => {
@@ -211,9 +229,9 @@ export default function App() {
   // Sync scheduled notifications when matches, starred list, or language changes
   useEffect(() => {
     if (allMatches.length > 0) {
-      syncAllNotifications(allMatches, starred, lang);
+      syncAllNotifications(allMatches.filter(match => isVisibleMatch(match, account.preferences)), displayStarred, lang);
     }
-  }, [allMatches, starred, lang]);
+  }, [allMatches, displayStarred, lang, account.preferences]);
 
   // Keyboard: Cmd/Ctrl+K focuses search, Escape clears/closes
   useEffect(() => {
@@ -250,7 +268,7 @@ export default function App() {
     if (data?.groups) {
       for (const g of data.groups) {
         for (const m of g.matches) {
-          if (m.sport && m.gender) {
+          if (isVisibleMatch(m, account.preferences) && m.sport && m.gender) {
             if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
               (byGender[m.gender] ||= new Set()).add(m.sport);
             }
@@ -274,7 +292,7 @@ export default function App() {
       });
     }
     return { availableGenders: genders, sportsByGender: sports };
-  }, [data, timeTrigger]);
+  }, [data, timeTrigger, account.preferences]);
 
   const sportsForActiveGender = sportsByGender[activeTab.gender] || [];
 
@@ -300,7 +318,7 @@ export default function App() {
     const arr = [];
     for (const g of data.groups) {
       for (const m of g.matches) {
-        if (m.sport === activeTab.sport && m.gender === activeTab.gender) {
+        if (isVisibleMatch(m, account.preferences) && m.sport === activeTab.sport && m.gender === activeTab.gender) {
           if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
             arr.push(m);
           }
@@ -308,7 +326,7 @@ export default function App() {
       }
     }
     return arr;
-  }, [data, activeTab, timeTrigger]);
+  }, [data, activeTab, timeTrigger, account.preferences]);
 
   const { competitions, competitionCounts, canalAbertoCount } = useMemo(() => {
     const counts = {};
@@ -416,7 +434,7 @@ export default function App() {
     let c = 0;
     for (const g of data.groups) {
       for (const m of g.matches) {
-        if (starred.includes(m.id)) {
+        if (isVisibleMatch(m, account.preferences) && (account.user ? isFavoriteMatch(m, account.preferences.favoriteTeams) : starred.includes(m.id))) {
           if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
             c++;
           }
@@ -424,14 +442,14 @@ export default function App() {
       }
     }
     return c;
-  }, [data, starred, timeTrigger]);
+  }, [data, starred, timeTrigger, account.user, account.preferences]);
 
   const favouriteGroups = useMemo(() => {
-    if (!data?.groups || starred.length === 0) return [];
+    if (!data?.groups) return [];
     let arr = [];
     for (const g of data.groups) {
       for (const m of g.matches) {
-        if (starred.includes(m.id)) {
+        if (isVisibleMatch(m, account.preferences) && (account.user ? isFavoriteMatch(m, account.preferences.favoriteTeams) : starred.includes(m.id))) {
           if (getMatchStatus(m.kickoff_time, m.status) !== 'finished') {
             arr.push(m);
           }
@@ -445,7 +463,7 @@ export default function App() {
       date: dg.date,
       matches: dg.matches,
     }));
-  }, [data, starred, searchQuery, lang, timezone, timeTrigger]);
+  }, [data, starred, searchQuery, lang, timezone, timeTrigger, account.user, account.preferences]);
 
   const handleSelectSport = useCallback((sport) => {
     setActiveTab((prev) => ({ sport, gender: prev.gender }));
@@ -480,23 +498,6 @@ export default function App() {
         : 'News'
       : sportLabel(activeTab.sport, lang);
 
-  const pageTitle =
-    view === 'favourites'
-      ? lang === 'pt'
-        ? 'Favoritos'
-        : 'Favourites'
-      : view === 'newspapers'
-      ? lang === 'pt'
-        ? 'Jornais Desportivos'
-        : 'Sports Newspapers'
-      : view === 'news'
-      ? lang === 'pt'
-        ? 'Notícias Desportivas'
-        : 'Sports News'
-      : activeTab.sport
-      ? `${sportLabel(activeTab.sport, lang)} · ${genderLabel(activeTab.gender, lang)}`
-      : genderLabel(activeTab.gender, lang);
-
   const showMatches = view === 'matches';
 
   let content;
@@ -518,6 +519,8 @@ export default function App() {
   } else if (view === 'news') {
     content = (
       <NewsView
+        personalized={!!account.user}
+        favoriteTeams={account.preferences.favoriteTeams}
         lang={lang}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -543,7 +546,7 @@ export default function App() {
           groups={displayedGroups}
           timezone={timezone}
           lang={lang}
-          starred={starred}
+          starred={displayStarred}
           onToggleStar={toggleStar}
           hideDateHeaders={!searchQuery.trim() && !activeCompetition}
         />
@@ -597,7 +600,7 @@ export default function App() {
           groups={favouriteGroups}
           timezone={timezone}
           lang={lang}
-          starred={starred}
+          starred={displayStarred}
           onToggleStar={toggleStar}
         />
       ) : (
@@ -606,7 +609,7 @@ export default function App() {
           title={lang === 'pt' ? 'Ainda sem favoritos' : 'No favourites yet'}
           text={
             lang === 'pt'
-              ? 'Toca na estrela de um jogo para o guardares aqui.'
+              ? account.user ? 'Escolhe equipas em Personalizar. Os seus jogos visíveis aparecerão aqui.' : 'Toca na estrela de um jogo para o guardares aqui.'
               : 'Tap the star on a match to save it here.'
           }
         />
@@ -693,20 +696,31 @@ export default function App() {
         </header>
 
         <main className="mf-main" id="mf-main" tabIndex={-1}>
-          {view !== 'newspapers' && view !== 'news' && (
+          <AccountPanel account={account} matches={allMatches} open={accountOpen} setOpen={setAccountOpen} />
+          {data?.last_update && Date.now() - Date.parse(data.last_update) > 6 * 3600000 && <p className="news-archive-notice" role="status">{lang === 'pt' ? 'O guia está a mostrar a última atualização disponível: ' : 'Showing the last available guide update: '}{new Date(data.last_update).toLocaleString(lang === 'pt' ? 'pt-PT' : 'en-GB', {timeZone:timezone})}.</p>}
+          {showMatches && <MatchOverview matches={sportMatches} lang={lang} timezone={timezone}
+            liveCount={liveCount} onExplore={() => document.getElementById('mf-schedule')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
+          {!showMatches && (
             <div className="mf-page-head">
-              <h1 className="mf-page-title">{pageTitle}</h1>
+              <div><p className="mf-eyebrow">MATCH FINDER / {viewTitle.toUpperCase()}</p>
+                <h1 className="mf-page-title">{view === 'newspapers' ? (lang === 'pt' ? 'A imprensa, num só lugar.' : 'The daily press.') : view === 'news' ? (lang === 'pt' ? 'Para lá do resultado.' : 'Inside the game.') : (lang === 'pt' ? 'O teu calendário pessoal.' : 'Your matchday, saved.')}</h1>
+                <p className="mf-page-intro">{view === 'newspapers' ? (lang === 'pt' ? 'As primeiras páginas do mundo, organizadas por país.' : 'Front pages from around the world, organised by country.') : view === 'news' ? (lang === 'pt' ? 'As histórias que dão vida ao desporto.' : 'The stories behind the sport you love.') : (lang === 'pt' ? 'Os jogos que não vais querer perder.' : 'Keep the matches that matter to you close.')}</p>
+              </div>
               <span className="mf-page-tz">
                 {lang === 'pt' ? 'Fuso' : 'TZ'}: {timezone.replace(/_/g, ' ')}
               </span>
             </div>
           )}
 
-          {!showMatches && view !== 'news' && view !== 'newspapers' && (
-            <div className="mf-toolbar">
-              <h1 className="mf-toolbar__title">{viewTitle}</h1>
-            </div>
-          )}
+          {showMatches && <div className="mf-schedule-heading" id="mf-schedule">
+            <div><p className="mf-eyebrow">{lang === 'pt' ? 'ESCOLHE O TEU PRÓXIMO JOGO' : 'MAKE TIME FOR THE GAME'}</p><h2>{lang === 'pt' ? 'Calendário de jogos' : 'Match schedule'}</h2></div>
+            <button type="button" className="mf-schedule-filter" onClick={() => setFilterSheetOpen(true)}><Icon name="filter" size={17} />{lang === 'pt' ? 'Filtros' : 'Filters'}{activeCompetition && <span className="mf-filter-active-dot" />}</button>
+          </div>}
+
+          {showMatches && <div className="mf-sport-rail" aria-label={lang === 'pt' ? 'Desportos' : 'Sports'}>
+            {sportsForActiveGender.map(sport => <button key={sport} type="button" className={sport === activeTab.sport ? 'is-active' : ''}
+              onClick={() => handleSelectSport(sport)} aria-pressed={sport === activeTab.sport}><span aria-hidden="true">{SPORT_ICONS[sport]}</span>{sportLabel(sport, lang)}</button>)}
+          </div>}
 
           {showMatches && availableDates.length > 0 && !searchQuery.trim() && !activeCompetition && (
             <DateNavigator
@@ -722,6 +736,7 @@ export default function App() {
           {content}
 
           <footer className="mf-footer">
+            <span>MATCH FINDER <span className="mf-footer__dot">/</span> {lang === 'pt' ? 'O desporto aproxima-nos.' : 'Made for the love of the game.'}</span>
             <span className="mf-footer__tz">
               {lang === 'pt' ? 'Fuso Horário' : 'Timezone'}: {timezone.replace(/_/g, ' ')}
             </span>

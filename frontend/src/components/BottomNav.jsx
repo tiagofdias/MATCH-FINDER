@@ -1,3 +1,4 @@
+import Icon from './Icon';
 /**
  * BottomNav — thumb-reachable navigation for phones (Fitts + Jakob).
  */
@@ -21,7 +22,7 @@ export default function BottomNav({
           onClick={() => onView('matches')}
           aria-current={view === 'matches' ? 'page' : undefined}
         >
-          <span className="mf-bottomnav__icon" aria-hidden="true">📺</span>
+          <span className="mf-bottomnav__icon" aria-hidden="true"><Icon name="play" /></span>
           {liveCount > 0 && <span className="mf-bottomnav__badge">{liveCount}</span>}
           {lang === 'pt' ? 'Jogos' : 'Matches'}
         </button>
@@ -32,7 +33,7 @@ export default function BottomNav({
           onClick={() => onView('favourites')}
           aria-current={view === 'favourites' ? 'page' : undefined}
         >
-          <span className="mf-bottomnav__icon" aria-hidden="true">★</span>
+          <span className="mf-bottomnav__icon" aria-hidden="true"><Icon name="star" /></span>
           {favCount > 0 && (
             <span
               className="mf-bottomnav__badge"
@@ -50,7 +51,7 @@ export default function BottomNav({
           onClick={() => onView('newspapers')}
           aria-current={view === 'newspapers' ? 'page' : undefined}
         >
-          <span className="mf-bottomnav__icon" aria-hidden="true">📰</span>
+          <span className="mf-bottomnav__icon" aria-hidden="true"><Icon name="news" /></span>
           {lang === 'pt' ? 'Jornais' : 'Newspapers'}
         </button>
 
@@ -60,7 +61,7 @@ export default function BottomNav({
           onClick={() => onView('news')}
           aria-current={view === 'news' ? 'page' : undefined}
         >
-          <span className="mf-bottomnav__icon" aria-hidden="true">📣</span>
+          <span className="mf-bottomnav__icon" aria-hidden="true"><Icon name="news" /></span>
           {lang === 'pt' ? 'Notícias' : 'News'}
         </button>
 
@@ -70,7 +71,7 @@ export default function BottomNav({
           onClick={onSearch}
           aria-label={lang === 'pt' ? 'Pesquisar' : 'Search'}
         >
-          <span className="mf-bottomnav__icon" aria-hidden="true">🔍</span>
+          <span className="mf-bottomnav__icon" aria-hidden="true"><Icon name="search" /></span>
           {lang === 'pt' ? 'Pesquisar' : 'Search'}
         </button>
 
@@ -79,7 +80,7 @@ export default function BottomNav({
           className={`mf-bottomnav__btn ${hasActiveFilter ? 'mf-bottomnav__btn--active' : ''}`}
           onClick={onOpenFilters}
         >
-          <span className="mf-bottomnav__icon" aria-hidden="true">🎛️</span>
+          <span className="mf-bottomnav__icon" aria-hidden="true"><Icon name="filter" /></span>
           {lang === 'pt' ? 'Filtros' : 'Filters'}
         </button>
       </div>

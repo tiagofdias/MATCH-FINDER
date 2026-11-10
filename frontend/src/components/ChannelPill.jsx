@@ -8,11 +8,16 @@ import { getChannelMeta, getChannelUrl } from '../utils/channels';
 
 const AppLauncher = registerPlugin('AppLauncher');
 
-function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
+function ChannelPill({ channel, streamUrl, exactStreamUrl, lang = 'pt' }) {
   const { color, bg, variant } = getChannelMeta(channel);
   const style = { '--ch': color, '--ch-bg': bg, touchAction: 'manipulation' };
 
-  let targetUrl = streamUrl || getChannelUrl(channel);
+  const streamMatchesChannel = streamUrl && (
+    (/livemode/i.test(channel) && /youtube\.com|youtu\.be|livemode/i.test(streamUrl)) ||
+    (/^RTP (?:Desporto|Arena)/i.test(channel) && /rtp\.pt|youtube\.com|twitch\.tv/i.test(streamUrl)) ||
+    (/DAZN ONLINE/i.test(channel) && /dazn/i.test(streamUrl))
+  );
+  let targetUrl = exactStreamUrl || (streamMatchesChannel ? streamUrl : null) || getChannelUrl(channel);
 
   // Restrict DAZN stream links to DAZN Online ONLY
   const u = channel.toUpperCase().trim();
@@ -28,7 +33,7 @@ function ChannelPill({ channel, streamUrl, lang = 'pt' }) {
 
   let title = '';
   if (variant === 'livemode') {
-    title = lang === 'pt' ? 'Assistir transmissão em direto (CazéTV)' : 'Watch live stream (CazéTV)';
+    title = lang === 'pt' ? 'Assistir transmissão em direto (LivemodeTV)' : 'Watch live stream (LivemodeTV)';
   } else {
     title = lang === 'pt' ? `Assistir ${channel} em direto` : `Watch ${channel} live`;
   }

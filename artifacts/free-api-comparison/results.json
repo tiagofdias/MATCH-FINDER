@@ -1,0 +1,1028 @@
+{
+  "tested_at_utc": "2026-11-01T21:42:19.050259+00:00",
+  "cost": 0,
+  "provider": "TheSportsDB v1 public free key 123",
+  "documentation": "https://api.thesportsdb.com/documentation",
+  "scope": "Read-only sample; no production integration or match data changes.",
+  "documented_free_limits": {
+    "search_events": 1,
+    "schedule_tv": 1,
+    "lookup_event_tv": 2
+  },
+  "cases": [
+    {
+      "case": {
+        "name": "Benfica–Alverca",
+        "date": "2026-11-02",
+        "search": "Benfica_vs_Alverca",
+        "home": [
+          "Benfica",
+          "SL Benfica"
+        ],
+        "away": [
+          "Alverca",
+          "FC Alverca"
+        ],
+        "kickoff": "20:15",
+        "competition": "Liga Portugal",
+        "expected_channel": "Benfica TV",
+        "forbidden_channel": "V+ TVI"
+      },
+      "event_search_count": 1,
+      "matching_events": [
+        {
+          "idEvent": "2514015",
+          "idAPIfootball": "1575529",
+          "strTimestamp": "2026-11-02T20:15:00",
+          "strEvent": "Benfica vs Alverca",
+          "strEventAlternate": "Alverca @ Benfica",
+          "strFilename": "Portuguese Primeira Liga 2026-11-02 Benfica vs Alverca",
+          "strSport": "Soccer",
+          "idLeague": "4344",
+          "strLeague": "Portuguese Primeira Liga",
+          "strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/3tgdke1782689102.png",
+          "strSeason": "2026-2027",
+          "strDescriptionEN": null,
+          "strHomeTeam": "Benfica",
+          "strAwayTeam": "Alverca",
+          "intHomeScore": null,
+          "intHomeScoreExtra": null,
+          "intAwayScoreExtra": null,
+          "intRound": "10",
+          "intAwayScore": null,
+          "intSpectators": null,
+          "strOfficial": "",
+          "strWeather": null,
+          "dateEvent": "2026-11-02",
+          "dateEventLocal": null,
+          "strTime": "20:15:00",
+          "strTimeLocal": null,
+          "strGroup": null,
+          "idHomeTeam": "134108",
+          "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/hj4kyc1781152436.png",
+          "idAwayTeam": "143704",
+          "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/6ljryf1691990098.png",
+          "intScore": null,
+          "intScoreVotes": null,
+          "strResult": null,
+          "idVenue": "17485",
+          "strVenue": "Estádio da Luz",
+          "strCountry": "Portugal",
+          "strCity": null,
+          "strPoster": "",
+          "strSquare": "",
+          "strFanart": null,
+          "strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/f9m98b1786719023.jpg",
+          "strThumbAlternate": null,
+          "strBanner": "",
+          "strMap": null,
+          "strTweet1": null,
+          "strVideo": null,
+          "strStatus": "NS",
+          "strPostponed": "no",
+          "strLocked": "unlocked"
+        }
+      ],
+      "portugal_tv_count": 1,
+      "portugal_tv_rows": [
+        {
+          "id": "1244884",
+          "idEvent": "2494080",
+          "intDivision": "0",
+          "strSport": "Soccer",
+          "strEvent": "Newcastle United vs Everton",
+          "strEventThumb": "https://www.thesportsdb.com/images/media/event/thumb/llt07k1793220258.jpg",
+          "strEventPoster": "https://www.thesportsdb.com/images/media/event/poster/xq4rn01793220294.jpg",
+          "strEventBanner": "https://www.thesportsdb.com/images/media/event/banner/a4p4nr1793220321.jpg",
+          "strEventSquare": "https://www.thesportsdb.com/images/media/event/square/atk6te1793220348.jpg",
+          "idChannel": "8668",
+          "strCountry": "Portugal",
+          "strEventCountry": "England",
+          "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+          "strChannel": "DAZN 1 Portugal",
+          "strSeason": "2026-2027",
+          "strTime": "20:00:00",
+          "dateEvent": "2026-11-02",
+          "strTimeStamp": "2026-11-02 20:00:00"
+        }
+      ],
+      "event_tv_rows": [],
+      "notes": [
+        "Free TV schedule is documented as capped at 1 row; event TV lookup at 2. Absence is not evidence of no transmission."
+      ],
+      "assessment": {
+        "fixture_returned": true,
+        "time_text_matches_reference": true,
+        "matching_portuguese_channels": [],
+        "portuguese_broadcast_confirmed": false,
+        "rate_limited_or_skipped": false,
+        "http_statuses": [
+          200,
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "case": {
+        "name": "Shakhtar–Sporting (seniores)",
+        "date": "2026-11-03",
+        "search": "Shakhtar_Donetsk_vs_Sporting_CP",
+        "home": [
+          "Shakhtar Donetsk",
+          "Shakhtar"
+        ],
+        "away": [
+          "Sporting",
+          "Sporting CP",
+          "Sporting Lisbon"
+        ],
+        "kickoff": "17:45",
+        "competition": "UEFA Champions League",
+        "expected_channel": "SPORT TV 5",
+        "forbidden_channel": "Sporting TV"
+      },
+      "event_search_count": 1,
+      "matching_events": [
+        {
+          "idEvent": "2594635",
+          "idAPIfootball": "1635723",
+          "strTimestamp": "2026-11-03T17:45:00",
+          "strEvent": "Shakhtar Donetsk vs Sporting CP",
+          "strEventAlternate": "Sporting CP @ Shakhtar Donetsk",
+          "strFilename": "UEFA Champions League 2026-11-03 Shakhtar Donetsk vs Sporting CP",
+          "strSport": "Soccer",
+          "idLeague": "4480",
+          "strLeague": "UEFA Champions League",
+          "strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/facv1u1742998896.png",
+          "strSeason": "2026-2027",
+          "strDescriptionEN": "",
+          "strHomeTeam": "Shakhtar Donetsk",
+          "strAwayTeam": "Sporting CP",
+          "intHomeScore": null,
+          "intHomeScoreExtra": null,
+          "intAwayScoreExtra": null,
+          "intRound": "4",
+          "intAwayScore": null,
+          "intSpectators": null,
+          "strOfficial": "",
+          "strWeather": "",
+          "dateEvent": "2026-11-03",
+          "dateEventLocal": "2026-11-03",
+          "strTime": "17:45:00",
+          "strTimeLocal": "",
+          "strGroup": "",
+          "idHomeTeam": "134126",
+          "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/sqrxsr1421791799.png",
+          "idAwayTeam": "135708",
+          "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/5hiuk71783137875.png",
+          "intScore": null,
+          "intScoreVotes": null,
+          "strResult": "",
+          "idVenue": "16126",
+          "strVenue": "Stamford Bridge",
+          "strCountry": "England",
+          "strCity": "London",
+          "strPoster": "https://r2.thesportsdb.com/images/media/event/poster/djiyw31787915778.jpg",
+          "strSquare": "",
+          "strFanart": null,
+          "strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/mg9jyy1787915666.jpg",
+          "strThumbAlternate": null,
+          "strBanner": "",
+          "strMap": null,
+          "strTweet1": "",
+          "strVideo": "",
+          "strStatus": "NS",
+          "strPostponed": "no",
+          "strLocked": "unlocked"
+        }
+      ],
+      "portugal_tv_count": 1,
+      "portugal_tv_rows": [
+        {
+          "id": "1245053",
+          "idEvent": "2594656",
+          "intDivision": "99",
+          "strSport": "Soccer",
+          "strEvent": "Galatasaray vs Stuttgart",
+          "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/ml9ezr1787915683.jpg",
+          "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/sdnk4i1787915794.jpg",
+          "strEventBanner": "",
+          "strEventSquare": "",
+          "idChannel": "8668",
+          "strCountry": "Portugal",
+          "strEventCountry": "Turkey",
+          "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+          "strChannel": "DAZN 1 Portugal",
+          "strSeason": "2026-2027",
+          "strTime": "17:45:00",
+          "dateEvent": "2026-11-03",
+          "strTimeStamp": "2026-11-03 17:45:00"
+        }
+      ],
+      "event_tv_rows": [
+        {
+          "id": "1237129",
+          "idEvent": "2594635",
+          "intDivision": "99",
+          "strSport": "Soccer",
+          "strEvent": "Shakhtar Donetsk vs Sporting CP",
+          "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/mg9jyy1787915666.jpg",
+          "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/djiyw31787915778.jpg",
+          "strEventBanner": "",
+          "strEventSquare": "",
+          "idChannel": "3600",
+          "strCountry": "Brazil",
+          "strEventCountry": "England",
+          "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/kkt7q81639056508.png",
+          "strChannel": "HBO Max BR",
+          "strSeason": "2026-2027",
+          "strTime": "17:45:00",
+          "dateEvent": "2026-11-03",
+          "strTimeStamp": "2026-11-03 17:45:00"
+        },
+        {
+          "id": "1237130",
+          "idEvent": "2594635",
+          "intDivision": "99",
+          "strSport": "Soccer",
+          "strEvent": "Shakhtar Donetsk vs Sporting CP",
+          "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/mg9jyy1787915666.jpg",
+          "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/djiyw31787915778.jpg",
+          "strEventBanner": "",
+          "strEventSquare": "",
+          "idChannel": "7942",
+          "strCountry": "Iceland",
+          "strEventCountry": "England",
+          "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/tfh2os1643215705.png",
+          "strChannel": "Stöð 2 Sport 2 IS",
+          "strSeason": "2026-2027",
+          "strTime": "17:45:00",
+          "dateEvent": "2026-11-03",
+          "strTimeStamp": "2026-11-03 17:45:00"
+        }
+      ],
+      "notes": [
+        "Free TV schedule is documented as capped at 1 row; event TV lookup at 2. Absence is not evidence of no transmission."
+      ],
+      "assessment": {
+        "fixture_returned": true,
+        "time_text_matches_reference": true,
+        "matching_portuguese_channels": [],
+        "portuguese_broadcast_confirmed": false,
+        "rate_limited_or_skipped": false,
+        "http_statuses": [
+          200,
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "case": {
+        "name": "Sporting–Valadares (feminino)",
+        "date": "2026-11-01",
+        "search": "Sporting_CP_vs_Valadares_Gaia",
+        "home": [
+          "Sporting",
+          "Sporting CP",
+          "Sporting Lisbon"
+        ],
+        "away": [
+          "Valadares Gaia",
+          "Valadares"
+        ],
+        "kickoff": "17:30",
+        "competition": "Liga BPI",
+        "expected_channel": "Canal 11"
+      },
+      "event_search_count": 0,
+      "matching_events": [],
+      "portugal_tv_count": 1,
+      "portugal_tv_rows": [
+        {
+          "id": "1242356",
+          "idEvent": "2494082",
+          "intDivision": "0",
+          "strSport": "Soccer",
+          "strEvent": "Liverpool vs Arsenal",
+          "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/5qdwpe1784549350.jpg",
+          "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/97zria1784549652.jpg",
+          "strEventBanner": "https://r2.thesportsdb.com/images/media/event/banner/t8a6bs1784549929.jpg",
+          "strEventSquare": "https://r2.thesportsdb.com/images/media/event/square/n8w8b31784550197.jpg",
+          "idChannel": "8668",
+          "strCountry": "Portugal",
+          "strEventCountry": "England",
+          "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+          "strChannel": "DAZN 1 Portugal",
+          "strSeason": "2026-2027",
+          "strTime": "16:30:00",
+          "dateEvent": "2026-11-01",
+          "strTimeStamp": "2026-11-01 16:30:00"
+        }
+      ],
+      "event_tv_rows": [],
+      "notes": [
+        "No exact fixture returned by this free search. Not proof that the paid/full database lacks it.",
+        "Free TV schedule is documented as capped at 1 row; event TV lookup at 2. Absence is not evidence of no transmission."
+      ],
+      "assessment": {
+        "fixture_returned": false,
+        "time_text_matches_reference": false,
+        "matching_portuguese_channels": [],
+        "portuguese_broadcast_confirmed": false,
+        "rate_limited_or_skipped": false,
+        "http_statuses": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "case": {
+        "name": "Benfica–Austria Wien (feminino/RTP)",
+        "date": "2026-11-11",
+        "search": "Benfica_vs_Austria_Wien",
+        "home": [
+          "Benfica",
+          "SL Benfica"
+        ],
+        "away": [
+          "Austria Wien",
+          "Austria Vienna",
+          "Austria Viena"
+        ],
+        "kickoff": "20:00",
+        "competition": "UEFA Women Champions League",
+        "expected_channel": "RTP Desporto"
+      },
+      "event_search_count": 0,
+      "matching_events": [],
+      "portugal_tv_count": 0,
+      "portugal_tv_rows": [],
+      "event_tv_rows": [],
+      "notes": [
+        "No exact fixture returned by this free search. Not proof that the paid/full database lacks it.",
+        "Free TV schedule is documented as capped at 1 row; event TV lookup at 2. Absence is not evidence of no transmission."
+      ],
+      "assessment": {
+        "fixture_returned": false,
+        "time_text_matches_reference": false,
+        "matching_portuguese_channels": [],
+        "portuguese_broadcast_confirmed": false,
+        "rate_limited_or_skipped": false,
+        "http_statuses": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "case": {
+        "name": "Portugal–Dinamarca (RTP)",
+        "date": "2026-11-14",
+        "search": "Portugal_vs_Denmark",
+        "home": [
+          "Portugal"
+        ],
+        "away": [
+          "Denmark",
+          "Dinamarca"
+        ],
+        "kickoff": "19:45",
+        "competition": "UEFA Nations League",
+        "expected_channel": "RTP Desporto"
+      },
+      "event_search_count": 1,
+      "matching_events": [
+        {
+          "idEvent": "2442838",
+          "idAPIfootball": "1528974",
+          "strTimestamp": "2026-11-14T19:45:00",
+          "strEvent": "Portugal vs Denmark",
+          "strEventAlternate": "Denmark @ Portugal",
+          "strFilename": "UEFA Nations League 2026-11-14 Portugal vs Denmark",
+          "strSport": "Soccer",
+          "idLeague": "4490",
+          "strLeague": "UEFA Nations League",
+          "strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/cwsp321698386224.png",
+          "strSeason": "2026-2027",
+          "strDescriptionEN": null,
+          "strHomeTeam": "Portugal",
+          "strAwayTeam": "Denmark",
+          "intHomeScore": null,
+          "intHomeScoreExtra": null,
+          "intAwayScoreExtra": null,
+          "intRound": "5",
+          "intAwayScore": null,
+          "intSpectators": null,
+          "strOfficial": "",
+          "strWeather": null,
+          "dateEvent": "2026-11-14",
+          "dateEventLocal": null,
+          "strTime": "19:45:00",
+          "strTimeLocal": null,
+          "strGroup": null,
+          "idHomeTeam": "133908",
+          "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/swqvpy1455466083.png",
+          "idAwayTeam": "133906",
+          "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/e13arj1717365623.png",
+          "intScore": null,
+          "intScoreVotes": null,
+          "strResult": null,
+          "idVenue": "20164",
+          "strVenue": "Estádio Nacional do Jamor",
+          "strCountry": "Portugal",
+          "strCity": null,
+          "strPoster": "",
+          "strSquare": "",
+          "strFanart": null,
+          "strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/arln421786994468.jpg",
+          "strThumbAlternate": null,
+          "strBanner": "",
+          "strMap": null,
+          "strTweet1": null,
+          "strVideo": null,
+          "strStatus": "NS",
+          "strPostponed": "no",
+          "strLocked": "unlocked"
+        }
+      ],
+      "portugal_tv_count": 0,
+      "portugal_tv_rows": [],
+      "event_tv_rows": [],
+      "notes": [
+        "Free TV schedule is documented as capped at 1 row; event TV lookup at 2. Absence is not evidence of no transmission."
+      ],
+      "assessment": {
+        "fixture_returned": true,
+        "time_text_matches_reference": true,
+        "matching_portuguese_channels": [],
+        "portuguese_broadcast_confirmed": false,
+        "rate_limited_or_skipped": false,
+        "http_statuses": [
+          200,
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "case": {
+        "name": "China–Brasil Sub-17 (Livemode)",
+        "date": "2026-11-01",
+        "search": "China_U17_vs_Brazil_U17",
+        "home": [
+          "China",
+          "China U17"
+        ],
+        "away": [
+          "Brazil",
+          "Brasil",
+          "Brazil U17"
+        ],
+        "kickoff": "18:00",
+        "competition": "FIFA U17 World Cup",
+        "expected_channel": "LivemodeTV"
+      },
+      "event_search_count": 0,
+      "matching_events": [],
+      "portugal_tv_count": 1,
+      "portugal_tv_rows": [
+        {
+          "id": "1242356",
+          "idEvent": "2494082",
+          "intDivision": "0",
+          "strSport": "Soccer",
+          "strEvent": "Liverpool vs Arsenal",
+          "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/5qdwpe1784549350.jpg",
+          "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/97zria1784549652.jpg",
+          "strEventBanner": "https://r2.thesportsdb.com/images/media/event/banner/t8a6bs1784549929.jpg",
+          "strEventSquare": "https://r2.thesportsdb.com/images/media/event/square/n8w8b31784550197.jpg",
+          "idChannel": "8668",
+          "strCountry": "Portugal",
+          "strEventCountry": "England",
+          "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+          "strChannel": "DAZN 1 Portugal",
+          "strSeason": "2026-2027",
+          "strTime": "16:30:00",
+          "dateEvent": "2026-11-01",
+          "strTimeStamp": "2026-11-01 16:30:00"
+        }
+      ],
+      "event_tv_rows": [],
+      "notes": [
+        "No exact fixture returned by this free search. Not proof that the paid/full database lacks it.",
+        "Free TV schedule is documented as capped at 1 row; event TV lookup at 2. Absence is not evidence of no transmission."
+      ],
+      "assessment": {
+        "fixture_returned": false,
+        "time_text_matches_reference": false,
+        "matching_portuguese_channels": [],
+        "portuguese_broadcast_confirmed": false,
+        "rate_limited_or_skipped": false,
+        "http_statuses": [
+          200,
+          200
+        ]
+      }
+    }
+  ],
+  "requests": [
+    {
+      "endpoint": "searchevents.php",
+      "params": {
+        "e": "Benfica_vs_Alverca",
+        "d": "2026-11-02"
+      },
+      "http_status": 200,
+      "response": {
+        "event": [
+          {
+            "idEvent": "2514015",
+            "idAPIfootball": "1575529",
+            "strTimestamp": "2026-11-02T20:15:00",
+            "strEvent": "Benfica vs Alverca",
+            "strEventAlternate": "Alverca @ Benfica",
+            "strFilename": "Portuguese Primeira Liga 2026-11-02 Benfica vs Alverca",
+            "strSport": "Soccer",
+            "idLeague": "4344",
+            "strLeague": "Portuguese Primeira Liga",
+            "strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/3tgdke1782689102.png",
+            "strSeason": "2026-2027",
+            "strDescriptionEN": null,
+            "strHomeTeam": "Benfica",
+            "strAwayTeam": "Alverca",
+            "intHomeScore": null,
+            "intHomeScoreExtra": null,
+            "intAwayScoreExtra": null,
+            "intRound": "10",
+            "intAwayScore": null,
+            "intSpectators": null,
+            "strOfficial": "",
+            "strWeather": null,
+            "dateEvent": "2026-11-02",
+            "dateEventLocal": null,
+            "strTime": "20:15:00",
+            "strTimeLocal": null,
+            "strGroup": null,
+            "idHomeTeam": "134108",
+            "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/hj4kyc1781152436.png",
+            "idAwayTeam": "143704",
+            "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/6ljryf1691990098.png",
+            "intScore": null,
+            "intScoreVotes": null,
+            "strResult": null,
+            "idVenue": "17485",
+            "strVenue": "Estádio da Luz",
+            "strCountry": "Portugal",
+            "strCity": null,
+            "strPoster": "",
+            "strSquare": "",
+            "strFanart": null,
+            "strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/f9m98b1786719023.jpg",
+            "strThumbAlternate": null,
+            "strBanner": "",
+            "strMap": null,
+            "strTweet1": null,
+            "strVideo": null,
+            "strStatus": "NS",
+            "strPostponed": "no",
+            "strLocked": "unlocked"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "eventstv.php",
+      "params": {
+        "d": "2026-11-02",
+        "s": "Soccer",
+        "a": "Portugal"
+      },
+      "http_status": 200,
+      "response": {
+        "tvevents": [
+          {
+            "id": "1244884",
+            "idEvent": "2494080",
+            "intDivision": "0",
+            "strSport": "Soccer",
+            "strEvent": "Newcastle United vs Everton",
+            "strEventThumb": "https://www.thesportsdb.com/images/media/event/thumb/llt07k1793220258.jpg",
+            "strEventPoster": "https://www.thesportsdb.com/images/media/event/poster/xq4rn01793220294.jpg",
+            "strEventBanner": "https://www.thesportsdb.com/images/media/event/banner/a4p4nr1793220321.jpg",
+            "strEventSquare": "https://www.thesportsdb.com/images/media/event/square/atk6te1793220348.jpg",
+            "idChannel": "8668",
+            "strCountry": "Portugal",
+            "strEventCountry": "England",
+            "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+            "strChannel": "DAZN 1 Portugal",
+            "strSeason": "2026-2027",
+            "strTime": "20:00:00",
+            "dateEvent": "2026-11-02",
+            "strTimeStamp": "2026-11-02 20:00:00"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "lookuptv.php",
+      "params": {
+        "id": "2514015"
+      },
+      "http_status": 200,
+      "response": {
+        "tvevent": null
+      }
+    },
+    {
+      "endpoint": "searchevents.php",
+      "params": {
+        "e": "Shakhtar_Donetsk_vs_Sporting_CP",
+        "d": "2026-11-03"
+      },
+      "http_status": 200,
+      "response": {
+        "event": [
+          {
+            "idEvent": "2594635",
+            "idAPIfootball": "1635723",
+            "strTimestamp": "2026-11-03T17:45:00",
+            "strEvent": "Shakhtar Donetsk vs Sporting CP",
+            "strEventAlternate": "Sporting CP @ Shakhtar Donetsk",
+            "strFilename": "UEFA Champions League 2026-11-03 Shakhtar Donetsk vs Sporting CP",
+            "strSport": "Soccer",
+            "idLeague": "4480",
+            "strLeague": "UEFA Champions League",
+            "strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/facv1u1742998896.png",
+            "strSeason": "2026-2027",
+            "strDescriptionEN": "",
+            "strHomeTeam": "Shakhtar Donetsk",
+            "strAwayTeam": "Sporting CP",
+            "intHomeScore": null,
+            "intHomeScoreExtra": null,
+            "intAwayScoreExtra": null,
+            "intRound": "4",
+            "intAwayScore": null,
+            "intSpectators": null,
+            "strOfficial": "",
+            "strWeather": "",
+            "dateEvent": "2026-11-03",
+            "dateEventLocal": "2026-11-03",
+            "strTime": "17:45:00",
+            "strTimeLocal": "",
+            "strGroup": "",
+            "idHomeTeam": "134126",
+            "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/sqrxsr1421791799.png",
+            "idAwayTeam": "135708",
+            "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/5hiuk71783137875.png",
+            "intScore": null,
+            "intScoreVotes": null,
+            "strResult": "",
+            "idVenue": "16126",
+            "strVenue": "Stamford Bridge",
+            "strCountry": "England",
+            "strCity": "London",
+            "strPoster": "https://r2.thesportsdb.com/images/media/event/poster/djiyw31787915778.jpg",
+            "strSquare": "",
+            "strFanart": null,
+            "strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/mg9jyy1787915666.jpg",
+            "strThumbAlternate": null,
+            "strBanner": "",
+            "strMap": null,
+            "strTweet1": "",
+            "strVideo": "",
+            "strStatus": "NS",
+            "strPostponed": "no",
+            "strLocked": "unlocked"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "eventstv.php",
+      "params": {
+        "d": "2026-11-03",
+        "s": "Soccer",
+        "a": "Portugal"
+      },
+      "http_status": 200,
+      "response": {
+        "tvevents": [
+          {
+            "id": "1245053",
+            "idEvent": "2594656",
+            "intDivision": "99",
+            "strSport": "Soccer",
+            "strEvent": "Galatasaray vs Stuttgart",
+            "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/ml9ezr1787915683.jpg",
+            "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/sdnk4i1787915794.jpg",
+            "strEventBanner": "",
+            "strEventSquare": "",
+            "idChannel": "8668",
+            "strCountry": "Portugal",
+            "strEventCountry": "Turkey",
+            "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+            "strChannel": "DAZN 1 Portugal",
+            "strSeason": "2026-2027",
+            "strTime": "17:45:00",
+            "dateEvent": "2026-11-03",
+            "strTimeStamp": "2026-11-03 17:45:00"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "lookuptv.php",
+      "params": {
+        "id": "2594635"
+      },
+      "http_status": 200,
+      "response": {
+        "tvevent": [
+          {
+            "id": "1237129",
+            "idEvent": "2594635",
+            "intDivision": "99",
+            "strSport": "Soccer",
+            "strEvent": "Shakhtar Donetsk vs Sporting CP",
+            "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/mg9jyy1787915666.jpg",
+            "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/djiyw31787915778.jpg",
+            "strEventBanner": "",
+            "strEventSquare": "",
+            "idChannel": "3600",
+            "strCountry": "Brazil",
+            "strEventCountry": "England",
+            "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/kkt7q81639056508.png",
+            "strChannel": "HBO Max BR",
+            "strSeason": "2026-2027",
+            "strTime": "17:45:00",
+            "dateEvent": "2026-11-03",
+            "strTimeStamp": "2026-11-03 17:45:00"
+          },
+          {
+            "id": "1237130",
+            "idEvent": "2594635",
+            "intDivision": "99",
+            "strSport": "Soccer",
+            "strEvent": "Shakhtar Donetsk vs Sporting CP",
+            "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/mg9jyy1787915666.jpg",
+            "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/djiyw31787915778.jpg",
+            "strEventBanner": "",
+            "strEventSquare": "",
+            "idChannel": "7942",
+            "strCountry": "Iceland",
+            "strEventCountry": "England",
+            "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/tfh2os1643215705.png",
+            "strChannel": "Stöð 2 Sport 2 IS",
+            "strSeason": "2026-2027",
+            "strTime": "17:45:00",
+            "dateEvent": "2026-11-03",
+            "strTimeStamp": "2026-11-03 17:45:00"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "searchevents.php",
+      "params": {
+        "e": "Sporting_CP_vs_Valadares_Gaia",
+        "d": "2026-11-01"
+      },
+      "http_status": 200,
+      "response": {
+        "event": null
+      }
+    },
+    {
+      "endpoint": "eventstv.php",
+      "params": {
+        "d": "2026-11-01",
+        "s": "Soccer",
+        "a": "Portugal"
+      },
+      "http_status": 200,
+      "response": {
+        "tvevents": [
+          {
+            "id": "1242356",
+            "idEvent": "2494082",
+            "intDivision": "0",
+            "strSport": "Soccer",
+            "strEvent": "Liverpool vs Arsenal",
+            "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/5qdwpe1784549350.jpg",
+            "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/97zria1784549652.jpg",
+            "strEventBanner": "https://r2.thesportsdb.com/images/media/event/banner/t8a6bs1784549929.jpg",
+            "strEventSquare": "https://r2.thesportsdb.com/images/media/event/square/n8w8b31784550197.jpg",
+            "idChannel": "8668",
+            "strCountry": "Portugal",
+            "strEventCountry": "England",
+            "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+            "strChannel": "DAZN 1 Portugal",
+            "strSeason": "2026-2027",
+            "strTime": "16:30:00",
+            "dateEvent": "2026-11-01",
+            "strTimeStamp": "2026-11-01 16:30:00"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "searchevents.php",
+      "params": {
+        "e": "Benfica_vs_Austria_Wien",
+        "d": "2026-11-11"
+      },
+      "http_status": 200,
+      "response": {
+        "event": null
+      }
+    },
+    {
+      "endpoint": "eventstv.php",
+      "params": {
+        "d": "2026-11-11",
+        "s": "Soccer",
+        "a": "Portugal"
+      },
+      "http_status": 200,
+      "response": {
+        "tvevents": null
+      }
+    },
+    {
+      "endpoint": "searchevents.php",
+      "params": {
+        "e": "Portugal_vs_Denmark",
+        "d": "2026-11-14"
+      },
+      "http_status": 200,
+      "response": {
+        "event": [
+          {
+            "idEvent": "2442838",
+            "idAPIfootball": "1528974",
+            "strTimestamp": "2026-11-14T19:45:00",
+            "strEvent": "Portugal vs Denmark",
+            "strEventAlternate": "Denmark @ Portugal",
+            "strFilename": "UEFA Nations League 2026-11-14 Portugal vs Denmark",
+            "strSport": "Soccer",
+            "idLeague": "4490",
+            "strLeague": "UEFA Nations League",
+            "strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/cwsp321698386224.png",
+            "strSeason": "2026-2027",
+            "strDescriptionEN": null,
+            "strHomeTeam": "Portugal",
+            "strAwayTeam": "Denmark",
+            "intHomeScore": null,
+            "intHomeScoreExtra": null,
+            "intAwayScoreExtra": null,
+            "intRound": "5",
+            "intAwayScore": null,
+            "intSpectators": null,
+            "strOfficial": "",
+            "strWeather": null,
+            "dateEvent": "2026-11-14",
+            "dateEventLocal": null,
+            "strTime": "19:45:00",
+            "strTimeLocal": null,
+            "strGroup": null,
+            "idHomeTeam": "133908",
+            "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/swqvpy1455466083.png",
+            "idAwayTeam": "133906",
+            "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/e13arj1717365623.png",
+            "intScore": null,
+            "intScoreVotes": null,
+            "strResult": null,
+            "idVenue": "20164",
+            "strVenue": "Estádio Nacional do Jamor",
+            "strCountry": "Portugal",
+            "strCity": null,
+            "strPoster": "",
+            "strSquare": "",
+            "strFanart": null,
+            "strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/arln421786994468.jpg",
+            "strThumbAlternate": null,
+            "strBanner": "",
+            "strMap": null,
+            "strTweet1": null,
+            "strVideo": null,
+            "strStatus": "NS",
+            "strPostponed": "no",
+            "strLocked": "unlocked"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "eventstv.php",
+      "params": {
+        "d": "2026-11-14",
+        "s": "Soccer",
+        "a": "Portugal"
+      },
+      "http_status": 200,
+      "response": {
+        "tvevents": null
+      }
+    },
+    {
+      "endpoint": "lookuptv.php",
+      "params": {
+        "id": "2442838"
+      },
+      "http_status": 429,
+      "response_text": "<!doctype html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!-->\n<html class=\"no-js\" lang=\"en-US\">\n    <!--<![endif]-->\n    <head>\n        <title>Access denied | www.thesportsdb.com used Cloudflare to restrict access | www.thesportsdb.com | Cloudflare</title>\n        <meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/main.css\" /> <script>\n  (function(){if(document.addEventListener&&window.XMLHttpRequest&&JSON&&JSON.stringify){var e=function(a){var c=document.getElementById(\"error-feedback-survey\"),d=document.getElementById(\"error-feedback-success\"),b=new XMLHttpRequest;a={event:\"feedback clicked\",properties:{errorCode: 1015 },helpful:a,version: 1 };b.open(\"POST\",\"https://sparrow.cloudflare.com/api/v1/event\");b.setRequestHeader(\"Content-Type\",\"application/json\");b.setRequestHeader(\"Sparrow-Source-Key\",\"c771f0e4b54944bebf4261d44bd79a1e\");\nb.send(JSON.stringify(a));c.classList.add(\"feedback-hidden\");d.classList.remove(\"feedback-hidden\")};document.addEventListener(\"DOMContentLoaded\",function(){var a=document.getElementById(\"error-feedback\"),c=document.getElementById(\"feedback-button-yes\"),d=document.getElementById(\"feedback-button-no\");\"classList\"in a&&(a.classList.remove(\"feedback-hidden\"),c.addEventListener(\"click\",function(){e(!0)}),d.addEventListener(\"click\",function(){e(!1)}))})}})();\n</script>\n        <script\n            defer\n            src=\"https://performance.radar.cloudflare.com/beacon.js\"\n        ></script>\n    </head>\n    <body>\n        <div id=\"cf-wrapper\">\n            <div\n       ",
+      "error": "HTTPStatusError"
+    },
+    {
+      "endpoint": "searchevents.php",
+      "params": {
+        "e": "China_U17_vs_Brazil_U17",
+        "d": "2026-11-01"
+      },
+      "http_status": 429,
+      "response_text": "<!doctype html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!-->\n<html class=\"no-js\" lang=\"en-US\">\n    <!--<![endif]-->\n    <head>\n        <title>Access denied | www.thesportsdb.com used Cloudflare to restrict access | www.thesportsdb.com | Cloudflare</title>\n        <meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/main.css\" /> <script>\n  (function(){if(document.addEventListener&&window.XMLHttpRequest&&JSON&&JSON.stringify){var e=function(a){var c=document.getElementById(\"error-feedback-survey\"),d=document.getElementById(\"error-feedback-success\"),b=new XMLHttpRequest;a={event:\"feedback clicked\",properties:{errorCode: 1015 },helpful:a,version: 1 };b.open(\"POST\",\"https://sparrow.cloudflare.com/api/v1/event\");b.setRequestHeader(\"Content-Type\",\"application/json\");b.setRequestHeader(\"Sparrow-Source-Key\",\"c771f0e4b54944bebf4261d44bd79a1e\");\nb.send(JSON.stringify(a));c.classList.add(\"feedback-hidden\");d.classList.remove(\"feedback-hidden\")};document.addEventListener(\"DOMContentLoaded\",function(){var a=document.getElementById(\"error-feedback\"),c=document.getElementById(\"feedback-button-yes\"),d=document.getElementById(\"feedback-button-no\");\"classList\"in a&&(a.classList.remove(\"feedback-hidden\"),c.addEventListener(\"click\",function(){e(!0)}),d.addEventListener(\"click\",function(){e(!1)}))})}})();\n</script>\n        <script\n            defer\n            src=\"https://performance.radar.cloudflare.com/beacon.js\"\n        ></script>\n    </head>\n    <body>\n        <div id=\"cf-wrapper\">\n            <div\n       ",
+      "error": "HTTPStatusError"
+    },
+    {
+      "endpoint": "eventstv.php",
+      "params": {
+        "d": "2026-11-01",
+        "s": "Soccer",
+        "a": "Portugal"
+      },
+      "http_status": 429,
+      "response_text": "<!doctype html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!-->\n<html class=\"no-js\" lang=\"en-US\">\n    <!--<![endif]-->\n    <head>\n        <title>Access denied | www.thesportsdb.com used Cloudflare to restrict access | www.thesportsdb.com | Cloudflare</title>\n        <meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/main.css\" /> <script>\n  (function(){if(document.addEventListener&&window.XMLHttpRequest&&JSON&&JSON.stringify){var e=function(a){var c=document.getElementById(\"error-feedback-survey\"),d=document.getElementById(\"error-feedback-success\"),b=new XMLHttpRequest;a={event:\"feedback clicked\",properties:{errorCode: 1015 },helpful:a,version: 1 };b.open(\"POST\",\"https://sparrow.cloudflare.com/api/v1/event\");b.setRequestHeader(\"Content-Type\",\"application/json\");b.setRequestHeader(\"Sparrow-Source-Key\",\"c771f0e4b54944bebf4261d44bd79a1e\");\nb.send(JSON.stringify(a));c.classList.add(\"feedback-hidden\");d.classList.remove(\"feedback-hidden\")};document.addEventListener(\"DOMContentLoaded\",function(){var a=document.getElementById(\"error-feedback\"),c=document.getElementById(\"feedback-button-yes\"),d=document.getElementById(\"feedback-button-no\");\"classList\"in a&&(a.classList.remove(\"feedback-hidden\"),c.addEventListener(\"click\",function(){e(!0)}),d.addEventListener(\"click\",function(){e(!1)}))})}})();\n</script>\n        <script\n            defer\n            src=\"https://performance.radar.cloudflare.com/beacon.js\"\n        ></script>\n    </head>\n    <body>\n        <div id=\"cf-wrapper\">\n            <div\n       ",
+      "error": "HTTPStatusError"
+    },
+    {
+      "endpoint": "lookuptv.php",
+      "params": {
+        "id": "2442838"
+      },
+      "http_status": 200,
+      "retry_of_rate_limited_request": true,
+      "response": {
+        "tvevent": null
+      }
+    },
+    {
+      "endpoint": "searchevents.php",
+      "params": {
+        "e": "China_U17_vs_Brazil_U17",
+        "d": "2026-11-01"
+      },
+      "http_status": 200,
+      "retry_of_rate_limited_request": true,
+      "response": {
+        "event": null
+      }
+    },
+    {
+      "endpoint": "eventstv.php",
+      "params": {
+        "d": "2026-11-01",
+        "s": "Soccer",
+        "a": "Portugal"
+      },
+      "http_status": 200,
+      "retry_of_rate_limited_request": true,
+      "response": {
+        "tvevents": [
+          {
+            "id": "1242356",
+            "idEvent": "2494082",
+            "intDivision": "0",
+            "strSport": "Soccer",
+            "strEvent": "Liverpool vs Arsenal",
+            "strEventThumb": "https://r2.thesportsdb.com/images/media/event/thumb/5qdwpe1784549350.jpg",
+            "strEventPoster": "https://r2.thesportsdb.com/images/media/event/poster/97zria1784549652.jpg",
+            "strEventBanner": "https://r2.thesportsdb.com/images/media/event/banner/t8a6bs1784549929.jpg",
+            "strEventSquare": "https://r2.thesportsdb.com/images/media/event/square/n8w8b31784550197.jpg",
+            "idChannel": "8668",
+            "strCountry": "Portugal",
+            "strEventCountry": "England",
+            "strLogo": "https://r2.thesportsdb.com/images/media/channel/logo/nujnit1784996751.png",
+            "strChannel": "DAZN 1 Portugal",
+            "strSeason": "2026-2027",
+            "strTime": "16:30:00",
+            "dateEvent": "2026-11-01",
+            "strTimeStamp": "2026-11-01 16:30:00"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "cases": 6,
+    "fixtures_returned": 3,
+    "portuguese_broadcasts_confirmed": 0,
+    "requests": 18,
+    "rate_limited_requests": 3,
+    "cases_still_rate_limited": 0,
+    "cost_eur": 0
+  },
+  "rechecked_at_utc": "2026-11-01T21:46:58.896863+00:00"
+}

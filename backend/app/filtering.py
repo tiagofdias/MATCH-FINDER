@@ -181,6 +181,24 @@ def _has_match_pattern(title: str) -> bool:
     return any(re.search(p, normalized, re.IGNORECASE) for p in patterns)
 
 
+def is_studio_coverage(title: str, competition: str | None = None, extra: dict | None = None) -> bool:
+    """Studio coverage may be live and name the teams without showing the match."""
+    extra = extra or {}
+    fields = (title, competition, extra.get('sub_title'), extra.get('programme_title'))
+    patterns = (
+        r'\bV\s*\+\s*FUTEBOL\b', r'\bESTUDIO\b', r'\bSTUDIO\b',
+        r'\bTEMPO\s+FINAL\b', r'\b(?:PRE|POS|POST)[\s-]+(?:MATCH|JOGO)\b',
+        r'\b(?:ANTEVISAO|RESCALDO|DEBATE|TERTULIA)\b',
+    )
+    if any(re.search(pattern, _normalize_text(field))
+           for field in fields if field for pattern in patterns):
+        return True
+    # Descriptions can mention the stadium or a separate pre-match show.
+    # Reject explicit studio identities rather than ordinary venue text.
+    description = _normalize_text(extra.get('description') or '')
+    return bool(re.search(r'\b(?:ESTUDIO\s+ESTADIO|TEMPO\s+FINAL)\b|\bV\s*\+\s*FUTEBOL\b', description))
+
+
 def _is_past_season(text: str | None) -> bool:
     """
     Detect if a season indicator (like 2025-26, 25/26, 2526) in the text
@@ -250,6 +268,13 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     if not title or not title.strip():
         return False
 
+    programme_text = ' '.join([title or '', (extra or {}).get('sub_title') or '', (extra or {}).get('programme_title') or ''])
+    programme_text = ''.join(char for char in unicodedata.normalize('NFD', programme_text.lower()) if unicodedata.category(char) != 'Mn')
+    if re.search(r'\b(?:radio|relato|audio only|watch\s*along|live reaction|reacao ao vivo|sem imagens)\b', programme_text):
+        return False
+    if is_studio_coverage(title, competition, extra):
+        return False
+
     normalized_title = _normalize_text(title)
     
     # Discard matches with undecided opponents / placeholders
@@ -267,11 +292,10 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     
     if start_time and is_wc_comp:
         try:
-            from app.normalizer import get_fifa_calendar, round_to_next_kickoff, clean_team_name_for_matching, parse_teams_from_title, is_unresolved_team
+            from app.normalizer import get_fifa_calendar, clean_team_name_for_matching, parse_teams_from_title, is_unresolved_team
             calendar = get_fifa_calendar()
             if calendar:
-                rounded_time = round_to_next_kickoff(start_time)
-                target_date_str = rounded_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+                target_date_str = start_time.strftime("%Y-%m-%dT%H:%M:%SZ")
                 
                 # Parse teams from title/description to ensure we verify the correct matchup
                 epg_teams = parse_teams_from_title(title)
@@ -319,7 +343,7 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     # in the title, subtitle, or description. Otherwise, it is a replay/rerun of a past match.
     # Exception: YouTube / LivemodeTV streams are inherently live.
     source = extra.get("source", "")
-    if source != "youtube":
+    if source not in ("youtube", "rtp_youtube"):
         # Generalist channels (RTP, SIC, TVI) broadcast sports almost exclusively live.
         # We can bypass the live indicator requirement for them.
         channel = extra.get("channel", "")

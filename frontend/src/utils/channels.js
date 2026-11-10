@@ -65,6 +65,8 @@ export function getChannelMeta(ch) {
 export function getChannelUrl(ch) {
   const u = ch.toUpperCase().replace(/\s+/g, '').trim();
   if (u === 'RTP1') return 'https://www.rtp.pt/play/direto/rtp1';
+  if (u === 'RTP3') return 'https://www.rtp.pt/play/direto/rtp3';
+  if (/^RTP(?:PLAY)?DESPORTO/.test(u)) return 'https://www.youtube.com/@RTPDesporto/streams';
   if (u === 'RTP2') return 'https://www.rtp.pt/play/direto/rtp2';
   if (u === 'SIC') return 'https://sic.pt/direto';
   if (u === 'TVI') return 'https://tviplayer.iol.pt/direto';

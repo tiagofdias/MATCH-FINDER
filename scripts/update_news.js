@@ -467,6 +467,7 @@ async function mapConcurrent(items, limit, fn) {
 async function fetchABolaDirect() {
   try {
     const res = await fetch('https://www.abola.pt/ultimas-noticias', {
+      signal: AbortSignal.timeout(15000),
       headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
     });
     if (!res.ok) return [];
@@ -511,7 +512,8 @@ async function fetchABolaDirect() {
         image = image.replace(/fit\(\d+:\d+\)/gi, 'autocrop(1200:630)');
       }
 
-      const pubDate = meta.pubDate || new Date().toISOString();
+      const pubDate = meta.pubDate;
+      if (!pubDate) continue;
       const itemTime = new Date(pubDate).getTime();
 
       if (isNaN(itemTime) || (now - itemTime) > TWENTY_FOUR_HOURS_MS || itemTime > now + 3600000) {
@@ -548,6 +550,7 @@ async function fetchABolaDirect() {
 async function fetchOJogoDirect() {
   try {
     const res = await fetch('https://www.ojogo.pt', {
+      signal: AbortSignal.timeout(15000),
       headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
     });
     if (!res.ok) return [];
@@ -583,7 +586,8 @@ async function fetchOJogoDirect() {
         continue;
       }
       const image = cand.img && !cand.img.includes('logo') ? cand.img.replace(/&amp;/g, '&') : meta.image;
-      const pubDate = meta.pubDate || new Date().toISOString();
+      const pubDate = meta.pubDate;
+      if (!pubDate) continue;
       const itemTime = new Date(pubDate).getTime();
 
       if (isNaN(itemTime) || (now - itemTime) > TWENTY_FOUR_HOURS_MS || itemTime > now + 3600000) {
@@ -649,7 +653,9 @@ async function parseItemsFromXml(xmlText, sourceConfig) {
   }
 
   const resolved = await mapConcurrent(rawCandidates, 6, async (cand) => {
-    const meta = await resolveArticleMeta(cand.link, cand.title);
+    // RSS already supplies publisher, publication date and summary. A blocked
+    // article page must not erase an otherwise valid feed item or invent a date.
+    const meta = { pubDate: cand.pubDateIso, image: cand.image, paragraphs: [] };
     return { cand, meta };
   });
 
@@ -735,6 +741,7 @@ async function fetchNews() {
       }
 
       const res = await fetch(src.url, {
+        signal: AbortSignal.timeout(15000),
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
           'Accept': 'application/rss+xml, application/xml, text/xml, */*',
@@ -785,7 +792,14 @@ async function fetchNews() {
   allArticles.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
   const outputPath = path.resolve(__dirname, '../frontend/public/news.json');
-  fs.writeFileSync(outputPath, JSON.stringify(allArticles, null, 2), 'utf-8');
+  if (!allArticles.length) {
+    console.error('No valid articles fetched; keeping the last successful archive.');
+    process.exitCode = 1;
+    return;
+  }
+  const pendingPath = `${outputPath}.pending`;
+  fs.writeFileSync(pendingPath, JSON.stringify(allArticles, null, 2), 'utf-8');
+  fs.renameSync(pendingPath, outputPath);
 
   console.log('\n╔══════════════════════════════════════════════════════╗');
   console.log(`║ Complete! Total ${allArticles.length} 24h articles saved.`);

@@ -9,6 +9,8 @@ export const SPORT_ICONS = {
   Basquetebol: '🏀',
   Andebol: '🤾',
   Hóquei: '🏑',
+  'Hóquei no Gelo': '🏒',
+  'Futebol Americano': '🏈',
   Voleibol: '🏐',
   Rugby: '🏉',
   'Futebol de Praia': '🏖️',

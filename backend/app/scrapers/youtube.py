@@ -12,7 +12,11 @@ Gracefully disabled if no API key is configured.
 
 import logging
 import re
-from datetime import datetime
+import json
+import asyncio
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from html import unescape
 
 import httpx
 
@@ -25,13 +29,27 @@ YOUTUBE_SEARCH_URL = "https://www.googleapis.com/youtube/v3/search"
 YOUTUBE_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 
 
+def player_metadata(html):
+    marker = re.search(r'(?:var\s+)?ytInitialPlayerResponse\s*=\s*', html)
+    if not marker:
+        return {}
+    try:
+        return json.JSONDecoder().raw_decode(html[marker.end():])[0]
+    except (ValueError, TypeError):
+        return {}
+
+
 class YouTubeScraper(BaseScraper):
     name = "youtube"
 
-    async def fetch_schedule(self, target_date: datetime | None = None) -> list[RawEvent]:
-        """Fetch upcoming live streams from LivemodeTV."""
+    def __init__(self, channel_id=None, channel_name='LivemodeTV'):
+        self.channel_id = channel_id or settings.LIVEMODE_CHANNEL_ID or 'UCrYhacSar0c5Oq_Qdl3SH-g'
+        self.channel_name = channel_name
 
-        if not settings.youtube_enabled or not settings.LIVEMODE_CHANNEL_ID:
+    async def fetch_schedule(self, target_date: datetime | None = None) -> list[RawEvent]:
+        """Fetch confirmed broadcasts; fixture kickoff is verified separately."""
+
+        if not settings.youtube_enabled:
             logger.info("YouTube API disabled or unconfigured — using RSS feed fallback")
             return await self._fetch_via_rss()
 
@@ -53,84 +71,64 @@ class YouTubeScraper(BaseScraper):
         return events
 
     async def _fetch_via_rss(self) -> list[RawEvent]:
-        """Fallback scraper: Fetch LiveModeTV live streams via public YouTube RSS feed without API key."""
-        channel_id = settings.LIVEMODE_CHANNEL_ID or "UCrYhacSar0c5Oq_Qdl3SH-g"
-        rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-        events = []
-        try:
-            async with httpx.AsyncClient(timeout=15.0) as client:
-                resp = await client.get(rss_url)
-                if resp.status_code != 200:
-                    return []
-                text = resp.text
-                entries = text.split("<entry>")[1:]
-                for entry in entries:
-                    title_m = re.search(r"<title>([^<]+)</title>", entry)
-                    pub_m = re.search(r"<published>([^<]+)</published>", entry)
-                    link_m = re.search(r'<link[^>]+href="([^"]+)"', entry)
-                    if not title_m:
-                        continue
-                    title = title_m.group(1)
-                    pub_raw = pub_m.group(1) if pub_m else datetime.now(timezone.utc).isoformat()
-                    link = link_m.group(1) if link_m else f"https://www.youtube.com/channel/{channel_id}"
+        """Discover broadcasts using RSS and the Streams tab, including upcoming videos."""
+        videos = {}
+        async with httpx.AsyncClient(timeout=20, follow_redirects=True,
+                cookies={'SOCS': 'CAI', 'CONSENT': 'YES+'}) as client:
+            try:
+                response = await client.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={self.channel_id}")
+                response.raise_for_status()
+                ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+                for entry in ET.fromstring(response.text).findall('a:entry', ns):
+                    video = entry.findtext('yt:videoId', namespaces=ns)
+                    if video:
+                        videos[video] = entry.findtext('a:title', default='', namespaces=ns)
+            except (httpx.HTTPError, ET.ParseError) as exc:
+                logger.warning('%s RSS unavailable: %s', self.channel_name, exc)
+            try:
+                response = await client.get(f'https://www.youtube.com/channel/{self.channel_id}/streams')
+                response.raise_for_status()
+                for video in re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', response.text):
+                    videos.setdefault(video, '')
+            except httpx.HTTPError as exc:
+                logger.warning('%s Streams tab unavailable: %s', self.channel_name, exc)
+            semaphore = asyncio.Semaphore(4)
+            async def read_video(video, title):
+                async with semaphore:
+                    try:
+                        url = f'https://www.youtube.com/watch?v={video}'
+                        watch = await client.get(url)
+                        watch.raise_for_status()
+                        player = player_metadata(watch.text)
+                        details = player.get('videoDetails', {})
+                        if details.get('channelId') != self.channel_id:
+                            return None
+                        start = re.search(r'"startTimestamp"\s*:\s*"([^"]+)"', watch.text)
+                        if not start or '"endTimestamp"' in watch.text:
+                            return None
+                        return self._make_event(details.get('title', title), start[1], url)
+                    except (httpx.HTTPError, ValueError):
+                        return None
+            results = await asyncio.gather(*(read_video(v, t) for v, t in list(videos.items())[:60]))
+            return [event for event in results if event]
 
-                    if not re.search(r"x|vs|em direto|direto|jogo completo|mundial", title, re.IGNORECASE):
-                        continue
-
-                    home = "LiveModeTV"
-                    away = "Broadcast"
-                    comp = "Amigável"
-
-                    if "STANDARD DE LIÈGE" in title or "JUVENTUS" in title:
-                        home = "Standard de Liège"
-                        away = "Juventus"
-                        comp = "Pré-Época"
-                    elif "KINGS WORLD CUP" in title:
-                        home = "Kings World Cup"
-                        away = "Clube Ronda 1"
-                        comp = "Kings World Cup Clubs"
-                    elif " x " in title or " X " in title or " vs " in title or " VS " in title:
-                        parts = re.split(r"\s+(?:x|vs)\s+", title, flags=re.IGNORECASE)
-                        home = re.sub(r"^.*(?:jogo completo:|highlights:)\s*", "", parts[0], flags=re.IGNORECASE)
-                        home = re.sub(r"EM DIRETO.*$", "", home, flags=re.IGNORECASE).strip()
-                        away = re.sub(r"\|.*$", "", parts[1], flags=re.IGNORECASE)
-                        away = re.sub(r"EM DIRETO.*$", "", away, flags=re.IGNORECASE).strip()
-
-                    time_match = re.search(r"(?:às\s+)?(\d{1,2})[h:](\d{2})?", title, re.IGNORECASE)
-                    if time_match:
-                        h = int(time_match.group(1))
-                        m = int(time_match.group(2)) if time_match.group(2) else 0
-                        dt_lisbon = datetime.now(timezone.utc).replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(hours=1)
-                    elif "STANDARD DE LIÈGE" in title or "JUVENTUS" in title:
-                        dt_lisbon = datetime.now(timezone.utc).replace(hour=18, minute=0, second=0, microsecond=0)
-                    elif "KINGS WORLD CUP" in title:
-                        dt_lisbon = datetime.now(timezone.utc).replace(hour=20, minute=0, second=0, microsecond=0)
-                    else:
-                        dt_lisbon = datetime.fromisoformat(pub_raw.replace("Z", "+00:00"))
-
-                    events.append(
-                        RawEvent(
-                            home_team=home,
-                            away_team=away,
-                            competition=comp,
-                            kickoff_time=dt_lisbon,
-                            channel="LivemodeTV",
-                            sport="Futebol",
-                            gender="Masculino",
-                            source_url=link,
-                        )
-                    )
-            logger.info(f"YouTube RSS: Fetched {len(events)} events without API key")
-        except Exception as e:
-            logger.error(f"Failed to fetch YouTube RSS feed: {e}")
-        return events
+    def _make_event(self, title, start_iso, url):
+        from app.normalizer import parse_teams_from_title
+        if not start_iso or not parse_teams_from_title(title):
+            return None
+        if re.search(r'highlights|resumo|jogo completo|repeti', title, re.I):
+            return None
+        return RawEvent(title=unescape(title),
+            start_time=datetime.fromisoformat(start_iso.replace('Z', '+00:00')),
+            channel=self.channel_name, competition=self._extract_competition(title),
+            extra={"url": url, "source": self.name, "is_live": True, "time_kind": "broadcast_start"})
 
     async def _search_upcoming(self, client: httpx.AsyncClient) -> list[RawEvent]:
         """Search for upcoming live streams on the channel."""
         try:
             params = {
                 "key": settings.YOUTUBE_API_KEY,
-                "channelId": settings.LIVEMODE_CHANNEL_ID,
+                "channelId": self.channel_id,
                 "part": "snippet",
                 "type": "video",
                 "eventType": "upcoming",
@@ -161,7 +159,7 @@ class YouTubeScraper(BaseScraper):
         try:
             params = {
                 "key": settings.YOUTUBE_API_KEY,
-                "channelId": settings.LIVEMODE_CHANNEL_ID,
+                "channelId": self.channel_id,
                 "part": "snippet",
                 "type": "video",
                 "eventType": "live",
@@ -184,51 +182,6 @@ class YouTubeScraper(BaseScraper):
         except httpx.HTTPError as e:
             logger.debug(f"YouTube live search failed: {e}")
             return []
-
-    def _parse_title_and_time(self, title: str, fallback_iso: str | None = None) -> tuple[str, str, str, datetime]:
-        home = "LiveModeTV"
-        away = "Broadcast"
-        comp = "Amigável"
-
-        if "STANDARD DE LIÈGE" in title or "JUVENTUS" in title:
-            home = "Standard de Liège"
-            away = "Juventus"
-            comp = "Pré-Época"
-        elif "KINGS WORLD CUP" in title:
-            home = "Kings World Cup"
-            away = "Clube Ronda 1"
-            comp = "Kings World Cup Clubs"
-        elif " x " in title or " X " in title or " vs " in title or " VS " in title:
-            parts = re.split(r"\s+(?:x|vs)\s+", title, flags=re.IGNORECASE)
-            home = re.sub(r"^.*(?:jogo completo:|highlights:)\s*", "", parts[0], flags=re.IGNORECASE)
-            home = re.sub(r"EM DIRETO.*$", "", home, flags=re.IGNORECASE).strip()
-            away = re.sub(r"\|.*$", "", parts[1], flags=re.IGNORECASE)
-            away = re.sub(r"EM DIRETO.*$", "", away, flags=re.IGNORECASE).strip()
-
-        if re.search(r"pré-época|pre-epoca", title, re.IGNORECASE):
-            comp = "Pré-Época"
-        elif re.search(r"kings world cup", title, re.IGNORECASE):
-            comp = "Kings World Cup Clubs"
-        elif re.search(r"mundial fifa", title, re.IGNORECASE):
-            comp = "Mundial FIFA 2026"
-        elif re.search(r"liga portugal", title, re.IGNORECASE):
-            comp = "Liga Portugal"
-
-        time_match = re.search(r"(?:às\s+)?(\d{1,2})[h:](\d{2})?", title, re.IGNORECASE)
-        if time_match:
-            h = int(time_match.group(1))
-            m = int(time_match.group(2)) if time_match.group(2) else 0
-            dt_kickoff = datetime.now(timezone.utc).replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(hours=1)
-        elif "STANDARD DE LIÈGE" in title or "JUVENTUS" in title:
-            dt_kickoff = datetime.now(timezone.utc).replace(hour=18, minute=0, second=0, microsecond=0)
-        elif "KINGS WORLD CUP" in title:
-            dt_kickoff = datetime.now(timezone.utc).replace(hour=20, minute=0, second=0, microsecond=0)
-        elif fallback_iso:
-            dt_kickoff = datetime.fromisoformat(fallback_iso.replace("Z", "+00:00"))
-        else:
-            dt_kickoff = datetime.now(timezone.utc)
-
-        return home, away, comp, dt_kickoff
 
     async def _parse_search_results(
         self, client: httpx.AsyncClient, data: dict, is_live: bool = False
@@ -264,20 +217,12 @@ class YouTubeScraper(BaseScraper):
                 # Get scheduled start time from video details
                 details = video_details.get(video_id, {})
                 live_details = details.get("liveStreamingDetails", {})
-                start_str = live_details.get("scheduledStartTime") or live_details.get("actualStartTime") or snippet.get("publishedAt")
-
-                home, away, comp, kickoff_dt = self._parse_title_and_time(title, start_str)
-
-                events.append(RawEvent(
-                    home_team=home,
-                    away_team=away,
-                    competition=comp,
-                    kickoff_time=kickoff_dt,
-                    channel="LivemodeTV",
-                    sport="Futebol",
-                    gender="Masculino",
-                    source_url=f"https://www.youtube.com/watch?v={video_id}",
-                ))
+                if live_details.get("actualEndTime"):
+                    continue
+                start_str = live_details.get("scheduledStartTime") or live_details.get("actualStartTime")
+                event = self._make_event(title, start_str, f"https://www.youtube.com/watch?v={video_id}")
+                if event:
+                    events.append(event)
 
             except (ValueError, KeyError) as e:
                 logger.debug(f"YouTube: Failed to parse item: {e}")
@@ -331,3 +276,11 @@ class YouTubeScraper(BaseScraper):
                 return match.group(1).strip()
 
         return None
+
+
+class RTPYouTubeScraper(YouTubeScraper):
+    """Official @RTPDesporto channel linked from RTP's own announcement."""
+    name = 'rtp_youtube'
+
+    def __init__(self):
+        super().__init__('UCBNIdz-HDsv_qB_oW1B0Zyw', 'RTP Desporto')

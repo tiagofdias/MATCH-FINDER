@@ -4,6 +4,7 @@ import DateNavigator from './DateNavigator';
 import NewspaperLightbox from './NewspaperLightbox';
 import {
   COUNTRY_META,
+  normalizeNewspapers,
   SUBCATEGORY_META,
   getCountryName,
 } from '../utils/newspaperConstants';
@@ -84,7 +85,7 @@ export default function NewspapersView({
         }
         const data = await response.json();
         if (active) {
-          setCovers(data);
+          setCovers(normalizeNewspapers([...(allCoversData?.[selectedDate] || []), ...data]));
         }
       } catch (err) {
         console.warn('API /api/front-pages failed or unavailable, using static newspapers.json fallback:', err);
@@ -111,7 +112,7 @@ export default function NewspapersView({
               }
             }
 
-            setCovers(aggregatedCovers);
+            setCovers(normalizeNewspapers(aggregatedCovers));
             setError(null);
           } else if (active) {
             setError(lang === 'pt' ? 'Erro ao carregar capas de jornais.' : 'Failed to load newspaper covers.');
@@ -197,27 +198,10 @@ export default function NewspapersView({
     setIsLightboxOpen(true);
   };
 
-const PT_SLUGS_SET = new Set([
-  'a-bola',
-  'record',
-  'record-pt',
-  'o-jogo',
-  'correio-da-manha',
-  'jornal-de-noticias',
-  'publico',
-  'diario-de-noticias',
-  'expresso',
-  'expresso-pt',
-  'nascer-do-sol',
-  'o-jornal-economico',
-  'jornal-de-negocios'
-]);
-
   // Filter covers by selected date and country (deduplicating by normalized paper name)
   const validCovers = useMemo(() => {
     const raw = (covers || []).filter((c) => {
       if (!c || (!c.image && !c.original_image)) return false;
-      if (activeCountry === 'PT' && !PT_SLUGS_SET.has(c.slug)) return false;
       const countryMatch = activeCountry === 'all' || c.country === activeCountry;
       return countryMatch;
     });
@@ -225,7 +209,7 @@ const PT_SLUGS_SET = new Set([
     const seenNames = new Set();
     const unique = [];
     for (const c of raw) {
-      const norm = (c.name || '').toLowerCase().trim();
+      const norm = `${c.country}:${(c.name || '').toLowerCase().trim()}`;
       if (!seenNames.has(norm)) {
         seenNames.add(norm);
         unique.push(c);
@@ -269,7 +253,7 @@ const PT_SLUGS_SET = new Set([
   const coversByCountry = useMemo(() => {
     const map = {};
     for (const c of validCovers) {
-      const countryCode = c.country || 'PT';
+      const countryCode = c.country || 'unknown';
       if (!map[countryCode]) map[countryCode] = [];
       map[countryCode].push(c);
     }

@@ -39,10 +39,24 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           LIVEMODE_CHANNEL_ID: ${{ secrets.LIVEMODE_CHANNEL_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_REGION_CODE: 'PT'
         run: |
-          python backend/scrape_and_export.py
+          python -m unittest discover -s backend -p test_schedule_integrity.py
+          python -m unittest discover -s backend -p test_accounts.py
+          python -m unittest discover -s backend -p test_broadcast_policy.py
+          python -m unittest discover -s backend -p test_export_invariants.py
+          python -m unittest discover -s backend -p test_official_sources.py
+          python backend/scrape_and_export.py --pending-only
+          # Export gate: the new schedule replaces matches.json only if its invariants hold.
+          PENDING=frontend/public/matches.json.pending
+          if [ -f "$PENDING" ]; then
+            if EXPORT_PATH="$PENDING" python -m unittest discover -s backend -p test_export_invariants.py; then
+              mv "$PENDING" frontend/public/matches.json
+            else
+              echo "::warning::Export invariants failed; keeping the previous matches.json"
+              rm -f "$PENDING"
+            fi
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -57,6 +71,7 @@ jobs:
 
       - name: Update Newspaper Covers, Sports News & LiveModeTV Streams
         run: |
+          node --test scripts/test_data_integrity.js scripts/test_preferences.js
           node scripts/scrape_all_frontpages.js
           node scripts/update_news.js
           node scripts/fetch_livemode.js

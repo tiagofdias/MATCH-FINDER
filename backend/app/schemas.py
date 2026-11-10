@@ -11,12 +11,19 @@ class MatchResponse(BaseModel):
     home_team: str
     away_team: str
     kickoff_time: datetime
+    kickoff_verified: bool = False
+    classification_verified: bool = False
+    kickoff_source_url: str | None = None
     channels: list[str]
     competition: str | None
     status: str
     sport: str
     gender: str
     stream_url: str | None = None
+    broadcast_urls: dict[str, str] = {}
+    broadcast_start_times: dict[str, str] = {}
+    broadcast_evidence: list[dict] = []
+    source: str | None = None
     stadium: str | None = None
 
     class Config:
@@ -32,6 +39,7 @@ class DateGroupResponse(BaseModel):
 class ScheduleResponse(BaseModel):
     """Top-level API response: list of date groups."""
     total: int
+    last_update: str | None = None
     groups: list[DateGroupResponse]
     competition_translations: dict[str, str] = {}
 

@@ -1,0 +1,228 @@
+{
+ "Id": "pt-pt-sample",
+ "Tiles": [
+  {
+   "Id": "Epg:2t0xplsr1zdmyxs3lxr5zvbo2",
+   "EventId": "uo67ut93fz610tr5hi3u74p7v0",
+   "Type": "CatchUp",
+   "VideoType": "Vod",
+   "Title": "Atl. Madrid U19 x Bayern U19",
+   "Start": "2026-11-03T15:00:00Z",
+   "End": "2026-11-03T17:30:00Z",
+   "DisplayDate": "2026-10-20T11:50:15Z",
+   "IsLinear": false,
+   "LinearProvider": null,
+   "LinearSchedule": null,
+   "FrameContract": "Eleven Sports Portugal",
+   "Label": "UEFA Youth League",
+   "Competition": {
+    "Id": "7mxwwunvot2pi69pj1yr1kh8i",
+    "Title": "UEFA Youth League"
+   },
+   "Sport": {
+    "Id": "289u5typ3vp4ifwh5thalohmq",
+    "Title": "Futebol"
+   },
+   "Contestants": [
+    {
+     "Id": "8dwfetvvz5t7u7zz4hhslt7ei",
+     "Title": "Atl. Madrid U19"
+    },
+    {
+     "Id": "db4cccex30vr5h5hrwjhfthfi",
+     "Title": "Bayern U19"
+    }
+   ]
+  },
+  {
+   "Id": "Epg:cm3vtzz5ltxl7ibfw4778fo1o",
+   "EventId": "15xan16ivzuej12wfg3qcynktp",
+   "Type": "CatchUp",
+   "VideoType": "Vod",
+   "Title": "Atl. Madrid x Bayern",
+   "Start": "2026-11-03T20:00:00Z",
+   "End": "2026-11-03T22:01:47Z",
+   "DisplayDate": "2026-09-02T12:09:36Z",
+   "IsLinear": false,
+   "LinearProvider": null,
+   "LinearSchedule": null,
+   "FrameContract": "Eleven Sports Portugal",
+   "Label": "UEFA Champions League",
+   "Competition": {
+    "Id": "4oogyu6o156iphvdvphwpck10",
+    "Title": "UEFA Champions League"
+   },
+   "Sport": {
+    "Id": "289u5typ3vp4ifwh5thalohmq",
+    "Title": "Futebol"
+   },
+   "Contestants": [
+    {
+     "Id": "4ku8o6uf87yd8iecdalipo6wd",
+     "Title": "Atl. Madrid"
+    },
+    {
+     "Id": "apoawtpvac4zqlancmvw4nk4o",
+     "Title": "Bayern"
+    }
+   ]
+  },
+  {
+   "Id": "Epg:8asdskjyiobuf0ygv6zup86zm",
+   "EventId": "2m49swxbufk209atay81gtrmh0",
+   "Type": "CatchUp",
+   "VideoType": "Vod",
+   "Title": "Galatasaray x Stuttgart",
+   "Start": "2026-11-03T17:45:00Z",
+   "End": "2026-11-03T19:48:50Z",
+   "DisplayDate": "2026-09-02T12:08:25Z",
+   "IsLinear": false,
+   "LinearProvider": null,
+   "LinearSchedule": null,
+   "FrameContract": "Eleven Sports Portugal",
+   "Label": "UEFA Champions League",
+   "Competition": {
+    "Id": "4oogyu6o156iphvdvphwpck10",
+    "Title": "UEFA Champions League"
+   },
+   "Sport": {
+    "Id": "289u5typ3vp4ifwh5thalohmq",
+    "Title": "Futebol"
+   },
+   "Contestants": [
+    {
+     "Id": "esa748l653sss1wurz5ps3228",
+     "Title": "Galatasaray"
+    },
+    {
+     "Id": "3dwlvz6cl4lcavvrg0y2dycrt",
+     "Title": "Stuttgart"
+    }
+   ]
+  },
+  {
+   "Id": "Epg:6vl8oeg7zs62h5byt3rjiqdqz",
+   "EventId": "r5cjvbw7nk3a0jwud5es6sdh50",
+   "Type": "CatchUp",
+   "VideoType": "Vod",
+   "Title": "Shakhtar x Sporting CP",
+   "Start": "2026-11-03T17:45:00Z",
+   "End": "2026-11-03T19:44:38Z",
+   "DisplayDate": "2026-11-06T00:00:00Z",
+   "IsLinear": false,
+   "LinearProvider": null,
+   "LinearSchedule": null,
+   "FrameContract": "Eleven Sports Portugal",
+   "Label": "UEFA Champions League",
+   "Competition": {
+    "Id": "4oogyu6o156iphvdvphwpck10",
+    "Title": "UEFA Champions League"
+   },
+   "Sport": {
+    "Id": "289u5typ3vp4ifwh5thalohmq",
+    "Title": "Futebol"
+   },
+   "Contestants": [
+    {
+     "Id": "cf8plcmeniaen0fc5emyb5j93",
+     "Title": "Shakhtar"
+    },
+    {
+     "Id": "7catg5lpivcmpf4xhggh6d8rk",
+     "Title": "Sporting CP"
+    }
+   ]
+  },
+  {
+   "Id": "Epg:86j70pme347tqegqefwwpklev",
+   "EventId": "bt09ph18lh0z1tohga6stdzem",
+   "Type": "CatchUp",
+   "VideoType": "Vod",
+   "Title": "Arsenal confirma favoritismo em Anfield",
+   "Start": "2026-11-03T13:00:00Z",
+   "End": "2026-11-03T14:15:00Z",
+   "DisplayDate": "2026-10-29T16:54:53Z",
+   "IsLinear": false,
+   "LinearProvider": null,
+   "LinearSchedule": null,
+   "FrameContract": "Eleven Sports Portugal",
+   "Label": "The Premier Pub",
+   "Competition": {
+    "Id": "1ux84f51uig3g1596tzhbd6rai",
+    "Title": "Premier Pub"
+   },
+   "Sport": {
+    "Id": "289u5typ3vp4ifwh5thalohmq",
+    "Title": "Futebol"
+   },
+   "Contestants": []
+  },
+  {
+   "Id": "Epg:7dckjp57gmfdftfsvyfnljcaw",
+   "EventId": "ed4izcl2o0dj1qgb4ao2oxsm5",
+   "Type": "UpComing",
+   "VideoType": "Vod",
+   "Title": "FC Porto x SL Benfica",
+   "Start": "2026-11-11T20:00:00Z",
+   "End": null,
+   "DisplayDate": "2026-10-28T15:07:22Z",
+   "IsLinear": false,
+   "LinearProvider": null,
+   "LinearSchedule": null,
+   "FrameContract": null,
+   "Label": "Campeonato Placard",
+   "Competition": {
+    "Id": "1wsnq4e0la9x5ygvjlixb7z8f",
+    "Title": "Campeonato Placard"
+   },
+   "Sport": {
+    "Id": "2ohle29y8kj54cjf5g3l2otnu",
+    "Title": "Hóquei em Patins"
+   },
+   "Contestants": [
+    {
+     "Id": "6di0ypy7y7gnhf4zn7apoaius",
+     "Title": "FC Porto"
+    },
+    {
+     "Id": "2r9oxok3uknted1p0c6u1jdua",
+     "Title": "SL Benfica"
+    }
+   ]
+  },
+  {
+   "Id": "Epg:qza8qcsdprpm1tzjza03884ur",
+   "EventId": "13iiabvlqilee1lidkyaerqm6u",
+   "Type": "UpComing",
+   "VideoType": "Vod",
+   "Title": "Kent State @ Bowling Green",
+   "Start": "2026-11-11T00:00:00Z",
+   "End": null,
+   "DisplayDate": "2026-10-27T11:21:20Z",
+   "IsLinear": false,
+   "LinearProvider": null,
+   "LinearSchedule": null,
+   "FrameContract": "US College Sports",
+   "Label": "NCAA Football",
+   "Competition": {
+    "Id": "4mv2mdx65mmdkiqs5z0k143nu",
+    "Title": "NCAA Football"
+   },
+   "Sport": {
+    "Id": "9ita1e50vxttzd1xll3iyaulu",
+    "Title": "Futebol Americano"
+   },
+   "Contestants": [
+    {
+     "Id": "40z761zu3eyirc5etfg3jfn4l",
+     "Title": "Bowling Green"
+    },
+    {
+     "Id": "e17f3m24xy9ysjfb2whwfjs9n",
+     "Title": "Kent State"
+    }
+   ]
+  }
+ ],
+ "LinearOnly": false
+}

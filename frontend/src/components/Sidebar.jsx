@@ -1,3 +1,4 @@
+import Icon from './Icon';
 /**
  * Sidebar — desktop-only left navigation (hidden on mobile via CSS).
  * Contains brand, search launcher, view switch (Jogos/Favoritos),
@@ -87,7 +88,7 @@ export default function Sidebar({
   return (
     <aside className="mf-sidebar" aria-label={lang === 'pt' ? 'Navegação' : 'Navigation'}>
       <div className="mf-sidebar__brand">
-        <span className="mf-sidebar__logo" aria-hidden="true">⚽</span>
+        <span className="mf-sidebar__logo" aria-hidden="true"><Icon name="ball" /></span>
         <span className="mf-sidebar__brand-text">
           <span className="mf-sidebar__name">MATCH FINDER</span>
           <span className="mf-sidebar__tag">{lang === 'pt' ? 'Onde dá a bola' : 'Where to watch'}</span>
@@ -95,7 +96,7 @@ export default function Sidebar({
       </div>
 
       <div className="mf-sidebar__search-wrapper">
-        <span className="mf-sidebar__search-icon" aria-hidden="true">🔍</span>
+        <span className="mf-sidebar__search-icon" aria-hidden="true"><Icon name="search" /></span>
         <input
           id="sidebar-search-input"
           type="text"
@@ -127,7 +128,7 @@ export default function Sidebar({
           onClick={() => onView('matches')}
           aria-current={view === 'matches' ? 'page' : undefined}
         >
-          <span className="mf-sidebar__view-icon" aria-hidden="true">📺</span>
+          <span className="mf-sidebar__view-icon" aria-hidden="true"><Icon name="play" /></span>
           {lang === 'pt' ? 'Jogos' : 'Matches'}
           {liveCount > 0 && <span className="mf-sidebar__badge mf-sidebar__badge--live">{liveCount}</span>}
         </button>
@@ -137,7 +138,7 @@ export default function Sidebar({
           onClick={() => onView('newspapers')}
           aria-current={view === 'newspapers' ? 'page' : undefined}
         >
-          <span className="mf-sidebar__view-icon" aria-hidden="true">📰</span>
+          <span className="mf-sidebar__view-icon" aria-hidden="true"><Icon name="news" /></span>
           {lang === 'pt' ? 'Jornais' : 'Newspapers'}
         </button>
         <button
@@ -146,7 +147,7 @@ export default function Sidebar({
           onClick={() => onView('news')}
           aria-current={view === 'news' ? 'page' : undefined}
         >
-          <span className="mf-sidebar__view-icon" aria-hidden="true">📣</span>
+          <span className="mf-sidebar__view-icon" aria-hidden="true"><Icon name="news" /></span>
           {lang === 'pt' ? 'Notícias' : 'News'}
         </button>
         <button
@@ -155,7 +156,7 @@ export default function Sidebar({
           onClick={() => onView('favourites')}
           aria-current={view === 'favourites' ? 'page' : undefined}
         >
-          <span className="mf-sidebar__view-icon" aria-hidden="true">★</span>
+          <span className="mf-sidebar__view-icon" aria-hidden="true"><Icon name="star" /></span>
           {lang === 'pt' ? 'Favoritos' : 'Favourites'}
           {favTotal > 0 && <span className="mf-sidebar__badge">{favTotal}</span>}
         </button>
@@ -362,7 +363,7 @@ export default function Sidebar({
           onClick={onOpenLang}
           aria-label={lang === 'pt' ? 'Selecionar idioma' : 'Select language'}
         >
-          <span aria-hidden="true">🌐</span> {lang === 'pt' ? 'Idioma' : 'Language'}
+          <span aria-hidden="true"><Icon name="globe" /></span> {lang === 'pt' ? 'Idioma' : 'Language'}
         </button>
         <a
           className="mf-sidebar__foot-btn"
@@ -370,7 +371,7 @@ export default function Sidebar({
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span aria-hidden="true">☕</span> {lang === 'pt' ? 'Apoiar' : 'Support'}
+          <span aria-hidden="true"><Icon name="heart" /></span> {lang === 'pt' ? 'Apoiar' : 'Support'}
         </a>
       </div>
     </aside>

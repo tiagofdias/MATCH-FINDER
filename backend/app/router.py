@@ -9,11 +9,22 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Query
 
-from app.models import MATCHES, Match, LAST_UPDATE
+from app.models import MATCHES, Match, LAST_UPDATE, snapshot_matches
 from app.schemas import DateGroupResponse, HealthResponse, MatchResponse, ScheduleResponse
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
+
+
+@router.get('/news')
+def news_archive():
+    import json
+    from pathlib import Path
+    from fastapi import HTTPException
+    archive = Path(__file__).parents[2] / 'frontend' / 'public' / 'news.json'
+    if not archive.exists():
+        raise HTTPException(503, 'News archive unavailable')
+    return json.loads(archive.read_text(encoding='utf-8'))
 
 
 def _match_to_response(match: Match) -> MatchResponse:
@@ -31,12 +42,19 @@ def _match_to_response(match: Match) -> MatchResponse:
         home_team=match.home_team,
         away_team=match.away_team,
         kickoff_time=kickoff_utc,
+        kickoff_verified=match.kickoff_verified,
+        classification_verified=match.classification_verified,
+        kickoff_source_url=match.kickoff_source_url,
         channels=match.get_channels(),
         competition=comp_clean,
         status=match.status,
         sport=match.sport,
         gender=match.gender,
         stream_url=getattr(match, 'stream_url', None),
+        broadcast_urls=getattr(match, 'broadcast_urls', {}),
+        broadcast_start_times=match.broadcast_start_times,
+        broadcast_evidence=match.broadcast_evidence,
+        source=match.source,
         stadium=getattr(match, 'stadium', None),
     )
 
@@ -46,6 +64,8 @@ def _group_by_date(matches: list[Match]) -> list[DateGroupResponse]:
     groups: dict[str, list[MatchResponse]] = defaultdict(list)
 
     for match in matches:
+        if not match.kickoff_verified or not match.classification_verified or not match.kickoff_source_url or not match.channels:
+            continue
         date_key = match.kickoff_time.strftime("%Y-%m-%d")
         groups[date_key].append(_match_to_response(match))
 
@@ -71,6 +91,11 @@ def _get_competition_translations() -> dict[str, str]:
     return translations
 
 
+def _schedule_updated_at():
+    from app import models
+    return models.LAST_UPDATE.isoformat() if models.LAST_UPDATE else None
+
+
 @router.get("/matches", response_model=ScheduleResponse)
 async def get_matches(
     channel: str | None = Query(None, description="Filter by channel name"),
@@ -85,7 +110,9 @@ async def get_matches(
     cutoff = now + timedelta(days=days)
 
     matches = []
-    for m in MATCHES.values():
+    for m in snapshot_matches():
+        if not m.kickoff_verified:
+            continue
         # Include matches that kicked off up to 3 hours ago, and within the cutoff days
         if (m.kickoff_time >= now - timedelta(hours=3)) and (m.kickoff_time <= cutoff):
             # Apply status filter
@@ -109,6 +136,7 @@ async def get_matches(
 
     return ScheduleResponse(
         total=total,
+        last_update=_schedule_updated_at(),
         groups=groups,
         competition_translations=_get_competition_translations()
     )
@@ -122,7 +150,7 @@ async def get_today_matches():
     today_end = today_start + timedelta(days=1)
 
     matches = []
-    for m in MATCHES.values():
+    for m in snapshot_matches():
         if today_start <= m.kickoff_time < today_end:
             matches.append(m)
 
@@ -133,6 +161,7 @@ async def get_today_matches():
 
     return ScheduleResponse(
         total=total,
+        last_update=_schedule_updated_at(),
         groups=groups,
         competition_translations=_get_competition_translations()
     )
@@ -141,12 +170,13 @@ async def get_today_matches():
 @router.get("/health", response_model=HealthResponse)
 async def health_check():
     """Health check endpoint with in-memory match count."""
-    count = len(MATCHES)
+    matches = snapshot_matches()
+    count = len(matches)
     
     # Get the latest update timestamp from MATCHES
     latest_update = None
-    if MATCHES:
-        latest_update = max(m.updated_at for m in MATCHES.values())
+    if matches:
+        latest_update = max(m.updated_at for m in matches)
 
     return HealthResponse(
         status="healthy",
@@ -162,87 +192,8 @@ async def manual_scrape():
     Manually trigger a scrape cycle using the real scrapers in priority order.
     Saves results directly into the MATCHES dictionary in RAM.
     """
-    from app.filtering import should_include
-    from app.normalizer import parse_teams_from_title, upsert_match, detect_sport_and_gender
-    from app.scrapers.youtube import YouTubeScraper
-    from app.scrapers.xmltv import XMLTVScraper
-
-    scrapers = [
-        YouTubeScraper(),
-        XMLTVScraper(),
-    ]
-
-    total_raw = 0
-    processed = 0
-    filtered_out = 0
-    errors = 0
-
-    for scraper in scrapers:
-        try:
-            logger.info(f"Manual scrape running: {scraper.name}")
-            raw_events = await scraper.fetch_schedule()
-            total_raw += len(raw_events)
-
-            for event in raw_events:
-                # Apply filtering
-                if not should_include(event.title, event.competition, event.extra):
-                    filtered_out += 1
-                    continue
-
-                # Parse team names from title
-                teams = parse_teams_from_title(event.title)
-                if not teams and event.extra:
-                    desc = event.extra.get("description", "")
-                    sub = event.extra.get("sub_title", "")
-                    if desc:
-                        teams = parse_teams_from_title(desc)
-                    if not teams and sub:
-                        teams = parse_teams_from_title(sub)
-
-                if not teams:
-                    filtered_out += 1
-                    continue
-                home, away = teams
-
-                sport, gender = detect_sport_and_gender(event.title, event.competition)
-                stream_url = event.extra.get("url") if event.extra else None
-
-                try:
-                    await upsert_match(
-                        session=None,  # Dummy session ignored by normalizer
-                        home_team=home,
-                        away_team=away,
-                        kickoff_time=event.start_time,
-                        channel=event.channel,
-                        competition=event.competition,
-                        source=scraper.name,
-                        sport=sport,
-                        gender=gender,
-                        stream_url=stream_url,
-                        description=event.extra.get("description") if event.extra else None,
-                    )
-                    processed += 1
-                except Exception as e:
-                    logger.error(f"Error upserting match from {scraper.name}: {e}")
-                    errors += 1
-        except Exception as e:
-            logger.error(f"Scraper {scraper.name} failed during manual run: {e}")
-            errors += 1
-
-    # Resolve any newly encountered competition categories via Gemini
-    try:
-        from app.competition_classifier import resolve_pending_competitions
-        await resolve_pending_competitions()
-    except Exception as e:
-        logger.error(f"Failed to resolve pending competitions: {e}")
-
-    return {
-        "status": "completed",
-        "raw_events": total_raw,
-        "processed": processed,
-        "filtered_out": filtered_out,
-        "errors": errors,
-    }
+    from app.scheduler import _run_scrape_cycle
+    return await _run_scrape_cycle()
 
 
 from bs4 import BeautifulSoup
@@ -259,6 +210,17 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
     if not date:
         date = datetime.now(ZoneInfo("Europe/Lisbon")).strftime("%Y-%m-%d")
         
+    import json
+    from pathlib import Path
+    archive_path = Path(__file__).resolve().parents[2] / 'frontend/public/newspapers.json'
+    catalog_path = Path(__file__).resolve().parents[2] / 'frontend/src/data/newspaper_catalog.json'
+    catalog = {p['slug']: p for p in json.loads(catalog_path.read_text(encoding='utf-8'))}
+    if archive_path.exists():
+        archive = json.loads(archive_path.read_text(encoding='utf-8'))
+        if archive.get(date):
+            return [{**p, 'country': catalog.get(p['slug'], {}).get('country', p.get('country'))}
+                    for p in archive[date]]
+
     try:
         parts = date.split("-")
         formatted_date = f"{parts[2]}/{parts[1]}/{parts[0]}"
@@ -319,6 +281,8 @@ async def get_front_pages(date: str | None = Query(None, description="Date in YY
                                 thumb_url = f"https://thumbs.web.sapo.io/?pic={urllib.parse.quote(pic_url)}&W=400&delay_optim=1&webp=1"
                                 
                                 covers.append({
+                                    "country": catalog.get(paper["slug"], {}).get("country"),
+                                    "category": "desporto",
                                     "name": paper["name"],
                                     "slug": paper["slug"],
                                     "image": thumb_url,

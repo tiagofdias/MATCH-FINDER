@@ -1,0 +1,191 @@
+[
+ {
+  "id": "2049865",
+  "kickOffTime": {
+   "date": "2026-11-03",
+   "dateTime": "2026-11-03T12:00:00Z",
+   "utcOffsetInHours": 0
+  },
+  "status": "FINISHED",
+  "competition": {
+   "age": "YOUTH",
+   "code": "UYL",
+   "id": "2008",
+   "metaData": {
+    "name": "UEFA Youth League"
+   },
+   "sex": "MALE",
+   "teamCategory": "CLUB"
+  },
+  "homeTeam": {
+   "id": "2605460",
+   "internationalName": "Shakhtar",
+   "isPlaceHolder": false,
+   "teamCode": "SHK",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_YOUTH",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Shakhtar",
+     "PT": "Shakhtar"
+    },
+    "displayOfficialName": {
+     "EN": "FC Shakhtar Donetsk",
+     "PT": "FC Shakhtar Donetsk"
+    },
+    "shortName": {
+     "EN": "Shakhtar",
+     "PT": "Shakhtar"
+    }
+   }
+  },
+  "awayTeam": {
+   "id": "2606420",
+   "internationalName": "Sporting CP",
+   "isPlaceHolder": false,
+   "teamCode": "SPO",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_YOUTH",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Sporting CP",
+     "PT": "Sporting CP"
+    },
+    "displayOfficialName": {
+     "EN": "Sporting Clube de Portugal",
+     "PT": "Sporting Clube de Portugal"
+    },
+    "shortName": {
+     "EN": "Sporting CP",
+     "PT": "Sporting CP"
+    }
+   }
+  }
+ },
+ {
+  "id": "2049860",
+  "kickOffTime": {
+   "date": "2026-11-03",
+   "dateTime": "2026-11-03T15:00:00Z",
+   "utcOffsetInHours": 1
+  },
+  "status": "FINISHED",
+  "competition": {
+   "age": "YOUTH",
+   "code": "UYL",
+   "id": "2008",
+   "metaData": {
+    "name": "UEFA Youth League"
+   },
+   "sex": "MALE",
+   "teamCategory": "CLUB"
+  },
+  "homeTeam": {
+   "id": "2605449",
+   "internationalName": "Atleti",
+   "isPlaceHolder": false,
+   "teamCode": "ATM",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_YOUTH",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Atleti",
+     "PT": "Atleti"
+    },
+    "displayOfficialName": {
+     "EN": "Atlético de Madrid",
+     "PT": "Atlético de Madrid"
+    },
+    "shortName": {
+     "EN": "Atleti",
+     "PT": "Atleti"
+    }
+   }
+  },
+  "awayTeam": {
+   "id": "2605443",
+   "internationalName": "Bayern München",
+   "isPlaceHolder": false,
+   "teamCode": "BAY",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_YOUTH",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Bayern München",
+     "PT": "Bayern München"
+    },
+    "displayOfficialName": {
+     "EN": "FC Bayern München",
+     "PT": "FC Bayern München"
+    },
+    "shortName": {
+     "EN": "Bayern München",
+     "PT": "Bayern München"
+    }
+   }
+  }
+ },
+ {
+  "id": "2049869",
+  "kickOffTime": {
+   "date": "2026-11-04",
+   "dateTime": "2026-11-04T12:00:00Z",
+   "utcOffsetInHours": 0
+  },
+  "status": "FINISHED",
+  "competition": {
+   "age": "YOUTH",
+   "code": "UYL",
+   "id": "2008",
+   "metaData": {
+    "name": "UEFA Youth League"
+   },
+   "sex": "MALE",
+   "teamCategory": "CLUB"
+  },
+  "homeTeam": {
+   "id": "2605454",
+   "internationalName": "Porto",
+   "isPlaceHolder": false,
+   "teamCode": "POR",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_YOUTH",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Porto",
+     "PT": "Porto"
+    },
+    "displayOfficialName": {
+     "EN": "FC Porto",
+     "PT": "FC Porto"
+    },
+    "shortName": {
+     "EN": "Porto",
+     "PT": "Porto"
+    }
+   }
+  },
+  "awayTeam": {
+   "id": "2605453",
+   "internationalName": "Napoli",
+   "isPlaceHolder": false,
+   "teamCode": "NAP",
+   "teamTypeDetail": "DOMESTIC_MEN_TEAM_YOUTH",
+   "typeTeam": "DOMESTIC",
+   "translations": {
+    "displayName": {
+     "EN": "Napoli",
+     "PT": "Napoli"
+    },
+    "displayOfficialName": {
+     "EN": "SSC Napoli",
+     "PT": "SSC Napoli"
+    },
+    "shortName": {
+     "EN": "Napoli",
+     "PT": "Napoli"
+    }
+   }
+  }
+ }
+]

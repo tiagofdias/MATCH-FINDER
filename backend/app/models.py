@@ -4,11 +4,18 @@ No database or SQLAlchemy dependencies.
 """
 
 import uuid
+import threading
 from datetime import datetime, timezone
 
 # Global in-memory cache of matches. Key is the unique match_hash.
 MATCHES: dict[str, "Match"] = {}
+CACHE_LOCK = threading.RLock()
 LAST_UPDATE: datetime | None = None
+
+
+def snapshot_matches():
+    with CACHE_LOCK:
+        return list(MATCHES.values())
 
 
 class Match:
@@ -27,12 +34,26 @@ class Match:
         stream_url: str | None = None,
         stadium: str | None = None,
         feed_type: str | None = None,
+        broadcast_urls: dict[str, str] | None = None,
+        kickoff_verified: bool = False,
+        kickoff_source_url: str | None = None,
+        broadcast_start_times: dict[str, str] | None = None,
+        classification_verified: bool = False,
+        squad: str | None = None,
     ):
         from app.normalizer import normalize_channel_name
-        self.id = uuid.uuid4().int & ((1 << 31) - 1)  # 32-bit positive integer
+        from app.kickoff import fixture_id_from_url
+        # A fixture page ID is stable across runs, so stars and notifications stay attached.
+        fixture_id = fixture_id_from_url(kickoff_source_url)
+        self.id = int(fixture_id) & ((1 << 31) - 1) if fixture_id else uuid.uuid4().int & ((1 << 31) - 1)
+        self.squad = squad
         self.home_team = home_team
         self.away_team = away_team
         self.kickoff_time = kickoff_time
+        self.kickoff_verified = kickoff_verified
+        self.kickoff_source_url = kickoff_source_url
+        self.classification_verified = classification_verified
+        self.broadcast_start_times = dict(broadcast_start_times or {})
         self.channels = list(dict.fromkeys(normalize_channel_name(ch) for ch in channels))  # preserve order, unique
         self._clean_channels()
         self.competition = competition
@@ -42,6 +63,10 @@ class Match:
         self.sport = sport
         self.gender = gender
         self.stream_url = stream_url
+        self.broadcast_urls = dict(broadcast_urls or {})
+        self.broadcast_evidence = []
+        if stream_url and len(self.channels) == 1:
+            self.broadcast_urls[self.channels[0]] = stream_url
         self.stadium = stadium
         self.feed_type = feed_type
         self.created_at = datetime.utcnow()
@@ -52,38 +77,7 @@ class Match:
         if not self.channels:
             return
 
-        cleaned = []
-        has_fta = False
-        pay_tv_network = None  # "SPORT TV", "DAZN", or "BTV"
-
-        for ch in self.channels:
-            ch_upper = ch.upper()
-
-            # 1. Check if it's a generalist FTA channel (RTP, SIC, TVI)
-            is_ch_fta = ch_upper in {"TVI", "SIC", "RTP 1", "RTP 2", "RTP 3", "RTP"}
-
-            # 2. Identify premium pay-TV network
-            ch_pay_tv = None
-            if "SPORT TV" in ch_upper or "SPORTTV" in ch_upper:
-                ch_pay_tv = "SPORT TV"
-            elif "DAZN" in ch_upper or "ELEVEN" in ch_upper:
-                ch_pay_tv = "DAZN"
-            elif "BENFICA TV" in ch_upper or "BTV" in ch_upper:
-                ch_pay_tv = "BTV"
-
-            # 3. Apply conflict resolution: preserve first added (EPG) channels
-            if is_ch_fta:
-                if has_fta:
-                    continue
-                has_fta = True
-            elif ch_pay_tv:
-                if pay_tv_network and pay_tv_network != ch_pay_tv:
-                    continue
-                pay_tv_network = ch_pay_tv
-
-            cleaned.append(ch)
-
-        self.channels = cleaned
+        self.channels = list(dict.fromkeys(ch for ch in self.channels if ch))
 
     def get_channels(self) -> list[str]:
         """Retrieve channels list."""
@@ -110,13 +104,20 @@ class Match:
             "id": self.id,
             "home_team": self.home_team,
             "away_team": self.away_team,
-            "kickoff_time": self.kickoff_time.isoformat() if self.kickoff_time else None,
+            "kickoff_time": (self.kickoff_time.replace(tzinfo=timezone.utc).isoformat() if self.kickoff_time.tzinfo is None else self.kickoff_time.isoformat()) if self.kickoff_time else None,
+            "kickoff_verified": self.kickoff_verified,
+            "kickoff_source_url": self.kickoff_source_url,
+            "classification_verified": self.classification_verified,
             "channels": self.channels,
             "competition": self.competition,
             "status": self.status,
             "source": self.source,
             "sport": self.sport,
             "gender": self.gender,
+            "squad": self.squad,
             "stream_url": self.stream_url,
+            "broadcast_urls": self.broadcast_urls,
+            "broadcast_start_times": self.broadcast_start_times,
+            "broadcast_evidence": self.broadcast_evidence,
             "stadium": self.stadium,
         }
