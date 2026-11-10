@@ -21,27 +21,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Until the signing key exists, skip quietly instead of failing every push.
       - name: Check that the signing key is configured
+        id: key
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE" ]; then
-            echo "::error::Signing key missing. Follow docs/android-updates.md to add the ANDROID_* secrets."
-            exit 1
+            echo "::warning::APK not built: signing key not configured yet. See docs/android-updates.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-node@v4
+        if: steps.key.outputs.ready == 'true'
         with:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
       - uses: actions/setup-java@v4
+        if: steps.key.outputs.ready == 'true'
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Build the web bundle and copy it into the Android project
+        if: steps.key.outputs.ready == 'true'
         working-directory: frontend
         run: |
           npm ci
@@ -49,6 +56,7 @@ jobs:
           npx cap sync android
 
       - name: Build the signed release APK
+        if: steps.key.outputs.ready == 'true'
         working-directory: frontend/android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -63,6 +71,7 @@ jobs:
           rm -f "$RUNNER_TEMP/release.jks"
 
       - name: Publish as the latest release
+        if: steps.key.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
