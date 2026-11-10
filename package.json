@@ -6,12 +6,16 @@
   "scripts": {
     "dev": "npm run dev --prefix frontend",
     "server": "python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000",
-    "update:news": "node scripts/update_news.js",
+    "update:news": "node scripts/news/update.js",
     "build": "npm run build --prefix frontend",
     "preview": "npm run preview --prefix frontend",
     "cap:sync": "npm run cap:sync --prefix frontend",
     "update:newspapers": "node scripts/scrape_all_frontpages.js",
     "apk:debug": "npm run apk:debug --prefix frontend",
     "apk:release": "npm run apk:release --prefix frontend"
+  },
+  "devDependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "jsdom": "^25.0.1"
   }
 }

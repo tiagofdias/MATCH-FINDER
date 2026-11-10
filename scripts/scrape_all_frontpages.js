@@ -115,7 +115,9 @@ async function scrapeAll() {
 
   const saveIncremental = () => {
     const sortedByDate = {};
-    const sortedDates = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
+    // Keep two weeks of covers: enough for the day picker, without unbounded growth.
+    const cutoff = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+    const sortedDates = Object.keys(byDate).filter(d => d >= cutoff).sort((a, b) => b.localeCompare(a));
     for (const d of sortedDates) {
       const uniqueDayList = [];
       const seenDaySlugs = new Set();

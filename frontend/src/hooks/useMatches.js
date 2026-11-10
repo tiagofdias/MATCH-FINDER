@@ -23,7 +23,8 @@ export function useMatches() {
     try {
       let response;
       let usedApi = false;
-      {
+      // The FastAPI server only exists in local development; the published site is static.
+      if (import.meta.env.DEV) {
         try {
           const params = new URLSearchParams({ days: '30' });
           if (filters.channel) params.set('channel', filters.channel);

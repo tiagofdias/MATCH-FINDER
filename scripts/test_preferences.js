@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { articleMatchesTeams, isFavoriteMatch, isVisibleMatch } from '../frontend/src/utils/preferences.js';
+import { articleMatchesTeams, isFavoriteMatch, isFollowedMatch, isVisibleMatch, mergePreferences, withDefaults } from '../frontend/src/utils/preferences.js';
 
 test('favorite fixtures require a selected team, respecting accents and full names', () => {
   assert.ok(isFavoriteMatch({home_team:'Vitória SC',away_team:'Benfica'}, ['Vitoria SC']));
@@ -11,6 +11,20 @@ test('news personalization never falls back to unrelated news', () => {
   assert.ok(articleMatchesTeams({title:'Benfica vence'}, ['Benfica']));
   assert.ok(!articleMatchesTeams({title:'Sporting de Braga vence'}, ['Sporting']));
   assert.ok(articleMatchesTeams({title:'Sporting vence o Benfica'}, ['Sporting']));
+});
+test('a game is followed by club, by national team, or starred on its own', () => {
+  const prefs = withDefaults({ favoriteTeams: ['Benfica'], favoriteNations: ['Portugal'], starredMatches: [7] });
+  assert.ok(isFollowedMatch({ id: 1, home_team: 'Benfica', away_team: 'Porto' }, prefs));
+  assert.ok(isFollowedMatch({ id: 2, home_team: 'Itália', away_team: 'Portugal', squad: 'Sub-20' }, prefs));
+  assert.ok(isFollowedMatch({ id: 7, home_team: 'Ajax', away_team: 'PSV' }, prefs));
+  assert.ok(!isFollowedMatch({ id: 3, home_team: 'Ajax', away_team: 'PSV' }, prefs));
+});
+test('signing in merges device and account choices without duplicates', () => {
+  const merged = mergePreferences({ favoriteTeams: ['Benfica'], starredMatches: [1] }, { favoriteTeams: ['Benfica', 'Sporting'], favoriteNations: ['Portugal'] });
+  assert.deepEqual(merged.favoriteTeams, ['Benfica', 'Sporting']);
+  assert.deepEqual(merged.favoriteNations, ['Portugal']);
+  assert.deepEqual(merged.starredMatches, [1]);
+  assert.deepEqual(withDefaults(null).favoriteNations, []);
 });
 test('hidden competitions and sports apply even to favorite teams', () => {
   const match = {sport:'Andebol',competition:'Liga'};

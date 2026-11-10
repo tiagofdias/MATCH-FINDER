@@ -1,6 +1,6 @@
 # ⚽ ONDEBOLA (MATCH FINDER)
 
-Contas SQLite, modo demo e personalização: [instruções de utilização](docs/accounts-and-personalization.md).
+Contas e favoritos (Supabase, grátis): [como ativar](docs/accounts-setup.md). Notícias, jornais e contas: [funcionamento](docs/accounts-and-personalization.md).
 
 ONDEBOLA is a premium Portuguese Football Broadcast Aggregator web application. It combines television guide data (EPG) from major Portuguese sports networks with live YouTube streaming schedules to provide a clean, real-time interface indicating exactly where and when football (and other sports) matches are broadcasting.
 
