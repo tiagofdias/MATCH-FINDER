@@ -14,9 +14,7 @@ Abrir `http://localhost:5173`. Para testar as contas localmente, ver a secção 
 
 ## Secções
 
-O site tem quatro secções sempre visíveis: **Jogos**, **Minhas equipas**, **Notícias** e **Jornais**. No telemóvel ficam numa barra em baixo; no computador, em separadores no topo. Cada secção tem endereço próprio (`#/noticias`, …), por isso o botão Voltar e os marcadores funcionam.
-
-**Definições** permite escolher o tamanho do texto (Normal, Grande, Muito grande), as cores (como o aparelho, claras ou escuras) e a língua. Ficam guardadas no aparelho.
+O site mantém o design original (tema escuro, barra lateral com desportos e competições no computador, barra inferior no telemóvel): **Jogos**, **Jornais**, **Notícias** e **Favoritos**. O painel "O teu Match Finder", no topo, abre a escolha de clubes e seleções e, quando as contas estão ativas, o início de sessão.
 
 ## Minhas equipas e contas
 
@@ -49,7 +47,7 @@ O texto completo pertence a cada publicação: o leitor indica sempre a fonte e 
 
 ## Jornais
 
-A secção mostra a capa mais recente de cada jornal, com a sua data, começando pelos desportivos portugueses. Os jornais generalistas ficam em "Outros jornais", por país. O arquivo guarda 14 dias. Cada execução do GitHub Actions começa pelo arquivo publicado, por isso as capas acumulam-se sem ser preciso fazer commit dos dados.
+Para o dia escolhido, cada jornal mostra a sua capa mais recente até essa data; quando é de um dia anterior, o cartão indica "capa de dd/mm". Assim nenhum jornal desaparece por publicar a capa mais tarde. Capas que não carregam ficam escondidas. O arquivo guarda 14 dias. Cada execução do GitHub Actions começa pelo arquivo publicado, por isso as capas acumulam-se sem ser preciso fazer commit dos dados.
 
 ## Verificação
 

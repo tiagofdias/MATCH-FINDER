@@ -1,34 +1,26 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Match Finder — em que canal dá o jogo hoje, notícias de desporto completas e as capas dos jornais. Grátis e sem publicidade." />
-  <meta name="theme-color" content="#0b5d3b" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MATCH FINDER — Descobre onde dá a bola hoje. Programação de futebol na TV portuguesa." />
+  <meta name="theme-color" content="#0a0d16" />
+  <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="no-referrer" />
-  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Atkinson Hyperlegible: a free typeface designed for readers with low vision. -->
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <title>Match Finder — Onde dá o jogo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <title>MATCH FINDER</title>
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
-  <script>
-    // Apply saved text size and colours before the page draws, so it does not flash.
-    try {
-      var s = JSON.parse(localStorage.getItem('matchfinder_settings') || '{}');
-      document.documentElement.setAttribute('data-text', s.textSize || 'large');
-      if (s.theme && s.theme !== 'auto') document.documentElement.setAttribute('data-theme', s.theme);
-    } catch (e) { document.documentElement.setAttribute('data-text', 'large'); }
-  </script>
+
 </head>
 
 <body>
   <div id="root"></div>
-  <noscript>Este site precisa de JavaScript. / This site needs JavaScript.</noscript>
   <script type="module" src="/src/index.jsx"></script>
 </body>
 
