@@ -125,12 +125,26 @@ def kickoff_from_url_and_page(local_kickoff, url, broadcast_start):
     return kickoff
 
 
+# What zerozero answered in the last run, for the CI summary (see scrape_and_export.report_run).
+DIAGNOSTICS = {}
+
+
+def _blocked(response):
+    """Cloudflare/anti-bot challenge pages instead of real content."""
+    text = response.text[:4000].lower()
+    return 'just a moment' in text or 'cf-chl' in text or 'challenge-platform' in text
+
+
 class ZeroZeroScraper(BaseScraper):
     name = "zerozero"
 
     async def fetch_schedule(self, target_date: datetime | None = None) -> list[RawEvent]:
         events = []
         lisbon_tz = zoneinfo.ZoneInfo("Europe/Lisbon")
+        DIAGNOSTICS.clear()
+        DIAGNOSTICS.update(guide_pages=0, guide_ok=0, guide_blocked=0, guide_status={}, guide_errors=0,
+                           fixture_pages=0, fixture_verified=0, fixture_blocked=0, fixture_status={},
+                           fixture_no_data=0, fixture_inconsistent=0, fixture_errors=0, rows=0)
 
         async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
             # The unfiltered guide includes streaming platforms and newly added
@@ -142,10 +156,18 @@ class ZeroZeroScraper(BaseScraper):
                 logger.info(f"ZeroZero: Fetching schedule for {cname} from {url}")
                 
                 try:
+                    DIAGNOSTICS['guide_pages'] += 1
                     res = await client.get(url, headers=HEADERS)
+                    codes = DIAGNOSTICS['guide_status']
+                    codes[res.status_code] = codes.get(res.status_code, 0) + 1
+                    if _blocked(res):
+                        DIAGNOSTICS['guide_blocked'] += 1
+                        logger.error(f"ZeroZero: {cname} answered with an anti-bot challenge (status {res.status_code})")
+                        continue
                     if res.status_code != 200:
                         logger.error(f"ZeroZero: Failed to fetch {cname}: status {res.status_code}")
                         continue
+                    DIAGNOSTICS['guide_ok'] += 1
                         
                     soup = BeautifulSoup(res.text, "html.parser")
                     tables = soup.find_all("table")
@@ -262,6 +284,7 @@ class ZeroZeroScraper(BaseScraper):
                                 events.append(replace(first, channel=other_channel,
                                     extra={**first.extra, 'channel': other_channel}))
                 except Exception as e:
+                    DIAGNOSTICS['guide_errors'] += 1
                     logger.error(f"ZeroZero: Error parsing channel {cname}: {e}")
 
         # A zapping row is a broadcast schedule. Only the actual fixture's
@@ -272,19 +295,29 @@ class ZeroZeroScraper(BaseScraper):
         async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
             async def verify(url, event):
                 async with semaphore:
+                    DIAGNOSTICS['fixture_pages'] += 1
                     try:
                         response = await client.get(url, headers=HEADERS)
+                        codes = DIAGNOSTICS['fixture_status']
+                        codes[response.status_code] = codes.get(response.status_code, 0) + 1
+                        if _blocked(response):
+                            DIAGNOSTICS['fixture_blocked'] += 1
+                            return None
                         response.raise_for_status()
                         details = extract_fixture_details(response.text,
                             event.extra['home_team'], event.extra['away_team'])
                         if not details:
+                            DIAGNOSTICS['fixture_no_data'] += 1
                             return None
                         kickoff = kickoff_from_url_and_page(details.get('local_kickoff'), url, event.start_time)
                         if kickoff is None:
+                            DIAGNOSTICS['fixture_inconsistent'] += 1
                             logger.warning(f"ZeroZero: {url} kickoff time not consistent with its TV listing; ignored")
                             return None
+                        DIAGNOSTICS['fixture_verified'] += 1
                         return {**details, 'kickoff': kickoff}
                     except (httpx.HTTPError, ValueError):
+                        DIAGNOSTICS['fixture_errors'] += 1
                         return None
             for event in events:
                 broadcast = event.start_time.replace(tzinfo=timezone.utc) if event.start_time.tzinfo is None else event.start_time
@@ -311,5 +344,6 @@ class ZeroZeroScraper(BaseScraper):
                         squad=detect_squad(event.competition),
                         classification_verified=bool(details['sport'] and gender))
 
+        DIAGNOSTICS['rows'] = len(events)
         logger.info(f"ZeroZero: Parsed {len(events)} events; fixture times independently checked")
         return events
