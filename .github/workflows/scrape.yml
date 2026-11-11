@@ -23,6 +23,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Always build the latest main. A re-run of an old run, or a delayed scheduled
+          # run, would otherwise rebuild that run's original commit and publish old code.
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
