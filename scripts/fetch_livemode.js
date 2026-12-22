@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { deduplicateFrontendMatches } from '../frontend/src/utils/matchUtils.js';
+import { deduplicateFrontendMatches, isPublishable } from '../frontend/src/utils/matchUtils.js';
 
 // RSS publication dates are upload dates, never kickoff dates.
 export function extractScheduledStart(html) {
@@ -38,8 +38,7 @@ export async function fetchLiveModeTV() {
     groups.push({ date: '', matches });
     // Streams can enrich a fixture, but cannot establish a game's kickoff.
     data.groups = deduplicateFrontendMatches(groups)
-      .map(g => ({ ...g, matches: g.matches.filter(m => m.kickoff_verified === true &&
-        m.classification_verified === true && m.kickoff_source_url) }))
+      .map(g => ({ ...g, matches: g.matches.filter(isPublishable) }))
       .filter(g => g.matches.length);
     data.total = data.groups.reduce((sum, g) => sum + g.matches.length, 0);
     fs.writeFileSync(output, JSON.stringify(data, null, 2) + '\n');

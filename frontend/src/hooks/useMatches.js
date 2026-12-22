@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { deduplicateFrontendMatches } from '../utils/matchUtils';
+import { deduplicateFrontendMatches, isPublishable } from '../utils/matchUtils';
 
 const API_BASE = '/api';
 
@@ -60,9 +60,7 @@ export function useMatches() {
       const json = await response.json();
       if (json && Array.isArray(json.groups)) {
         json.groups = deduplicateFrontendMatches(json.groups);
-        json.groups = json.groups.map(g => ({ ...g, matches: g.matches.filter(m =>
-          m.kickoff_verified === true && m.classification_verified === true && m.kickoff_source_url &&
-          m.sport !== 'Por confirmar' && m.gender !== 'Por confirmar') }));
+        json.groups = json.groups.map(g => ({ ...g, matches: g.matches.filter(isPublishable) }));
         json.total = json.groups.reduce((sum, g) => sum + g.matches.length, 0);
       }
       setData(json);

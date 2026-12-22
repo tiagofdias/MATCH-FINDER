@@ -44,6 +44,12 @@ CHANNEL_MAPPING = {
     "DAZN3.pt": "DAZN 3",
     "DAZN4.pt": "DAZN 4",
     "DAZN5.pt": "DAZN 5",
+    # The MEO feed names the Portuguese DAZN channels "DAZN1.uk@Portugal".
+    "DAZN1.uk": "DAZN 1",
+    "DAZN2.uk": "DAZN 2",
+    "DAZN3.uk": "DAZN 3",
+    "DAZN4.uk": "DAZN 4",
+    "DAZN5.uk": "DAZN 5",
     "RTPDesporto.pt": "RTP Desporto",
     "RTPDesporto1.pt": "RTP Desporto 1",
     "RTPDesporto2.pt": "RTP Desporto 2",
@@ -73,13 +79,16 @@ CHANNEL_MAPPING = {
 class XMLTVScraper(BaseScraper):
     name = "xmltv"
 
+    def __init__(self, feeds=None):
+        self.feeds = feeds or EPG_FEEDS
+
     async def fetch_schedule(self, target_date: datetime | None = None) -> list[RawEvent]:
         """Fetch and parse the Portuguese XMLTV EPG feeds."""
         events = []
 
         try:
             async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
-                for feed in EPG_FEEDS:
+                for feed in self.feeds:
                     url = feed["url"]
                     fmt = feed["format"]
                     logger.info(f"XMLTV: Fetching EPG feed from {url}")
