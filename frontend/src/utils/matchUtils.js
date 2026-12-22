@@ -99,6 +99,15 @@ export function isGenericPlaceholderTeam(name) {
   return placeholderRegex.test(u);
 }
 
+/** The time is when the TV broadcast starts, not a verified kickoff (backend/app/tv_guide_fallback.py). */
+export const isBroadcastTime = match => match.time_basis === 'broadcast';
+
+/** Known sport and gender, plus a verified kickoff or a time declared as the broadcast's. */
+export function isPublishable(match) {
+  return match.classification_verified === true && match.sport !== 'Por confirmar' && match.gender !== 'Por confirmar' &&
+    (isBroadcastTime(match) || Boolean(match.kickoff_verified === true && match.kickoff_source_url));
+}
+
 /** Merge rows of one fixture page; team names only pair rows that lack one. */
 export function deduplicateFrontendMatches(groups) {
   if (!Array.isArray(groups)) return groups;
@@ -122,9 +131,11 @@ export function deduplicateFrontendMatches(groups) {
         const streamUrl = match.stream_url || existing.match.stream_url;
         const broadcastUrls = { ...(existing.match.broadcast_urls || {}), ...(match.broadcast_urls || {}) };
         const broadcastStarts = { ...(existing.match.broadcast_start_times || {}), ...(match.broadcast_start_times || {}) };
-        if ((match.kickoff_verified && !existing.match.kickoff_verified) ||
-            (Boolean(match.kickoff_verified) === Boolean(existing.match.kickoff_verified) &&
-             priority(match.source) > priority(existing.match.source))) existing.match = { ...match };
+        // Verified kickoff first, then a known category (a bare stream must not replace a TV guide row), then source.
+        const rank = m => [Number(Boolean(m.kickoff_verified)), Number(Boolean(m.classification_verified)), priority(m.source)];
+        const [now, before] = [rank(match), rank(existing.match)];
+        const differs = now.findIndex((value, i) => value !== before[i]);
+        if (differs >= 0 && now[differs] > before[differs]) existing.match = { ...match };
         existing.match = { ...existing.match, channels, stream_url: streamUrl, broadcast_urls: broadcastUrls, broadcast_start_times: broadcastStarts };
       }
     }

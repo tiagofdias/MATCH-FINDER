@@ -141,7 +141,18 @@ def load_existing_matches():
         logger.error(f"Failed to load existing matches: {e}")
 
 
-def report_run(outcome, total=0):
+def published_matches():
+    """Rows of the current export, verified games included, for the TV guide fallback."""
+    path = Path(__file__).resolve().parent.parent / 'frontend' / 'public' / 'matches.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return [match for group in data.get('groups', []) for match in group.get('matches', [])]
+    except (OSError, ValueError) as exc:
+        logger.warning(f'No previous export to keep verified games from: {exc}')
+        return []
+
+
+def report_run(outcome, total=0, withheld=()):
     """Explain the run on the GitHub Actions summary page (the logs of a private repo are
     not visible from outside). Prints a notice when the guide was refreshed and a warning,
     with the likely cause, when the previous guide was kept."""
@@ -152,8 +163,12 @@ def report_run(outcome, total=0):
                 f" no data {zz.get('fixture_no_data', 0)}, date mismatch {zz.get('fixture_inconsistent', 0)},"
                 f" network errors {zz.get('fixture_errors', 0)})")
     detail = f"zerozero: {guide}; {zz.get('rows', 0)} TV rows; {fixtures}"
+    if withheld:
+        detail += f"; withheld, sport or gender unknown: {', '.join(withheld)}"
     if outcome == 'exported':
         line = f"::notice title=Guide refreshed::{total} games exported. {detail}"
+    elif outcome == 'exported from TV guide':
+        line = f"::warning title=Guide refreshed from the TV guide only::{total} games exported with broadcast times. {detail}"
     else:
         cause = ("zerozero blocked the runner (anti-bot page)" if zz.get('guide_blocked') or zz.get('fixture_blocked')
                  else "zerozero guide pages failed" if not zz.get('guide_ok')
@@ -232,6 +247,13 @@ async def main():
     
     # Final safety-net deduplication pass
     exported_matches = deduplicate_matches(exported_matches)
+
+    outcome, withheld = 'exported', []
+    if not exported_matches:
+        logger.warning('No verified fixtures; building the schedule from the TV guide')
+        from app.tv_guide_fallback import fetch_schedule
+        exported_matches, withheld = await fetch_schedule(published_matches())
+        outcome = 'exported from TV guide'
     
     groups = group_by_date(exported_matches)
     total = sum(len(g["matches"]) for g in groups)
@@ -260,8 +282,8 @@ async def main():
     output_path = os.path.join(output_dir, "matches.json")
     
     if total == 0:
-        logger.error('No verified fixtures; retaining previous export')
-        report_run('no verified fixtures')
+        logger.error('No games from zerozero or the TV guide; retaining previous export')
+        report_run('no verified fixtures', withheld=withheld)
         return
     pending_path = output_path + '.pending'
     with open(pending_path, "w", encoding="utf-8") as f:
@@ -269,7 +291,7 @@ async def main():
     if '--pending-only' in sys.argv:
         # CI runs backend/test_export_invariants.py on the pending file before it replaces the export.
         logger.info(f"Wrote {total} matches to {pending_path}; awaiting the export invariant check")
-        report_run('exported', total)
+        report_run(outcome, total, withheld)
         return
     from test_export_invariants import find_violations
     violations = find_violations(payload)

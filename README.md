@@ -123,6 +123,9 @@ The complete ZeroZero guide discovers fixtures and broadcasters. Each fixture's
 SportsEvent startDate is fetched independently and matched against both opponents;
 a timezone and a source URL are required. Unverified matches are excluded from
 the API, static export, and frontend. Broadcast starts remain separate metadata.
+When zerozero yields no verified fixture (it blocks GitHub's servers), the export is built
+from the operators' TV guide instead (`app/tv_guide_fallback.py`). Those rows cover about a
+week, carry `time_basis: "broadcast"`, and are labelled as broadcast start times on the site.
 The official @RTPDesporto YouTube channel (UCBNIdz-HDsv_qB_oW1B0Zyw) and
 Livemode supply broadcast links through their Streams tabs, RSS, and optional API.
 YouTube stream schedules and publication dates never establish kickoff times.

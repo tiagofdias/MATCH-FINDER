@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { extractCountryListings } from './newspaper_sections.js';
 import { extractScheduledStart } from './fetch_livemode.js';
-import { deduplicateFrontendMatches } from '../frontend/src/utils/matchUtils.js';
+import { deduplicateFrontendMatches, isPublishable } from '../frontend/src/utils/matchUtils.js';
 
 test('all country headings and category boundaries are respected', () => {
   const items = extractCountryListings(`<nav><a href="/us-newspapers/">US</a></nav>
@@ -62,5 +62,25 @@ test('a higher-priority broadcast listing cannot replace verified kickoff eviden
     assert.equal(result[0].kickoff_time, fixture.kickoff_time);
     assert.equal(result[0].kickoff_source_url, fixture.kickoff_source_url);
     assert.equal(result[0].broadcast_urls['RTP Desporto'], broadcast.broadcast_urls['RTP Desporto']);
+  }
+});
+
+test('a TV guide row is shown only when it declares its time as the broadcast start', () => {
+  const row = { sport: 'Futebol', gender: 'Masculino', classification_verified: true, kickoff_verified: false, kickoff_source_url: null };
+  assert.equal(isPublishable(row), false);
+  assert.equal(isPublishable({ ...row, time_basis: 'broadcast' }), true);
+  assert.equal(isPublishable({ ...row, time_basis: 'broadcast', gender: 'Por confirmar' }), false);
+  assert.equal(isPublishable({ ...row, kickoff_verified: true, kickoff_source_url: 'https://www.zerozero.pt/jogo/x/1' }), true);
+});
+
+test('a Livemode stream enriches a TV guide row without making it unpublishable', () => {
+  const guide = { home_team: 'Benfica', away_team: 'Porto', sport: 'Futebol', gender: 'Masculino', source: 'xmltv',
+    kickoff_time: '2026-12-27T18:50:00Z', time_basis: 'broadcast', kickoff_verified: false, classification_verified: true, channels: ['SPORT TV 1'] };
+  const stream = { home_team: 'Benfica', away_team: 'Porto', sport: 'Futebol', gender: 'Masculino', source: 'youtube',
+    kickoff_time: '2026-12-27T19:00:00Z', channels: ['LivemodeTV'] };
+  for (const matches of [[guide, stream], [stream, guide]]) {
+    const [merged] = deduplicateFrontendMatches([{ date: '2026-12-27', matches }])[0].matches;
+    assert.deepEqual([...merged.channels].sort(), ['LivemodeTV', 'SPORT TV 1']);
+    assert.equal(isPublishable(merged), true);
   }
 });

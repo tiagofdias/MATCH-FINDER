@@ -7,7 +7,7 @@ import ChannelPill from './ChannelPill';
 import Icon from './Icon';
 import { translateCompetition, translateTeam, sportLabel } from '../utils/translate';
 import { isChannelCanalAberto } from '../utils/channels';
-import { getGoogleCalendarLink, getMatchStatus } from '../utils/matchUtils';
+import { getGoogleCalendarLink, getMatchStatus, isBroadcastTime } from '../utils/matchUtils';
 import { isNationTeam } from '../utils/nations';
 import { sportColor, shortCompetition, competitionColor } from '../utils/sports';
 
@@ -47,6 +47,7 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
         <span className="fx__time">
           {time}
           {showDay && <small>{kickoff.toLocaleDateString(locale, { timeZone: timezone, weekday: 'short', day: 'numeric' }).replace('.', '')}</small>}
+          {!live && isBroadcastTime(match) && <small>{pt ? 'início TV' : 'TV start'}</small>}
           {live && <small className="fx__live">{pt ? 'Direto' : 'Live'}</small>}
         </span>
         <span className="fx__body">
@@ -68,6 +69,7 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
         <p className="fx__note">
           {live ? (pt ? 'A decorrer agora' : 'In progress') : startsIn(match.kickoff_time, pt)}
           {' · '}{kickoff.toLocaleDateString(locale, { timeZone: timezone, weekday: 'long', day: 'numeric', month: 'long' })}
+          {isBroadcastTime(match) && (pt ? ' · Hora de início da transmissão; o jogo pode começar uns minutos depois.' : ' · Broadcast start time; the match may kick off a few minutes later.')}
         </p>
         <div className="fx__actions">
           {[match.home_team, match.away_team].map(name => {
