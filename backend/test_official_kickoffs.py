@@ -6,6 +6,7 @@ from unittest.mock import patch
 import httpx
 
 from app.official_kickoffs import apply_kickoffs, fetch_kickoffs, matchday_file, read_espn, read_matchday
+from app.scrapers.xmltv import CHANNEL_MAPPING, XMLTVScraper
 from app.tv_guide_fallback import build_schedule
 from test_export_invariants import find_violations
 
@@ -98,9 +99,21 @@ class OfficialKickoffTests(unittest.TestCase):
                     raise httpx.ConnectError('down', request=request)
                 return httpx.Response(status, text=text, request=request)
 
-            with self.subTest(name), patch('app.official_kickoffs.RETRY_AFTER', (0, 0)), patch('httpx.AsyncClient.get', get):
+            with self.subTest(name), patch('app.retry.RETRY_AFTER', (0, 0)), patch('httpx.AsyncClient.get', get):
                 self.assertEqual(len(asyncio.run(fetch_kickoffs([game])).get(PATH, [])), found)
                 self.assertEqual(left, [])
+
+    def test_a_busy_tv_guide_is_asked_again(self):
+        guide = """<tv><programme channel="%s" start="20261229202500 +0000" stop="20261229224500 +0000">
+            <title>Benfica x Sporting</title></programme></tv>""" % next(iter(CHANNEL_MAPPING))
+        answers = [503, 503, 200]
+
+        async def get(client, url, **options):
+            return httpx.Response(answers.pop(0), text=guide, request=httpx.Request('GET', url))
+
+        feed = {'url': 'https://example.test/guide', 'format': 'xml', 'feed_type': 'operator'}
+        with patch('app.retry.RETRY_AFTER', (0, 0)), patch('httpx.AsyncClient.get', get):
+            self.assertEqual(len(asyncio.run(XMLTVScraper(feeds=[feed]).fetch_schedule())), 1)
 
     def test_next_refresh_rebuilds_the_row_so_a_moved_game_is_not_kept(self):
         games = apply_kickoffs([row()], football(event()))
