@@ -103,7 +103,8 @@ html[data-text="xlarge"] .nav__link svg { display: none; }
 /* Games: one flat panel, a row for each */
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 3.5rem; align-items: start; }
 .games { border-radius: 26px; background: var(--surface); overflow: hidden; container-type: inline-size; }
-.game { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 5.75rem; }
+/* The channels get up to 9rem, or more when one word needs it, so a label never leaves the row. */
+.game { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(9rem); align-items: center; min-height: 5.75rem; }
 .game + .game { border-top: 2px solid var(--bg); }
 .game__main { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 1rem; min-width: 0; height: 100%; padding: .85rem .5rem .85rem 1.25rem; }
 .game:hover { background: var(--surface-hi); }
@@ -116,7 +117,7 @@ html[data-text="xlarge"] .nav__link svg { display: none; }
 .game__meta { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .5rem; margin-top: .1rem; color: var(--text-2); font-size: .9375rem; line-height: 1.35; }
 .game__meta b { font-weight: 700; color: var(--text); }
 .tag { padding: 0 .5rem; border-radius: 99px; background: var(--sky); color: var(--text); font-size: .8125rem; font-weight: 600; }
-.game__channels { display: grid; justify-items: end; gap: .35rem; max-width: 9rem; padding: .85rem 1.1rem .85rem 0; }
+.game__channels { display: grid; justify-items: end; gap: .35rem; padding: .85rem 1.1rem .85rem 0; }
 .ch { display: inline-flex; align-items: center; text-decoration: none; }
 .ch--pill { gap: .35rem; min-height: 2.125rem; padding: .3rem .85rem; border-radius: 99px; background: var(--bg); font-size: .9375rem; font-weight: 700; line-height: 1.15; text-align: center; }
 .ch--pill svg { flex-shrink: 0; }
@@ -307,7 +308,8 @@ dialog.dialog::backdrop { background: rgb(29 37 80 / 45%); }
   .game__main { grid-template-columns: 3.6rem minmax(0, 1fr); gap: .6rem; padding: .8rem .4rem .8rem 1rem; }
   .game__time { font-size: 1.3125rem; }
   .game__team { font-size: 1.0625rem; }
-  .game__channels { max-width: 7.75rem; padding: .8rem .9rem .8rem 0; }
+  .game { grid-template-columns: minmax(0, 1fr) fit-content(8.5rem); }
+  .game__channels { padding: .8rem .9rem .8rem 0; }
   .ch--pill { padding: .3rem .75rem; }
   /* Large text on a small phone: the time goes above the teams so names keep their width. */
   @container (max-width: 19rem) { .game__main { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
