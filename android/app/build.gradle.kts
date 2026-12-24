@@ -30,7 +30,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            signingConfig = signingConfigs.findByName("release")
+            // -PtestSigning builds the same APK with a throwaway key, for android/phone-check.py.
+            signingConfig = signingConfigs.findByName("release") ?: if (project.hasProperty("testSigning")) signingConfigs.getByName("debug") else null
         }
     }
     compileOptions {

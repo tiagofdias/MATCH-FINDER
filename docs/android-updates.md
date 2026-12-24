@@ -37,3 +37,4 @@ Precisa de Java 17 e do Android SDK 35.
 - `npm run app:test` testa os dados e abre todos os ecrãs num telemóvel simulado. Com `SHOTS=pasta` guarda imagens dos ecrãs; com `SITE_DATA=pasta` usa ficheiros reais do site.
 - `npm run app:debug` gera um APK de teste.
 - As traduções vêm do site: depois de mudar `COUNTRIES` ou `COMP_RULES` em `translate.js`, correr `npm run app:data`.
+- `python3 android/phone-check.py app.apk pasta` instala o APK num telemóvel ou emulador ligado, abre todos os ecrãs e guarda imagens. O GitHub faz isto em cada pull request.
