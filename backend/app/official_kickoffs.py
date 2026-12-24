@@ -39,6 +39,7 @@ MATCHDAY_FOLDERS = {
 MATCHDAY_ZONE = timezone(timedelta(hours=1))  # Fixed UTC+1 all year, per its data dictionary.
 EARLIEST, LATEST = timedelta(minutes=-10), timedelta(minutes=90)  # Kickoff after the programme starts.
 SAME_SLOT = timedelta(minutes=15)
+RETRY_AFTER = (2, 5)  # Seconds. GitHub's file host answers 503 for a moment when it is busy.
 
 
 def _when(row):
@@ -150,11 +151,21 @@ async def fetch_kickoffs(rows):
     single = {name for name, _, one_league in ESPN_LISTS.values() if one_league}
     fixtures, limit = {}, asyncio.Semaphore(4)
 
+    async def get(client, url):
+        for wait in (*RETRY_AFTER, None):
+            try:
+                response = await client.get(url)
+                if wait is None or response.status_code < 500 and response.status_code != 429:
+                    return response.raise_for_status()
+            except httpx.TransportError:
+                if wait is None:
+                    raise
+            await asyncio.sleep(wait)
+
     async def load(client, url, name, path):
         async with limit:
             try:
-                response = await client.get(url)
-                response.raise_for_status()
+                response = await get(client, url)
                 found = read_matchday(response.text, path) if path else read_espn(response.json(), name in single)
                 fixtures.setdefault(name, []).extend(found)
             except (httpx.HTTPError, ValueError, AttributeError) as exc:
