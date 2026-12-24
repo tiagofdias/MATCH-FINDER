@@ -20,6 +20,9 @@ logger = logging.getLogger(__name__)
 
 _scheduler: BackgroundScheduler | None = None
 _cycle_lock = threading.Lock()
+# Official streams found by the last cycle. The TV guide fallback reuses them, so YouTube's quota is spent once.
+STREAM_SOURCES = {'rtp', 'rtp_youtube', 'youtube'}
+LAST_STREAMS = []
 
 
 async def _run_scrape_cycle():
@@ -87,12 +90,15 @@ async def _collect_schedule():
     errors = 0
     accepted_channels = {}
     claims = []
+    LAST_STREAMS.clear()
 
     for scraper in scrapers:
         try:
             logger.info(f"Running scraper: {scraper.name}")
             raw_events = await scraper.fetch_schedule()
             total_raw += len(raw_events)
+            if scraper.name in STREAM_SOURCES:
+                LAST_STREAMS.extend(raw_events)
 
             for event in raw_events:
                 extra = event.extra or {}
