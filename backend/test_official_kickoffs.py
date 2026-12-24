@@ -1,7 +1,11 @@
+import asyncio
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
-from app.official_kickoffs import apply_kickoffs, matchday_file, read_espn, read_matchday
+import httpx
+
+from app.official_kickoffs import apply_kickoffs, fetch_kickoffs, matchday_file, read_espn, read_matchday
 from app.tv_guide_fallback import build_schedule
 from test_export_invariants import find_violations
 
@@ -78,6 +82,25 @@ class OfficialKickoffTests(unittest.TestCase):
         self.assertEqual(matchday_file({**game, 'kickoff_time': '2027-05-10T10:00:00+00:00'}), PATH)
         self.assertEqual(matchday_file({**game, 'kickoff_time': '2027-08-10T10:00:00+00:00'}), PATH.replace('2627', '2728'))
         self.assertEqual(apply_kickoffs([game], {PATH: [fixture]})[0]['time_basis'], 'official')
+
+    def test_a_busy_server_is_asked_again_and_a_dead_one_is_left_out(self):
+        game = row('GD Chaves', 'Torreense', '2026-12-27T10:49:00+00:00', 'SPORT TV 1', competition='Liga Portugal 2')
+        text = 'gw,date,time,home,away\n16,2026-12-27,12:00,Chaves,Torreense\n'
+        for name, answers, found in (('busy once', [503, 200], 1), ('unreachable once', [None, 200], 1), ('dead', [503] * 3, 0)):
+            left = list(answers)
+
+            async def get(client, url):
+                request = httpx.Request('GET', url)
+                if 'espn' in url:
+                    return httpx.Response(200, json={}, request=request)
+                status = left.pop(0)
+                if status is None:
+                    raise httpx.ConnectError('down', request=request)
+                return httpx.Response(status, text=text, request=request)
+
+            with self.subTest(name), patch('app.official_kickoffs.RETRY_AFTER', (0, 0)), patch('httpx.AsyncClient.get', get):
+                self.assertEqual(len(asyncio.run(fetch_kickoffs([game])).get(PATH, [])), found)
+                self.assertEqual(left, [])
 
     def test_next_refresh_rebuilds_the_row_so_a_moved_game_is_not_kept(self):
         games = apply_kickoffs([row()], football(event()))
