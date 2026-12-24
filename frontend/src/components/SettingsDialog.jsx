@@ -1,5 +1,7 @@
 import Dialog from './Dialog';
 import { useId } from 'react';
+import Icon from './Icon';
+import { install, isInstalled, isIOS, useCanInstall } from '../utils/install';
 
 function Options({ label, value, options, onChange }) {
   const id = useId();
@@ -9,6 +11,19 @@ function Options({ label, value, options, onChange }) {
       {options.map(o => <button key={o.value} type="button" className="btn settings-option" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
         style={o.style}>{o.label}</button>)}
     </div>
+  </div>;
+}
+
+function InstallOption({ pt }) {
+  const canInstall = useCanInstall();
+  if (isInstalled()) return null;
+  return <div>
+    <p className="field-label">{pt ? 'Aplicação no telemóvel' : 'Phone app'}</p>
+    {canInstall
+      ? <button type="button" className="btn btn--block" onClick={install}><Icon name="phone" size={18} />{pt ? 'Instalar o Match Finder' : 'Install Match Finder'}</button>
+      : <p className="muted settings-help">{isIOS()
+        ? (pt ? 'No Safari, toque em Partilhar e depois em "Adicionar ao ecrã principal".' : 'In Safari, tap Share, then "Add to Home Screen".')
+        : (pt ? 'No menu do Chrome (⋮), toque em "Adicionar ao ecrã principal".' : 'In the Chrome menu (⋮), tap "Add to Home screen".')}</p>}
   </div>;
 }
 
@@ -25,6 +40,7 @@ export default function SettingsDialog({ open, onClose, settings, onChange }) {
         { value: 'pt', label: 'Português' },
         { value: 'en', label: 'English' },
       ]} />
+      <InstallOption pt={pt} />
       <button type="button" className="btn btn--primary btn--block" onClick={onClose}>{pt ? 'Pronto' : 'Done'}</button>
     </Dialog>
   );

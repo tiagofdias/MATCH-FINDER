@@ -1,4 +1,16 @@
-# App Android: instalar uma vez, atualizar sozinha
+# App no telemóvel
+
+Há duas formas de ter o Match Finder como aplicação. Ambas mostram o mesmo design e atualizam-se sozinhas com o site.
+
+## Instalar a partir do Chrome (sem APK nem chave)
+
+Abrir `https://tiagofdias.github.io/MATCH-FINDER/` no Chrome do Android e tocar em **Instalar** na faixa que aparece por cima dos jogos, ou em **Definições → Instalar o Match Finder**. No iPhone: Safari → Partilhar → Adicionar ao ecrã principal.
+
+- Abre em ecrã inteiro, com ícone próprio. Manter o ícone premido dá atalhos para Favoritos, Notícias e Jornais.
+- Sem internet, mostra os últimos jogos, notícias e lista de jornais que carregou, com um aviso (`frontend/public/sw.js`).
+- Os lembretes à hora do jogo só tocam com a página aberta. Para os receber com a aplicação fechada, é preciso o APK abaixo.
+
+## Android: APK, instalar uma vez, atualizar sozinha
 
 A app abre o site publicado (`https://tiagofdias.github.io/MATCH-FINDER/`), em vez de levar uma cópia lá dentro. Por isso:
 

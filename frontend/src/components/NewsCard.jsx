@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { sportColor, sportName } from '../utils/sports';
+import { sportName } from '../utils/sports';
 import { sportLabel } from '../utils/translate';
 
 export function timeAgo(iso, lang) {
@@ -20,8 +20,8 @@ function NewsCard({ article, lang, onOpen, lead = false, showSport = true }) {
       {imgOk && <img className="news-card__img" src={article.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImgOk(false)} />}
       <span className="news-card__body">
         <span className="news-card__meta">
-          {showSport && <span className="sport-tag" style={{ '--sport': sportColor(article.sport) }}>{sportName(article.sport, lang, sportLabel)}</span>}
-          {article.source} · {timeAgo(article.pubDate, lang)}
+          {showSport && <span className="sport-tag">{sportName(article.sport, lang, sportLabel)}</span>}
+          <span>{article.source}, {timeAgo(article.pubDate, lang)}</span>
         </span>
         <strong className="news-card__title">{article.title}</strong>
         {lead && <span className="news-card__snippet">{article.snippet}</span>}

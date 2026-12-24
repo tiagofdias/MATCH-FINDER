@@ -85,19 +85,19 @@ export function isChannelCanalAberto(ch) {
 
 /** Broadcaster brand block (background / text), so a channel is recognised before it is read. */
 const BRAND = {
-  sporttv: ['#ff5a00', '#fff'],
-  rtp: ['#0047bb', '#fff'],
+  sporttv: ['#ff6a13', '#1f0b00'],
+  rtp: ['#1f5fe0', '#fff'],
   sic: ['#e4002b', '#fff'],
   tvi: ['#5b2d90', '#fff'],
   dazn: ['#f8fc00', '#0c0c0c'],
-  canal11: ['#00965e', '#fff'],
-  livemode: ['#ff1f4b', '#fff'],
+  canal11: ['#5fd38f', '#04210f'],
+  livemode: ['#d9123a', '#fff'],
   btv: ['#c8102e', '#fff'],
-  vplus: ['#00a0b0', '#fff'],
+  vplus: ['#2cc3d3', '#02272b'],
   portocanal: ['#00337f', '#fff'],
-  sportingtv: ['#007a3d', '#fff'],
+  sportingtv: ['#e9f5e4', '#00592c'],
   abolatv: ['#d0021b', '#fff'],
-  default: ['#2a2a2a', '#fff'],
+  default: ['#dfe7e0', '#10271d'],
 };
 export function getChannelBrand(ch) {
   const u = ch.toUpperCase();
@@ -106,4 +106,10 @@ export function getChannelBrand(ch) {
   if (u.includes('A BOLA')) return BRAND.abolatv;
   if (/^RTP/.test(u)) return BRAND.rtp;
   return BRAND[getChannelVariant(ch)] || BRAND.default;
+}
+
+/** "SPORT TV 1" → SPORT TV + 1, so the number can be read across the room. */
+export function splitChannel(ch) {
+  const m = ch.trim().match(/^(.*?\D)\s*(\d{1,2}\+?|\+)$/);
+  return m && !/^V\+?$/i.test(m[1]) ? { name: m[1].trim(), number: m[2] } : { name: ch.trim(), number: '' };
 }

@@ -1,4 +1,7 @@
 const paths = {
+  play: <path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none" />,
+  share: <><circle cx="6" cy="12" r="2.5" /><circle cx="17.5" cy="5.5" r="2.5" /><circle cx="17.5" cy="18.5" r="2.5" /><path d="m8.3 10.8 7-4M8.3 13.2l7 4" /></>,
+  phone: <><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M12 7v7m-3-2.8 3 3 3-3" /></>,
   filter: <><path d="M4 7h16M4 17h16" /><circle cx="8" cy="7" r="2" fill="var(--bg)" /><circle cx="16" cy="17" r="2" fill="var(--bg)" /></>,
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></>,
   ball: <><circle cx="12" cy="12" r="9" /><path d="m12 7 4.5 3.3-1.7 5.2H9.2L7.5 10.3Z" /><path d="M12 7V3m4.5 7.3 4-1.3m-5.7 6.5 2.5 3.3m-8.1-3.3-2.5 3.3m1.3-8.5-4-1.3" /></>,

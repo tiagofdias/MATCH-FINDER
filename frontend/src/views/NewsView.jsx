@@ -36,7 +36,7 @@ export default function NewsView({ news, lang, preferences }) {
 
   return (
     <>
-      <header className="guide-heading"><h1>{pt ? 'Notícias' : 'News'}</h1><span>{list.length} {pt ? 'notícias' : 'stories'}</span></header>
+      <header className="heading"><h1>{pt ? 'Notícias' : 'News'}</h1><p>{list.length} {pt ? 'notícias' : 'stories'}</p></header>
       <MatchFilters mode="news" lang={lang} sports={sports} sport={sport} onSport={choose}
         query={query} onQuery={value => { setQuery(value); setShown(PAGE); }}
         hasTeams={following.length > 0} mineOnly={mineOnly} onMineOnly={value => { setMineOnly(value); setShown(PAGE); }} />

@@ -3,7 +3,7 @@ import { useId, useState } from 'react';
 import { sportLabel, translateCompetition } from '../utils/translate';
 import { shortCompetition } from '../utils/sports';
 
-export default function MatchFilters({ lang, sports, sport, onSport, competitions = [], competition = '', onCompetition, channelMode = 'all', onChannelMode, query, onQuery, mode = 'matches', mineOnly = false, onMineOnly, hasTeams = false }) {
+export default function MatchFilters({ lang, sports, sport, onSport, competitions = [], competition = '', onCompetition, channelMode = 'all', onChannelMode, query, onQuery, mode = 'matches', mineOnly = false, onMineOnly, hasTeams = false, defaultSport = 'Futebol' }) {
   const pt = lang === 'pt';
   const isNews = mode === 'news';
   const [expanded, setExpanded] = useState(false);
@@ -11,7 +11,7 @@ export default function MatchFilters({ lang, sports, sport, onSport, competition
   const extraCount = isNews ? Number(mineOnly) : Number(!!competition) + Number(channelMode === 'free');
   const primary = ['Futebol', ...sports.filter(s => s !== 'Futebol')].slice(0, 4);
   const chooseSport = value => { onSport(value); onCompetition?.(''); };
-  const reset = () => { chooseSport('Futebol'); onChannelMode?.('all'); onMineOnly?.(false); onQuery(''); };
+  const reset = () => { chooseSport(defaultSport); onChannelMode?.('all'); onMineOnly?.(false); onQuery(''); };
   return <div className={`guide-filters ${expanded ? 'is-expanded' : ''}`} role="group" aria-label={isNews ? (pt ? 'Filtrar notícias' : 'Filter news') : (pt ? 'Filtrar jogos' : 'Filter games')}>
     <div className="guide-filters__top">
       <div className="sport-switch" role="group" aria-label={pt ? 'Desporto' : 'Sport'}>
@@ -27,7 +27,7 @@ export default function MatchFilters({ lang, sports, sport, onSport, competition
       {!isNews && <><label className="competition-pick"><span className="visually-hidden">{pt ? 'Competição' : 'Competition'}</span><select value={competition} onChange={e => onCompetition(e.target.value)}><option value="">{pt ? 'Todas as competições' : 'All competitions'}</option>{competitions.map(c => <option key={c.name} value={c.name}>{shortCompetition(translateCompetition(c.name, lang))}</option>)}</select></label>
         <label className="free-choice"><input type="checkbox" checked={channelMode === 'free'} onChange={e => onChannelMode(e.target.checked ? 'free' : 'all')} /><span>{pt ? 'Só canais gratuitos' : 'Free-to-air only'}</span></label></>}
       {isNews && hasTeams && <label className="free-choice news-team-choice"><input type="checkbox" checked={mineOnly} onChange={e => onMineOnly(e.target.checked)} /><span>{pt ? 'Só das minhas equipas' : 'Only my teams'}</span></label>}
-      {(sport !== 'Futebol' || query || extraCount > 0) && <button type="button" className="filter-reset" onClick={reset}>{pt ? 'Repor' : 'Reset'}</button>}
+      {(sport !== defaultSport || query || extraCount > 0) && <button type="button" className="filter-reset" onClick={reset}>{pt ? 'Repor' : 'Reset'}</button>}
       <button type="button" className="mobile-filter-done" onClick={() => setExpanded(false)}>{isNews ? (pt ? 'Ver notícias' : 'Show news') : (pt ? 'Ver jogos' : 'Show games')}<Icon name="check" size={15} /></button>
     </div>
   </div>;

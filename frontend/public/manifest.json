@@ -1,22 +1,23 @@
 {
-  "name": "ONDEBOLA",
-  "short_name": "Ondebola",
-  "description": "MATCH FINDER — Descobre onde dá a bola hoje. Programação de futebol na TV portuguesa.",
+  "id": "/MATCH-FINDER/",
+  "name": "Match Finder",
+  "short_name": "Match Finder",
+  "description": "Em que canal dá o jogo, notícias de desporto e as capas dos jornais.",
+  "lang": "pt-PT",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0a0e17",
-  "theme_color": "#0a0e17",
-  "orientation": "portrait",
+  "background_color": "#0f2e23",
+  "theme_color": "#0b251c",
+  "categories": ["sports", "news"],
   "icons": [
-    {
-      "src": "icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Favoritos", "url": "./#/favoritos", "icons": [{ "src": "icon-192x192.png", "sizes": "192x192" }] },
+    { "name": "Notícias", "url": "./#/noticias", "icons": [{ "src": "icon-192x192.png", "sizes": "192x192" }] },
+    { "name": "Jornais", "url": "./#/jornais", "icons": [{ "src": "icon-192x192.png", "sizes": "192x192" }] }
   ]
 }

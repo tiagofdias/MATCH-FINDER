@@ -1,6 +1,6 @@
 /**
  * Match Finder — what is on, when, and on which channel.
- * A glass top bar with the four sections; on phones the sections float at the bottom.
+ * Four sections: in the top bar on a computer, in a tab bar at the bottom on a phone.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useMatches } from './hooks/useMatches';
@@ -29,6 +29,10 @@ const sectionFromHash = () => {
   return SECTIONS.some(s => s.id === id) ? id : 'jogos';
 };
 
+/** The centre circle of a pitch, with a play sign for the ball. Also the app icon. */
+const Mark = () => <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M0 16h5.5M26.5 16H32" /><circle cx="16" cy="16" r="10.5" /><path className="mark__play" d="M13 10.8v10.4l8.4-5.2z" /></svg>;
+
 export default function App() {
   const [settings, updateSettings] = useSettings();
   const lang = settings.lang;
@@ -40,6 +44,7 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const [, setTick] = useState(0);
+  const [online, setOnline] = useState(() => navigator.onLine !== false);
   const timezone = useMemo(() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Lisbon'; } catch { return 'Europe/Lisbon'; } }, []);
 
   // Sections live in the address (#/noticias), so Back and bookmarks work.
@@ -57,6 +62,12 @@ export default function App() {
   useEffect(() => { const t = setInterval(() => setTick(n => n + 1), 60000); return () => clearInterval(t); }, []);
   useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(null), 5000); return () => clearTimeout(t); }, [toast]);
   useEffect(() => { registerNativeNotificationListener(); }, []);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine !== false);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };
+  }, []);
 
   const matches = useMemo(() => (data?.groups || []).flatMap(g => g.matches)
     .filter(m => isVisibleMatch(m, prefs) && getMatchStatus(m.kickoff_time, m.status) !== 'finished')
@@ -89,8 +100,8 @@ export default function App() {
 
   const navItem = (s, className) => (
     <button key={s.id} type="button" className={className} aria-current={section === s.id ? 'page' : undefined} onClick={() => go(s.id)}>
-      <Icon name={s.icon} size={20} /><span>{pt ? s.pt : s.en}</span>
-      {className === 'nav__link' && s.id === 'favoritos' && followedIds.length > 0 && <span className="badge">{followedIds.length}</span>}
+      <Icon name={s.icon} size={22} /><span>{pt ? s.pt : s.en}</span>
+      {s.id === 'favoritos' && followedIds.length > 0 && <span className="badge">{followedIds.length}</span>}
     </button>);
 
   return (
@@ -101,20 +112,19 @@ export default function App() {
       <header className="masthead">
         <div className="masthead__inner">
           <button type="button" className="wordmark" onClick={() => go('jogos')} aria-label="Match Finder">
-            <span className="wordmark__symbol" aria-hidden="true"><Icon name="ball" size={22} /></span>Match<em>Finder</em><span className="wordmark__label">SPORTS GUIDE</span>
+            <Mark />Match Finder
           </button>
-          <p className="masthead__date">{new Date().toLocaleDateString(pt ? 'pt-PT' : 'en-GB', { timeZone: timezone, weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <nav className="nav" aria-label={pt ? 'Secções' : 'Sections'}>{SECTIONS.map(s => navItem(s, 'nav__link'))}</nav>
-          <div className="masthead__tools">
-            <button type="button" className="tool" onClick={() => setSettingsOpen(true)} aria-label={pt ? 'Definições' : 'Settings'} title={pt ? 'Definições' : 'Settings'}><Icon name="settings" size={19} /></button>
-          </div>
+          <button type="button" className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label={pt ? 'Definições' : 'Settings'} title={pt ? 'Definições' : 'Settings'}><Icon name="settings" size={22} /></button>
         </div>
       </header>
 
-      <main className="main" id="main" tabIndex={-1}>{page}</main>
+      <main className="main" id="main" tabIndex={-1}>
+        {(!online || data?.savedCopy) && <p className="notice" role="status">{pt ? 'Sem internet. Está a ver a última lista guardada neste aparelho.' : 'You are offline. This is the last list saved on this device.'}</p>}
+        {page}
+      </main>
 
-
-      <nav className="mobile-nav" aria-label={pt ? 'Secções' : 'Sections'}>{SECTIONS.map(s => navItem(s, 'mobile-nav__link'))}</nav>
+      <nav className="tabbar" aria-label={pt ? 'Secções' : 'Sections'}>{SECTIONS.map(s => navItem(s, 'tabbar__link'))}</nav>
 
       <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} settings={settings} onChange={updateSettings} />
 
