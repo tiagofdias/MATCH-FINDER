@@ -37,9 +37,9 @@ GUIDE_FEEDS = [
 
 LIVE = re.compile(r'\b(?:direto|directo|ao vivo)\b', re.I)
 MATCHUP = re.compile(r'\s(?:x|vs\.?)\s', re.I)
-STUDIO_SPECIAL = re.compile(r'^\s*especial\b', re.I)  # "Especial: A x B (Direto)" is the show around the game.
 SAME_SLOT = timedelta(minutes=15)   # One linear channel, one game per slot (see test_export_invariants).
 SAME_GAME = timedelta(minutes=90)
+REPEAT_WINDOW = timedelta(hours=12)
 
 SPORT_WORDS = [
     ('Futsal', r'\bfutsal\b'),
@@ -118,9 +118,14 @@ def read_teams(event):
     """The two clubs a programme or stream names, or None when it is not a game."""
     if not MATCHUP.search(event.title or '') or not should_include(event.title, None, event.extra or {}):
         return None
-    # Drop the "Basquetebol:" label so it cannot become part of a club name.
     game = next((s for s in re.split(r'\s+[-–—]\s+', re.sub(r'\([^)]*\)', '', event.title)) if MATCHUP.search(s)), '')
-    teams = parse_teams_from_title(re.sub(r'^\s*[^:]{3,40}:\s*', '', game).strip())
+    label = re.match(r'\s*([^:]{3,40}):\s*', game)
+    if label:
+        # "Basquetebol: A x B" is a game; "Especial: A x B" is the show before or after it.
+        if categorise(label.group(1))[0] is None:
+            return None
+        game = game[label.end():]
+    teams = parse_teams_from_title(game.strip())
     if not teams or any(is_unresolved_team(t) or is_generic_placeholder_team(t) for t in teams):
         return None
     home, away = map(format_display_name, teams)
@@ -133,7 +138,7 @@ def read_listing(event):
     """One guide programme -> (row, reason it was withheld). Both None when it is not a live game."""
     extra = event.extra or {}
     subtitle, description = extra.get('sub_title') or '', extra.get('description') or ''
-    if STUDIO_SPECIAL.search(event.title or '') or not LIVE.search(f'{event.title} {subtitle} {description}'):
+    if not LIVE.search(f'{event.title} {subtitle} {description}'):
         return None, None
     teams = read_teams(event)
     if not teams:
@@ -217,7 +222,8 @@ def add_streams(rows, streams, upcoming):
         squad = detect_squad(event.title, event.competition)
         row = None
         if sport and gender:
-            row = make_row(event, teams, sport, gender, event.competition or competition_name(event.title),
+            stated = next(iter(event.title.split(' | ')[1:]), None)
+            row = make_row(event, teams, sport, gender, event.competition or stated or competition_name(event.title),
                            squad, event.extra['source'])
             fits = [r for r in rows if _same_game(r, row)]
         else:
@@ -227,25 +233,25 @@ def add_streams(rows, streams, upcoming):
         if len(fits) == 1:
             _add_channel(fits[0], row or make_row(event, teams, fits[0]['sport'], fits[0]['gender'], None,
                                                   fits[0].get('squad'), event.extra['source']))
-        elif row and not fits and not _slot_taken(rows, row):
+        # LivemodeTV puts slogans beside the club names, so its titles never name a new game.
+        elif row and not fits and event.extra['source'] != 'youtube' and not _slot_taken(rows, row):
             rows.append(row)
         else:
             withheld.add(event.title)
     return withheld
 
 
-def one_per_day(rows):
-    """The export rules allow one game per pair of clubs, category and day. The guide also repeats
-    games marked live, so keep the verified one, else the earliest, instead of losing the export."""
-    kept = {}
+def without_repeats(rows):
+    """The same clubs do not meet twice in a day: a later showing is a repeat, even when marked live."""
+    kept = []
+    # A verified game always outlives a guide row; otherwise the first showing is the live one.
     for row in sorted(rows, key=lambda r: (not r.get('kickoff_verified'), _when(r))):
-        teams = tuple(sorted(clean_team_name_for_matching(row[k]) for k in ('home_team', 'away_team')))
-        key = (teams, row['sport'], row['gender'], row.get('squad'), row['kickoff_time'][:10])
-        if key in kept:
-            logger.warning('TV guide: %s x %s listed again at %s, ignored', row['home_team'], row['away_team'], row['kickoff_time'])
-            continue
-        kept[key] = row
-    return list(kept.values())
+        if not any(all(row.get(k) == other.get(k) for k in ('sport', 'gender', 'squad'))
+                   and (_when(row).date() == _when(other).date() or abs(_when(row) - _when(other)) < REPEAT_WINDOW)
+                   and fixture_teams_fit(row['home_team'], row['away_team'], other['home_team'], other['away_team'])
+                   for other in kept):
+            kept.append(row)
+    return sorted(kept, key=_when)
 
 
 def build_schedule(events, previous=(), now=None, days=30, streams=()):
@@ -271,12 +277,11 @@ def build_schedule(events, previous=(), now=None, days=30, streams=()):
             rows.append(row)
         else:
             _add_channel(known, row)
-    rows = one_per_day(rows)
+    rows = without_repeats(rows)
     withheld |= add_streams(rows, streams, upcoming)
-    rows = one_per_day(rows)
     if withheld:
         logger.warning('TV guide: withheld, sport or gender unknown: %s', '; '.join(sorted(withheld)))
-    return sorted(rows, key=lambda r: r['kickoff_time']), sorted(withheld)
+    return without_repeats(rows), sorted(withheld)
 
 
 async def fetch_schedule(previous=(), streams=()):
