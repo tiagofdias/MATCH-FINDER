@@ -1,27 +1,88 @@
 name: Build Android APK
 
-# The app opens the published website, so website changes reach phones without a new APK.
-# A new APK is only needed when native code changes (plugins, icon, permissions, app config).
+# The native Android app in android/. It has its own screens and reads the games, news and front pages
+# that the website publishes, so new content needs no new APK. New features and design changes do.
 on:
   push:
     branches: [main]
     paths:
-      - 'frontend/android/**'
-      - 'frontend/capacitor.config.json'
-      - 'frontend/package.json'
+      - 'android/**'
+      - 'frontend/src/data/**'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'frontend/src/data/**'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  apk:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test the app
+        working-directory: android
+        run: ./gradlew testDebugUnitTest
 
-      # Until the signing key exists, skip quietly instead of failing every push.
+  # The finished APK, shrunk like the published one, on an Android phone with the real site.
+  phone:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: system-images;android-34;google_apis;x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Start a phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          TOOLS="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$TOOLS/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
+          export ANDROID_AVD_HOME="$HOME/avd" && mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$TOOLS/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7
+          "$ANDROID_HOME/emulator/emulator" -accel-check || true
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -memory 3072 -gpu swiftshader_indirect > emulator.log 2>&1 &
+          for _ in $(seq 60); do
+            [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null)" = 1 ] && exit 0
+            kill -0 $! 2>/dev/null || break
+            sleep 5
+          done
+          cat emulator.log; df -h .; exit 1
+      - name: Build the APK
+        working-directory: android
+        run: ./gradlew assembleRelease -PtestSigning
+      - name: Walk through the app
+        run: PATH="$PATH:$ANDROID_HOME/platform-tools" python3 android/phone-check.py android/app/build/outputs/apk/release/app-release.apk shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-screens
+          path: shots
+          retention-days: 14
+
+  apk:
+    needs: [test, phone]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # Until the signing key is stored as a secret, skip quietly instead of failing every push.
       - name: Check that the signing key is configured
         id: key
         env:
@@ -34,51 +95,43 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-node@v4
-        if: steps.key.outputs.ready == 'true'
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
-
       - uses: actions/setup-java@v4
         if: steps.key.outputs.ready == 'true'
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Build the web bundle and copy it into the Android project
+      - uses: gradle/actions/setup-gradle@v4
         if: steps.key.outputs.ready == 'true'
-        working-directory: frontend
-        run: |
-          npm ci
-          npm run build
-          npx cap sync android
 
-      - name: Build the signed release APK
+      - name: Build the signed APK
         if: steps.key.outputs.ready == 'true'
-        working-directory: frontend/android
+        working-directory: android
         env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
           export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
-          chmod +x gradlew
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$ANDROID_KEYSTORE_PATH"
           ./gradlew assembleRelease
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/match-finder.apk"
-          rm -f "$RUNNER_TEMP/release.jks"
+          rm -f "$ANDROID_KEYSTORE_PATH"
 
+      # A published version is never replaced: raise versionCode to publish again.
       - name: Publish as the latest release
         if: steps.key.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION=$(grep -oP 'versionName "\K[^"]+' frontend/android/app/build.gradle)
-          CODE=$(grep -oP 'versionCode \K[0-9]+' frontend/android/app/build.gradle)
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' android/app/build.gradle.kts)
+          CODE=$(grep -oP 'versionCode = \K[0-9]+' android/app/build.gradle.kts)
           TAG="app-v${VERSION}-${CODE}"
-          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$TAG" "$RUNNER_TEMP/match-finder.apk" --latest \
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::$TAG is already published. Raise versionCode to publish a new version."
+            exit 0
+          fi
+          gh release create "$TAG" "$RUNNER_TEMP/match-finder.apk" --latest --target "$GITHUB_SHA" \
             --title "Match Finder ${VERSION} (Android)" \
-            --notes "Instalar por cima da versão anterior. O conteúdo e o design atualizam-se sozinhos; esta versão só é precisa para mudanças na própria app."
+            --notes "Instalar por cima da versão anterior. Os jogos, as notícias e as capas atualizam-se sozinhos."
