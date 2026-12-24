@@ -1,0 +1,174 @@
+"""Official kickoff times for games found in the TV guide.
+
+The guide only says when a programme starts, usually minutes before the game. Public fixture lists
+give the kickoff itself: ESPN's schedule, and open-matchday for the Portuguese leagues ESPN lacks.
+A game keeps its broadcast time, labelled as such, unless one fixture fits it: nothing is rounded
+or guessed.
+"""
+import asyncio
+import csv
+import io
+import logging
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import httpx
+
+from app.broadcast_policy import LINEAR_CHANNELS
+from app.normalizer import fixture_teams_fit, teams_compatible
+from app.retry import get_with_retry
+
+logger = logging.getLogger(__name__)
+
+ESPN = 'https://site.api.espn.com/apis/site/v2/sports'
+ESPN_DAY = ZoneInfo('America/New_York')  # ESPN files each game under its US Eastern date.
+# Sport -> (ESPN list, competition the guide must name, single league). None: any competition.
+ESPN_LISTS = {
+    'Futebol': ('soccer/all', None, False),
+    'Basquetebol': ('basketball/nba', 'nba', True),
+    'Hóquei no Gelo': ('hockey/nhl', 'nhl', True),
+    'Futebol Americano': ('football/nfl', 'nfl', True),
+    'Rugby': ('rugby/270559', 'top 14', True),
+}
+# https://github.com/oladeeayo/open-matchday: free for non-commercial use with a link to the source.
+MATCHDAY = 'oladeeayo/open-matchday'
+MATCHDAY_FOLDERS = {
+    'liga portugal 2': 'data/POR_2_liga-portugal-2',
+    'liga 3': 'data/POR_3_liga-3',
+    'taça de portugal': 'data/POR_CUP_taca-de-portugal',
+}
+MATCHDAY_ZONE = timezone(timedelta(hours=1))  # Fixed UTC+1 all year, per its data dictionary.
+EARLIEST, LATEST = timedelta(minutes=-10), timedelta(minutes=90)  # Kickoff after the programme starts.
+SAME_SLOT = timedelta(minutes=15)
+
+
+def _when(row):
+    return datetime.fromisoformat(row['kickoff_time'])
+
+
+def espn_list(row):
+    """The ESPN list that would hold this game, or None. Only senior men's games are looked up."""
+    entry = ESPN_LISTS.get(row['sport'])
+    if not entry or row.get('squad') or row['gender'] != 'Masculino':
+        return None
+    return entry[0] if entry[1] is None or entry[1] in (row.get('competition') or '').lower() else None
+
+
+def matchday_file(row):
+    if row['sport'] != 'Futebol' or row.get('squad') or row['gender'] != 'Masculino':
+        return None
+    folder = MATCHDAY_FOLDERS.get((row.get('competition') or '').lower())
+    year = (_when(row) - timedelta(days=181)).year % 100  # Seasons turn at the end of June.
+    return folder and f'{folder}/fixtures_{year:02}{(year + 1) % 100:02}.csv'
+
+
+def read_espn(data, single_league=False):
+    fixtures = []
+    for event in data.get('events') or []:
+        try:
+            game = event['competitions'][0]
+            if game.get('timeValid') is False or event['status']['type']['name'] in ('STATUS_CANCELED', 'STATUS_POSTPONED'):
+                continue
+            names = {side['homeAway']: [n for n in (side['team'].get('displayName'), side['team'].get('shortDisplayName')) if n]
+                     for side in game['competitors']}
+            fixtures.append({'kickoff': datetime.fromisoformat(event['date'].replace('Z', '+00:00')),
+                             'home': names['home'], 'away': names['away'], 'single_league': single_league,
+                             'url': next(link['href'] for link in event['links'] if link['href'].startswith('https://'))})
+        except (KeyError, IndexError, TypeError, ValueError, StopIteration):
+            continue  # One malformed game must not hide the others.
+    return fixtures
+
+
+def read_matchday(text, path):
+    fixtures = []
+    for number, line in enumerate(csv.DictReader(io.StringIO(text)), start=2):
+        try:
+            kickoff = datetime.fromisoformat(f"{line['date']}T{line['time']}").replace(tzinfo=MATCHDAY_ZONE)
+            fixtures.append({'kickoff': kickoff.astimezone(timezone.utc), 'home': [line['home']], 'away': [line['away']],
+                             'single_league': False,
+                             'url': f'https://github.com/{MATCHDAY}/blob/master/{path}?plain=1#L{number}'})
+        except (KeyError, TypeError, ValueError):
+            continue  # No time set yet.
+    return fixtures
+
+
+def _fits(row, fixture):
+    if not EARLIEST <= fixture['kickoff'] - _when(row) <= LATEST:
+        return False
+    home, away = row['home_team'], row['away_team']
+    if any(fixture_teams_fit(home, away, h, a) for h in fixture['home'] for a in fixture['away']):
+        return True
+    # In one league a club plays once in that window, so one recognised name settles it.
+    return fixture['single_league'] and any(teams_compatible(name, other) for name, others in (
+        (home, fixture['home']), (away, fixture['away'])) for other in others)
+
+
+def _slot_taken(rows, row, kickoff):
+    linear = [c for c in row['channels'] if c in LINEAR_CHANNELS]
+    return any(other is not row and abs(_when(other) - kickoff) < SAME_SLOT
+               and any(c in other['channels'] for c in linear) for other in rows)
+
+
+def apply_kickoffs(rows, fixtures):
+    """Rows with the official kickoff where exactly one fixture fits. `fixtures` maps a list to its games."""
+    result, by_url = list(rows), {}
+    for row in rows:
+        fits = {}
+        for source in (espn_list(row), matchday_file(row)):
+            if not fits and source:
+                fits = {f['url']: f for f in fixtures.get(source, ()) if _fits(row, f)}
+        if len(fits) != 1:
+            continue
+        fixture = next(iter(fits.values()))
+        known = by_url.get(fixture['url'])
+        if known:  # The operators spelt the clubs differently: one game, all its channels.
+            known['channels'] = list(dict.fromkeys(known['channels'] + row['channels']))
+            known['broadcast_evidence'] = known['broadcast_evidence'] + row['broadcast_evidence']
+            for key in ('broadcast_urls', 'broadcast_start_times'):
+                known[key] = {**row[key], **known[key]}
+            known['stream_url'] = known['stream_url'] or row['stream_url']
+            result.remove(row)
+        elif not _slot_taken(result, row, fixture['kickoff']):
+            # 'official' marks a guide row, which the next refresh rebuilds instead of keeping.
+            row.update(kickoff_time=fixture['kickoff'].isoformat(), time_basis='official', kickoff_verified=True,
+                       kickoff_source_url=fixture['url'])
+            by_url[fixture['url']] = row
+    return sorted(result, key=_when)
+
+
+async def fetch_kickoffs(rows):
+    """Only the lists and days these rows need. A list that fails leaves its games on broadcast time."""
+    wanted = {}
+    for row in rows:
+        name = espn_list(row)
+        if name:
+            for margin in (EARLIEST, LATEST):
+                day = (_when(row) + margin).astimezone(ESPN_DAY).strftime('%Y%m%d')
+                wanted[f'{ESPN}/{name}/scoreboard?dates={day}'] = (name, None)
+        path = matchday_file(row)
+        if path:
+            wanted[f'https://raw.githubusercontent.com/{MATCHDAY}/master/{path}'] = (path, path)
+    single = {name for name, _, one_league in ESPN_LISTS.values() if one_league}
+    fixtures, limit = {}, asyncio.Semaphore(4)
+
+    async def load(client, url, name, path):
+        async with limit:
+            try:
+                response = await get_with_retry(client, url)
+                response.raise_for_status()
+                found = read_matchday(response.text, path) if path else read_espn(response.json(), name in single)
+                fixtures.setdefault(name, []).extend(found)
+            except (httpx.HTTPError, ValueError, AttributeError) as exc:
+                logger.warning('Official kickoffs unavailable from %s: %s', url, type(exc).__name__)
+
+    async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
+        await asyncio.gather(*(load(client, url, *source) for url, source in wanted.items()))
+    return fixtures
+
+
+async def with_official_kickoffs(rows):
+    rows = apply_kickoffs(rows, await fetch_kickoffs(rows))
+    late = [f"{r['home_team']} x {r['away_team']}" for r in rows if r.get('time_basis') == 'broadcast']
+    logger.info('Official kickoff for %d of %d games; broadcast time kept for: %s',
+                len(rows) - len(late), len(rows), '; '.join(late) or 'none')
+    return rows

@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 
 import httpx
 
+from app.retry import get_with_retry
 from app.scrapers.base import BaseScraper, RawEvent
 
 logger = logging.getLogger(__name__)
@@ -94,7 +95,7 @@ class XMLTVScraper(BaseScraper):
                     logger.info(f"XMLTV: Fetching EPG feed from {url}")
 
                     try:
-                        response = await client.get(url, headers=HEADERS)
+                        response = await get_with_retry(client, url, headers=HEADERS)
                         if response.status_code != 200:
                             logger.error(f"XMLTV: Failed to fetch EPG from {url}: {response.status_code}")
                             continue
