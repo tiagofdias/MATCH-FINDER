@@ -133,7 +133,7 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
             </div>
           </div>}
 
-          {updated && <p className="footnote">{visible.some(isBroadcastTime) && (pt ? 'A hora é a do início da transmissão na TV; o jogo pode começar uns minutos depois. ' : 'Times are when the TV broadcast starts; the game may kick off a few minutes later. ')}{pt ? `Atualizado a ${updated}. Horas de ${timezone.replace(/_/g, ' ')}.` : `Updated ${updated}. ${timezone.replace(/_/g, ' ')} time.`}</p>}
+          {updated && <p className="footnote">{visible.some(isBroadcastTime) && (pt ? 'Nalguns jogos só há a hora do início da transmissão na TV; abra o jogo para ver quais. ' : 'For some games only the TV broadcast start is known; open a game to check. ')}{pt ? `Atualizado a ${updated}. Horas de ${timezone.replace(/_/g, ' ')}.` : `Updated ${updated}. ${timezone.replace(/_/g, ' ')} time.`}</p>}
         </div>
 
         <aside className="columns__side">
