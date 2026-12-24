@@ -14,10 +14,14 @@ export function timeAgo(iso, lang) {
 
 /** Headline first; picture, source and time support it. `lead` is the larger top story. */
 function NewsCard({ article, lang, onOpen, lead = false, showSport = true }) {
-  const [imgOk, setImgOk] = useState(!!article.image);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(!article.image);
   return (
-    <button type="button" className={`news-card ${lead ? 'news-card--lead' : ''} ${imgOk ? '' : 'news-card--noimg'}`} onClick={() => onOpen(article)}>
-      {imgOk && <img className="news-card__img" src={article.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImgOk(false)} />}
+    <button type="button" className={`news-card ${lead ? 'news-card--lead' : ''}`} onClick={() => onOpen(article)}>
+      {/* The paper's name stands in until the picture arrives, or for good when it never does. */}
+      <span className="news-card__pic" aria-hidden="true"><span>{article.source}</span>
+        {!failed && <img className={`news-card__img ${ready ? 'is-ready' : ''}`} src={article.image} alt="" loading={lead ? 'eager' : 'lazy'} referrerPolicy="no-referrer"
+          onLoad={() => setReady(true)} onError={() => setFailed(true)} />}</span>
       <span className="news-card__body">
         <span className="news-card__meta">
           {showSport && <span className="sport-tag">{sportName(article.sport, lang, sportLabel)}</span>}

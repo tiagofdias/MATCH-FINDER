@@ -30,7 +30,9 @@ export function normalizeNewspapers(papers = []) {
   for (const paper of papers) {
     const known = bySlug.get(paper.slug);
     const country = known?.country || (paper.country === 'GB' ? 'UK' : paper.country) || 'unknown';
-    const normalized = { ...paper, country, category: known?.category || paper.category };
+    // Covers stored before 25 December 2026 have the site's address twice.
+    const original_image = paper.original_image?.replace(/^https?:\/\/[^/]+(?=https?:\/\/)/, '');
+    const normalized = { ...paper, original_image, country, category: known?.category || paper.category };
     result.set(`${country}:${paper.slug}`, normalized);
   }
   return [...result.values()];

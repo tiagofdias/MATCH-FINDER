@@ -33,7 +33,7 @@ async function fetchFpCover(newspaper) {
     if (b64Match) {
       try {
         const decodedPath = Buffer.from(b64Match[1], 'base64').toString('utf8');
-        fullResUrl = `https://www.frontpages.com${decodedPath}`;
+        fullResUrl = new URL(decodedPath, 'https://www.frontpages.com').href;
       } catch (e) {}
     }
 

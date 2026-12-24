@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { classifySport } from './news/classify.js';
 import { mentionsBetting, neutralizeSponsors, isNoiseParagraph, isPaywalled } from './news/clean.js';
-import { paragraphsFromHtml, looksTruncated, parseArticlePage, toIsoDate } from './news/extract.js';
+import { firstImageIn, paragraphsFromHtml, looksTruncated, parseArticlePage, toIsoDate } from './news/extract.js';
 import { finalize } from './news/update.js';
 
 const sportOnly = { id: 'x', name: 'X', sportOnly: true };
@@ -68,4 +68,18 @@ test('only complete, recent, sport articles are published', () => {
   assert.equal(finalize({ link: 'https://x.pt/a', title: 'Benfica vence o clássico', pubDate: recent, paragraphs: [body[0]] }, sportOnly), 'no_full_text');
   assert.equal(finalize({ link: 'https://x.pt/a', title: 'Benfica vence o clássico', pubDate: '2020-01-01T00:00:00Z', paragraphs: body }, sportOnly), 'old_or_undated');
   assert.match(finalize({ link: 'https://x.pt/a', title: 'As melhores odds para o clássico', pubDate: recent, paragraphs: body }, sportOnly), /^betting/);
+});
+
+test('football words do not make a /modalidades/ story football', () => {
+  const link = 'https://www.ojogo.pt/modalidades/artigo/x/1';
+  assert.equal(classifySport({ link, title: 'Portugal quer repetir em Los Angeles sucesso olímpico na pista', lead: 'O selecionador falou do Mundial.', body: 'O ciclismo de pista português prepara os Jogos.' }, sportOnly), 'Ciclismo');
+  assert.equal(classifySport({ link, title: 'Seis canoístas em Paris', body: 'O treinador quer mais.' }, sportOnly), 'Outras modalidades');
+  assert.equal(classifySport({ link, title: 'Benfica vence em andebol' }, sportOnly), 'Andebol');
+});
+
+test('emoji and logos are never a story picture', () => {
+  const emoji = 'https://s.w.org/images/core/emoji/17.0.2/72x72/1f384.png';
+  assert.equal(firstImageIn(`<img src="${emoji}"><img src="https://x.pt/foto.jpg">`), 'https://x.pt/foto.jpg');
+  assert.equal(firstImageIn(`<img src="${emoji}">`), '');
+  assert.equal(finalize({ link: 'https://x.pt/a', title: 'Benfica vence o clássico', pubDate: recent, paragraphs: body, image: emoji }, sportOnly).image, null);
 });

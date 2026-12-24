@@ -50,6 +50,21 @@ function hasWord(text, word) {
   return new RegExp(`(?:^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`).test(text);
 }
 
+const OTHER_SPORTS_PATH = /(^|\/)(outras-)?modalidades(\/|$)/;
+
+/** The sport other than football that a text names most often, if any. */
+function otherSportIn(text) {
+  const t = ` ${fold(text)} `;
+  let best = null;
+  let most = 0;
+  for (const [sport, words] of KEYWORDS) {
+    if (sport === 'Futebol') continue;
+    const n = words.reduce((sum, w) => sum + t.split(new RegExp(`(?:^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=[^a-z0-9])`)).length - 1, 0);
+    if (n > most) { best = sport; most = n; }
+  }
+  return best;
+}
+
 function fromText(text) {
   const t = fold(text);
   for (const [sport, words] of KEYWORDS) {
@@ -78,6 +93,11 @@ export function classifySport(item, source = {}) {
   const byTitle = fromText(item.title || '');
   for (const [pattern, sport] of PATH_SECTIONS) {
     if (pattern.test(path)) return sport === 'Futebol' && byTitle && byTitle !== 'Futebol' ? byTitle : sport;
+  }
+  // /modalidades/ is every sport except football, so words like "treinador" or "mundial" do not make it football.
+  if (OTHER_SPORTS_PATH.test(path)) {
+    if (byTitle && byTitle !== 'Futebol') return byTitle;
+    return otherSportIn(`${item.lead || ''} ${item.body || ''}`) || 'Outras modalidades';
   }
   const byCategory = fromText(item.category || '') || fromText(item.section || '');
   if (byTitle) return byTitle;

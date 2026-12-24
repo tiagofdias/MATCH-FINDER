@@ -37,10 +37,11 @@ export default function FavouritesView({ matches, news, lang, timezone, preferen
   const chip = (key, name) => <span key={`${key}:${name}`} className="team-chip">{name}
     <button type="button" aria-label={pt ? `Deixar de seguir ${name}` : `Unfollow ${name}`} onClick={() => onToggleTeam(key, name)}><Icon name="close" size={13} /></button></span>;
 
+  const title = <header className="heading"><h1>{pt ? 'Favoritos' : 'Favourites'}</h1><p>{games.length} {games.length === 1 ? (pt ? 'jogo' : 'game') : (pt ? 'jogos' : 'games')}</p></header>;
+
   return (
     <>
-      <header className="heading"><h1>{pt ? 'Favoritos' : 'Favourites'}</h1><p>{games.length} {games.length === 1 ? (pt ? 'jogo' : 'game') : (pt ? 'jogos' : 'games')}</p></header>
-      {followed.length > 0 && <MatchFilters defaultSport="all" lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />}
+      {followed.length === 0 ? title : <MatchFilters title={title} defaultSport="all" lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />}
       <div className="follow-bar">
         {preferences.favoriteTeams.map(n => chip('favoriteTeams', n))}
         {preferences.favoriteNations.map(n => chip('favoriteNations', n))}
