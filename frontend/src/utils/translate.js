@@ -440,7 +440,9 @@ const COMP_RULES = [
   ['raguebi', 'Rugby'],
   ['futebol', 'Football'],
   ['praia', 'Beach'],
-  ['liga', 'League'],
+  // Other leagues keep their own name: "Liga Portugal", "Liga ACB".
+  ['liga escocesa', 'Scottish League'],
+  ['camp. nacional', 'National Championship'],
 ];
 
 /**

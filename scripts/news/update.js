@@ -19,7 +19,7 @@ import { fileURLToPath } from 'url';
 import { SOURCES, HEADERS } from './sources.js';
 import { classifySport } from './classify.js';
 import { decodeEntities, stripTags, mentionsBetting, isPaywalled, neutralizeSponsors } from './clean.js';
-import { parseArticlePage, paragraphsFromHtml, looksTruncated, firstImageIn, toIsoDate } from './extract.js';
+import { parseArticlePage, paragraphsFromHtml, looksTruncated, firstImageIn, isUsableImage, toIsoDate } from './extract.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : fallback; };
@@ -103,7 +103,7 @@ export function finalize(candidate, source) {
     source: source.name,
     sourceId: source.id,
     sport,
-    image: candidate.image || null,
+    image: isUsableImage(candidate.image || '') ? candidate.image : null,
     paragraphs,
   };
 }
@@ -122,7 +122,8 @@ async function collect(source, archived, stats) {
 
   return mapLimit(candidates, CONCURRENCY, async c => {
     const previous = archived.get(c.link);
-    if (previous?.paragraphs?.length && previous.sport) {
+    // A stored emoji or logo is not a picture of the story: read that article again.
+    if (previous?.paragraphs?.length && previous.sport && !(previous.image && !isUsableImage(previous.image))) {
       stats.reused++;
       return finalize({ ...previous, category: c.category }, source);
     }
@@ -136,7 +137,7 @@ async function collect(source, archived, stats) {
             stats.fetched++;
             const og = page.text.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
               || page.text.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
-            if (og && /^https?:\/\//.test(og[1]) && !/logo|favicon/i.test(og[1])) image = decodeEntities(og[1]);
+            if (og && isUsableImage(og[1])) image = decodeEntities(og[1]);
           } catch {}
         }
         return finalize({ ...c, image, paragraphs: paragraphsFromHtml(c.contentHtml, c.title),
@@ -161,6 +162,14 @@ async function main() {
   try { archive = JSON.parse(fs.readFileSync(ARCHIVE, 'utf8')); } catch {}
   const archived = new Map((Array.isArray(archive) ? archive : []).map(a => [a.link, a]));
   const articles = new Map();
+  const titles = new Set();
+  // The same story under two addresses is published once.
+  const add = article => {
+    const key = article.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (titles.has(key)) return;
+    titles.add(key);
+    articles.set(article.link, article);
+  };
   const stats = { reused: 0, fetched: 0 };
   const report = {};
 
@@ -171,8 +180,7 @@ async function main() {
       for (const r of results) {
         if (typeof r === 'string') { counts[r.split(':')[0]] = (counts[r.split(':')[0]] || 0) + 1; if (process.env.NEWS_DEBUG && r.includes(':')) console.warn(`[${source.id}] ${r}`); continue; }
         counts.published = (counts.published || 0) + 1;
-        const titleKey = r.title.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (![...articles.values()].some(a => a.title.toLowerCase().replace(/[^a-z0-9]/g, '') === titleKey)) articles.set(r.link, r);
+        add(r);
       }
     } catch (err) {
       counts.source_error = err.message;
@@ -186,7 +194,7 @@ async function main() {
     const source = SOURCES.find(s => s.id === old.sourceId);
     if (!source) continue;
     const r = finalize(old, source);
-    if (typeof r !== 'string') articles.set(r.link, r);
+    if (typeof r !== 'string') add(r);
   }
 
   const list = [...articles.values()].sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));

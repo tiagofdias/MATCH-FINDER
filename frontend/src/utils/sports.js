@@ -79,5 +79,5 @@ export function dayParts(key, lang, timezone) {
 
 /** "Andebol - Women´s EHF Euro 2026" → "Women´s EHF Euro 2026": the sport is already shown by colour. */
 export function shortCompetition(name = '') {
-  return name.replace(/^(Futebol|Futsal|Basquetebol|Andebol|Voleibol|Hóquei|Rugby|Futebol de Praia)\s+-\s+/i, '');
+  return name.replace(/^(Futebol( Americano| de Praia)?|Futsal|Basquetebol|Andebol|Voleibol|Hóquei|Rugby|Football|American Football|Beach Soccer|Basketball|Handball|Volleyball|Hockey)\s+-\s+/i, '');
 }

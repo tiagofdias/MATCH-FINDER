@@ -90,6 +90,7 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
   const time = iso => new Date(iso).toLocaleTimeString(pt ? 'pt-PT' : 'en-GB', { timeZone: timezone, hour: '2-digit', minute: '2-digit', hour12: false });
   const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
   const weekday = key => new Date(`${key}T12:00:00Z`).toLocaleDateString(pt ? 'pt-PT' : 'en-GB', { timeZone: 'UTC', weekday: 'short' }).replace('.', '');
+  const longWeekday = key => new Date(`${key}T12:00:00Z`).toLocaleDateString(pt ? 'pt-PT' : 'en-GB', { timeZone: 'UTC', weekday: 'long' }).replace('-feira', '');
   const dayNum = key => Number(key.slice(8));
   const fullDate = key => new Date(`${key}T12:00:00Z`).toLocaleDateString(pt ? 'pt-PT' : 'en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long' });
   const heading = dayLabel(day, lang, timezone);
@@ -105,12 +106,10 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
         </button>)}
       </nav>
 
-      <header className="heading">
-        <h1>{isRelative ? heading : heading.split(',')[0]}</h1>
+      <MatchFilters title={<header className="heading">
+        <h1>{isRelative ? heading : longWeekday(day)}</h1>
         <p>{fullDate(day)}, {n(visible.length, pt ? 'jogo' : 'game', pt ? 'jogos' : 'games')}</p>
-      </header>
-
-      <MatchFilters lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />
+      </header>} lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />
 
       {stale && <p className="notice" role="status">{pt ? `Atenção: a lista não é atualizada desde ${updated}.` : `Note: not updated since ${updated}.`}</p>}
 
@@ -141,7 +140,7 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
           <section>
             <h2 className="subhead">{pt ? 'As suas equipas' : 'Your teams'}</h2>
             {mine.length ? <ul className="agenda">{mine.map(m => <li key={m.id}>
-              <span className="agenda__when">{dayLabel(dayKey(m.kickoff_time, timezone), lang, timezone).split(',')[0]} <b>{time(m.kickoff_time)}</b></span>
+              <span className="agenda__when">{dayLabel(dayKey(m.kickoff_time, timezone), lang, timezone).split(/[ ,]/)[0]} <b>{time(m.kickoff_time)}</b></span>
               <span className="agenda__what">{translateTeam(m.home_team, lang)} – {translateTeam(m.away_team, lang)}</span>
               <span className="muted">{m.channels.map(channelName).join(', ')}</span>
             </li>)}</ul>

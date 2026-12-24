@@ -51,8 +51,9 @@ export function toIsoDate(value) {
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
 
-function isUsableImage(url = '') {
-  return /^https?:\/\//.test(url) && !/(logo|favicon|site-icon|placeholder|default[-_]?image|googleusercontent|rtp-deporto_default)/i.test(url);
+/** A photo for the story: not a logo, a placeholder or an emoji that WordPress turned into an image. */
+export function isUsableImage(url = '') {
+  return /^https?:\/\//.test(url) && !/(logo|favicon|site-icon|placeholder|default[-_]?image|googleusercontent|rtp-deporto_default|\/emoji\/|\/\/s\.w\.org\/|gravatar)/i.test(url);
 }
 
 /**
@@ -112,6 +113,6 @@ export function parseArticlePage(html, url) {
 }
 
 export function firstImageIn(html = '') {
-  const match = String(html).match(/<img[^>]+src=["']([^"']+)["']/i);
-  return match && isUsableImage(match[1]) ? decodeEntities(match[1]) : '';
+  for (const [, src] of String(html).matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) if (isUsableImage(src)) return decodeEntities(src);
+  return '';
 }
