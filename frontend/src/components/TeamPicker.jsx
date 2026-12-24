@@ -1,14 +1,16 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import Dialog from './Dialog';
 import Icon from './Icon';
+import TeamScope from './TeamScope';
 import { fold } from '../utils/preferences';
 import { isNationTeam, nationNames } from '../utils/nations';
 
-/** Choose clubs and national teams to follow. Tapping a row follows or unfollows it. */
-export default function TeamPicker({ open, onClose, matches, preferences, onToggle, lang }) {
+/** Choose clubs and national teams to follow. Tapping a row follows or unfollows it; a new one shows what to follow of it. */
+export default function TeamPicker({ open, onClose, matches, preferences, onToggle, onScope, lang }) {
   const pt = lang === 'pt';
   const [tab, setTab] = useState('clubs');
   const [query, setQuery] = useState('');
+  const [added, setAdded] = useState(null);
 
   const { clubs, nations } = useMemo(() => {
     const names = new Set(matches.flatMap(m => [m.home_team, m.away_team]).filter(Boolean));
@@ -37,15 +39,16 @@ export default function TeamPicker({ open, onClose, matches, preferences, onTogg
           <input className="input" type="search" value={query} onChange={e => setQuery(e.target.value)} autoFocus
             placeholder={tab === 'clubs' ? (pt ? 'Ex.: Benfica' : 'E.g. Benfica') : (pt ? 'Ex.: Portugal' : 'E.g. Portugal')} /></span>
       </label>
-      {tab === 'clubs' && q && !exact && <button type="button" className="btn btn--block" onClick={() => { onToggle(key, query.trim()); setQuery(''); }}>
+      {tab === 'clubs' && q && !exact && <button type="button" className="btn btn--block" onClick={() => { onToggle(key, query.trim()); setAdded(query.trim()); setQuery(''); }}>
         <Icon name="plus" />{pt ? `Seguir "${query.trim()}"` : `Follow "${query.trim()}"`}</button>}
       <div className="pick-list">
         {shown.map(name => {
           const on = followed.includes(name);
-          return <button key={name} type="button" className="pick" aria-pressed={on} onClick={() => onToggle(key, name)}>
+          return <Fragment key={name}><button type="button" className="pick" aria-pressed={on} onClick={() => { onToggle(key, name); setAdded(on ? null : name); }}>
             <span>{name}</span>
             <span className="pick__state">{on ? (pt ? '✓ A seguir' : '✓ Following') : (pt ? '+ Seguir' : '+ Follow')}</span>
-          </button>;
+          </button>
+          {on && added === name && <TeamScope team={name} matches={matches} preferences={preferences} onScope={onScope} lang={lang} />}</Fragment>;
         })}
         {!shown.length && <p className="muted">{pt ? 'Nenhum resultado.' : 'No results.'}</p>}
       </div>

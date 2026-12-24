@@ -210,7 +210,7 @@ private fun MatchRow(m: Match, model: AppModel, showSport: Boolean, onOpen: (Mat
     val channels = m.channels.sortedByDescending(Channels::isFree)
     val label = "$time, ${words.team(m.home)} ${words.say("contra", "versus")} ${words.team(m.away)}, ${words.competition(m.competition)}, ${channels.joinToString { Channels.name(it) }}"
     val teams = @Composable {
-        for (team in listOf(m.home, m.away)) Text(words.team(team), color = if (model.choices.follows(team)) Ink.mine else Ink.text, style = MaterialTheme.typography.titleMedium)
+        for (team in listOf(m.home, m.away)) Text(words.team(team), color = if (model.choices.follows(team, m)) Ink.mine else Ink.text, style = MaterialTheme.typography.titleMedium)
         val detail = listOfNotNull(if (showSport) words.sport(m.sport) else null, words.competition(m.competition).takeIf { it != m.sport }, m.squad?.let(words::squad), if (m.women) words.say("Feminino", "Women") else null)
         Text(detail.distinct().joinToString(", "), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
     }

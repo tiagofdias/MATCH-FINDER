@@ -58,6 +58,26 @@ class DataTest {
         assertEquals(Choices(), c.toggle("Vitória SC").toggle("Portugal"))
     }
 
+    @Test fun `a club can be followed for only some of its teams`() {
+        fun row(id: Int, sport: String = "Futebol", women: Boolean = false, squad: String? = null) = Match(id, "Benfica", "Sporting", at, listOf("BTV"), "Liga", sport, women, squad, false, null, emptyMap(), emptyList(), null)
+        val football = row(1)
+        val others = listOf(row(2, "Basquetebol"), row(3, women = true), row(4, squad = "Sub-19"))
+        val all = Choices().toggle("Benfica")
+        val senior = all.withScope("Benfica", Scope(setOf("Futebol"), women = false, youth = false))
+        assertTrue((others + football).all(all::follows))
+        assertTrue(senior.follows(football))
+        assertTrue(others.none(senior::follows))
+        assertTrue(others.all(senior.toggle("Sporting")::follows))
+        assertEquals("Futebol, masculinas, seniores", pt.scope(senior.scope("Benfica")))
+        fun story(title: String, sport: String = "Futebol") = Article("1", title, "", "https://x.pt", at, "X", sport, null, listOf("x"))
+        assertTrue(senior.follows(story("Benfica vence")))
+        assertTrue(listOf(story("Benfica vence", "Futsal"), story("Benfica: equipa feminina vence"), story("Sub-19 do Benfica empatam")).none(senior::follows))
+        val store = ChoiceStore(ApplicationProvider.getApplicationContext())
+        store.save(senior)
+        assertEquals(senior.scopes, store.load().scopes)
+        assertEquals(emptyMap<String, Scope>(), senior.toggle("Benfica").scopes)
+    }
+
     @Test fun `channels know if they are free and where to watch`() {
         val m = parseGuide(guideJson(game(1, "A", "B", at))).matches[0]
         assertTrue(Channels.isFree("RTP 1")); assertTrue(Channels.isFree("SPORT TV+")); assertFalse(Channels.isFree("SPORT TV 1")); assertFalse(Channels.isFree("DAZN 2"))

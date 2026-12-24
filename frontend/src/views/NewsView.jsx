@@ -3,7 +3,7 @@ import NewsCard from '../components/NewsCard';
 import ArticleReader from '../components/ArticleReader';
 import MatchFilters from '../components/MatchFilters';
 import { orderSports } from '../utils/sports';
-import { articleMatchesTeams, fold } from '../utils/preferences';
+import { fold, isFollowedArticle } from '../utils/preferences';
 
 const PAGE = 21;
 
@@ -27,9 +27,9 @@ export default function NewsView({ news, lang, preferences }) {
   const list = useMemo(() => {
     const q = fold(query);
     return articles.filter(a => (sport === 'all' || a.sport === sport)
-      && (!mineOnly || articleMatchesTeams(a, following))
+      && (!mineOnly || isFollowedArticle(a, preferences))
       && (!q || fold(`${a.title} ${a.snippet} ${a.source}`).includes(q)));
-  }, [articles, sport, mineOnly, following.join('|'), query]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [articles, sport, mineOnly, preferences, query]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const choose = s => { setSport(s); setShown(PAGE); };
   const page = list.slice(0, shown);
