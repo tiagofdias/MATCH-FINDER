@@ -341,9 +341,9 @@ def should_include(title: str, competition: str | None = None, extra: dict | Non
     
     # TV broadcasts (XMLTV) must contain a live indicator (e.g. 'Direto', 'Ao Vivo', 'Live')
     # in the title, subtitle, or description. Otherwise, it is a replay/rerun of a past match.
-    # Exception: YouTube / LivemodeTV streams are inherently live.
+    # Exception: YouTube streams and RTP's own transmission calendar are inherently live.
     source = extra.get("source", "")
-    if source not in ("youtube", "rtp_youtube"):
+    if source not in ("youtube", "rtp_youtube", "rtp"):
         # Generalist channels (RTP, SIC, TVI) broadcast sports almost exclusively live.
         # We can bypass the live indicator requirement for them.
         channel = extra.get("channel", "")

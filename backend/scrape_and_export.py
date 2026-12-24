@@ -16,7 +16,7 @@ from pathlib import Path
 # Add backend directory to path so imports work correctly
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
-from app.scheduler import _run_scrape_cycle
+from app.scheduler import LAST_STREAMS, _run_scrape_cycle
 from app.models import MATCHES
 from app.config import settings
 
@@ -252,7 +252,7 @@ async def main():
     if not exported_matches:
         logger.warning('No verified fixtures; building the schedule from the TV guide')
         from app.tv_guide_fallback import fetch_schedule
-        exported_matches, withheld = await fetch_schedule(published_matches())
+        exported_matches, withheld = await fetch_schedule(published_matches(), LAST_STREAMS)
         outcome = 'exported from TV guide'
     
     groups = group_by_date(exported_matches)
