@@ -32,11 +32,11 @@ def nodes():
     raise SystemExit('Could not read the screen')
 
 
-def find(text, wait=30, last=False):
-    """Waits for something on screen whose text or description contains `text`."""
+def find(text, wait=30, last=False, exact=False):
+    """Waits for something on screen whose text or description contains `text`, or is `text` when exact."""
     end = time.time() + wait
     while time.time() < end:
-        hits = [b for t, d, b in nodes() if text in t or text in d]
+        hits = [b for t, d, b in nodes() if (text in (t, d) if exact else text in t or text in d)]
         if hits:
             return hits[-1 if last else 0]
         time.sleep(1)
@@ -99,10 +99,10 @@ tap('Back')
 tap('Favourites', last=True)
 tap('Choose teams')
 tap('Aston Villa' if any('Aston Villa' in t for t, _, _ in nodes()) else 'Follow')
-time.sleep(1.5)
+time.sleep(5)
 if any('Allow' == t for t, _, _ in nodes()):
     shot('9-permission')
-    tap('Allow')
+    tap('Allow', exact=True)
 shot('10-picker')
 tap('Done')
 shot('11-favourites')
