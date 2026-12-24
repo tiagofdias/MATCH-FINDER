@@ -163,7 +163,7 @@ fun GamesScreen(model: AppModel, onOpen: (Match) -> Unit) {
 @Composable
 private fun Footnote(guide: Guide, broadcast: Boolean, zone: ZoneId) {
     val words = LocalWords.current
-    val about = if (broadcast) words.say("A hora é a do início da transmissão; o jogo pode começar uns minutos depois. ", "Times are when the broadcast starts; the game may start a few minutes later. ") else ""
+    val about = if (broadcast) words.say("Nalguns jogos só há a hora do início da transmissão na TV; abra o jogo para ver quais. ", "For some games only the TV broadcast start is known; open a game to check. ") else ""
     val updated = guide.updated?.let { words.say("Atualizado a ", "Updated ") + words.dateTime(it, zone) + "." }.orEmpty()
     Text(about + updated, Modifier.padding(top = 18.dp), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
 }
