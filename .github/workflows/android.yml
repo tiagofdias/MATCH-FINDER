@@ -51,6 +51,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           TOOLS="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$TOOLS/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
+          export ANDROID_AVD_HOME="$HOME/avd" && mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$TOOLS/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7
           "$ANDROID_HOME/emulator/emulator" -accel-check || true
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -memory 3072 -gpu swiftshader_indirect > emulator.log 2>&1 &
