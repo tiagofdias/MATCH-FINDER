@@ -18,12 +18,13 @@ android {
     namespace = "com.tiagofdias.matchfinder"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.tiagofdias.matchfinder"
+        // Not the old app's id: Android refuses to install over what an app signed with another key left behind.
+        applicationId = "com.tiagofdias.matchfinder.app"
         minSdk = 26
         targetSdk = 35
         // Raise both for every published APK, and versionCode in frontend/public/app-version.json too.
-        versionCode = 5
-        versionName = "2.1"
+        versionCode = 6
+        versionName = "2.2"
     }
     // The signing key comes from environment variables and is never stored in the repository.
     val keystore = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -33,6 +34,9 @@ android {
             storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
             keyAlias = System.getenv("ANDROID_KEY_ALIAS")
             keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
         }
     }
     buildTypes {

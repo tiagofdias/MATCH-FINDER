@@ -11,7 +11,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-APP = 'com.tiagofdias.matchfinder'
+APP = 'com.tiagofdias.matchfinder.app'
 apk, folder = sys.argv[1:3]
 os.makedirs(folder, exist_ok=True)
 
@@ -62,7 +62,7 @@ def shot(name):
 
 print(adb('install', '-r', apk))
 adb('logcat', '-c')
-adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
+adb('shell', 'am', 'start', '-W', '-n', f'{APP}/com.tiagofdias.matchfinder.MainActivity')
 find('Search', wait=60)
 shot('1-today')
 # The first coming day that has games, as the day strip says it.
