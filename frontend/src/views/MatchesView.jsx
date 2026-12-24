@@ -100,7 +100,7 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
       <nav className="days" ref={strip} aria-label={pt ? 'Dia' : 'Day'}>
         {days.map(d => <button key={d.key} type="button" className={`day ${d.count ? '' : 'day--none'}`} aria-pressed={d.key === day} onClick={() => setDay(d.key)}
           aria-label={`${dayLabel(d.key, lang, timezone)}, ${n(d.count, pt ? 'jogo' : 'game', pt ? 'jogos' : 'games')}`}>
-          <span className="day__name">{d.key === today ? (pt ? 'Hoje' : 'Today') : weekday(d.key)}</span>
+          <span className="day__name">{d.key === today ? (pt ? 'Hoje' : 'Today') : <>{weekday(d.key).slice(0, 3)}<span className="day__rest">{weekday(d.key).slice(3)}</span></>}</span>
           <span className="day__num">{dayNum(d.key)}</span>
         </button>)}
       </nav>

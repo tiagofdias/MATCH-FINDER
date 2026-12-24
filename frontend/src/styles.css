@@ -271,7 +271,9 @@ dialog.dialog::backdrop { background: rgb(29 37 80 / 45%); }
   .toast { bottom: calc(var(--tab-h) + .75rem + env(safe-area-inset-bottom)); }
 
   .days { margin: 0 -1rem; padding: .1rem 1rem .6rem; }
-  .day { flex: 0 0 3.25rem; }
+  .days { gap: .2rem; }
+  .day { flex: 1 0 3rem; }
+  .day__rest { display: none; }
   .heading { flex-direction: column; margin: 1rem 0 .9rem; gap: 0; }
   .heading h1 { font-size: 2.25rem; }
   .heading p { min-height: 1.5rem; line-height: 1.5rem; }
