@@ -65,12 +65,6 @@ jobs:
             sleep 5
           done
           cat emulator.log; df -h .; exit 1
-      - name: Install the published APK (temporary)
-        run: |
-          A="$ANDROID_HOME/platform-tools/adb"
-          curl -sSfLo p.apk https://github.com/tiagofdias/MATCH-FINDER/releases/download/app-v2.1-5/match-finder.1.apk
-          sha256sum p.apk; $A shell getprop ro.build.version.release; $A install p.apk; $A shell pm list packages tiagofdias
-          $A shell am start -W -n com.tiagofdias.matchfinder/.MainActivity; $A uninstall com.tiagofdias.matchfinder
       - name: Build the APK
         working-directory: android
         run: ./gradlew assembleRelease -PtestSigning
