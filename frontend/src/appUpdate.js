@@ -14,15 +14,15 @@ function showBanner({ versionCode, apkUrl }) {
   const bar = document.createElement('div');
   bar.setAttribute('role', 'status');
   bar.style.cssText = 'position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2147483647;'
-    + 'display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:12px;background:#1c4535;color:#f3f7ee;'
-    + 'font:500 15px/1.35 system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);border:1px solid #3a6b56;';
+    + 'display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:12px;background:#1d2550;color:#fff;'
+    + 'font:500 15px/1.35 system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);border:1px solid #1d2550;';
   const text = document.createElement('span');
   text.style.flex = '1';
   text.textContent = pt ? 'Há uma nova versão da app.' : 'A new version of the app is available.';
   const update = document.createElement('a');
   update.href = apkUrl;
   update.textContent = pt ? 'Atualizar' : 'Update';
-  update.style.cssText = 'padding:10px 16px;border-radius:10px;background:#ffd84a;color:#241c00;font-weight:700;text-decoration:none;white-space:nowrap;';
+  update.style.cssText = 'padding:10px 16px;border-radius:10px;background:#cfe3f8;color:#1d2550;font-weight:700;text-decoration:none;white-space:nowrap;';
   const later = document.createElement('button');
   later.type = 'button';
   later.textContent = '×';

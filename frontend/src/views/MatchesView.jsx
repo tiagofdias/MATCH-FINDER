@@ -6,6 +6,7 @@ import ArticleReader from '../components/ArticleReader';
 import { timeAgo } from '../components/NewsCard';
 import { sportLabel, translateTeam } from '../utils/translate';
 import { filterMatches } from '../utils/matchFilters';
+import { channelName } from '../utils/channels';
 import { guideDays } from '../utils/guideDays';
 import { getMatchStatus, isBroadcastTime } from '../utils/matchUtils';
 import { isFollowedMatch } from '../utils/preferences';
@@ -142,7 +143,7 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
             {mine.length ? <ul className="agenda">{mine.map(m => <li key={m.id}>
               <span className="agenda__when">{dayLabel(dayKey(m.kickoff_time, timezone), lang, timezone).split(',')[0]} <b>{time(m.kickoff_time)}</b></span>
               <span className="agenda__what">{translateTeam(m.home_team, lang)} – {translateTeam(m.away_team, lang)}</span>
-              <span className="muted">{m.channels.join(', ')}</span>
+              <span className="muted">{m.channels.map(channelName).join(', ')}</span>
             </li>)}</ul>
               : <p className="muted">{pt ? 'Siga as suas equipas e os jogos delas aparecem aqui.' : 'Follow your teams and their games appear here.'}</p>}
             <button type="button" className="link" onClick={() => onGo('favoritos')}>{mine.length ? (pt ? 'Ver todos os favoritos' : 'All favourites') : (pt ? 'Escolher equipas' : 'Choose teams')}</button>

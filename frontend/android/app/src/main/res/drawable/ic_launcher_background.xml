@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The pitch green of the website and of icon.svg. -->
+<!-- The sky colour of the website and of icon.svg. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#17402f" />
+    <solid android:color="#cfe3f8" />
 </shape>

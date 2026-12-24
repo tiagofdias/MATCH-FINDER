@@ -40,6 +40,7 @@ export default function FavouritesView({ matches, news, lang, timezone, preferen
   return (
     <>
       <header className="heading"><h1>{pt ? 'Favoritos' : 'Favourites'}</h1><p>{games.length} {games.length === 1 ? (pt ? 'jogo' : 'game') : (pt ? 'jogos' : 'games')}</p></header>
+      {followed.length > 0 && <MatchFilters defaultSport="all" lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />}
       <div className="follow-bar">
         {preferences.favoriteTeams.map(n => chip('favoriteTeams', n))}
         {preferences.favoriteNations.map(n => chip('favoriteNations', n))}
@@ -47,7 +48,6 @@ export default function FavouritesView({ matches, news, lang, timezone, preferen
           <Icon name="plus" size={17} />{teams.length ? (pt ? 'Mais equipas' : 'More teams') : (pt ? 'Escolher equipas' : 'Choose teams')}</button>
       </div>
 
-      {followed.length > 0 && <MatchFilters defaultSport="all" lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />}
       {byDay.length === 0 && <div className="empty">
         <p className="empty__title">{followed.length ? (pt ? 'Nenhum jogo com estes filtros' : 'No games match these filters') : teams.length ? (pt ? 'As suas equipas não têm jogos na TV nos próximos dias' : 'Your teams have no games on TV in the coming days') : (pt ? 'Ainda não segue nenhuma equipa' : 'You do not follow any team yet')}</p>
         <p className="muted">{followed.length ? (pt ? 'Mude os filtros para ver mais jogos.' : 'Change the filters to see more games.') : (pt ? 'Os jogos das equipas que escolher aparecem aqui, com o canal e a hora.' : 'Games of the teams you choose appear here, with channel and time.')}</p>

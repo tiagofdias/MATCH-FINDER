@@ -5,7 +5,7 @@ import Icon from './Icon';
  * Native modal dialog: centred on a computer, a sheet from the bottom edge on a phone.
  * Esc and the phone's Back button close it, and keyboard focus stays inside while it is open.
  */
-export default function Dialog({ open, onClose, title, closeLabel, className = '', children }) {
+export default function Dialog({ open, onClose, title, eyebrow, closeLabel, className = '', children }) {
   const ref = useRef(null);
   const titleId = useId();
   const close = useRef(onClose);
@@ -42,7 +42,10 @@ export default function Dialog({ open, onClose, title, closeLabel, className = '
       onClick={e => { if (e.target === ref.current) onClose(); }}>
       {open && <>
         <div className="dialog__head">
-          <h2 className="dialog__title" id={titleId}>{title}</h2>
+          <div className="dialog__heading">
+            {eyebrow && <p>{eyebrow}</p>}
+            <h2 className="dialog__title" id={titleId}>{title}</h2>
+          </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={closeLabel}><Icon name="close" size={20} /></button>
         </div>
         <div className="dialog__body">{children}</div>

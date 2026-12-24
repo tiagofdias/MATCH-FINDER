@@ -29,10 +29,6 @@ const sectionFromHash = () => {
   return SECTIONS.some(s => s.id === id) ? id : 'jogos';
 };
 
-/** The centre circle of a pitch, with a play sign for the ball. Also the app icon. */
-const Mark = () => <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
-  <path d="M0 16h5.5M26.5 16H32" /><circle cx="16" cy="16" r="10.5" /><path className="mark__play" d="M13 10.8v10.4l8.4-5.2z" /></svg>;
-
 export default function App() {
   const [settings, updateSettings] = useSettings();
   const lang = settings.lang;
@@ -112,7 +108,7 @@ export default function App() {
       <header className="masthead">
         <div className="masthead__inner">
           <button type="button" className="wordmark" onClick={() => go('jogos')} aria-label="Match Finder">
-            <Mark />Match Finder
+            Match Finder
           </button>
           <nav className="nav" aria-label={pt ? 'Secções' : 'Sections'}>{SECTIONS.map(s => navItem(s, 'nav__link'))}</nav>
           <button type="button" className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label={pt ? 'Definições' : 'Settings'} title={pt ? 'Definições' : 'Settings'}><Icon name="settings" size={22} /></button>

@@ -83,33 +83,5 @@ export function isChannelCanalAberto(ch) {
   return true;
 }
 
-/** Broadcaster brand block (background / text), so a channel is recognised before it is read. */
-const BRAND = {
-  sporttv: ['#ff6a13', '#1f0b00'],
-  rtp: ['#1f5fe0', '#fff'],
-  sic: ['#e4002b', '#fff'],
-  tvi: ['#5b2d90', '#fff'],
-  dazn: ['#f8fc00', '#0c0c0c'],
-  canal11: ['#5fd38f', '#04210f'],
-  livemode: ['#d9123a', '#fff'],
-  btv: ['#c8102e', '#fff'],
-  vplus: ['#2cc3d3', '#02272b'],
-  portocanal: ['#00337f', '#fff'],
-  sportingtv: ['#e9f5e4', '#00592c'],
-  abolatv: ['#d0021b', '#fff'],
-  default: ['#dfe7e0', '#10271d'],
-};
-export function getChannelBrand(ch) {
-  const u = ch.toUpperCase();
-  if (u.includes('PORTO CANAL')) return BRAND.portocanal;
-  if (u.includes('SPORTING TV')) return BRAND.sportingtv;
-  if (u.includes('A BOLA')) return BRAND.abolatv;
-  if (/^RTP/.test(u)) return BRAND.rtp;
-  return BRAND[getChannelVariant(ch)] || BRAND.default;
-}
-
-/** "SPORT TV 1" → SPORT TV + 1, so the number can be read across the room. */
-export function splitChannel(ch) {
-  const m = ch.trim().match(/^(.*?\D)\s*(\d{1,2}\+?|\+)$/);
-  return m && !/^V\+?$/i.test(m[1]) ? { name: m[1].trim(), number: m[2] } : { name: ch.trim(), number: '' };
-}
+/** "SPORT TV 1" as people write it: "Sport TV 1". */
+export const channelName = ch => ch.trim().replace(/^SPORT TV/i, 'Sport TV');

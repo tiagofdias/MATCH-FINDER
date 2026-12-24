@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { checkForAppUpdate } from './appUpdate';
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/urbanist/wght.css';
 import './styles.css';
 import './utils/install';
 

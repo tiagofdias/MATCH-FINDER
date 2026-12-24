@@ -39,11 +39,12 @@ export default function MatchSheet({ match, channels, open, onClose, lang, timez
 
   return (
     <Dialog open={open} onClose={onClose} className="sheet" closeLabel={pt ? 'Fechar' : 'Close'}
+      eyebrow={match.competition ? shortCompetition(translateCompetition(match.competition, lang)) : (pt ? 'Jogo particular' : 'Friendly')}
       title={<><span>{home}</span> <span>{away}</span></>}>
       <p className="sheet__when"><b>{time}</b> {date}<br />
         <span className={live ? 'is-live' : 'muted'}>{live ? (pt ? 'A decorrer agora' : 'In progress') : startsIn(match.kickoff_time, pt)}</span></p>
-      <p className="muted">{match.competition ? shortCompetition(translateCompetition(match.competition, lang)) : (pt ? 'Jogo particular' : 'Friendly')}
-        {isBroadcastTime(match) && (pt ? '. A hora é a do início da transmissão; o jogo pode começar uns minutos depois.' : '. The time is when the broadcast starts; the game may kick off a few minutes later.')}</p>
+      {isBroadcastTime(match) && <p className="muted">
+        {pt ? 'A hora é a do início da transmissão; o jogo pode começar uns minutos depois.' : 'The time is when the broadcast starts; the game may kick off a few minutes later.'}</p>}
 
       <div className="sheet__channels">{channels.map(ch => <ChannelPill key={ch} channel={ch} lang={lang} variant="wide"
         streamUrl={match.broadcast_urls?.[ch] || match.stream_url} exactStreamUrl={match.broadcast_urls?.[ch]} />)}</div>

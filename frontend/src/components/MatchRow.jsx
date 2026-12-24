@@ -1,4 +1,4 @@
-/** One game: time, teams, and the channel as a coloured tile. Touching it opens the details. */
+/** One game: time, teams and channel. Touching it opens the details. */
 import { memo, useState } from 'react';
 import ChannelPill from './ChannelPill';
 import MatchSheet from './MatchSheet';
