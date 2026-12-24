@@ -104,7 +104,7 @@ def load_existing_matches():
         count = 0
         for group in data.get("groups", []):
             for m in group.get("matches", []):
-                if m.get("time_basis") == "broadcast":
+                if m.get("time_basis"):
                     continue  # Rebuilt from the TV guide; it must not compete with a zerozero fixture.
                 # Parse datetime from ISO string
                 kickoff_time = datetime.fromisoformat(m["kickoff_time"])
@@ -168,7 +168,7 @@ def drop_violations(matches):
     return kept, dropped
 
 
-def report_run(outcome, total=0, withheld=(), dropped=()):
+def report_run(outcome, total=0, withheld=(), dropped=(), official=0):
     """Explain the run on the GitHub Actions summary page (the logs of a private repo are
     not visible from outside). Prints a notice when the guide was refreshed and a warning,
     with the likely cause, when the previous guide was kept."""
@@ -186,7 +186,7 @@ def report_run(outcome, total=0, withheld=(), dropped=()):
     if outcome == 'exported':
         line = f"::notice title=Guide refreshed::{total} games exported. {detail}"
     elif outcome == 'exported from TV guide':
-        line = f"::warning title=Guide refreshed from the TV guide only::{total} games exported with broadcast times. {detail}"
+        line = f"::warning title=Guide refreshed from the TV guide only::{total} games exported, {official} with the official kickoff and the rest with broadcast times. {detail}"
     else:
         cause = ("zerozero blocked the runner (anti-bot page)" if zz.get('guide_blocked') or zz.get('fixture_blocked')
                  else "zerozero guide pages failed" if not zz.get('guide_ok')
@@ -310,7 +310,7 @@ async def main():
     if '--pending-only' in sys.argv:
         # CI runs backend/test_export_invariants.py on the pending file before it replaces the export.
         logger.info(f"Wrote {total} matches to {pending_path}; awaiting the export invariant check")
-        report_run(outcome, total, withheld, dropped)
+        report_run(outcome, total, withheld, dropped, sum(m.get('time_basis') != 'broadcast' for m in exported_matches))
         return
     from test_export_invariants import find_violations
     violations = find_violations(payload)
