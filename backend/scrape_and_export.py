@@ -104,6 +104,8 @@ def load_existing_matches():
         count = 0
         for group in data.get("groups", []):
             for m in group.get("matches", []):
+                if m.get("time_basis") == "broadcast":
+                    continue  # Rebuilt from the TV guide; it must not compete with a zerozero fixture.
                 # Parse datetime from ISO string
                 kickoff_time = datetime.fromisoformat(m["kickoff_time"])
                 if kickoff_time.tzinfo is not None:
@@ -152,7 +154,21 @@ def published_matches():
         return []
 
 
-def report_run(outcome, total=0, withheld=()):
+def drop_violations(matches):
+    """Leave out only the rows that break the export rules, so one bad listing cannot block the rest."""
+    from test_export_invariants import find_violations
+    kept, dropped = [], []
+    for match in matches:
+        problems = find_violations({'groups': [{'matches': kept + [match]}]})
+        if problems:
+            dropped.append(f"{match['home_team']} x {match['away_team']}")
+            logger.error(f'Left out of the export: {problems}')
+        else:
+            kept.append(match)
+    return kept, dropped
+
+
+def report_run(outcome, total=0, withheld=(), dropped=()):
     """Explain the run on the GitHub Actions summary page (the logs of a private repo are
     not visible from outside). Prints a notice when the guide was refreshed and a warning,
     with the likely cause, when the previous guide was kept."""
@@ -163,6 +179,8 @@ def report_run(outcome, total=0, withheld=()):
                 f" no data {zz.get('fixture_no_data', 0)}, date mismatch {zz.get('fixture_inconsistent', 0)},"
                 f" network errors {zz.get('fixture_errors', 0)})")
     detail = f"zerozero: {guide}; {zz.get('rows', 0)} TV rows; {fixtures}"
+    if dropped:
+        detail += f"; left out for breaking the export rules: {', '.join(dropped)}"
     if withheld:
         detail += f"; withheld, sport or gender unknown: {', '.join(withheld)}"
     if outcome == 'exported':
@@ -254,6 +272,7 @@ async def main():
         from app.tv_guide_fallback import fetch_schedule
         exported_matches, withheld = await fetch_schedule(published_matches())
         outcome = 'exported from TV guide'
+    exported_matches, dropped = drop_violations(exported_matches)
     
     groups = group_by_date(exported_matches)
     total = sum(len(g["matches"]) for g in groups)
@@ -283,7 +302,7 @@ async def main():
     
     if total == 0:
         logger.error('No games from zerozero or the TV guide; retaining previous export')
-        report_run('no verified fixtures', withheld=withheld)
+        report_run('no verified fixtures', withheld=withheld, dropped=dropped)
         return
     pending_path = output_path + '.pending'
     with open(pending_path, "w", encoding="utf-8") as f:
@@ -291,7 +310,7 @@ async def main():
     if '--pending-only' in sys.argv:
         # CI runs backend/test_export_invariants.py on the pending file before it replaces the export.
         logger.info(f"Wrote {total} matches to {pending_path}; awaiting the export invariant check")
-        report_run(outcome, total, withheld)
+        report_run(outcome, total, withheld, dropped)
         return
     from test_export_invariants import find_violations
     violations = find_violations(payload)
