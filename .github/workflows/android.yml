@@ -66,6 +66,18 @@ jobs:
         run: ./gradlew assembleRelease -PtestSigning
       - name: Walk through the app
         run: PATH="$PATH:$ANDROID_HOME/platform-tools" python3 android/phone-check.py android/app/build/outputs/apk/release/app-release.apk shots
+      - name: Print small copies of the pictures
+        if: always()
+        run: |
+          python3 -m venv v && v/bin/pip -q install pillow
+          v/bin/python - <<'EOF'
+          import base64, glob, io, os
+          from PIL import Image
+          for f in sorted(glob.glob('shots/*.png')):
+              i = Image.open(f).convert('RGB'); i.thumbnail((480, 1200)); b = io.BytesIO(); i.save(b, 'JPEG', quality=70)
+              t = base64.b64encode(b.getvalue()).decode()
+              for k in range(0, len(t), 4000): print('PIC', os.path.basename(f), t[k:k + 4000])
+          EOF
       - uses: actions/upload-artifact@v4
         if: always()
         with:
