@@ -4,6 +4,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// The Android that the tests run on. Gradle downloads it, because it retries and keeps a copy; Robolectric does neither.
+// Both versions are tied to the Robolectric version; a test that asks for another one says which file is missing.
+val androidForTests = listOf("14-robolectric-10818077-i7", "15-robolectric-12650502-i7").map {
+    configurations.detachedConfiguration(dependencies.create("org.robolectric:android-all-instrumented:$it")).apply { isTransitive = false }
+}
+val testAndroid = tasks.register<Sync>("testAndroid") {
+    from(androidForTests)
+    into(layout.buildDirectory.dir("test-android"))
+}
+
 android {
     namespace = "com.tiagofdias.matchfinder"
     compileSdk = 35
@@ -12,8 +22,8 @@ android {
         minSdk = 26
         targetSdk = 35
         // Raise both for every published APK, and versionCode in frontend/public/app-version.json too.
-        versionCode = 4
-        versionName = "2.0"
+        versionCode = 5
+        versionName = "2.1"
     }
     // The signing key comes from environment variables and is never stored in the repository.
     val keystore = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -49,6 +59,9 @@ android {
             it.maxParallelForks = 3
             it.maxHeapSize = "2g"
             it.systemProperty("robolectric.graphicsMode", "NATIVE")
+            it.dependsOn(testAndroid)
+            it.systemProperty("robolectric.offline", "true")
+            it.systemProperty("robolectric.dependency.dir", testAndroid.get().destinationDir.path)
             it.systemProperty("shots", System.getenv("SHOTS") ?: "")
             it.systemProperty("site", System.getenv("SITE_DATA") ?: "")
         }

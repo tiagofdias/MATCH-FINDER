@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
@@ -125,12 +128,23 @@ fun Choice(text: String, chosen: Boolean, onClick: () -> Unit, modifier: Modifie
     ) { Text(text, color = if (chosen) Color.White else Ink.text, style = MaterialTheme.typography.labelLarge) }
 }
 
+/** One line that gets smaller when it is too long, so "Wednesday" is never cut on a narrow phone. */
+@Composable
+private fun FittedTitle(title: String, style: TextStyle) = BoxWithConstraints {
+    val measurer = rememberTextMeasurer()
+    val size = remember(title, style, constraints.maxWidth, LocalDensity.current) {
+        generateSequence(1f) { it - .05f }.takeWhile { it > .55f }.map { style.fontSize * it }
+            .run { firstOrNull { measurer.measure(title, style.copy(fontSize = it), softWrap = false, maxLines = 1).size.width <= constraints.maxWidth } ?: last() }
+    }
+    Text(title, Modifier.semantics { heading() }, style = style.copy(fontSize = size), maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
 /** The page title with its line below, and the page's buttons on the right. The title gives way, never the buttons. */
 @Composable
 fun PageTitle(title: String, below: String?, modifier: Modifier = Modifier, actions: @Composable () -> Unit = {}) {
     Row(modifier.fillMaxWidth().padding(top = 6.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(title, Modifier.semantics { heading() }, style = if (bigText()) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            FittedTitle(title, if (bigText()) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall)
             if (below != null) Text(below, color = Ink.quiet, style = MaterialTheme.typography.bodyMedium)
         }
         Row(verticalAlignment = Alignment.CenterVertically) { actions() }

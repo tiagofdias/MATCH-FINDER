@@ -4,9 +4,14 @@ import android.app.AlarmManager
 import android.graphics.Bitmap
 import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -14,9 +19,13 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -79,6 +88,32 @@ class EnglishScreensTest : Screens() {
         rule.tap("Favourites"); shot("en-large-favourites")
     }
 
+    @Test @Config(qualifiers = "en-rGB-w360dp-h740dp-xhdpi") fun `day names and channels are never cut on a narrow phone`() = nothingIsCut("en-narrow")
+
+    @Test @Config(qualifiers = "en-rGB-w360dp-h740dp-xhdpi", fontScale = 1.2f) fun `nor with a larger text on the phone`() = nothingIsCut("en-narrow-larger")
+
+    private fun nothingIsCut(name: String) = open(Choices(portuguese = false)) {
+        val words = Words(false, WordData(app))
+        chooseDay(words)
+        // Today's place in the week decides which name shows, so go through all of them.
+        for (n in 1L..6L) {
+            val day = LocalDate.now().plusDays(n)
+            rule.onNode(hasContentDescription(words.date(day), substring = true)).performClick(); rule.waitForIdle()
+            val title = words.weekday(day, LocalDate.now())
+            rule.onAllNodes(hasText(title) and isHeading()).onFirst().assertWhole(title)
+        }
+        chooseDay(words); rule.waitForIdle()
+        if (System.getProperty("site").isNullOrEmpty()) for (channel in listOf("LivemodeTV", "RTP Desporto 2")) rule.onAllNodes(hasText(channel), useUnmergedTree = true).onFirst().assertWhole(channel)
+        else rule.onAllNodes(hasScrollToNodeAction()).run { for (i in fetchSemanticsNodes().indices) if (fetchSemanticsNodes()[i].config.contains(SemanticsProperties.VerticalScrollAxisRange)) runCatching { get(i).performScrollToNode(hasContentDescription("LivemodeTV", substring = true)) } }
+        shot(name)
+    }
+
+    private fun SemanticsNodeInteraction.assertWhole(text: String) {
+        val results = mutableListOf<TextLayoutResult>()
+        performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+        assertFalse("\"$text\" is cut", results.single().isLineEllipsized(0))
+    }
+
     @Test @Config(qualifiers = "en-rGB-w1000dp-h700dp-xhdpi") fun `English on a tablet`() = open(Choices(portuguese = false)) { chooseDay(Words(false, WordData(app))); shot("en-tablet") }
 }
 
@@ -96,7 +131,8 @@ abstract class Screens {
         else {
             File(site, "matches.json").writeText(guideJson(
                 game(1, "Aston Villa", "Leeds United", tomorrow), game(2, "Portugal", "Alemanha", tomorrow.plusSeconds(3600), "RTP 1", competition = "Taça de Portugal"),
-                game(3, "Brighton & Hove Albion", "Wolverhampton Wanderers", tomorrow.plusSeconds(3600), "SPORT TV 1"), game(4, "Lakers", "Celtics", tomorrow, sport = "Basquetebol")))
+                game(3, "Brighton & Hove Albion", "Wolverhampton Wanderers", tomorrow.plusSeconds(3600), "SPORT TV 1"), game(4, "Lakers", "Celtics", tomorrow, sport = "Basquetebol"),
+                game(5, "Hull City", "Liverpool", tomorrow, "LivemodeTV"), game(6, "Kilmarnock", "Rangers", tomorrow, "RTP Desporto 2")))
             File(site, "news.json").writeText("""[{"id":"n1","title":"Aston Villa vence","link":"https://x.pt/1","snippet":"s","pubDate":"${Instant.now()}","source":"O Jogo","sport":"Futebol","image":null,"paragraphs":["Texto da notícia."]}]""")
             File(site, "newspapers.json").writeText("""{"${LocalDate.now()}":[{"name":"A Bola","slug":"a-bola","image":"https://a.it/t.webp","country":"PT","category":"desporto"}]}""")
         }
