@@ -2,8 +2,9 @@
 
 zerozero answers GitHub's runners with an anti-bot page, so the automatic refresh cannot
 rely on it. The TV guide names the game, the channel and when the *broadcast* starts, which
-is not a verified kickoff: every row is exported with `time_basis: "broadcast"` and
-`kickoff_verified: false`, and the site labels its time accordingly.
+is not a verified kickoff: rows start with `time_basis: "broadcast"` and `kickoff_verified: false`,
+and the site labels their time accordingly. official_kickoffs.py then sets the real kickoff
+(`time_basis: "official"`) on the games it finds in a public fixture list.
 
 The official streams the refresh already read (RTP Desporto and LivemodeTV on YouTube, RTP's own
 calendar) are added on top: a stream joins the one guide game it fits, with its link, or becomes
@@ -261,7 +262,7 @@ def build_schedule(events, previous=(), now=None, days=30, streams=()):
     def upcoming(row):
         return now - timedelta(hours=3) <= _when(row) <= now + timedelta(days=days)
     rows = [{**row, 'channels': list(row['channels'])} for row in previous
-            if row.get('kickoff_verified') and row.get('channels') and upcoming(row)]
+            if row.get('kickoff_verified') and not row.get('time_basis') and row.get('channels') and upcoming(row)]
     withheld = set()
     for event in events:
         row, reason = read_listing(event)
@@ -285,5 +286,7 @@ def build_schedule(events, previous=(), now=None, days=30, streams=()):
 
 
 async def fetch_schedule(previous=(), streams=()):
+    from app.official_kickoffs import with_official_kickoffs
     from app.scrapers.xmltv import XMLTVScraper
-    return build_schedule(await XMLTVScraper(feeds=GUIDE_FEEDS).fetch_schedule(), previous, streams=streams)
+    rows, withheld = build_schedule(await XMLTVScraper(feeds=GUIDE_FEEDS).fetch_schedule(), previous, streams=streams)
+    return await with_official_kickoffs(rows), withheld

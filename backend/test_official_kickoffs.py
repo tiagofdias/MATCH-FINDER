@@ -1,0 +1,89 @@
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from app.official_kickoffs import apply_kickoffs, matchday_file, read_espn, read_matchday
+from app.tv_guide_fallback import build_schedule
+from test_export_invariants import find_violations
+
+PATH = 'data/POR_2_liga-portugal-2/fixtures_2627.csv'
+
+
+def row(home='Benfica', away='Sporting', start='2026-12-29T20:25:00+00:00', channel='Benfica TV', **extra):
+    return {**dict(id=7, home_team=home, away_team=away, kickoff_time=start, time_basis='broadcast', kickoff_verified=False,
+                   classification_verified=True, kickoff_source_url=None, channels=[channel], sport='Futebol',
+                   gender='Masculino', squad=None, competition='Liga Portugal', stream_url=None, broadcast_urls={},
+                   broadcast_evidence=[{'channel': channel}], broadcast_start_times={channel: start}), **extra}
+
+
+def event(home='Benfica', away='Sporting CP', date='2026-12-29T20:45Z', status='STATUS_SCHEDULED', number=1, valid=True):
+    sides = [{'homeAway': side, 'team': {'displayName': name}} for side, name in (('home', home), ('away', away))]
+    return {'date': date, 'status': {'type': {'name': status}}, 'links': [{'href': f'https://www.espn.com/game/{number}'}],
+            'competitions': [{'timeValid': valid, 'competitors': sides}]}
+
+
+def football(*events):
+    return {'soccer/all': read_espn({'events': list(events)})}
+
+
+class OfficialKickoffTests(unittest.TestCase):
+    def test_official_kickoff_replaces_the_broadcast_start(self):
+        [game] = apply_kickoffs([row()], football(event()))
+        self.assertEqual(game['kickoff_time'], '2026-12-29T20:45:00+00:00')
+        self.assertTrue(game['kickoff_verified'] and game['kickoff_source_url'].startswith('https://'))
+        self.assertEqual((game['time_basis'], game['id']), ('official', 7))
+        self.assertEqual(game['broadcast_start_times'], {'Benfica TV': '2026-12-29T20:25:00+00:00'})
+
+    def test_game_stays_on_broadcast_time_without_a_sure_fixture(self):
+        for name, events in {
+            'nothing listed': [], 'other clubs': [event('Porto', 'Nacional')], 'reserves': [event('Benfica B', 'Sporting CP B')],
+            'one club only': [event('Benfica', 'Braga')], 'another day': [event(date='2026-12-30T20:45Z')],
+            'postponed': [event(status='STATUS_POSTPONED')], 'time not set': [event(valid=False)],
+            'two candidates': [event(), event(date='2026-12-29T21:00Z', number=2)],
+        }.items():
+            with self.subTest(name):
+                [game] = apply_kickoffs([row()], football(*events))
+                self.assertEqual((game['time_basis'], game['kickoff_verified'], game['kickoff_time']),
+                                 ('broadcast', False, '2026-12-29T20:25:00+00:00'))
+
+    def test_women_and_youth_never_take_a_mens_kickoff(self):
+        for extra in ({'gender': 'Feminino'}, {'squad': 'Sub-19'}):
+            self.assertEqual(apply_kickoffs([row(**extra)], football(event()))[0]['time_basis'], 'broadcast')
+
+    def test_one_recognised_club_is_enough_only_inside_a_single_league(self):
+        data = {'events': [event('Florida Panthers', 'Tampa Bay Lightning', '2026-12-26T23:00Z')]}
+        game = row('Florida Phantoms', 'Tampa Bay Lightning', '2026-12-26T22:58:00+00:00', 'SPORT TV 2',
+                   sport='Hóquei no Gelo', competition='Hóquei - NHL')
+        [found] = apply_kickoffs([game], {'hockey/nhl': read_espn(data, True)})
+        self.assertEqual(found['kickoff_time'], '2026-12-26T23:00:00+00:00')
+
+    def test_two_spellings_of_one_game_become_one_row(self):
+        rows = apply_kickoffs([row(), row('SL Benfica', 'Sporting CP', '2026-12-29T20:30:00+00:00', 'SPORT TV 1')],
+                              football(event()))
+        self.assertEqual([r['channels'] for r in rows], [['Benfica TV', 'SPORT TV 1']])
+
+    def test_kickoff_never_makes_the_export_gate_drop_a_game(self):
+        rows = [row('Arsenal', 'Chelsea', '2026-12-29T18:00:00+00:00', 'SPORT TV 1'),
+                row('Coimbrões', 'GDESSA', '2026-12-29T19:10:00+00:00', 'SPORT TV 1', sport='Basquetebol')]
+        rows = apply_kickoffs(rows, football(event('Arsenal', 'Chelsea', '2026-12-29T19:15Z')))
+        self.assertEqual(find_violations({'groups': [{'matches': rows}]}), [])
+        self.assertEqual(len(rows), 2)
+
+    def test_matchday_times_are_utc_plus_one_and_link_to_their_line(self):
+        text = 'gw,date,time,home,away\n16,2026-12-27,,A,B\n16,2026-12-27,12:00,Chaves,Torreense\n'
+        [fixture] = read_matchday(text, PATH)
+        self.assertEqual(fixture['kickoff'], datetime(2026, 12, 27, 11, tzinfo=timezone.utc))
+        self.assertTrue(fixture['url'].endswith(f'{PATH}?plain=1#L3'))
+        game = row('GD Chaves', 'Torreense', '2026-12-27T10:49:00+00:00', 'SPORT TV 1', competition='Liga Portugal 2')
+        self.assertEqual(matchday_file(game), PATH)
+        self.assertEqual(matchday_file({**game, 'kickoff_time': '2027-05-10T10:00:00+00:00'}), PATH)
+        self.assertEqual(matchday_file({**game, 'kickoff_time': '2027-08-10T10:00:00+00:00'}), PATH.replace('2627', '2728'))
+        self.assertEqual(apply_kickoffs([game], {PATH: [fixture]})[0]['time_basis'], 'official')
+
+    def test_next_refresh_rebuilds_the_row_so_a_moved_game_is_not_kept(self):
+        games = apply_kickoffs([row()], football(event()))
+        now = datetime.fromisoformat(games[0]['kickoff_time']) - timedelta(hours=1)
+        self.assertEqual(build_schedule([], games, now)[0], [])
+
+
+if __name__ == '__main__':
+    unittest.main()

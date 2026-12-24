@@ -51,6 +51,7 @@ jobs:
           python -m unittest discover -s backend -p test_export_invariants.py
           python -m unittest discover -s backend -p test_official_sources.py
           python -m unittest discover -s backend -p test_tv_guide_fallback.py
+          python -m unittest discover -s backend -p test_official_kickoffs.py
           python -m unittest discover -s backend -p test_use_published_schedule.py
           # If this run cannot refresh the guide, keep the list that is live, not the old committed one.
           curl -fsSL --max-time 60 "https://tiagofdias.github.io/MATCH-FINDER/matches.json?t=$(date +%s)" -o /tmp/matches.json || true
