@@ -46,6 +46,21 @@ class GuideTests(unittest.TestCase):
             listing('Charlotte Hornets x Philadelphia 76ERS - NBA (Direto)', when=(21, 23, 59)))
         self.assertEqual(rows, [])
 
+    def test_shows_around_the_game_are_not_the_game(self):
+        # Benfica TV, 29 Dec 2026: these three rows emptied the site for a day.
+        title = 'Benfica x Sporting CP - Primeira Liga (Direto)'
+        rows, _ = build(listing(f'Especial: {title}', 'Benfica TV', (29, 17, 34)), listing(title, 'Benfica TV', (29, 20, 25)),
+                        listing(f'Especial: {title}', 'Benfica TV', (29, 23, 0)))
+        self.assertEqual([r['kickoff_time'] for r in rows], ['2026-12-29T20:25:00+00:00'])
+        labelled, _ = build(listing('Basquetebol: Veneza x Roma - Eurocup (Direto)'), listing('Futebol Fem.: Benfica x Braga - Liga BPI (Direto)', 'Benfica TV'))
+        self.assertEqual({(r['home_team'], r['sport'], r['gender']) for r in labelled},
+                         {('Veneza', 'Basquetebol', 'Masculino'), ('Benfica', 'Futebol', 'Feminino')})
+
+    def test_repeat_marked_live_is_dropped_but_the_next_meeting_stays(self):
+        title = 'Benfica x Sporting CP - Primeira Liga (Direto)'
+        rows, _ = build(listing(title, when=(30, 2, 0)), listing(title, when=(29, 20, 25)), listing(title, when=(31, 20, 25)))
+        self.assertEqual([r['kickoff_time'][:13] for r in rows], ['2026-12-29T20', '2026-12-31T20'])
+
     def test_two_operators_describe_one_game_once(self):
         rows, _ = build(
             listing('Inter x Lazio - Supertaça de Itália (Direto)', 'SPORT TV3', (22, 19, 50)),
@@ -83,6 +98,12 @@ class GuideTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_one_bad_row_does_not_block_the_others(self):
+        rows, _ = build(listing('Sporting x Estoril Praia - Primeira Liga (Direto)'), listing('Inter x Lazio - Serie A (Direto)', 'SPORT TV3'))
+        kept, dropped = scrape_and_export.drop_violations([*rows, dict(rows[0], id=1)])
+        self.assertEqual((kept, dropped), (rows, ['Sporting x Estoril Praia']))
+        self.assertEqual(find_violations({'groups': [{'matches': kept}]}), [])
+
     def test_export_uses_the_guide_when_zerozero_gives_nothing(self):
         async def no_scrape():
             return {'status': 'retained_previous'}

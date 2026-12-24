@@ -35,6 +35,7 @@ LIVE = re.compile(r'\b(?:direto|directo|ao vivo)\b', re.I)
 MATCHUP = re.compile(r'\s(?:x|vs\.?)\s', re.I)
 SAME_SLOT = timedelta(minutes=15)   # One linear channel, one game per slot (see test_export_invariants).
 SAME_GAME = timedelta(minutes=90)
+REPEAT_WINDOW = timedelta(hours=12)
 
 SPORT_WORDS = [
     ('Futsal', r'\bfutsal\b'),
@@ -117,9 +118,14 @@ def read_listing(event):
         return None, None
     if not should_include(event.title, None, extra):
         return None, None
-    # Drop the "Basquetebol:" label so it cannot become part of a club name.
     game = next((s for s in re.split(r'\s+[-–—]\s+', re.sub(r'\([^)]*\)', '', event.title)) if MATCHUP.search(s)), '')
-    teams = parse_teams_from_title(re.sub(r'^\s*[^:]{3,40}:\s*', '', game).strip())
+    label = re.match(r'\s*([^:]{3,40}):\s*', game)
+    if label:
+        # "Basquetebol: A x B" is a game; "Especial: A x B" is the show before or after it.
+        if categorise(label.group(1))[0] is None:
+            return None, None
+        game = game[label.end():]
+    teams = parse_teams_from_title(game.strip())
     if not teams or any(is_unresolved_team(t) or is_generic_placeholder_team(t) for t in teams):
         return None, None
     home, away = map(format_display_name, teams)
@@ -163,6 +169,19 @@ def _same_game(a, b):
             and fixture_teams_fit(a['home_team'], a['away_team'], b['home_team'], b['away_team']))
 
 
+def without_repeats(rows):
+    """The same clubs do not meet twice in a day: a later showing is a repeat, even when marked live."""
+    kept = []
+    # A verified game always outlives a guide row; otherwise the first showing is the live one.
+    for row in sorted(rows, key=lambda r: (not r.get('kickoff_verified'), _when(r))):
+        if not any(all(row.get(k) == other.get(k) for k in ('sport', 'gender', 'squad'))
+                   and (_when(row).date() == _when(other).date() or abs(_when(row) - _when(other)) < REPEAT_WINDOW)
+                   and fixture_teams_fit(row['home_team'], row['away_team'], other['home_team'], other['away_team'])
+                   for other in kept):
+            kept.append(row)
+    return sorted(kept, key=_when)
+
+
 def build_schedule(events, previous=(), now=None, days=30):
     """Games on now or later. `previous` (still-valid verified games) keep their verified kickoff.
     Returns (rows, names of competitions withheld because their category is unknown)."""
@@ -193,7 +212,7 @@ def build_schedule(events, previous=(), now=None, days=30):
             known['broadcast_start_times'] = {**known.get('broadcast_start_times', {}), **row['broadcast_start_times']}
     if withheld:
         logger.warning('TV guide: withheld, sport or gender unknown: %s', '; '.join(sorted(withheld)))
-    return sorted(rows, key=lambda r: r['kickoff_time']), sorted(withheld)
+    return without_repeats(rows), sorted(withheld)
 
 
 async def fetch_schedule(previous=()):
