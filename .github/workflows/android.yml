@@ -45,9 +45,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build the APK
-        working-directory: android
-        run: ./gradlew assembleRelease -PtestSigning
       - name: Start a phone
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
@@ -55,8 +52,17 @@ jobs:
           TOOLS="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$TOOLS/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
           echo no | "$TOOLS/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7
-          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
-          timeout 400 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          "$ANDROID_HOME/emulator/emulator" -accel-check || true
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -memory 3072 -gpu swiftshader_indirect > emulator.log 2>&1 &
+          for _ in $(seq 60); do
+            [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null)" = 1 ] && exit 0
+            kill -0 $! 2>/dev/null || break
+            sleep 5
+          done
+          cat emulator.log; df -h .; exit 1
+      - name: Build the APK
+        working-directory: android
+        run: ./gradlew assembleRelease -PtestSigning
       - name: Walk through the app
         run: PATH="$PATH:$ANDROID_HOME/platform-tools" python3 android/phone-check.py android/app/build/outputs/apk/release/app-release.apk shots
       - uses: actions/upload-artifact@v4
