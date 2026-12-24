@@ -10,7 +10,7 @@ Android 8 ou mais recente. O site continua a poder ser instalado a partir do bro
 
 ## Instalar
 
-`https://github.com/tiagofdias/MATCH-FINDER/releases/latest/download/match-finder.apk`
+`https://github.com/tiagofdias/MATCH-FINDER/releases/latest` (o ficheiro `.apk`). O `apkUrl` em `frontend/public/app-version.json` tem de ser o endereço exato desse ficheiro.
 
 Na primeira vez, o Android pede para permitir instalar aplicações do browser. Se ainda tiver a app antiga (até à versão 1.2), desinstale-a antes: foi assinada com outra chave.
 
