@@ -1,0 +1,403 @@
+{
+ "countries": {
+  "afeganistao": "Afghanistan",
+  "africa do sul": "South Africa",
+  "albania": "Albania",
+  "alemanha": "Germany",
+  "andorra": "Andorra",
+  "angola": "Angola",
+  "antigua e barbuda": "Antigua and Barbuda",
+  "arabia saudita": "Saudi Arabia",
+  "argelia": "Algeria",
+  "argentina": "Argentina",
+  "armenia": "Armenia",
+  "australia": "Australia",
+  "austria": "Austria",
+  "azerbaijao": "Azerbaijan",
+  "bahamas": "Bahamas",
+  "bahrein": "Bahrain",
+  "bangladesh": "Bangladesh",
+  "barbados": "Barbados",
+  "belgica": "Belgium",
+  "belize": "Belize",
+  "benin": "Benin",
+  "bermudas": "Bermuda",
+  "bielorrussia": "Belarus",
+  "bolivia": "Bolivia",
+  "bosnia-herzegovina": "Bosnia and Herzegovina",
+  "bosnia e herzegovina": "Bosnia and Herzegovina",
+  "botswana": "Botswana",
+  "brasil": "Brazil",
+  "bulgaria": "Bulgaria",
+  "burkina faso": "Burkina Faso",
+  "burundi": "Burundi",
+  "butao": "Bhutan",
+  "cabo verde": "Cape Verde",
+  "camaroes": "Cameroon",
+  "camboja": "Cambodia",
+  "canada": "Canada",
+  "cazaquistao": "Kazakhstan",
+  "chade": "Chad",
+  "chile": "Chile",
+  "china": "China",
+  "chipre": "Cyprus",
+  "colombia": "Colombia",
+  "comores": "Comoros",
+  "congo": "Congo",
+  "coreia do norte": "North Korea",
+  "coreia do sul": "South Korea",
+  "costa do marfim": "Ivory Coast",
+  "costa rica": "Costa Rica",
+  "croacia": "Croatia",
+  "cuba": "Cuba",
+  "curacao": "Curaçao",
+  "dinamarca": "Denmark",
+  "dominica": "Dominica",
+  "egito": "Egypt",
+  "el salvador": "El Salvador",
+  "emirados arabes unidos": "United Arab Emirates",
+  "equador": "Ecuador",
+  "eritreia": "Eritrea",
+  "eslovaquia": "Slovakia",
+  "eslovenia": "Slovenia",
+  "espanha": "Spain",
+  "estados unidos": "United States",
+  "estados unidos da america": "United States",
+  "eua": "USA",
+  "estonia": "Estonia",
+  "essuatini": "Eswatini",
+  "etiopia": "Ethiopia",
+  "fiji": "Fiji",
+  "filipinas": "Philippines",
+  "finlandia": "Finland",
+  "franca": "France",
+  "gabao": "Gabon",
+  "gambia": "Gambia",
+  "gana": "Ghana",
+  "georgia": "Georgia",
+  "gibraltar": "Gibraltar",
+  "granada": "Grenada",
+  "grecia": "Greece",
+  "guatemala": "Guatemala",
+  "guiana": "Guyana",
+  "guine": "Guinea",
+  "guine equatorial": "Equatorial Guinea",
+  "guine-bissau": "Guinea-Bissau",
+  "haiti": "Haiti",
+  "holanda": "Netherlands",
+  "honduras": "Honduras",
+  "hungria": "Hungary",
+  "iemen": "Yemen",
+  "ilhas faroe": "Faroe Islands",
+  "india": "India",
+  "indonesia": "Indonesia",
+  "inglaterra": "England",
+  "ira": "Iran",
+  "irao": "Iran",
+  "iraque": "Iraq",
+  "irlanda": "Ireland",
+  "irlanda do norte": "Northern Ireland",
+  "islandia": "Iceland",
+  "israel": "Israel",
+  "italia": "Italy",
+  "jamaica": "Jamaica",
+  "japao": "Japan",
+  "jordania": "Jordan",
+  "kosovo": "Kosovo",
+  "kuwait": "Kuwait",
+  "laos": "Laos",
+  "lesoto": "Lesotho",
+  "letonia": "Latvia",
+  "libano": "Lebanon",
+  "liberia": "Liberia",
+  "libia": "Libya",
+  "liechtenstein": "Liechtenstein",
+  "lituania": "Lithuania",
+  "luxemburgo": "Luxembourg",
+  "macau": "Macau",
+  "macedonia": "North Macedonia",
+  "macedonia do norte": "North Macedonia",
+  "madagascar": "Madagascar",
+  "malasia": "Malaysia",
+  "malawi": "Malawi",
+  "maldivas": "Maldives",
+  "mali": "Mali",
+  "malta": "Malta",
+  "marrocos": "Morocco",
+  "mauritania": "Mauritania",
+  "mauricia": "Mauritius",
+  "mexico": "Mexico",
+  "mocambique": "Mozambique",
+  "moldavia": "Moldova",
+  "moldova": "Moldova",
+  "mongolia": "Mongolia",
+  "montenegro": "Montenegro",
+  "namibia": "Namibia",
+  "nepal": "Nepal",
+  "nicaragua": "Nicaragua",
+  "niger": "Niger",
+  "nigeria": "Nigeria",
+  "noruega": "Norway",
+  "nova zelandia": "New Zealand",
+  "oma": "Oman",
+  "paises baixos": "Netherlands",
+  "panama": "Panama",
+  "papua-nova guine": "Papua New Guinea",
+  "paquistao": "Pakistan",
+  "paraguai": "Paraguay",
+  "pais de gales": "Wales",
+  "gales": "Wales",
+  "peru": "Peru",
+  "polonia": "Poland",
+  "porto rico": "Puerto Rico",
+  "portugal": "Portugal",
+  "qatar": "Qatar",
+  "quenia": "Kenya",
+  "quirguistao": "Kyrgyzstan",
+  "reino unido": "United Kingdom",
+  "republica checa": "Czech Republic",
+  "chequia": "Czechia",
+  "republica dominicana": "Dominican Republic",
+  "republica centro-africana": "Central African Republic",
+  "romenia": "Romania",
+  "ruanda": "Rwanda",
+  "russia": "Russia",
+  "santa lucia": "Saint Lucia",
+  "sao tome e principe": "São Tomé and Príncipe",
+  "senegal": "Senegal",
+  "serra leoa": "Sierra Leone",
+  "servia": "Serbia",
+  "singapura": "Singapore",
+  "siria": "Syria",
+  "somalia": "Somalia",
+  "sri lanka": "Sri Lanka",
+  "suazilandia": "Eswatini",
+  "sudao": "Sudan",
+  "sudao do sul": "South Sudan",
+  "suecia": "Sweden",
+  "suica": "Switzerland",
+  "suriname": "Suriname",
+  "tailandia": "Thailand",
+  "taiwan": "Taiwan",
+  "tanzania": "Tanzania",
+  "timor-leste": "Timor-Leste",
+  "togo": "Togo",
+  "tonga": "Tonga",
+  "trinidad e tobago": "Trinidad and Tobago",
+  "tunisia": "Tunisia",
+  "turquia": "Turkey",
+  "turquemenistao": "Turkmenistan",
+  "ucrania": "Ukraine",
+  "uganda": "Uganda",
+  "uruguai": "Uruguay",
+  "uzbequistao": "Uzbekistan",
+  "venezuela": "Venezuela",
+  "vietna": "Vietnam",
+  "vietname": "Vietnam",
+  "zambia": "Zambia",
+  "zimbabue": "Zimbabwe",
+  "escocia": "Scotland"
+ },
+ "competitions": [
+  [
+   "campeonato de elite futebol de praia",
+   "Beach Soccer Elite Championship"
+  ],
+  [
+   "campeonato voleibol da europa",
+   "European Volleyball Championship"
+  ],
+  [
+   "liga europeia masculina",
+   "European League"
+  ],
+  [
+   "liga europeia feminina",
+   "European League"
+  ],
+  [
+   "liga das nacoes",
+   "Nations League"
+  ],
+  [
+   "liga dos campeoes",
+   "Champions League"
+  ],
+  [
+   "liga europa",
+   "Europa League"
+  ],
+  [
+   "taca de portugal",
+   "Portuguese Cup"
+  ],
+  [
+   "campeonato do mundo",
+   "World Cup"
+  ],
+  [
+   "copa do mundo",
+   "World Cup"
+  ],
+  [
+   "campeonato da europa",
+   "European Championship"
+  ],
+  [
+   "campeonato europeu",
+   "European Championship"
+  ],
+  [
+   "futebol de praia",
+   "Beach Soccer"
+  ],
+  [
+   "fase de grupos",
+   "Group Stage"
+  ],
+  [
+   "jogo particular",
+   "Friendly"
+  ],
+  [
+   "da europa",
+   "European"
+  ],
+  [
+   "mundial",
+   "World Cup"
+  ],
+  [
+   "supertaca",
+   "Super Cup"
+  ],
+  [
+   "taca",
+   "Cup"
+  ],
+  [
+   "campeonato",
+   "Championship"
+  ],
+  [
+   "torneio",
+   "Tournament"
+  ],
+  [
+   "selecoes",
+   "National Teams"
+  ],
+  [
+   "selecao",
+   "National Team"
+  ],
+  [
+   "seniores",
+   "Senior"
+  ],
+  [
+   "juniores",
+   "Junior"
+  ],
+  [
+   "juvenis",
+   "Youth"
+  ],
+  [
+   "apuramento",
+   "Qualifying"
+  ],
+  [
+   "qualificacao",
+   "Qualifying"
+  ],
+  [
+   "eliminatoria",
+   "Playoff"
+  ],
+  [
+   "amigaveis",
+   "Friendlies"
+  ],
+  [
+   "amigavel",
+   "Friendly"
+  ],
+  [
+   "particular",
+   "Friendly"
+  ],
+  [
+   "feminino",
+   "Women's"
+  ],
+  [
+   "feminina",
+   "Women's"
+  ],
+  [
+   "masculino",
+   "Men's"
+  ],
+  [
+   "masculina",
+   "Men's"
+  ],
+  [
+   "europeu",
+   "European"
+  ],
+  [
+   "europeia",
+   "European"
+  ],
+  [
+   "futsal",
+   "Futsal"
+  ],
+  [
+   "andebol",
+   "Handball"
+  ],
+  [
+   "voleibol",
+   "Volleyball"
+  ],
+  [
+   "basquetebol",
+   "Basketball"
+  ],
+  [
+   "hoquei em patins",
+   "Roller Hockey"
+  ],
+  [
+   "hoquei no gelo",
+   "Ice Hockey"
+  ],
+  [
+   "hoquei",
+   "Hockey"
+  ],
+  [
+   "raguebi",
+   "Rugby"
+  ],
+  [
+   "futebol",
+   "Football"
+  ],
+  [
+   "praia",
+   "Beach"
+  ],
+  [
+   "liga escocesa",
+   "Scottish League"
+  ],
+  [
+   "camp. nacional",
+   "National Championship"
+  ]
+ ]
+}

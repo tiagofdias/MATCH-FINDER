@@ -20,7 +20,7 @@ export function normalizeText(str) {
 }
 
 /* Country names PT -> EN, keyed by normalizeText() of the Portuguese name. */
-const COUNTRIES = {
+export const COUNTRIES = {
   afeganistao: 'Afghanistan',
   'africa do sul': 'South Africa',
   albania: 'Albania',
@@ -391,7 +391,7 @@ export function genderLabel(gender, lang = 'pt') {
  * Competition vocabulary PT -> EN. Ordered: longest / most specific phrases
  * first, generic words last. Applied with Unicode-aware word boundaries.
  */
-const COMP_RULES = [
+export const COMP_RULES = [
   ['campeonato de elite futebol de praia', 'Beach Soccer Elite Championship'],
   ['campeonato voleibol da europa', 'European Volleyball Championship'],
   ['liga europeia masculina', 'European League'],

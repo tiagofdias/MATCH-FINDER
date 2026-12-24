@@ -1,57 +1,39 @@
-# App no telemóvel
+# App Android
 
-Há duas formas de ter o Match Finder como aplicação. Ambas mostram o mesmo design e atualizam-se sozinhas com o site.
+A app está em `android/` e é nativa (Kotlin e Jetpack Compose). Tem os seus próprios ecrãs, com o design do site, e não abre nenhuma página web. Lê os ficheiros que o site publica (`matches.json`, `news.json`, `newspapers.json`):
 
-## Instalar a partir do Chrome (sem APK nem chave)
+- **Jogos, notícias e capas novas** chegam à app sozinhos. A última lista fica guardada no telemóvel para quando não há internet.
+- **Lembretes:** o telemóvel avisa quando começa um jogo de uma equipa seguida, também com a app fechada.
+- **Mudanças de design ou funções novas da app** precisam de um APK novo. A app avisa "Há uma nova versão da app" e o APK instala-se por cima.
 
-Abrir `https://tiagofdias.github.io/MATCH-FINDER/` no Chrome do Android e tocar em **Instalar** na faixa que aparece por cima dos jogos, ou em **Definições → Instalar o Match Finder**. No iPhone: Safari → Partilhar → Adicionar ao ecrã principal.
+Android 8 ou mais recente. O site continua a poder ser instalado a partir do browser, também no iPhone (Safari → Partilhar → Adicionar ao ecrã principal).
 
-- Abre em ecrã inteiro, com ícone próprio. Manter o ícone premido dá atalhos para Favoritos, Notícias e Jornais.
-- Sem internet, mostra os últimos jogos, notícias e lista de jornais que carregou, com um aviso (`frontend/public/sw.js`).
-- Os lembretes à hora do jogo só tocam com a página aberta. Para os receber com a aplicação fechada, é preciso o APK abaixo.
+## Instalar
 
-## Android: APK, instalar uma vez, atualizar sozinha
+`https://github.com/tiagofdias/MATCH-FINDER/releases/latest/download/match-finder.apk`
 
-A app abre o site publicado (`https://tiagofdias.github.io/MATCH-FINDER/`), em vez de levar uma cópia lá dentro. Por isso:
+Na primeira vez, o Android pede para permitir instalar aplicações do browser. Se ainda tiver a app antiga (até à versão 1.2), desinstale-a antes: foi assinada com outra chave.
 
-- **Mudanças no site (design, textos, funcionalidades, jogos, notícias):** chegam à app sozinhas, na próxima vez que é aberta, logo que o GitHub Pages publica. Não é preciso instalar nada.
-- **Mudanças na própria app** (plugins nativos, ícone, permissões, `capacitor.config.json`): precisam de um APK novo. A app avisa com a faixa "Há uma nova versão da app · Atualizar", e o APK instala-se por cima, sem desinstalar.
-- **Sem internet:** a app mostra "Sem ligação à internet" com o botão "Tentar outra vez".
+## Chave de assinatura (uma vez)
 
-## Configurar uma vez: a chave de assinatura
+O Android só aceita atualizar uma app assinada com a mesma chave. A chave nunca fica no repositório. Quem a perder não consegue publicar atualizações, por isso guarde uma cópia fora do projeto.
 
-O Android só aceita atualizar uma app assinada com a mesma chave. A chave fica guardada no GitHub, nunca no repositório.
+Para o GitHub gerar os APK sozinho, criar em **Settings → Secrets and variables → Actions**:
 
-1. Criar a chave (num terminal, com Java instalado). Guarde a palavra-passe num sítio seguro: sem ela não é possível publicar atualizações.
+- `ANDROID_KEYSTORE_BASE64`: o ficheiro da chave em texto (`base64 -w0 match-finder-release.jks`)
+- `ANDROID_KEYSTORE_PASSWORD` e `ANDROID_KEY_PASSWORD`: a palavra-passe da chave
+- `ANDROID_KEY_ALIAS`: `matchfinder`
 
-   ```powershell
-   keytool -genkeypair -v -keystore match-finder-release.jks -alias matchfinder -keyalg RSA -keysize 2048 -validity 10000
-   ```
+## Publicar uma versão nova
 
-   Guarde também o ficheiro `match-finder-release.jks` fora do projeto (por exemplo, numa pen ou num gestor de palavras-passe). O `.gitignore` já impede que seja enviado por engano.
+1. Subir `versionCode` e `versionName` em `android/app/build.gradle.kts`.
+2. Pôr os mesmos valores em `frontend/public/app-version.json`.
+3. Enviar para o `main`. O workflow testa, gera e publica o APK em **Releases**.
 
-2. Converter a chave em texto, para a colar no GitHub:
+## Trabalhar na app
 
-   ```powershell
-   [Convert]::ToBase64String([IO.File]::ReadAllBytes("match-finder-release.jks")) | Set-Clipboard
-   ```
+Precisa de Java 17 e do Android SDK 35.
 
-3. No GitHub: **Settings → Secrets and variables → Actions → New repository secret**, e criar:
-   - `ANDROID_KEYSTORE_BASE64`: o texto copiado no passo 2
-   - `ANDROID_KEYSTORE_PASSWORD`: a palavra-passe da chave
-   - `ANDROID_KEY_ALIAS`: `matchfinder`
-   - `ANDROID_KEY_PASSWORD`: a mesma palavra-passe (o `keytool` usa a mesma por defeito)
-
-4. Em **Actions → Build Android APK → Run workflow**, gerar o primeiro APK. Fica em **Releases** como `match-finder.apk`.
-
-5. **Só desta vez:** a app instalada hoje foi assinada com outra chave (a de debug), por isso é preciso **desinstalá-la** e instalar o APK novo a partir de
-   `https://github.com/tiagofdias/MATCH-FINDER/releases/latest/download/match-finder.apk`.
-   A partir daqui, não é preciso voltar a desinstalar.
-
-## Publicar uma versão nova da app (só para mudanças nativas)
-
-1. Em `frontend/android/app/build.gradle`, subir `versionCode` (por exemplo 3 → 4) e `versionName`.
-2. Em `frontend/public/app-version.json`, pôr o mesmo `versionCode`.
-3. Enviar para o `main`. O workflow gera e publica o APK. Depois de o site ser publicado, a app instalada mostra a faixa "Atualizar".
-
-Mudanças só no site não precisam de nenhum destes passos.
+- `npm run app:test` testa os dados e abre todos os ecrãs num telemóvel simulado. Com `SHOTS=pasta` guarda imagens dos ecrãs; com `SITE_DATA=pasta` usa ficheiros reais do site.
+- `npm run app:debug` gera um APK de teste.
+- As traduções vêm do site: depois de mudar `COUNTRIES` ou `COMP_RULES` em `translate.js`, correr `npm run app:data`.

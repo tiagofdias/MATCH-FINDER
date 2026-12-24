@@ -1,0 +1,128 @@
+package com.tiagofdias.matchfinder
+
+import android.app.AlarmManager
+import android.graphics.Bitmap
+import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.io.File
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+
+/**
+ * Opens the real app on a pretend phone and walks through it. With SHOTS=folder it also saves what each
+ * screen looks like; with SITE_DATA=folder it uses those files instead of the few games below.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = android.app.Application::class, qualifiers = "pt-rPT-w412dp-h892dp-420dpi")
+class PortugueseScreensTest : Screens() {
+    @Test fun `games, filters and a game's details`() = open { phone ->
+        val words = Words(true, WordData(app))
+        shot("today")
+        chooseDay(words); shot("games")
+        phone.recreate() // Turning the phone keeps the chosen day.
+        rule.onAllNodesWithText(words.date(dayAfter), substring = true).onFirst().assertIsDisplayed()
+        rule.onNode(hasContentDescription("Filtros") and hasClickAction()).performClick(); shot("filter")
+        rule.tap("Ver jogos")
+        rule.waitForIdle()
+        rule.onAllNodes(hasContentDescription("contra", substring = true) and hasClickAction()).onFirst().performClick()
+        rule.onNodeWithText("Partilhar").performScrollTo().assertIsDisplayed(); shot("match")
+    }
+
+    @Test fun `the other tabs`() = open {
+        rule.tap("Notícias"); shot("news")
+        rule.onAllNodes(hasText("O Jogo", substring = true) and hasClickAction()).onFirst().performClick(); shot("article")
+        rule.onNodeWithContentDescription("Voltar").performClick(); rule.waitForIdle()
+        rule.tap("Jornais"); shot("papers")
+        rule.onAllNodes(hasText("A Bola") and hasClickAction()).onFirst().performClick(); shot("paper")
+        rule.onNodeWithContentDescription("Voltar").performClick(); rule.waitForIdle()
+        rule.onNodeWithContentDescription("Definições").performClick(); shot("settings")
+    }
+
+    @Test fun `choosing a team lists its games and sets a reminder`() = open {
+        rule.tap("Favoritos"); shot("favourites-empty")
+        rule.tap("Escolher equipas"); shot("picker")
+        rule.onAllNodes(hasText("Aston Villa") and hasClickAction()).onFirst().performScrollTo().performClick()
+        rule.tap("Pronto"); rule.waitForIdle(); shot("favourites")
+        rule.onAllNodes(hasContentDescription("Aston Villa", substring = true) and hasClickAction()).onFirst().assertIsDisplayed()
+        val alarms = shadowOf(app.getSystemService(AlarmManager::class.java))
+        if (System.getProperty("site").isNullOrEmpty()) assertEquals(listOf(tomorrow.toEpochMilli()), alarms.scheduledAlarms.map { it.triggerAtMs })
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = android.app.Application::class)
+class EnglishScreensTest : Screens() {
+    @Test @Config(qualifiers = "en-rGB-w360dp-h740dp-xhdpi") fun `English on a small phone with very large text`() = open(Choices(portuguese = false, textScale = 1.3f)) {
+        chooseDay(Words(false, WordData(app))); shot("en-large")
+        rule.tap("News"); shot("en-large-news")
+        rule.tap("Favourites"); shot("en-large-favourites")
+    }
+
+    @Test @Config(qualifiers = "en-rGB-w1000dp-h700dp-xhdpi") fun `English on a tablet`() = open(Choices(portuguese = false)) { chooseDay(Words(false, WordData(app))); shot("en-tablet") }
+}
+
+abstract class Screens {
+    @get:Rule val rule = createEmptyComposeRule()
+    protected val app = ApplicationProvider.getApplicationContext<android.app.Application>()
+    protected val tomorrow: Instant = LocalDate.now().plusDays(1).atTime(15, 0).toInstant(ZoneOffset.UTC)
+
+    @Before fun data() {
+        Files.source = "http://127.0.0.1:9/"
+        androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(app)
+        val site = File(app.filesDir, "site").apply { mkdirs() }
+        val real = System.getProperty("site").orEmpty()
+        if (real.isNotEmpty()) File(real).listFiles()!!.filter { it.name in setOf("matches.json", "news.json", "newspapers.json") }.forEach { it.copyTo(File(site, it.name), true) }
+        else {
+            File(site, "matches.json").writeText(guideJson(
+                game(1, "Aston Villa", "Leeds United", tomorrow), game(2, "Portugal", "Alemanha", tomorrow.plusSeconds(3600), "RTP 1", competition = "Taça de Portugal"),
+                game(3, "Brighton & Hove Albion", "Wolverhampton Wanderers", tomorrow.plusSeconds(3600), "SPORT TV 1"), game(4, "Lakers", "Celtics", tomorrow, sport = "Basquetebol")))
+            File(site, "news.json").writeText("""[{"id":"n1","title":"Aston Villa vence","link":"https://x.pt/1","snippet":"s","pubDate":"${Instant.now()}","source":"O Jogo","sport":"Futebol","image":null,"paragraphs":["Texto da notícia."]}]""")
+            File(site, "newspapers.json").writeText("""{"${LocalDate.now()}":[{"name":"A Bola","slug":"a-bola","image":"https://a.it/t.webp","country":"PT","category":"desporto"}]}""")
+        }
+    }
+
+    protected fun shot(name: String) {
+        val folder = System.getProperty("shots").orEmpty()
+        rule.waitForIdle()
+        if (folder.isEmpty()) return
+        val image = rule.runOnIdle {
+            val windows = android.view.inspector.WindowInspector.getGlobalWindowViews()
+            Bitmap.createBitmap(windows[0].width, windows[0].height, Bitmap.Config.ARGB_8888).also { image ->
+                val canvas = android.graphics.Canvas(image)
+                windows.forEachIndexed { i, view -> if (i > 0) canvas.drawColor(0x66000000); view.draw(canvas) }
+            }
+        }
+        File(folder, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    protected fun SemanticsNodeInteractionsProvider.tap(text: String) = onAllNodesWithText(text, substring = true).onFirst().performClick()
+    protected fun open(choices: Choices = Choices(), block: (ActivityScenario<MainActivity>) -> Unit) {
+        ChoiceStore(app).save(choices)
+        ActivityScenario.launch(MainActivity::class.java).use {
+            rule.waitUntil(15000) { rule.onAllNodes(hasText("Match Finder")).fetchSemanticsNodes().isNotEmpty() && rule.onAllNodes(hasContentDescription(if (choices.portuguese) "Pesquisar" else "Search")).fetchSemanticsNodes().isNotEmpty() }
+            block(it)
+        }
+    }
+    protected val dayAfter get() = LocalDate.now().plusDays(if (System.getProperty("site").isNullOrEmpty()) 1 else 2)
+    protected fun chooseDay(words: Words) = rule.onNode(hasContentDescription(words.date(dayAfter), substring = true)).performClick()
+}

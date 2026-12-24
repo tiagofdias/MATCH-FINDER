@@ -10,9 +10,9 @@ node_modules/
 frontend/dist/
 dist/
 
-# Capacitor / Android build artifacts
-frontend/android/app/build/
-frontend/android/.gradle/
+# Android build artifacts
+android/app/build/
+android/.gradle/
 *.apk
 *.aab
 *.keystore

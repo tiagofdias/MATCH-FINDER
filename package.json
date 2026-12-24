@@ -9,10 +9,10 @@
     "update:news": "node scripts/news/update.js",
     "build": "npm run build --prefix frontend",
     "preview": "npm run preview --prefix frontend",
-    "cap:sync": "npm run cap:sync --prefix frontend",
     "update:newspapers": "node scripts/scrape_all_frontpages.js",
-    "apk:debug": "npm run apk:debug --prefix frontend",
-    "apk:release": "npm run apk:release --prefix frontend"
+    "app:data": "node scripts/export_app_data.js",
+    "app:test": "cd android && ./gradlew testDebugUnitTest",
+    "app:debug": "cd android && ./gradlew assembleDebug"
   },
   "devDependencies": {
     "@mozilla/readability": "^0.5.0",
