@@ -227,7 +227,7 @@ private fun MatchRow(m: Match, model: AppModel, showSport: Boolean, onOpen: (Mat
             teams()
             if (bigText()) @OptIn(ExperimentalLayoutApi::class) FlowRow(Modifier.padding(top = 6.dp), Arrangement.spacedBy(6.dp), Arrangement.spacedBy(6.dp)) { channels.forEach { ChannelPill(it) } }
         }
-        if (!bigText()) Column(Modifier.padding(start = 10.dp).widthIn(max = 130.dp), Arrangement.spacedBy(6.dp), Alignment.End) { channels.forEach { ChannelPill(it) } }
+        if (!bigText()) Column(Modifier.padding(start = 10.dp).widthIn(max = 160.dp), Arrangement.spacedBy(6.dp), Alignment.End) { channels.forEach { ChannelPill(it) } }
     }
 }
 
