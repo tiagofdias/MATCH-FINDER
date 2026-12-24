@@ -1,14 +1,15 @@
 /**
- * A channel as a small badge in the broadcaster's own colours. Free-to-air channels say so;
- * those with a public live page are links (inside the Android app they open the app chooser).
+ * A channel's name as a small pill at the end of a game, or `wide` in the game's details.
+ * Channels with a public live page are links (inside the Android app they open the app chooser).
  */
 import { memo } from 'react';
 import { registerPlugin, Capacitor } from '@capacitor/core';
-import { getChannelBrand, getChannelUrl, isChannelCanalAberto } from '../utils/channels';
+import { channelName, getChannelUrl, isChannelCanalAberto } from '../utils/channels';
+import Icon from './Icon';
 
 const AppLauncher = registerPlugin('AppLauncher');
 
-function ChannelPill({ channel, streamUrl, exactStreamUrl, lang = 'pt' }) {
+function ChannelPill({ channel, streamUrl, exactStreamUrl, lang = 'pt', variant = 'pill' }) {
   const pt = lang === 'pt';
   const u = channel.toUpperCase().trim();
   const isDaznOnline = u === 'DAZN ONLINE';
@@ -21,18 +22,21 @@ function ChannelPill({ channel, streamUrl, exactStreamUrl, lang = 'pt' }) {
   if (u.startsWith('DAZN') && !isDaznOnline) url = null; // Linear pay channels have no public stream.
 
   const free = isChannelCanalAberto(channel);
-  const [bg, fg] = getChannelBrand(channel);
-  const inner = <>
-    <span className="ch__name" style={{ background: bg, color: fg }}>{channel}</span>
-  </>;
-  if (!url) return <span className="ch" title={free ? (pt ? 'Canal aberto, grátis' : 'Free-to-air') : channel}>{inner}</span>;
+  const name = channelName(channel);
+  const label = url ? (pt ? `Ver ${name} em direto` : `Watch ${name} live`) : name;
+  const className = `ch ch--${variant} ${url ? 'ch--link' : ''}`;
+  const inner = variant === 'pill'
+    ? <>{url && <Icon name="play" size={12} />}{name}</>
+    : <><span>{label}</span>
+        <span className="ch__cost">{free ? (pt ? 'Grátis' : 'Free') : (pt ? 'Canal pago' : 'Pay channel')}</span>
+        {url && <Icon name="play" size={16} />}</>;
 
-  const label = pt ? `Ver ${channel} em direto` : `Watch ${channel} live`;
+  if (!url) return <span className={className}>{inner}</span>;
   if (Capacitor.isNativePlatform()) {
-    return <button type="button" className="ch ch--link" aria-label={label} title={label}
+    return <button type="button" className={className} aria-label={label}
       onClick={() => AppLauncher.openChooser({ url }).catch(() => window.open(url, '_system'))}>{inner}</button>;
   }
-  return <a className="ch ch--link" href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>{inner}</a>;
+  return <a className={className} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>{inner}</a>;
 }
 
 export default memo(ChannelPill);

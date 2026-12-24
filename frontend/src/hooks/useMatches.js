@@ -58,12 +58,13 @@ export function useMatches() {
       }
 
       const json = await response.json();
+      const savedCopy = response.headers.get('X-Saved-Copy') === '1';
       if (json && Array.isArray(json.groups)) {
         json.groups = deduplicateFrontendMatches(json.groups);
         json.groups = json.groups.map(g => ({ ...g, matches: g.matches.filter(isPublishable) }));
         json.total = json.groups.reduce((sum, g) => sum + g.matches.length, 0);
       }
-      setData(json);
+      setData({ ...json, savedCopy });
     } catch (err) {
       console.error('Failed to fetch matches:', err);
       setError(err.message);
@@ -77,7 +78,19 @@ export function useMatches() {
     
     // Auto-refresh match data every 5 minutes
     const interval = setInterval(fetchMatches, 300000);
-    return () => clearInterval(interval);
+    // An app left open in the background gets fresh games as soon as it is looked at again.
+    let hiddenAt = 0;
+    const onVisibility = () => {
+      if (document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt > 60000) fetchMatches();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('online', fetchMatches);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('online', fetchMatches);
+    };
   }, [fetchMatches]);
 
   const setChannelFilter = (channel) => {

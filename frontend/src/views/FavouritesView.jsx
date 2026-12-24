@@ -13,7 +13,7 @@ export default function FavouritesView({ matches, news, lang, timezone, preferen
   const pt = lang === 'pt';
   const [picking, setPicking] = useState(false);
   const [open, setOpen] = useState(null);
-  const [sport, setSport] = useState('Futebol');
+  const [sport, setSport] = useState('all');
   const [competition, setCompetition] = useState('');
   const [channelMode, setChannelMode] = useState('all');
   const [query, setQuery] = useState('');
@@ -39,27 +39,27 @@ export default function FavouritesView({ matches, news, lang, timezone, preferen
 
   return (
     <>
-      <header className="guide-heading"><h1>{pt ? 'Favoritos' : 'Favourites'}</h1><span>{games.length} {pt ? 'jogos' : 'games'}</span></header>
+      <header className="heading"><h1>{pt ? 'Favoritos' : 'Favourites'}</h1><p>{games.length} {games.length === 1 ? (pt ? 'jogo' : 'game') : (pt ? 'jogos' : 'games')}</p></header>
+      {followed.length > 0 && <MatchFilters defaultSport="all" lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />}
       <div className="follow-bar">
         {preferences.favoriteTeams.map(n => chip('favoriteTeams', n))}
         {preferences.favoriteNations.map(n => chip('favoriteNations', n))}
-        <button type="button" className="btn btn--ink team-add" onClick={() => setPicking(true)}>
-          <Icon name="plus" size={15} /><span className="team-add__full">{pt ? 'Seguir equipa ou seleção' : 'Follow a club or national team'}</span><span className="team-add__short">{pt ? 'Equipas' : 'Teams'}</span></button>
+        <button type="button" className="btn btn--primary" onClick={() => setPicking(true)}>
+          <Icon name="plus" size={17} />{teams.length ? (pt ? 'Mais equipas' : 'More teams') : (pt ? 'Escolher equipas' : 'Choose teams')}</button>
       </div>
 
-      <MatchFilters lang={lang} sports={sports} sport={sport} onSport={setSport} competitions={competitions} competition={competition} onCompetition={setCompetition} channelMode={channelMode} onChannelMode={setChannelMode} query={query} onQuery={setQuery} />
       {byDay.length === 0 && <div className="empty">
-        <p className="empty__title">{followed.length ? (pt ? 'Nenhum jogo com estes filtros' : 'No games match these filters') : (pt ? 'Ainda não tem jogos favoritos disponíveis' : 'No favourite games available yet')}</p>
-        <p className="muted">{pt ? 'Ajuste os filtros ou siga outras equipas.' : 'Adjust the filters or follow more teams.'}</p>
+        <p className="empty__title">{followed.length ? (pt ? 'Nenhum jogo com estes filtros' : 'No games match these filters') : teams.length ? (pt ? 'As suas equipas não têm jogos na TV nos próximos dias' : 'Your teams have no games on TV in the coming days') : (pt ? 'Ainda não segue nenhuma equipa' : 'You do not follow any team yet')}</p>
+        <p className="muted">{followed.length ? (pt ? 'Mude os filtros para ver mais jogos.' : 'Change the filters to see more games.') : (pt ? 'Os jogos das equipas que escolher aparecem aqui, com o canal e a hora.' : 'Games of the teams you choose appear here, with channel and time.')}</p>
       </div>}
-      {byDay.map(([key, list]) => <section className="favourite-day" key={key} aria-label={dayLabel(key, lang, timezone)}>
-        <h2 className="section-rule"><span>{dayLabel(key, lang, timezone)}</span><small>{list.length}</small></h2>
-        <ul className="stop__list stop__list--flat">{list.map(m => <MatchRow key={m.id} match={m} lang={lang} timezone={timezone} preferences={preferences}
+      {byDay.map(([key, list]) => <section key={key} aria-label={dayLabel(key, lang, timezone)}>
+        <h2 className="subhead">{dayLabel(key, lang, timezone)}</h2>
+        <ul className="games">{list.map(m => <MatchRow key={m.id} match={m} lang={lang} timezone={timezone} preferences={preferences}
           onToggleTeam={onToggleTeam} showSport={sport === 'all'} />)}</ul>
       </section>)}
 
       {stories.length > 0 && <section aria-labelledby="fav-news">
-        <h2 className="section-rule" id="fav-news">{pt ? 'Notícias das suas equipas' : 'News about your teams'}</h2>
+        <h2 className="subhead" id="fav-news">{pt ? 'Notícias das suas equipas' : 'News about your teams'}</h2>
         <div className="news-list">{stories.map(a => <NewsCard key={a.id} article={a} lang={lang} onOpen={setOpen} />)}</div>
       </section>}
 

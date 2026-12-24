@@ -83,27 +83,5 @@ export function isChannelCanalAberto(ch) {
   return true;
 }
 
-/** Broadcaster brand block (background / text), so a channel is recognised before it is read. */
-const BRAND = {
-  sporttv: ['#ff5a00', '#fff'],
-  rtp: ['#0047bb', '#fff'],
-  sic: ['#e4002b', '#fff'],
-  tvi: ['#5b2d90', '#fff'],
-  dazn: ['#f8fc00', '#0c0c0c'],
-  canal11: ['#00965e', '#fff'],
-  livemode: ['#ff1f4b', '#fff'],
-  btv: ['#c8102e', '#fff'],
-  vplus: ['#00a0b0', '#fff'],
-  portocanal: ['#00337f', '#fff'],
-  sportingtv: ['#007a3d', '#fff'],
-  abolatv: ['#d0021b', '#fff'],
-  default: ['#2a2a2a', '#fff'],
-};
-export function getChannelBrand(ch) {
-  const u = ch.toUpperCase();
-  if (u.includes('PORTO CANAL')) return BRAND.portocanal;
-  if (u.includes('SPORTING TV')) return BRAND.sportingtv;
-  if (u.includes('A BOLA')) return BRAND.abolatv;
-  if (/^RTP/.test(u)) return BRAND.rtp;
-  return BRAND[getChannelVariant(ch)] || BRAND.default;
-}
+/** "SPORT TV 1" as people write it: "Sport TV 1". */
+export const channelName = ch => ch.trim().replace(/^SPORT TV/i, 'Sport TV');

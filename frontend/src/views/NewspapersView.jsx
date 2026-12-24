@@ -28,7 +28,7 @@ function Cover({ paper, lang, timezone, onOpen }) {
       <img className="cover__img" src={src} alt="" loading="lazy" referrerPolicy="no-referrer"
         onError={() => (paper.original_image && src !== paper.original_image ? setSrc(paper.original_image) : setFailed(true))} />
       <span className="cover__name">{paper.name}</span>
-      <span className="cover__date">{getCountryName(paper.country, lang)} · {dayLabel(paper.date, lang, timezone)}</span>
+      <span className="cover__date">{getCountryName(paper.country, lang)}, {dayLabel(paper.date, lang, timezone)}</span>
     </button>
   );
 }
@@ -86,18 +86,18 @@ export default function NewspapersView({ lang, timezone }) {
 
   return (
     <>
-      <header className="page-head">
-        <div><h1 className="display">{pt ? 'Jornais' : "Front pages"}</h1><p className="intro__sub">{pt ? 'As primeiras páginas de hoje, de Portugal e do mundo.' : "Today's front pages from Portugal and the world."}</p></div>
-        {days.length > 0 && <select className="select select--compact" value={day} onChange={e => setDay(e.target.value)} aria-label={pt ? 'Que capas mostrar' : 'Which covers to show'}>
+      <header className="heading heading--tools">
+        <h1>{pt ? 'Jornais' : 'Front pages'}</h1>
+        {days.length > 0 && <select className="select" value={day} onChange={e => setDay(e.target.value)} aria-label={pt ? 'Que capas mostrar' : 'Which covers to show'}>
           <option value="latest">{pt ? 'Capas mais recentes' : 'Latest covers'}</option>
           {days.map(d => <option key={d} value={d}>{dayLabel(d, lang, timezone)} ({d.split('-').reverse().slice(0, 2).join('/')})</option>)}
         </select>}
       </header>
 
-      {byDate && <div className="chips-scroll chips-scroll--wrap" role="group" aria-label={pt ? 'Tipo de jornal' : 'Paper type'}>
-        <button type="button" className="chip-btn" aria-pressed={!showOthers} onClick={() => setShowOthers(false)}>{pt ? 'Desportivos' : 'Sports'}<span className="chip-btn__count">{sports.length}</span></button>
-        {others.length > 0 && <button type="button" className="chip-btn" aria-pressed={showOthers} onClick={() => setShowOthers(true)}>{pt ? 'Generalistas' : 'General'}<span className="chip-btn__count">{others.length}</span></button>}
-        {showOthers && <select className="select select--compact" value={country} onChange={e => setCountry(e.target.value)} aria-label={pt ? 'País' : 'Country'}>
+      {byDate && <div className="segments" role="group" aria-label={pt ? 'Tipo de jornal' : 'Paper type'}>
+        <button type="button" className="segment" aria-pressed={!showOthers} onClick={() => setShowOthers(false)}>{pt ? 'Desportivos' : 'Sports'}<span className="segment__n">{sports.length}</span></button>
+        {others.length > 0 && <button type="button" className="segment" aria-pressed={showOthers} onClick={() => setShowOthers(true)}>{pt ? 'Generalistas' : 'General'}<span className="segment__n">{others.length}</span></button>}
+        {showOthers && <select className="select" value={country} onChange={e => setCountry(e.target.value)} aria-label={pt ? 'País' : 'Country'}>
           {otherCountries.map(c => <option key={c} value={c}>{getCountryName(c, lang)} ({others.filter(p => p.country === c).length})</option>)}
         </select>}
       </div>}
