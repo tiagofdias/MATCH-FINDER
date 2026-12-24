@@ -36,8 +36,12 @@ jobs:
   # The finished APK, shrunk like the published one, on an Android phone with the real site.
   phone:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        android: [34, 36]
     env:
-      IMAGE: system-images;android-34;google_apis;x86_64
+      IMAGE: system-images;android-${{ matrix.android }};google_apis;x86_64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -61,6 +65,12 @@ jobs:
             sleep 5
           done
           cat emulator.log; df -h .; exit 1
+      - name: Install the published APK (temporary)
+        run: |
+          A="$ANDROID_HOME/platform-tools/adb"
+          curl -sSfLo p.apk https://github.com/tiagofdias/MATCH-FINDER/releases/download/app-v2.1-5/match-finder.1.apk
+          sha256sum p.apk; $A shell getprop ro.build.version.release; $A install p.apk; $A shell pm list packages tiagofdias
+          $A shell am start -W -n com.tiagofdias.matchfinder/.MainActivity; $A uninstall com.tiagofdias.matchfinder
       - name: Build the APK
         working-directory: android
         run: ./gradlew assembleRelease -PtestSigning
@@ -69,7 +79,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phone-screens
+          name: phone-screens-${{ matrix.android }}
           path: shots
           retention-days: 14
 
