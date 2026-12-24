@@ -13,6 +13,7 @@ import scrape_and_export
 from app import tv_guide_fallback as guide
 from app.scrapers.base import RawEvent
 from app.scrapers.xmltv import CHANNEL_MAPPING
+from app.scrapers.youtube import RTPYouTubeScraper, YouTubeScraper
 from test_export_invariants import find_violations
 
 NOW = datetime(2026, 12, 22, 16, tzinfo=timezone.utc)
@@ -24,8 +25,13 @@ def listing(title, channel='SPORT TV1', when=(22, 20, 33), description='', minut
                'duration_minutes': minutes, 'source_url': 'https://example.test/guide'})
 
 
-def build(*events, previous=()):
-    return guide.build_schedule(events, previous, now=NOW)
+def stream(title, source='rtp_youtube', channel='RTP Desporto', when=(22, 20, 15), competition=None, url='https://www.youtube.com/watch?v=abc'):
+    return RawEvent(title=title, start_time=datetime(2026, 12, *when, tzinfo=timezone.utc), channel=channel,
+        competition=competition, extra={'url': url, 'source': source, 'is_live': True})
+
+
+def build(*events, previous=(), streams=()):
+    return guide.build_schedule(events, previous, now=NOW, streams=streams)
 
 
 class GuideTests(unittest.TestCase):
@@ -93,11 +99,108 @@ class GuideTests(unittest.TestCase):
         row, = build(listing('Sporting x Estoril Praia - Primeira Liga (Direto)'), previous=[old, guessed, verified])[0]
         self.assertEqual((row['kickoff_time'], row['channels']), ('2026-12-22T20:45:00+00:00', ['SPORT TV 2', 'SPORT TV 1']))
 
+    def test_studio_special_around_a_game_is_not_the_game(self):
+        special = 'Especial: Benfica x Sporting CP - Primeira Liga (Direto)'
+        rows, _ = build(
+            listing(special, 'Benfica TV', (28, 17, 34)),
+            listing('Benfica x Sporting CP - Primeira Liga (Direto)', 'Benfica TV', (28, 20, 25)),
+            listing(special, 'Benfica TV', (28, 23, 0)))
+        self.assertEqual([r['kickoff_time'] for r in rows], ['2026-12-28T20:25:00+00:00'])
+
+    def test_a_game_listed_twice_in_a_day_does_not_break_the_export_rules(self):
+        title = 'Benfica x Sporting CP - Primeira Liga (Direto)'
+        rows, _ = build(listing(title, 'Benfica TV', (28, 23, 0)), listing(title, 'Benfica TV', (28, 20, 25)))
+        self.assertEqual([r['kickoff_time'] for r in rows], ['2026-12-28T20:25:00+00:00'])
+        self.assertEqual(find_violations({'groups': [{'matches': rows}]}), [])
+
+    def test_youtube_stream_joins_the_guide_game_with_its_link(self):
+        rows, withheld = build(listing('Sporting x Estoril Praia - Primeira Liga (Direto)'),
+                               streams=[stream('Sporting x Estoril')])
+        row, = rows
+        self.assertEqual((row['channels'], withheld), (['SPORT TV 1', 'RTP Desporto'], []))
+        self.assertEqual(row['broadcast_urls'], {'RTP Desporto': 'https://www.youtube.com/watch?v=abc'})
+        self.assertEqual(row['stream_url'], 'https://www.youtube.com/watch?v=abc')
+        self.assertEqual(row['kickoff_time'], '2026-12-22T20:33:00+00:00')
+
+    def test_youtube_only_game_uses_the_category_from_the_rtp_calendar(self):
+        calendar = stream('Benfica x Lyon', 'rtp', competition='UEFA Champions League Feminino', url='https://www.rtp.pt/play/1')
+        row, = build(streams=[stream('Benfica vs Lyon'), calendar])[0]
+        self.assertEqual((row['sport'], row['gender'], row['channels'], row['time_basis'], row['kickoff_verified']),
+                         ('Futebol', 'Feminino', ['RTP Desporto'], 'broadcast', False))
+        self.assertEqual(row['broadcast_urls'], {'RTP Desporto': 'https://www.youtube.com/watch?v=abc'})
+
+    def test_rtp_calendar_games_pass_the_live_filter(self):
+        from app.filtering import should_include
+        from app.scrapers.rtp import RTPScraper
+        html = """<h2 class="schedule-month-name">Dezembro</h2><div class="schedule">
+            <span class="schedule-day">22</span><span class="schedule-start-hour">20:15</span>
+            <h3 class="schedule-title">Benfica vs Lyon</h3><p class="schedule-lead">UWCL</p>
+            <a href="https://www.rtp.pt/play/1">RTP Desporto</a></div>"""
+        event, = RTPScraper().parse_schedule(html, NOW)
+        self.assertTrue(should_include(event.title, event.competition, event.extra))
+
+    def test_stream_of_unknown_category_is_withheld_and_named(self):
+        self.assertEqual(build(streams=[stream('Benfica x Lyon')]), ([], ['Benfica x Lyon']))
+
+    def test_stream_that_fits_two_games_is_withheld(self):
+        rows, withheld = build(
+            listing('Basquetebol: Benfica x Porto - Liga Betclic (Direto)', 'Benfica TV'),
+            listing('Benfica x Porto - Primeira Liga (Direto)'), streams=[stream('Benfica x Porto')])
+        self.assertEqual([r['broadcast_urls'] for r in rows], [{}, {}])
+        self.assertEqual(withheld, ['Benfica x Porto'])
+
+    def test_real_youtube_titles_are_read(self):
+        def read(scraper, title):
+            event = scraper._make_event(title, '2026-12-22T20:15:00Z', 'https://www.youtube.com/watch?v=abc')
+            return event and guide.read_teams(event)
+        rtp, livemode = RTPYouTubeScraper(), YouTubeScraper()
+        self.assertEqual(read(rtp, 'SL Benfica x CD Tondela ⚽️ Taça de Portugal | 5.ª eliminatória'), ('Benfica', 'CD Tondela'))
+        self.assertEqual(read(rtp, '🔴 EM DIRETO: França 🇫🇷 x Alemanha 🇩🇪 🤾🏽\u200d♀️ EHF Campeonato Europeu Feminino 2026 | Final'), ('França', 'Alemanha'))
+        self.assertEqual(read(livemode, 'EM DIRETO 🔴 OS CAMPEÕES JOGAM NA LIVEMODETV | FULHAM X ARSENAL| Premier League 2026/2027'), ('Fulham', 'Arsenal'))
+        self.assertIsNone(read(rtp, 'Golo do Benfica frente ao Tondela: Pavlidis a bisar (3-1) | Taça de Portugal'))
+
+    def test_youtube_title_supplies_the_category_and_competition(self):
+        event = RTPYouTubeScraper()._make_event('SL Benfica x CD Tondela ⚽️ Taça de Portugal | 5.ª eliminatória',
+            '2026-12-22T20:15:00Z', 'https://www.youtube.com/watch?v=abc')
+        row, = build(streams=[event])[0]
+        self.assertEqual((row['sport'], row['gender'], row['competition']), ('Futebol', 'Masculino', 'Taça de Portugal'))
+
+    def test_livemode_slogan_joins_the_game_and_never_names_a_team(self):
+        event = YouTubeScraper()._make_event('EM DIRETO 🔴 BOXING DAY HULL CITY X LIVERPOOL | PREMIER LEAGUE 2026/2027',
+            '2026-12-22T20:15:00Z', 'https://www.youtube.com/watch?v=abc')
+        row, = build(listing('Hull City x Liverpool - Premier League (Direto)', 'DAZN 1'), streams=[event])[0]
+        self.assertEqual((row['home_team'], row['channels']), ('Hull City', ['DAZN 1', 'LivemodeTV']))
+        self.assertEqual(build(streams=[event])[0], [])
+
+    def test_calendar_game_never_shares_a_tv_channel_slot(self):
+        rows, withheld = build(listing('Sporting x Estoril Praia - Primeira Liga (Direto)', 'RTP1'),
+            streams=[stream('Benfica x Lyon', 'rtp', 'RTP 1', competition='UEFA Champions League Feminino', when=(22, 20, 35))])
+        self.assertEqual(([r['home_team'] for r in rows], withheld), (['Sporting'], ['Benfica x Lyon']))
+
+    def test_womens_stream_does_not_join_the_mens_game(self):
+        rows, _ = build(listing('Benfica x Porto - Primeira Liga (Direto)'),
+                        streams=[stream('Futebol Feminino: Benfica x Porto')])
+        self.assertEqual(sorted((r['gender'], tuple(r['channels'])) for r in rows),
+                         [('Feminino', ('RTP Desporto',)), ('Masculino', ('SPORT TV 1',))])
+
     def test_portuguese_dazn_ids_of_the_meo_feed_are_mapped(self):
         self.assertEqual(CHANNEL_MAPPING['DAZN1.uk'], 'DAZN 1')
 
 
 class ExportTests(unittest.TestCase):
+    def test_streams_read_by_the_refresh_are_handed_to_the_guide(self):
+        from app import scheduler
+        event = stream('Benfica x Lyon')
+        async def found(self):
+            return [event] if self.name == 'rtp_youtube' else []
+        names = ('xmltv.XMLTVScraper', 'youtube.YouTubeScraper', 'rtp.RTPScraper', 'zerozero.ZeroZeroScraper', 'dazn.DAZNScraper')
+        patches = [patch(f'app.scrapers.{name}.fetch_schedule', found) for name in names]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+        asyncio.run(scheduler._run_scrape_cycle())
+        self.assertEqual(scheduler.LAST_STREAMS, [event])
+
     def test_one_bad_row_does_not_block_the_others(self):
         rows, _ = build(listing('Sporting x Estoril Praia - Primeira Liga (Direto)'), listing('Inter x Lazio - Serie A (Direto)', 'SPORT TV3'))
         kept, dropped = scrape_and_export.drop_violations([*rows, dict(rows[0], id=1)])
@@ -108,7 +211,7 @@ class ExportTests(unittest.TestCase):
         async def no_scrape():
             return {'status': 'retained_previous'}
 
-        async def from_guide(previous=()):
+        async def from_guide(previous=(), streams=()):
             soon = datetime.now(timezone.utc).replace(microsecond=0)
             event = listing('Sporting x Estoril Praia - Primeira Liga (Direto)')
             event.start_time = soon

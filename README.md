@@ -126,6 +126,8 @@ the API, static export, and frontend. Broadcast starts remain separate metadata.
 When zerozero yields no verified fixture (it blocks GitHub's servers), the export is built
 from the operators' TV guide instead (`app/tv_guide_fallback.py`). Those rows cover about a
 week, carry `time_basis: "broadcast"`, and are labelled as broadcast start times on the site.
+RTP Desporto and LivemodeTV streams found on YouTube are added to it with their links; a stream
+whose sport or gender is not stated joins only the one guide game it fits, else it is withheld.
 The official @RTPDesporto YouTube channel (UCBNIdz-HDsv_qB_oW1B0Zyw) and
 Livemode supply broadcast links through their Streams tabs, RSS, and optional API.
 YouTube stream schedules and publication dates never establish kickoff times.

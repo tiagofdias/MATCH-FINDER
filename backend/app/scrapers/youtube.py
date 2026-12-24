@@ -39,6 +39,16 @@ def player_metadata(html):
         return {}
 
 
+def tidy_title(title):
+    """Put the "A x B" part first: channels wrap it in slogans, flags and emoji, as in
+    "EM DIRETO 🔴 SLOGAN | A X B| Liga" or "A x B ⚽️ Taça de Portugal | Final"."""
+    title = re.sub('[\U0001F1E6-\U0001F1FF]|\U0001F3F4[\U000E0020-\U000E007F]+', '', unescape(title or ''))  # Flags sit beside a team.
+    parts = re.split('[|\u2600-\u27BF\u2B00-\u2BFF\U0001F300-\U0001FAFF\u200D\uFE0F]+', title)
+    parts = [re.sub(r'^\W*(?:em direto|ao vivo|direto)\b[\s:|–—-]*', '', re.sub(r'\s+', ' ', p), flags=re.I).strip() for p in parts]
+    parts = [p for p in parts if re.search(r'\w', p)]
+    return ' | '.join(sorted(parts, key=lambda p: not re.search(r'\s(?:x|vs\.?)\s', p, re.I)))
+
+
 class YouTubeScraper(BaseScraper):
     name = "youtube"
 
@@ -114,11 +124,12 @@ class YouTubeScraper(BaseScraper):
 
     def _make_event(self, title, start_iso, url):
         from app.normalizer import parse_teams_from_title
+        title = tidy_title(title)
         if not start_iso or not parse_teams_from_title(title):
             return None
         if re.search(r'highlights|resumo|jogo completo|repeti', title, re.I):
             return None
-        return RawEvent(title=unescape(title),
+        return RawEvent(title=title,
             start_time=datetime.fromisoformat(start_iso.replace('Z', '+00:00')),
             channel=self.channel_name, competition=self._extract_competition(title),
             extra={"url": url, "source": self.name, "is_live": True, "time_kind": "broadcast_start"})
