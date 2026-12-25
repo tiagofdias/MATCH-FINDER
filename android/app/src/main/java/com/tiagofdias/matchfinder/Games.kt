@@ -79,7 +79,7 @@ const val FOOTBALL = "Futebol"
 data class Filter(val sport: String? = FOOTBALL, val competition: String? = null, val freeOnly: Boolean = false, val query: String = "") {
     val extras get() = (if (competition != null) 1 else 0) + (if (freeOnly) 1 else 0)
     fun keeps(m: Match, words: Words): Boolean {
-        if (sport != null && m.sport != sport || competition != null && m.competition != competition || freeOnly && m.channels.none(Channels::isFree)) return false
+        if (sport != null && m.sport != sport || competition != null && m.competition != competition || freeOnly && m.channels.none { Channels.isFree(it, m) }) return false
         if (query.isBlank()) return true
         val text = fold(listOf(m.home, m.away, words.team(m.home), words.team(m.away), m.competition.orEmpty(), words.competition(m.competition), m.channels.joinToString(" ")).joinToString(" "))
         return fold(query).split(" ").all { it in text }
@@ -207,7 +207,7 @@ private fun MatchRow(m: Match, model: AppModel, showSport: Boolean, onOpen: (Mat
     val words = LocalWords.current
     val live = m.isLive(model.now)
     val time = words.time(m.start, model.zone)
-    val channels = m.channels.sortedByDescending(Channels::isFree)
+    val channels = m.channels.sortedByDescending { Channels.isFree(it, m) }
     val label = "$time, ${words.team(m.home)} ${words.say("contra", "versus")} ${words.team(m.away)}, ${words.competition(m.competition)}, ${channels.joinToString { Channels.name(it) }}"
     val teams = @Composable {
         for (team in listOf(m.home, m.away)) Text(words.team(team), color = if (model.choices.follows(team, m)) Ink.mine else Ink.text, style = MaterialTheme.typography.titleMedium)
@@ -225,15 +225,15 @@ private fun MatchRow(m: Match, model: AppModel, showSport: Boolean, onOpen: (Mat
         }
         Column(Modifier.weight(1f)) {
             teams()
-            if (bigText()) @OptIn(ExperimentalLayoutApi::class) FlowRow(Modifier.padding(top = 6.dp), Arrangement.spacedBy(6.dp), Arrangement.spacedBy(6.dp)) { channels.forEach { ChannelPill(it) } }
+            if (bigText()) @OptIn(ExperimentalLayoutApi::class) FlowRow(Modifier.padding(top = 6.dp), Arrangement.spacedBy(6.dp), Arrangement.spacedBy(6.dp)) { channels.forEach { ChannelPill(it, it in m.freeChannels) } }
         }
-        if (!bigText()) Column(Modifier.padding(start = 10.dp).widthIn(max = 160.dp), Arrangement.spacedBy(6.dp), Alignment.End) { channels.forEach { ChannelPill(it) } }
+        if (!bigText()) Column(Modifier.padding(start = 10.dp).widthIn(max = 160.dp), Arrangement.spacedBy(6.dp), Alignment.End) { channels.forEach { ChannelPill(it, it in m.freeChannels) } }
     }
 }
 
 @Composable
-private fun ChannelPill(channel: String) = Text(
-    Channels.name(channel), Modifier.clip(RoundedCornerShape(50)).background(Color.White).padding(horizontal = 12.dp, vertical = 6.dp),
+private fun ChannelPill(channel: String, offer: Boolean) = Text(
+    Channels.name(channel) + if (offer) LocalWords.current.say(" (grátis)", " (free)") else "", Modifier.clip(RoundedCornerShape(50)).background(Color.White).padding(horizontal = 12.dp, vertical = 6.dp),
     style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
 )
 
@@ -343,7 +343,7 @@ fun MatchSheet(m: Match, model: AppModel, onToggle: (String) -> Unit, onClose: (
             Text(if (live) words.say("A decorrer agora", "In progress") else words.startsIn(m.start, model.now), color = if (live) Ink.live else Ink.text, style = MaterialTheme.typography.titleSmall)
         }
         if (m.broadcastTime) Text(words.say("A hora é a do início da transmissão; o jogo pode começar uns minutos depois.", "The time is when the broadcast starts; the game may start a few minutes later."), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
-        m.channels.sortedByDescending(Channels::isFree).forEach { c ->
+        m.channels.sortedByDescending { Channels.isFree(it, m) }.forEach { c ->
             val url = Channels.url(c, m)
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (url != null) Ink.text else Ink.surface)
@@ -353,8 +353,12 @@ fun MatchSheet(m: Match, model: AppModel, onToggle: (String) -> Unit, onClose: (
                 val ink = if (url != null) Color.White else Ink.text
                 if (url != null) { Glyph(R.drawable.ic_play, 18, ink); Spacer(Modifier.width(10.dp)) }
                 Text(if (url != null) words.say("Ver ${Channels.name(c)}", "Watch ${Channels.name(c)}") else Channels.name(c), Modifier.weight(1f), color = ink, style = MaterialTheme.typography.labelLarge)
-                Text(if (Channels.isFree(c)) words.say("Grátis", "Free") else words.say("Canal pago", "Pay channel"), color = ink, style = MaterialTheme.typography.bodySmall)
+                Text(if (c in m.freeChannels) words.say("Grátis com conta", "Free with account") else if (Channels.isFree(c)) words.say("Grátis", "Free") else words.say("Canal pago", "Pay channel"), color = ink, style = MaterialTheme.typography.bodySmall)
             }
+        }
+        for (c in m.freeChannels.filter { it.endsWith(" App") }) {
+            val brand = c.removeSuffix(" App")
+            Text(words.say("Este jogo é grátis só na app e no site da $brand. Basta criar uma conta gratuita, sem subscrição.", "This game is free only in the $brand app and website. All you need is a free account, no subscription."), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
         }
         for (team in listOf(m.home, m.away)) {
             val on = model.choices.follows(team)

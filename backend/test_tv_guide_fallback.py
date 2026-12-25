@@ -216,6 +216,9 @@ class ExportTests(unittest.TestCase):
             event = listing('Sporting x Estoril Praia - Primeira Liga (Direto)')
             event.start_time = soon
             return guide.build_schedule([event], ())
+
+        async def no_offers(rows, previous=()):
+            return rows
         with tempfile.TemporaryDirectory() as folder:
             fake = Path(folder, 'backend', 'scrape_and_export.py')
             fake.parent.mkdir()
@@ -223,6 +226,7 @@ class ExportTests(unittest.TestCase):
                  patch.object(scrape_and_export, '_run_scrape_cycle', no_scrape), \
                  patch.object(scrape_and_export, 'MATCHES', {}), \
                  patch.object(guide, 'fetch_schedule', from_guide), \
+                 patch('app.free_offers.with_free_offers', no_offers), \
                  patch.object(sys, 'argv', ['x', '--pending-only']), patch.dict('os.environ', {'GITHUB_STEP_SUMMARY': ''}):
                 asyncio.run(scrape_and_export.main())
             data = json.loads(Path(folder, 'frontend/public/matches.json.pending').read_text(encoding='utf-8'))

@@ -17,7 +17,7 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
   const away = translateTeam(match.away_team, lang);
   const squad = match.squad ? (pt ? match.squad : match.squad.replace(/^Sub-/, 'U')) : null;
   const competition = match.competition ? shortCompetition(translateCompetition(match.competition, lang)) : (pt ? 'Jogo particular' : 'Friendly');
-  const channels = [...match.channels].sort((a, b) => Number(isChannelCanalAberto(b)) - Number(isChannelCanalAberto(a)));
+  const channels = [...match.channels].sort((a, b) => Number(isChannelCanalAberto(b, match)) - Number(isChannelCanalAberto(a, match)));
   const mine = name => followsInMatch(name, match, preferences);
 
   return (
@@ -35,7 +35,7 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
       </button>
       <div className="game__channels">
         {channels.map(ch => <ChannelPill key={ch} channel={ch} lang={lang}
-          streamUrl={match.broadcast_urls?.[ch] || match.stream_url} exactStreamUrl={match.broadcast_urls?.[ch]} />)}
+          streamUrl={match.broadcast_urls?.[ch] || match.stream_url} exactStreamUrl={match.broadcast_urls?.[ch]} offer={match.free_channels?.[ch]} />)}
       </div>
       {open && <MatchSheet match={match} channels={channels} open onClose={() => setOpen(false)} lang={lang} timezone={timezone}
         preferences={preferences} onToggleTeam={onToggleTeam} />}

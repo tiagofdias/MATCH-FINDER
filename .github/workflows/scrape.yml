@@ -15,6 +15,7 @@ permissions:
   pages: write
   id-token: write
   deployments: write
+  issues: write
 
 jobs:
   build-and-scrape:
@@ -53,6 +54,7 @@ jobs:
           python -m unittest discover -s backend -p test_tv_guide_fallback.py
           python -m unittest discover -s backend -p test_official_kickoffs.py
           python -m unittest discover -s backend -p test_use_published_schedule.py
+          python -m unittest discover -s backend -p test_free_offers.py
           # If this run cannot refresh the guide, keep the list that is live, not the old committed one.
           curl -fsSL --max-time 60 "https://tiagofdias.github.io/MATCH-FINDER/matches.json?t=$(date +%s)" -o /tmp/matches.json || true
           python backend/use_published_schedule.py /tmp/matches.json frontend/public/matches.json
@@ -103,6 +105,21 @@ jobs:
           node scripts/scrape_all_frontpages.js
           node scripts/news/update.js || echo "::warning::News update produced nothing; keeping the previous news.json"
           node scripts/fetch_livemode.js
+
+      - name: Report news about free games the site does not show yet
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python backend/free_news_alert.py frontend/public/news.json frontend/public/matches.json > /tmp/free.tsv
+          [ -s /tmp/free.tsv ] || exit 0
+          # One issue per story, open or closed. If the list cannot be read, open none.
+          gh api "repos/$GITHUB_REPOSITORY/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" --jq '.[].body' > /tmp/known.txt
+          head -5 /tmp/free.tsv | while IFS=$'\t' read -r link title; do
+            grep -qF "$link" /tmp/known.txt && continue
+            printf '%s\n\n%s\n\n%s\n' "$title" "$link" "O site não confirma esta oferta sozinho. Se for verdade, acrescente os jogos a backend/data/free_offers.json; se não, feche este aviso." > /tmp/body.md
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Jogo grátis por confirmar: $title" -F body=@/tmp/body.md --silent
+          done
 
       - name: Build React application
         working-directory: frontend

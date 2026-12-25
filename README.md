@@ -138,6 +138,12 @@ they never default to men's football. A broadcaster without category information
 can enrich only one unambiguous verified fixture. Men, women, and different sports
 remain separate even when the clubs and start times coincide.
 
+Free games outside the usual rule (a pay broadcaster opening some games) are marked by
+`app/free_offers.py`: the checked offers in `backend/data/free_offers.json`, and DAZN Portugal's
+news page, read on every refresh. They appear as an extra free channel, `DAZN App`, in
+`free_channels`; the numbered DAZN channels stay paid. News about free games on other
+broadcasters only opens a GitHub issue, for a person to check.
+
 Studio programmes are rejected before live/duration checks, including V+ Futebol
 when programme details appear only in the subtitle or description. Every refresh
 rebuilds channel claims; cached channel lists cannot preserve a previous mistake.

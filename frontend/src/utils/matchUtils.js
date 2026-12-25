@@ -130,13 +130,15 @@ export function deduplicateFrontendMatches(groups) {
         const channels = [...new Set([...existing.match.channels, ...(match.channels || [])])];
         const streamUrl = match.stream_url || existing.match.stream_url;
         const broadcastUrls = { ...(existing.match.broadcast_urls || {}), ...(match.broadcast_urls || {}) };
+        const freeChannels = { ...existing.match.free_channels, ...match.free_channels };
         const broadcastStarts = { ...(existing.match.broadcast_start_times || {}), ...(match.broadcast_start_times || {}) };
         // Verified kickoff first, then a known category (a bare stream must not replace a TV guide row), then source.
         const rank = m => [Number(Boolean(m.kickoff_verified)), Number(Boolean(m.classification_verified)), priority(m.source)];
         const [now, before] = [rank(match), rank(existing.match)];
         const differs = now.findIndex((value, i) => value !== before[i]);
         if (differs >= 0 && now[differs] > before[differs]) existing.match = { ...match };
-        existing.match = { ...existing.match, channels, stream_url: streamUrl, broadcast_urls: broadcastUrls, broadcast_start_times: broadcastStarts };
+        existing.match = { ...existing.match, channels, stream_url: streamUrl, broadcast_urls: broadcastUrls, broadcast_start_times: broadcastStarts,
+          ...(Object.keys(freeChannels).length ? { free_channels: freeChannels } : {}) };
       }
     }
   }

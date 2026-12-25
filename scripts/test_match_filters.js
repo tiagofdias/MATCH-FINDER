@@ -4,6 +4,7 @@ import { filterMatches } from '../frontend/src/utils/matchFilters.js';
 import { isFollowedMatch, withDefaults } from '../frontend/src/utils/preferences.js';
 import { competitionColor } from '../frontend/src/utils/sports.js';
 import { guideDays } from '../frontend/src/utils/guideDays.js';
+import { deduplicateFrontendMatches } from '../frontend/src/utils/matchUtils.js';
 
 const fixtures = [
   { id: 1, home_team: 'Benfica', away_team: 'Porto', sport: 'Futebol', competition: 'Liga Portugal', channels: ['BTV'] },
@@ -43,4 +44,12 @@ test('calendar pages cross month and year boundaries without gaps', () => {
   assert.equal(days[3].key, '2027-01-01');
   assert.equal(days[7].key, '2027-01-05');
   assert.equal(days[10].count, 1);
+});
+test('a pay broadcaster showing one game for free counts as free for that game only', () => {
+  const offer = { free_channels: { 'DAZN App': { account: true } } };
+  const games = [{ ...fixtures[3], channels: ['DAZN 1', 'DAZN App'], ...offer }, { ...fixtures[3], id: 5 }];
+  assert.deepEqual(filterMatches(games, { channelMode: 'free' }).map(m => m.id), [4]);
+  const row = { ...games[0], kickoff_time: '2026-12-26T15:00:00Z' };
+  const [group] = deduplicateFrontendMatches([{ date: '2026-12-26', matches: [{ ...row, free_channels: undefined, channels: ['DAZN 1'] }, row] }]);
+  assert.deepEqual(group.matches[0].free_channels, offer.free_channels);
 });

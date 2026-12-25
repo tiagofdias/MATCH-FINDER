@@ -47,7 +47,12 @@ export default function MatchSheet({ match, channels, open, onClose, lang, timez
         {pt ? 'A hora é a do início da transmissão; o jogo pode começar uns minutos depois.' : 'The time is when the broadcast starts; the game may kick off a few minutes later.'}</p>}
 
       <div className="sheet__channels">{channels.map(ch => <ChannelPill key={ch} channel={ch} lang={lang} variant="wide"
-        streamUrl={match.broadcast_urls?.[ch] || match.stream_url} exactStreamUrl={match.broadcast_urls?.[ch]} />)}</div>
+        streamUrl={match.broadcast_urls?.[ch] || match.stream_url} exactStreamUrl={match.broadcast_urls?.[ch]} offer={match.free_channels?.[ch]} />)}</div>
+      {channels.filter(ch => match.free_channels?.[ch]?.account).map(ch => {
+        const brand = ch.replace(/ App$/, '');
+        return <p key={ch} className="muted">{pt ? `Este jogo é grátis só na app e no site da ${brand}. Basta criar uma conta gratuita, sem subscrição.`
+          : `This game is free only in the ${brand} app and website. All you need is a free account, no subscription.`}</p>;
+      })}
 
       <div className="sheet__actions">
         {[[match.home_team, home], [match.away_team, away]].map(([name, shown]) => {

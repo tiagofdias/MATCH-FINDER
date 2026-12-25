@@ -429,7 +429,7 @@ def teams_compatible(t1: str, t2: str) -> bool:
         if hit is None:
             return False
         rest.remove(hit)
-    return not any(len(x) == 1 or re.fullmatch(r'(?:i{2,3}|u\d{2}|sub|\d+)', x) for x in rest)
+    return not any(len(x) == 1 and x != '&' or re.fullmatch(r'(?:i{2,3}|u\d{2}|sub|\d+)', x) for x in rest)
 
 
 def fixture_teams_fit(home: str, away: str, other_home: str, other_away: str) -> bool:

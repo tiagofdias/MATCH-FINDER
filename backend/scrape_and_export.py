@@ -272,6 +272,12 @@ async def main():
         from app.tv_guide_fallback import fetch_schedule
         exported_matches, withheld = await fetch_schedule(published_matches(), LAST_STREAMS)
         outcome = 'exported from TV guide'
+    if exported_matches:
+        from app.free_offers import with_free_offers
+        try:
+            exported_matches = await with_free_offers(exported_matches, published_matches())
+        except Exception:  # The free labels are an extra: the guide goes out without them.
+            logger.exception('Free offers left out')
     exported_matches, dropped = drop_violations(exported_matches)
     
     groups = group_by_date(exported_matches)

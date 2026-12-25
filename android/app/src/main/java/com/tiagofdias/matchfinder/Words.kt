@@ -155,6 +155,9 @@ object Channels {
         return c == "SPORT TV+" || !(c.startsWith("SPORT TV") || c.contains("DAZN") || c.contains("BENFICA TV") || c.contains("BTV"))
     }
 
+    /** Free on every game, or an offer for this one. */
+    fun isFree(channel: String, match: Match) = channel in match.freeChannels || isFree(channel)
+
     private fun page(channel: String): String? {
         val c = channel.uppercase(Locale.ROOT).replace(Regex("\\s+"), "")
         return when {
@@ -170,6 +173,7 @@ object Channels {
     /** Where this channel shows this game, or null for channels only a TV box has. */
     fun url(channel: String, match: Match): String? {
         val c = channel.uppercase(Locale.ROOT).trim()
+        if (channel in match.freeChannels) return match.channelUrls[channel]
         if (c.startsWith("DAZN") && c != "DAZN ONLINE") return null
         match.channelUrls[channel]?.let { return it }
         val s = match.streamUrl.orEmpty().lowercase(Locale.ROOT)
