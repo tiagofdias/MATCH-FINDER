@@ -23,35 +23,41 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 
-/** One phone notification when each game of a followed team starts, also with the app closed. */
+/** One phone notification for each game of a followed team, and each game chosen by hand, also with the app closed. */
 object Reminders {
     private const val CHANNEL = "games"
 
     fun createChannel(context: Context, words: Words) {
-        val channel = NotificationChannel(CHANNEL, words.say("Jogos das suas equipas", "Games of your teams"), NotificationManager.IMPORTANCE_HIGH)
+        val channel = NotificationChannel(CHANNEL, words.say("Lembretes de jogos", "Game reminders"), NotificationManager.IMPORTANCE_HIGH)
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    /** Sets a reminder for every followed game to come and cancels the ones no longer wanted. */
+    /** Sets a reminder for every wanted game to come and cancels the ones no longer wanted. */
     fun sync(context: Context, matches: List<Match>, choices: Choices, words: Words, store: ChoiceStore = ChoiceStore(context), now: Instant = Instant.now()) {
-        val wanted = if (choices.reminders) matches.filter { it.start > now && choices.follows(it) } else emptyList()
+        fun key(m: Match) = "${m.id}@${m.start.toEpochMilli()}"
+        val given = store.shown.intersect(matches.map(::key).toSet())
+        store.shown = given
+        val wanted = matches.filter { it.start > now && choices.reminds(it) && key(it) !in given }
         val alarms = context.getSystemService(AlarmManager::class.java)
         val ids = wanted.map { it.id.toString() }.toSet()
         for (old in store.scheduled - ids) alarms.cancel(pending(context, old.toInt(), Intent(context, ReminderReceiver::class.java)))
         for (m in wanted) {
             val home = words.team(m.home)
             val away = words.team(m.away)
-            val intent = Intent(context, ReminderReceiver::class.java).putExtra("id", m.id)
+            // Too late to warn early, as for a game chosen minutes before it starts: warn at the start.
+            val at = (m.start - Duration.ofMinutes(choices.minutesBefore.toLong())).let { if (it > now) it else m.start }
+            val starts = if (at == m.start) words.say("Começa agora", "Starting now") else words.say("Começa às ", "Starts at ") + words.time(m.start, ZoneId.systemDefault())
+            val intent = Intent(context, ReminderReceiver::class.java).putExtra("id", m.id).putExtra("key", key(m))
                 .putExtra("title", "$home – $away")
-                .putExtra("text", words.say("Começa agora", "Starting now") + ": " + m.channels.joinToString(", ") { Channels.name(it) })
+                .putExtra("text", starts + ": " + m.channels.joinToString(", ") { Channels.name(it) })
                 .putExtra("url", m.channels.filter { Channels.isFree(it, m) }.firstNotNullOfOrNull { Channels.url(it, m) })
                 .putExtra("watch", words.say("Ver em direto", "Watch live"))
-            val at = m.start.toEpochMilli()
             val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
-            if (exact) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(context, m.id, intent))
-            else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(context, m.id, intent))
+            if (exact) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toEpochMilli(), pending(context, m.id, intent))
+            else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toEpochMilli(), pending(context, m.id, intent))
         }
         store.scheduled = ids
     }
@@ -61,7 +67,8 @@ object Reminders {
 
     fun show(context: Context, intent: Intent) {
         val id = intent.getIntExtra("id", 0)
-        val open = PendingIntent.getActivity(context, id, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        intent.getStringExtra("key")?.let { key -> ChoiceStore(context).run { shown = shown + key } }
+        val open = PendingIntent.getActivity(context, id, Intent(context, MainActivity::class.java).putExtra(MainActivity.GAME, id), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_notification).setColor(0xFF1D2550.toInt())
             .setContentTitle(intent.getStringExtra("title")).setContentText(intent.getStringExtra("text"))
             .setPriority(NotificationCompat.PRIORITY_HIGH).setAutoCancel(true).setContentIntent(open)

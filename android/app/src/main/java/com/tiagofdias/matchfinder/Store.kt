@@ -32,12 +32,22 @@ data class Scope(val sports: Set<String> = emptySet(), val women: Boolean? = nul
     }
 }
 
+/** Which games to list, by where they are shown. */
+enum class Show { All, Mine, Free }
+
 /** What the person follows and prefers. Stays on the phone. */
 data class Choices(
     val clubs: Set<String> = emptySet(), val nations: Set<String> = emptySet(),
     val portuguese: Boolean = true, val textScale: Float = 1f, val reminders: Boolean = true,
     /** By folded team name; a team followed whole has none. */
     val scopes: Map<String, Scope> = emptyMap(),
+    val show: Show = Show.All,
+    /** The pay channels at home, from [Channels.PAY]. */
+    val channels: Set<String> = emptySet(),
+    /** How many minutes before the start a reminder comes. */
+    val minutesBefore: Int = 0,
+    /** Games, by id, with a reminder switched on or off by hand. The others follow the teams. */
+    val alerts: Map<Int, Boolean> = emptyMap(),
 ) {
     val teams get() = clubs + nations
     private val keys by lazy { teams.map(::fold).toSet() }
@@ -47,6 +57,14 @@ data class Choices(
     /** The team is followed, and this game is one of the parts of the club that were chosen. */
     fun follows(team: String, match: Match) = follows(team) && scope(team).has(match)
     fun follows(match: Match) = follows(match.home, match) || follows(match.away, match)
+    fun reminds(match: Match) = alerts[match.id] ?: (reminders && follows(match))
+    /** Switches one game's reminder. Forgets the choices about games that are no longer in [listed]. */
+    fun toggleAlert(match: Match, listed: List<Match>): Choices {
+        val on = !reminds(match)
+        val known = listed.map { it.id }.toSet()
+        val others = alerts.filterKeys { it in known && it != match.id }
+        return copy(alerts = if (on == (reminders && follows(match))) others else others + (match.id to on))
+    }
     fun follows(story: Article) = teams.any { story.isAbout(listOf(it)) && story.fits(scope(it)) }
     fun toggle(team: String): Choices {
         val same = { other: String -> fold(other) == fold(team) }
@@ -65,10 +83,15 @@ class ChoiceStore(context: Context) {
         portuguese = prefs.getBoolean("portuguese", Locale.getDefault().language == "pt"),
         textScale = prefs.getFloat("textScale", 1f), reminders = prefs.getBoolean("reminders", true),
         scopes = runCatching { readScopes(prefs.getString("scopes", null)) }.getOrDefault(emptyMap()),
+        show = Show.entries.find { it.name == prefs.getString("show", null) } ?: Show.All,
+        channels = prefs.getStringSet("channels", null).orEmpty().toSet(), minutesBefore = prefs.getInt("minutesBefore", 0),
+        alerts = prefs.getStringSet("alertsOn", null).orEmpty().associate { it.toInt() to true } + prefs.getStringSet("alertsOff", null).orEmpty().associate { it.toInt() to false },
     )
     fun save(c: Choices) = prefs.edit {
         putStringSet("clubs", c.clubs); putStringSet("nations", c.nations)
         putBoolean("portuguese", c.portuguese); putFloat("textScale", c.textScale); putBoolean("reminders", c.reminders)
+        putString("show", c.show.name); putStringSet("channels", c.channels); putInt("minutesBefore", c.minutesBefore)
+        putStringSet("alertsOn", c.alerts.filterValues { it }.keys.map { "$it" }.toSet()); putStringSet("alertsOff", c.alerts.filterValues { !it }.keys.map { "$it" }.toSet())
         putString("scopes", JSONObject(c.scopes.mapValues { (_, s) -> JSONObject().put("sports", JSONArray(s.sports)).putOpt("women", s.women).putOpt("youth", s.youth) }).toString())
     }
     private fun readScopes(json: String?): Map<String, Scope> {
@@ -84,6 +107,10 @@ class ChoiceStore(context: Context) {
     var scheduled: Set<String>
         get() = prefs.getStringSet("scheduled", null).orEmpty()
         set(value) = prefs.edit { putStringSet("scheduled", value) }
+    /** Reminders already given, as "id@start", so that one given early does not come again at the start. */
+    var shown: Set<String>
+        get() = prefs.getStringSet("shown", null).orEmpty()
+        set(value) = prefs.edit { putStringSet("shown", value) }
     var skippedVersion: Int
         get() = prefs.getInt("skippedVersion", 0)
         set(value) = prefs.edit { putInt("skippedVersion", value) }

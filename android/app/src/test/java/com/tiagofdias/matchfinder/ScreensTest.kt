@@ -64,6 +64,28 @@ class PortugueseScreensTest : Screens() {
         rule.onNodeWithText("Partilhar").performScrollTo().assertIsDisplayed(); shot("match")
     }
 
+    @Test fun `my channels are kept, and a tapped reminder opens its game`() {
+        val made = System.getProperty("site").isNullOrEmpty()
+        fun rows(team: String) = rule.onAllNodes(hasContentDescription(team, substring = true) and hasClickAction()).fetchSemanticsNodes().size
+        open {
+            chooseDay(Words(true, WordData(app)))
+            rule.onNode(hasContentDescription("Filtros") and hasClickAction()).performClick()
+            rule.onNodeWithText("Os meus canais").performScrollTo().performClick()
+            rule.onNodeWithText("Sport TV").performScrollTo().performClick(); shot("my-channels")
+            rule.onNodeWithText("Ver jogos").performScrollTo().performClick(); rule.waitForIdle(); shot("my-games")
+            if (made) assertEquals(listOf(0, 1, 1), listOf("Aston Villa", "Brighton", "Hull City").map(::rows))
+        }
+        assertEquals(Show.Mine to setOf("Sport TV"), ChoiceStore(app).load().run { show to channels })
+        if (!made) return
+        val intent = android.content.Intent(app, MainActivity::class.java).putExtra(MainActivity.GAME, 5)
+        ActivityScenario.launch<MainActivity>(intent).use {
+            rule.waitUntil(15000) { rule.onAllNodesWithText("Avisar-me deste jogo").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText("Hull City").assertIsDisplayed()
+            rule.onNodeWithText("Avisar-me deste jogo").performClick(); rule.waitForIdle(); shot("match-reminder")
+            assertEquals(listOf(tomorrow.toEpochMilli()), shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.map { a -> a.triggerAtMs })
+        }
+    }
+
     @Test fun `the other tabs`() = open {
         rule.tap("Notícias"); shot("news")
         rule.onAllNodes(hasText("O Jogo", substring = true) and hasClickAction()).onFirst().performClick(); shot("article")

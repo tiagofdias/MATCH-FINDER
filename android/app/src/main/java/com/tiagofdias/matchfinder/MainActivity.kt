@@ -1,6 +1,7 @@
 package com.tiagofdias.matchfinder
 
 import android.Manifest
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -67,8 +68,21 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val clear = android.graphics.Color.TRANSPARENT
         enableEdgeToEdge(SystemBarStyle.light(clear, clear), SystemBarStyle.light(clear, clear))
+        if (savedInstanceState == null) openGame(intent)
         setContent { App(model) }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openGame(intent)
+    }
+
+    /** Shows the game of a tapped reminder, but not again when the app is reopened from the recent apps. */
+    private fun openGame(intent: Intent) {
+        if (intent.hasExtra(GAME) && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) model.tapped = intent.getIntExtra(GAME, 0)
+    }
+
+    companion object { const val GAME = "game" }
 }
 
 enum class Tab(val icon: Int, val pt: String, val en: String) {
@@ -90,7 +104,18 @@ fun App(model: AppModel) {
         var match by remember { mutableStateOf<Match?>(null) }
         var settings by rememberSaveable { mutableStateOf(false) }
         val kept = rememberSaveableStateHolder()
-        val toggle = rememberToggle(model)
+        val ask = rememberAsk()
+        val toggle = { team: String ->
+            val adding = !model.choices.follows(team)
+            model.toggle(team)
+            if (adding && model.choices.reminders) ask()
+        }
+        LaunchedEffect(model.tapped, model.guide) {
+            val game = model.guide?.matches?.find { it.id == model.tapped } ?: return@LaunchedEffect
+            settings = false
+            match = game
+            model.tapped = null
+        }
 
         BackHandler(tab != Tab.Games) { tab = Tab.Games }
         Box(Modifier.fillMaxSize().background(Color.White)) {
@@ -118,21 +143,19 @@ fun App(model: AppModel) {
             Page(article, { article = null }) { ArticlePage(it, model.now, model.zone) { article = null } }
             Page(paper, { paper = null }) { PaperPage(it) { paper = null } }
         }
-        match?.let { m -> MatchSheet(m, model, toggle) { match = null } }
+        match?.let { m -> MatchSheet(m, model, toggle, { model.toggleAlert(m); if (model.choices.reminds(m)) ask() }) { match = null } }
         if (settings) SettingsSheet(model) { settings = false }
     }
 }
 
-/** Follows or unfollows a team. The first time, asks to allow the reminders. */
+/** Asks to allow notifications, when Android needs that and it was not allowed yet. */
 @Composable
-private fun rememberToggle(model: AppModel): (String) -> Unit {
+private fun rememberAsk(): () -> Unit {
     val context = LocalContext.current
-    if (Build.VERSION.SDK_INT < 33 || LocalInspectionMode.current) return model::toggle
+    if (Build.VERSION.SDK_INT < 33 || LocalInspectionMode.current) return {}
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    return { team ->
-        val adding = !model.choices.follows(team)
-        model.toggle(team)
-        if (adding && model.choices.reminders && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+    return {
+        if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
             ask.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 }

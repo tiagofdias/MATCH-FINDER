@@ -107,6 +107,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun toggle(team: String) = change(choices.toggle(team))
+    fun toggleAlert(match: Match) = change(choices.toggleAlert(match, guide?.matches.orEmpty()))
+    /** The game of the notification that was tapped, until the screen shows it. */
+    var tapped by mutableStateOf<Int?>(null)
     fun change(next: Choices) {
         choices = next
         store.save(next)

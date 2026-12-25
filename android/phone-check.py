@@ -59,10 +59,36 @@ tap('Done')
 shot('11-favourites')
 print(adb('shell', f'dumpsys alarm | grep -A3 "RTC_WAKEUP.*{APP}" | head -20'))
 tap('Settings')
+tap('15 min before')
 tap('Português')
 find('Definições')
 shot('12-settings')
 adb('shell', 'input', 'keyevent', 'BACK')
+
+# Moves the phone's clock to just before the first reminder, waits for it and taps it: its game must open.
+alarms = adb('shell', 'dumpsys', 'alarm')
+due = [int(ms) for ms in re.findall(rf'RTC_WAKEUP #\d+: Alarm\{{\S+ type 0 origWhen (\d+) whenElapsed \d+ {re.escape(APP)}\}}', alarms)]
+if not due:
+    raise SystemExit('No reminder is set:\n' + '\n'.join(line for line in alarms.splitlines() if APP in line))
+adb('root')
+time.sleep(5)
+adb('shell', 'settings', 'put', 'global', 'auto_time', '0')
+adb('shell', 'input', 'keyevent', 'HOME')
+adb('shell', 'date', '-u', f'@{min(due) // 1000 - 5}')
+for _ in range(30):
+    if 'Começa às' in adb('shell', 'dumpsys', 'notification', '--noredact'):
+        break
+    time.sleep(2)
+else:
+    raise SystemExit('The reminder did not come')
+adb('shell', 'cmd', 'statusbar', 'expand-notifications')
+find('Começa às')
+shot('13-reminder')
+tap('Começa às')
+find('Avisar-me deste jogo')
+shot('14-reminder-opened')
+adb('shell', 'input', 'keyevent', 'BACK')
+adb('shell', 'date', '-u', f'@{int(time.time())}')
 crashes = adb('logcat', '-d', '-b', 'crash')
 if APP in crashes:
     raise SystemExit(crashes)
