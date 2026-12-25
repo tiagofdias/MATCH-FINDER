@@ -55,6 +55,9 @@ object Ink {
     val line = Color(0xFFD5DEEC)
     val mine = Color(0xFF2150CF)
     val live = Color(0xFFBF3620)
+    /** Channels that show a game for free. */
+    val free = Color(0xFFBFEBCB)
+    val freeText = Color(0xFF0E5130)
 }
 
 @OptIn(ExperimentalTextApi::class)
