@@ -399,6 +399,7 @@ fun SettingsSheet(model: AppModel, onClose: () -> Unit) {
         }
         Toggle(words.say("Avisar quando os jogos começam", "Tell me when games start"), words.say("Só jogos das equipas que segue", "Only games of teams you follow"), c.reminders) { model.change(c.copy(reminders = it)) }
         Text(words.say("Versão ", "Version ") + BuildConfig.VERSION_NAME, color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
+        if (model.newest != null) Action(words.say("Atualizar a app", "Update the app"), { model.installUpdate(); onClose() }, Modifier.fillMaxWidth())
         Action(words.say("Pronto", "Done"), onClose, Modifier.fillMaxWidth(), strong = true)
     }
 }

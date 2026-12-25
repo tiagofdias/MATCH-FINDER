@@ -14,6 +14,8 @@ dist/
 android/app/build/
 android/.gradle/
 *.apk
+# The published app, served by the website.
+!frontend/public/match-finder.apk
 *.aab
 *.keystore
 

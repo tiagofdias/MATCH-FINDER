@@ -115,6 +115,6 @@ class Files(context: Context, private val base: String = source) {
     companion object {
         const val SITE = "https://tiagofdias.github.io/MATCH-FINDER/"
         /** Where the data comes from; tests point it elsewhere. */
-        var source = SITE
+        var source: String = BuildConfig.SOURCE
     }
 }

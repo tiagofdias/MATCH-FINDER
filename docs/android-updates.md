@@ -4,13 +4,13 @@ A app está em `android/` e é nativa (Kotlin e Jetpack Compose). Tem os seus pr
 
 - **Jogos, notícias e capas novas** chegam à app sozinhos. A última lista fica guardada no telemóvel para quando não há internet.
 - **Lembretes:** o telemóvel avisa quando começa um jogo de uma equipa seguida, também com a app fechada.
-- **Mudanças de design ou funções novas da app** precisam de um APK novo. A app avisa "Há uma nova versão da app" e o APK instala-se por cima.
+- **Mudanças de design ou funções novas da app** precisam de um APK novo. A app avisa "Há uma nova versão da app", descarrega-a e o Android pede para confirmar (a partir da versão 2.4).
 
 Android 8 ou mais recente. O site continua a poder ser instalado a partir do browser, também no iPhone (Safari → Partilhar → Adicionar ao ecrã principal).
 
 ## Instalar
 
-`https://github.com/tiagofdias/MATCH-FINDER/releases/latest` (o ficheiro `.apk`). O `apkUrl` em `frontend/public/app-version.json` tem de ser o endereço exato desse ficheiro.
+`https://tiagofdias.github.io/MATCH-FINDER/match-finder.apk`. O ficheiro está em `frontend/public/` e é o próprio site que o entrega.
 
 Na primeira vez, o Android pede para permitir instalar aplicações do browser. Se ainda tiver a app antiga (até à versão 1.2), desinstale-a antes: foi assinada com outra chave.
 
@@ -27,8 +27,9 @@ Para o GitHub gerar os APK sozinho, criar em **Settings → Secrets and variable
 ## Publicar uma versão nova
 
 1. Subir `versionCode` e `versionName` em `android/app/build.gradle.kts`.
-2. Pôr os mesmos valores em `frontend/public/app-version.json`.
-3. Enviar para o `main`. O workflow testa, gera e publica o APK em **Releases**.
+2. Gerar o APK com a chave de assinatura (`./gradlew assembleRelease`) e copiá-lo para `frontend/public/match-finder.apk`.
+3. Pôr os mesmos valores em `frontend/public/app-version.json`, também no `?v=` do `apkUrl`, para ninguém receber uma cópia antiga.
+4. Enviar tudo junto para o `main`. O site publica o ficheiro e a app avisa.
 
 ## Trabalhar na app
 
@@ -37,4 +38,4 @@ Precisa de Java 17 e do Android SDK 35.
 - `npm run app:test` testa os dados e abre todos os ecrãs num telemóvel simulado. Com `SHOTS=pasta` guarda imagens dos ecrãs; com `SITE_DATA=pasta` usa ficheiros reais do site.
 - `npm run app:debug` gera um APK de teste.
 - As traduções vêm do site: depois de mudar `COUNTRIES` ou `COMP_RULES` em `translate.js`, correr `npm run app:data`.
-- `python3 android/phone-check.py app.apk pasta` instala o APK num telemóvel ou emulador ligado, abre todos os ecrãs e guarda imagens. O GitHub faz isto em cada pull request.
+- `python3 android/phone-check.py app.apk pasta` instala o APK num telemóvel ou emulador ligado, abre todos os ecrãs e guarda imagens. O GitHub faz isto em cada pull request, e `android/update-check.py` atualiza lá uma versão antiga a partir da própria app.
