@@ -28,5 +28,15 @@
       {"start": "2026-12-30T20:15", "home": "Aston Villa", "away": "Liverpool"},
       {"start": "2026-12-30T20:15", "home": "Ipswich Town", "away": "Chelsea"}
     ]
+  },
+  {
+    "channel": "DAZN App",
+    "account": true,
+    "source_url": "https://www.dazn.com/pt-PT/welcome",
+    "sport": "Futebol",
+    "gender": "Masculino",
+    "games": [
+      {"start": "2027-01-02T13:00", "home": "Rayo Vallecano", "away": "Atl. Madrid"}
+    ]
   }
 ]
