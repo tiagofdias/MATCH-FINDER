@@ -75,11 +75,12 @@ import java.time.temporal.ChronoUnit
 
 const val FOOTBALL = "Futebol"
 
-/** Sport (null for all), competition, free channels only, and the search text. */
-data class Filter(val sport: String? = FOOTBALL, val competition: String? = null, val freeOnly: Boolean = false, val query: String = "") {
-    val extras get() = (if (competition != null) 1 else 0) + (if (freeOnly) 1 else 0)
+/** Sport (null for all), competition, which channels, and the search text. [mine] are the pay channels at home. */
+data class Filter(val sport: String? = FOOTBALL, val competition: String? = null, val show: Show = Show.All, val mine: Set<String> = emptySet(), val query: String = "") {
+    val extras get() = (if (competition != null) 1 else 0) + (if (show != Show.All) 1 else 0)
+    private fun shown(m: Match) = show == Show.All || m.channels.any { Channels.canWatch(it, m, if (show == Show.Mine) mine else emptySet()) }
     fun keeps(m: Match, words: Words): Boolean {
-        if (sport != null && m.sport != sport || competition != null && m.competition != competition || freeOnly && m.channels.none { Channels.isFree(it, m) }) return false
+        if (sport != null && m.sport != sport || competition != null && m.competition != competition || !shown(m)) return false
         if (query.isBlank()) return true
         val text = fold(listOf(m.home, m.away, words.team(m.home), words.team(m.away), m.competition.orEmpty(), words.competition(m.competition), m.channels.joinToString(" ")).joinToString(" "))
         return fold(query).split(" ").all { it in text }
@@ -100,11 +101,10 @@ fun GamesScreen(model: AppModel, onOpen: (Match) -> Unit) {
     val today = model.now.atZone(zone).toLocalDate()
     var sport by rememberSaveable { mutableStateOf<String?>(FOOTBALL) }
     var competition by rememberSaveable { mutableStateOf<String?>(null) }
-    var freeOnly by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var searching by rememberSaveable { mutableStateOf(false) }
     var filtering by rememberSaveable { mutableStateOf(false) }
-    val filter = Filter(sport, competition, freeOnly, query)
+    val filter = Filter(sport, competition, model.choices.show, model.choices.channels, query)
 
     val guide = model.guide
     if (guide == null) return Loading(model.refreshing, words.say("Não foi possível carregar os jogos", "Could not load the games"), model::refresh)
@@ -148,7 +148,7 @@ fun GamesScreen(model: AppModel, onOpen: (Match) -> Unit) {
                         ) {
                             if (next != null) Action(words.say("Ver jogos de ", "See games for ") + words.weekday(next, today).let { if (words.pt || next == today.plusDays(1)) it.lowercase(words.locale) else it },
                                 { scope.launch { pager.animateScrollToPage(days.indexOf(next)) } }, strong = true)
-                            if (filtered) Action(words.say("Limpar filtros", "Clear filters"), { query = ""; searching = false; competition = null; freeOnly = false })
+                            if (filtered) Action(words.say("Limpar filtros", "Clear filters"), { query = ""; searching = false; competition = null; model.change(model.choices.copy(show = Show.All)) })
                             if (sport != null) Action(words.say("Ver todos os desportos", "See all sports"), { sport = null; competition = null })
                         }
                     }
@@ -157,7 +157,7 @@ fun GamesScreen(model: AppModel, onOpen: (Match) -> Unit) {
             }
         }
     }
-    if (filtering) FilterSheet(filter, model.matches, { filtering = false }) { sport = it.sport; competition = it.competition; freeOnly = it.freeOnly }
+    if (filtering) FilterSheet(filter, model.matches, { filtering = false }) { sport = it.sport; competition = it.competition; if (it.show != filter.show || it.mine != filter.mine) model.change(model.choices.copy(show = it.show, channels = it.mine)) }
 }
 
 @Composable
@@ -301,7 +301,15 @@ private fun FilterSheet(filter: Filter, matches: List<Match>, onClose: () -> Uni
                 competitions.forEach { c -> Choice(words.competition(c), filter.competition == c, { onChange(filter.copy(competition = c)) }) }
             }
         }
-        Toggle(words.say("Só canais gratuitos", "Free channels only"), null, filter.freeOnly) { onChange(filter.copy(freeOnly = it)) }
+        SectionTitle(words.say("Canais", "Channels"))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((show, name) in listOf(Show.All to words.say("Todos", "All"), Show.Mine to words.say("Os meus canais", "My channels"), Show.Free to words.say("Só grátis", "Free only")))
+                Choice(name, filter.show == show, { onChange(filter.copy(show = show)) })
+        }
+        if (filter.show == Show.Mine) {
+            Text(words.say("Que canais pagos tem? Os jogos grátis aparecem sempre.", "Which pay channels do you have? Free games always show."), color = Ink.quiet, style = MaterialTheme.typography.bodyMedium)
+            Channels.PAY.forEach { c -> Toggle(c, null, c in filter.mine) { on -> onChange(filter.copy(mine = if (on) filter.mine + c else filter.mine - c)) } }
+        }
         Action(words.say("Ver jogos", "Show games"), onClose, Modifier.fillMaxWidth(), strong = true)
     }
 }
@@ -328,7 +336,7 @@ fun Loading(busy: Boolean, failed: String, onRetry: () -> Unit) {
 
 /** Everything about one game: where to watch, following the teams, calendar, sharing, sources. */
 @Composable
-fun MatchSheet(m: Match, model: AppModel, onToggle: (String) -> Unit, onClose: () -> Unit) {
+fun MatchSheet(m: Match, model: AppModel, onToggle: (String) -> Unit, onAlert: () -> Unit, onClose: () -> Unit) {
     val words = LocalWords.current
     val context = LocalContext.current
     val live = m.isLive(model.now)
@@ -359,6 +367,11 @@ fun MatchSheet(m: Match, model: AppModel, onToggle: (String) -> Unit, onClose: (
         for (c in m.freeChannels.filter { it.endsWith(" App") }) {
             val brand = c.removeSuffix(" App")
             Text(words.say("Na $brand, este jogo é grátis só na app e no site. Basta criar uma conta gratuita, sem subscrição.", "On $brand, this game is free only in the app and website. All you need is a free account, no subscription."), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
+        }
+        if (m.start > model.now) {
+            val before = model.choices.minutesBefore
+            val whenAlert = if (before == 0) words.say("À hora do início", "When it starts") else words.say("$before minutos antes", "$before minutes before")
+            Toggle(words.say("Avisar-me deste jogo", "Remind me of this game"), whenAlert, model.choices.reminds(m)) { onAlert() }
         }
         for (team in listOf(m.home, m.away)) {
             val on = model.choices.follows(team)

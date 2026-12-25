@@ -150,13 +150,28 @@ object Nations {
 object Channels {
     fun name(channel: String) = channel.trim().replace(Regex("(?i)^SPORT TV"), "Sport TV")
 
-    fun isFree(channel: String): Boolean {
+    /** The subscriptions someone can have at home. Each brings all of its channels. */
+    val PAY = listOf("Sport TV", "DAZN", "Benfica TV")
+
+    /** The subscription a channel needs, or null when it is free. */
+    private fun pay(channel: String): String? {
         val c = channel.uppercase(Locale.ROOT).trim()
-        return c == "SPORT TV+" || !(c.startsWith("SPORT TV") || c.contains("DAZN") || c.contains("BENFICA TV") || c.contains("BTV"))
+        return when {
+            c == "SPORT TV+" -> null
+            c.startsWith("SPORT TV") -> "Sport TV"
+            c.contains("DAZN") -> "DAZN"
+            c.contains("BENFICA TV") || c.contains("BTV") -> "Benfica TV"
+            else -> null
+        }
     }
+
+    fun isFree(channel: String) = pay(channel) == null
 
     /** Free on every game, or an offer for this one. */
     fun isFree(channel: String, match: Match) = channel in match.freeChannels || isFree(channel)
+
+    /** Free, or part of one of the subscriptions in [mine]. */
+    fun canWatch(channel: String, match: Match, mine: Set<String>) = isFree(channel, match) || pay(channel) in mine
 
     private fun page(channel: String): String? {
         val c = channel.uppercase(Locale.ROOT).replace(Regex("\\s+"), "")

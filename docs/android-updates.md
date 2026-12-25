@@ -3,7 +3,8 @@
 A app está em `android/` e é nativa (Kotlin e Jetpack Compose). Tem os seus próprios ecrãs, com o design do site, e não abre nenhuma página web. Lê os ficheiros que o site publica (`matches.json`, `news.json`, `newspapers.json`):
 
 - **Jogos, notícias e capas novas** chegam à app sozinhos. A última lista fica guardada no telemóvel para quando não há internet.
-- **Lembretes:** o telemóvel avisa quando começa um jogo de uma equipa seguida, também com a app fechada.
+- **Lembretes:** o telemóvel avisa dos jogos das equipas seguidas e de qualquer jogo com o aviso ligado, também com a app fechada. Podem chegar à hora do início ou 15 ou 30 minutos antes.
+- **Os meus canais:** nos filtros, cada pessoa escolhe os canais pagos que tem e a app guarda a escolha. Um canal pago novo tem de ser acrescentado a `Channels` em `Words.kt`; até lá, conta como grátis.
 - **Mudanças de design ou funções novas da app** precisam de um APK novo. A app avisa "Há uma nova versão da app", descarrega-a e o Android pede para confirmar (a partir da versão 2.4).
 
 Android 8 ou mais recente. O site continua a poder ser instalado a partir do browser, também no iPhone (Safari → Partilhar → Adicionar ao ecrã principal).

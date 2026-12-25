@@ -112,7 +112,7 @@ fun NewsScreen(model: AppModel, onOpen: (Article) -> Unit) {
             item {
                 PageTitle(words.say("Notícias", "News"), words.count(list.size, "notícia", "notícias", "story", "stories")) {
                     IconAction(if (searching) R.drawable.ic_close else R.drawable.ic_search, if (searching) words.say("Fechar pesquisa", "Close search") else words.say("Pesquisar", "Search"), { searching = !searching; query = "" })
-                    FilterButton(Filter(sport, freeOnly = mine)) { filtering = true }
+                    FilterButton(Filter(sport, show = if (mine) Show.Mine else Show.All)) { filtering = true }
                 }
             }
             if (searching) item { SearchField(query, true, words.say("Pesquisar notícias", "Search news")) { query = it } }
@@ -284,7 +284,7 @@ fun FavouritesScreen(model: AppModel, onToggle: (String) -> Unit, onMatch: (Matc
             }
             if (teams.isEmpty()) item {
                 Nothing(words.say("Ainda não segue nenhuma equipa", "You do not follow any team yet"),
-                    words.say("Os jogos das equipas que escolher aparecem aqui, e o telemóvel avisa quando começam.", "Games of the teams you choose appear here, and your phone tells you when they start.")) {
+                    words.say("Os jogos das equipas que escolher aparecem aqui, e o telemóvel avisa-o.", "Games of the teams you choose appear here, and your phone reminds you.")) {
                     Action(words.say("Escolher equipas", "Choose teams"), { picking = true }, icon = R.drawable.ic_plus, strong = true)
                 }
             } else if (byDay.isEmpty()) item { Nothing(words.say("As suas equipas não têm jogos na TV nos próximos dias", "Your teams have no games on TV in the coming days"), modifier = Modifier.padding(top = 10.dp)) }
@@ -397,7 +397,12 @@ fun SettingsSheet(model: AppModel, onClose: () -> Unit) {
             for ((scale, name) in listOf(1f to words.say("Normal", "Normal"), 1.15f to words.say("Grande", "Large"), 1.3f to words.say("Muito grande", "Very large")))
                 Choice(name, c.textScale == scale, { model.change(c.copy(textScale = scale)) })
         }
-        Toggle(words.say("Avisar quando os jogos começam", "Tell me when games start"), words.say("Só jogos das equipas que segue", "Only games of teams you follow"), c.reminders) { model.change(c.copy(reminders = it)) }
+        SectionTitle(words.say("Lembretes", "Reminders"))
+        Toggle(words.say("Jogos das suas equipas", "Games of your teams"), words.say("Para outro jogo, abra-o e ligue o aviso", "For any other game, open it and switch its reminder on"), c.reminders) { model.change(c.copy(reminders = it)) }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((minutes, name) in listOf(0 to words.say("À hora do início", "At the start"), 15 to words.say("15 min antes", "15 min before"), 30 to words.say("30 min antes", "30 min before")))
+                Choice(name, c.minutesBefore == minutes, { model.change(c.copy(minutesBefore = minutes)) })
+        }
         Text(words.say("Versão ", "Version ") + BuildConfig.VERSION_NAME, color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
         if (model.newest != null) Action(words.say("Atualizar a app", "Update the app"), { model.installUpdate(); onClose() }, Modifier.fillMaxWidth())
         Action(words.say("Pronto", "Done"), onClose, Modifier.fillMaxWidth(), strong = true)

@@ -1,5 +1,6 @@
 package com.tiagofdias.matchfinder
 
+import android.app.AlarmManager
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -8,6 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Instant
 import java.time.LocalDate
@@ -94,7 +96,54 @@ class DataTest {
         val (free, paid) = parseGuide(json).matches
         assertTrue(Channels.isFree("DAZN App", free)); assertFalse(Channels.isFree("DAZN 1", free)); assertFalse(Channels.isFree("DAZN 2", paid))
         assertEquals("https://www.dazn.com/x", Channels.url("DAZN App", free)); assertNull(Channels.url("DAZN 1", free))
-        assertEquals(listOf(1), parseGuide(json).matches.filter { Filter(freeOnly = true).keeps(it, pt) }.map { it.id })
+        assertEquals(listOf(1), parseGuide(json).matches.filter { Filter(show = Show.Free).keeps(it, pt) }.map { it.id })
+    }
+
+    @Test fun `my channels are the free ones and the chosen subscriptions`() {
+        val games = parseGuide(guideJson(game(1, "A", "B", at, "SPORT TV 3"), game(2, "C", "D", at, "DAZN 2"), game(3, "E", "F", at, "RTP 1"), game(4, "G", "H", at, "Benfica TV"), game(5, "I", "J", at, "SPORT TV+"))).matches
+        fun ids(filter: Filter) = games.filter { filter.keeps(it, pt) }.map { it.id }.sorted()
+        assertEquals(listOf(1, 3, 5), ids(Filter(show = Show.Mine, mine = setOf("Sport TV"))))
+        assertEquals(listOf(2, 3, 4, 5), ids(Filter(show = Show.Mine, mine = setOf("DAZN", "Benfica TV"))))
+        assertEquals(listOf(3, 5), ids(Filter(show = Show.Mine)))
+        assertEquals(listOf(3, 5), ids(Filter(show = Show.Free, mine = setOf("Sport TV"))))
+        assertEquals(listOf(1, 2, 3, 4, 5), ids(Filter(mine = setOf("Sport TV"))))
+    }
+
+    @Test fun `one game's reminder can be switched on or off by hand`() {
+        val games = parseGuide(guideJson(game(1, "Fulham", "Everton", at), game(2, "Leeds", "Hull", at))).matches
+        val (fulham, leeds) = games
+        val following = Choices().toggle("Fulham")
+        assertEquals(listOf(true, false), games.map(following::reminds))
+        val swapped = following.toggleAlert(fulham, games).toggleAlert(leeds, games)
+        assertEquals(listOf(false, true), games.map(swapped::reminds))
+        assertTrue(swapped.copy(reminders = false).reminds(leeds))
+        assertEquals(following, swapped.toggleAlert(fulham, games).toggleAlert(leeds, games))
+        assertEquals("a game no longer listed is forgotten", setOf(2), swapped.toggleAlert(leeds, listOf(leeds)).toggleAlert(leeds, listOf(leeds)).alerts.keys)
+        val store = ChoiceStore(ApplicationProvider.getApplicationContext())
+        val all = swapped.copy(show = Show.Mine, channels = setOf("DAZN"), minutesBefore = 30)
+        store.save(all)
+        assertEquals(all.copy(portuguese = store.load().portuguese), store.load())
+    }
+
+    @Test fun `a reminder comes early, once, and still comes when it is too late to be early`() {
+        val app = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val alarms = shadowOf(app.getSystemService(AlarmManager::class.java))
+        val games = parseGuide(guideJson(game(1, "Fulham", "Everton", at))).matches
+        val choices = Choices(minutesBefore = 15).toggle("Fulham")
+        fun sync(minutes: Long, list: List<Match> = games, c: Choices = choices) =
+            Reminders.sync(app, list, c, pt, now = at.minusSeconds(minutes * 60)).run { alarms.scheduledAlarms.map { it.triggerAtMs } }
+        val start = at.toEpochMilli()
+        assertEquals(listOf(start - 15 * 60_000), sync(60))
+        assertEquals(listOf(start), sync(5))
+        assertEquals(listOf(start), sync(60, c = choices.copy(minutesBefore = 0)))
+        sync(60)
+        Reminders.show(app, shadowOf(alarms.scheduledAlarms.single().operation).savedIntent)
+        val shown = shadowOf(app.getSystemService(android.app.NotificationManager::class.java)).allNotifications.single()
+        assertTrue(shown.extras.getString("android.text")!!.startsWith("Começa às "))
+        assertEquals(1, shadowOf(shown.contentIntent).savedIntent.getIntExtra(MainActivity.GAME, 0))
+        assertEquals(emptyList<Long>(), sync(10))
+        // Moved to a later hour: the new time gets its own reminder.
+        assertEquals(listOf(start + 45 * 60_000), sync(10, games.map { it.copy(start = at.plusSeconds(3600)) }))
     }
 
     @Test fun `front pages repair a doubled address and use the known country`() {
