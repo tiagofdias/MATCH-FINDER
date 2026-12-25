@@ -6,7 +6,7 @@ import ArticleReader from '../components/ArticleReader';
 import { timeAgo } from '../components/NewsCard';
 import { sportLabel, translateTeam } from '../utils/translate';
 import { filterMatches } from '../utils/matchFilters';
-import { channelName } from '../utils/channels';
+import { channelName, isChannelCanalAberto } from '../utils/channels';
 import { guideDays } from '../utils/guideDays';
 import { getMatchStatus, isBroadcastTime } from '../utils/matchUtils';
 import { isFollowedMatch } from '../utils/preferences';
@@ -133,7 +133,8 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
             </div>
           </div>}
 
-          {updated && <p className="footnote">{visible.some(isBroadcastTime) && (pt ? 'Nalguns jogos só há a hora do início da transmissão na TV; abra o jogo para ver quais. ' : 'For some games only the TV broadcast start is known; open a game to check. ')}{pt ? `Atualizado a ${updated}. Horas de ${timezone.replace(/_/g, ' ')}.` : `Updated ${updated}. ${timezone.replace(/_/g, ' ')} time.`}</p>}
+          {updated && <p className="footnote">{visible.some(m => m.channels.some(ch => isChannelCanalAberto(ch, m))) && (pt ? 'A verde, os canais grátis. ' : 'Free channels are green. ')}
+            {visible.some(isBroadcastTime) && (pt ? 'Nalguns jogos só há a hora do início da transmissão na TV; abra o jogo para ver quais. ' : 'For some games only the TV broadcast start is known; open a game to check. ')}{pt ? `Atualizado a ${updated}. Horas de ${timezone.replace(/_/g, ' ')}.` : `Updated ${updated}. ${timezone.replace(/_/g, ' ')} time.`}</p>}
         </div>
 
         <aside className="columns__side">

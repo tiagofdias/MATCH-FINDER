@@ -23,7 +23,7 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
   return (
     <li className={`game ${live ? 'game--live' : ''}`}>
       <button type="button" className="game__main" aria-haspopup="dialog" onClick={() => setOpen(true)}
-        aria-label={`${time}, ${home} ${pt ? 'contra' : 'versus'} ${away}, ${competition}, ${channels.join(', ')}. ${pt ? 'Ver detalhes' : 'View details'}`}>
+        aria-label={`${time}, ${home} ${pt ? 'contra' : 'versus'} ${away}, ${competition}, ${channels.map(ch => ch + (isChannelCanalAberto(ch, match) ? (pt ? ' (grátis)' : ' (free)') : '')).join(', ')}. ${pt ? 'Ver detalhes' : 'View details'}`}>
         <span className="game__time">{time}{live && <small>{pt ? 'Direto' : 'Live'}</small>}</span>
         <span className="game__body">
           <span className={`game__team ${mine(match.home_team) ? 'is-mine' : ''}`}>{home}</span>

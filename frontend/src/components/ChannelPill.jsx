@@ -25,9 +25,9 @@ function ChannelPill({ channel, streamUrl, exactStreamUrl, offer, lang = 'pt', v
   const cost = free ? (pt ? 'Grátis' : 'Free') : (pt ? 'Canal pago' : 'Pay channel');
   const name = channelName(channel);
   const label = !url ? name : offer ? (pt ? `Ver na ${name}` : `Watch on ${name}`) : (pt ? `Ver ${name} em direto` : `Watch ${name} live`);
-  const className = `ch ch--${variant} ${url ? 'ch--link' : ''}`;
+  const className = `ch ch--${variant} ${free ? 'ch--free' : ''} ${url ? 'ch--link' : ''}`;
   const inner = variant === 'pill'
-    ? <>{url && <Icon name="play" size={12} />}{name}{offer && ` (${cost.toLowerCase()})`}</>
+    ? <>{url && <Icon name="play" size={12} />}{name}{free && <span className="visually-hidden"> ({cost.toLowerCase()})</span>}</>
     : <><span>{label}</span>
         <span className="ch__cost">{offer?.account ? (pt ? 'Grátis com conta' : 'Free with account') : cost}</span>
         {url && <Icon name="play" size={16} />}</>;

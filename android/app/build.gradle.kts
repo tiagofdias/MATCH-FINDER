@@ -23,8 +23,8 @@ android {
         minSdk = 26
         targetSdk = 35
         // Raise both for every published APK, and versionCode in frontend/public/app-version.json too.
-        versionCode = 10
-        versionName = "2.6"
+        versionCode = 11
+        versionName = "2.7"
         // -PtestSource builds an old version that looks for updates at another address, for android/update-check.py.
         val testSource = project.findProperty("testSource") as String?
         if (testSource != null) versionCode = 1
