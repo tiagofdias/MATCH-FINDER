@@ -181,7 +181,7 @@ private fun UpdateNotice(update: Update, model: AppModel) {
     val context = LocalContext.current
     val step = Updates.step
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(RoundedCornerShape(20.dp)).background(Ink.surface).padding(start = 14.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(RoundedCornerShape(20.dp)).background(Ink.surface).padding(start = 14.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -190,7 +190,7 @@ private fun UpdateNotice(update: Update, model: AppModel) {
                 Updates.Step.Failed -> words.say("Não foi possível atualizar aqui. Tente pelo browser.", "Could not update here. Try in the browser.")
                 Updates.Step.Ready -> words.say("Há uma nova versão da app.", "A new version of the app is available.")
             },
-            Modifier.weight(1f).padding(vertical = 18.dp), style = MaterialTheme.typography.bodySmall,
+            Modifier.weight(1f).padding(vertical = 10.dp), style = MaterialTheme.typography.bodySmall,
         )
         when (step) {
             is Updates.Step.Downloading -> return@Row
