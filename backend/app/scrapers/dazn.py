@@ -51,7 +51,9 @@ def parse_epg(data, source_url):
                    'programme_title': tile.get('Title'), 'description': tile.get('Title') or '',
                    'original_row': tile.get('Title'), 'squad_hint': ' '.join(teams),
                    'dazn_event_id': tile.get('EventId'), 'is_linear': bool(tile.get('IsLinear')),
-                   'linear_provider': tile.get('LinearProvider')}))
+                   'linear_provider': tile.get('LinearProvider'),
+                   # The plans that open this game. An empty list opens it to any account (app/free_offers.py).
+                   'plans': tile.get('EntitlementIds'), 'sport': sport}))
     return events
 
 

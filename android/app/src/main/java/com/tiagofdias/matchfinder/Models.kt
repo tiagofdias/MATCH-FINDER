@@ -13,6 +13,7 @@ data class Match(
     val competition: String?, val sport: String, val women: Boolean, val squad: String?,
     val broadcastTime: Boolean, val streamUrl: String?, val channelUrls: Map<String, String>,
     val sources: List<Pair<String, String>>, val fixtureUrl: String?,
+    val freeChannels: Set<String> = emptySet(), // Pay broadcasters that show this one game for free.
 ) {
     fun isLive(now: Instant) = now >= start && now < start + GAME
     fun isOver(now: Instant) = now >= start + GAME
@@ -57,7 +58,7 @@ fun parseGuide(json: String): Guide {
             channelUrls = m.optJSONObject("broadcast_urls").texts().filterValues { web(it) != null },
             sources = m.optJSONArray("broadcast_evidence").objects().filter { it.text("status") == "accepted" }
                 .mapNotNull { e -> web(e.text("source_url"))?.let { (e.text("source") ?: "") to it } }.distinctBy { it.second },
-            fixtureUrl = fixture,
+            fixtureUrl = fixture, freeChannels = m.optJSONObject("free_channels")?.keys()?.asSequence()?.toSet().orEmpty(),
         )
     }
     return Guide(mergeSameGames(list).sortedBy { it.start }, instant(root.text("last_update")), root.optJSONObject("competition_translations").texts())
@@ -80,6 +81,7 @@ fun mergeSameGames(list: List<Match>): List<Match> {
         out[i] = best.copy(
             channels = (old.channels + m.channels).distinct(), streamUrl = m.streamUrl ?: old.streamUrl,
             channelUrls = old.channelUrls + m.channelUrls, sources = (old.sources + m.sources).distinctBy { it.second },
+            freeChannels = old.freeChannels + m.freeChannels,
         )
     }
     return out

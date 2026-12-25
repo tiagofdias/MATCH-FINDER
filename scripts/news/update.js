@@ -19,7 +19,7 @@ import { fileURLToPath } from 'url';
 import { SOURCES, HEADERS } from './sources.js';
 import { classifySport } from './classify.js';
 import { decodeEntities, stripTags, mentionsBetting, isPaywalled, neutralizeSponsors } from './clean.js';
-import { parseArticlePage, paragraphsFromHtml, looksTruncated, firstImageIn, isUsableImage, toIsoDate } from './extract.js';
+import { parseArticlePage, paragraphsFromHtml, scheduleLines, looksTruncated, firstImageIn, isUsableImage, toIsoDate } from './extract.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : fallback; };
@@ -105,6 +105,7 @@ export function finalize(candidate, source) {
     sport,
     image: isUsableImage(candidate.image || '') ? candidate.image : null,
     paragraphs,
+    ...(candidate.schedule?.length ? { schedule: candidate.schedule } : {}),
   };
 }
 
@@ -140,7 +141,7 @@ async function collect(source, archived, stats) {
             if (og && isUsableImage(og[1])) image = decodeEntities(og[1]);
           } catch {}
         }
-        return finalize({ ...c, image, paragraphs: paragraphsFromHtml(c.contentHtml, c.title),
+        return finalize({ ...c, image, paragraphs: paragraphsFromHtml(c.contentHtml, c.title), schedule: scheduleLines(c.contentHtml),
           bettingParagraphs: (c.contentHtml.match(/<p[\s>][\s\S]*?<\/p>/gi) || []).filter(p => mentionsBetting(stripTags(p))).length,
           paywalled: isPaywalled('', c.link) }, source);
       }
@@ -148,7 +149,7 @@ async function collect(source, archived, stats) {
       stats.fetched++;
       const parsed = parseArticlePage(page.text, page.url);
       return finalize({ ...c, link: c.link, title: c.title || parsed.title, pubDate: c.pubDate || parsed.pubDate,
-        image: parsed.image || c.image, section: parsed.section, paragraphs: parsed.paragraphs,
+        image: parsed.image || c.image, section: parsed.section, paragraphs: parsed.paragraphs, schedule: parsed.schedule,
         bettingParagraphs: parsed.bettingParagraphs, paywalled: isPaywalled(page.text, c.link) }, source);
     } catch (err) {
       if (process.env.NEWS_DEBUG) console.warn(`[${source.id}] ${c.link}: ${err.message}`);

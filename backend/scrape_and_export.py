@@ -16,7 +16,7 @@ from pathlib import Path
 # Add backend directory to path so imports work correctly
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
-from app.scheduler import LAST_STREAMS, _run_scrape_cycle
+from app.scheduler import LAST_DAZN, LAST_STREAMS, _run_scrape_cycle
 from app.models import MATCHES
 from app.config import settings
 
@@ -272,6 +272,12 @@ async def main():
         from app.tv_guide_fallback import fetch_schedule
         exported_matches, withheld = await fetch_schedule(published_matches(), LAST_STREAMS)
         outcome = 'exported from TV guide'
+    if exported_matches:
+        from app.free_offers import with_free_offers
+        try:
+            exported_matches = await with_free_offers(exported_matches, published_matches(), LAST_DAZN)
+        except Exception:  # The free labels are an extra: the guide goes out without them.
+            logger.exception('Free offers left out')
     exported_matches, dropped = drop_violations(exported_matches)
     
     groups = group_by_date(exported_matches)

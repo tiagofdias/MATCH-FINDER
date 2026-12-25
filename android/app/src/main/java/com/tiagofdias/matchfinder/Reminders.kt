@@ -46,7 +46,7 @@ object Reminders {
             val intent = Intent(context, ReminderReceiver::class.java).putExtra("id", m.id)
                 .putExtra("title", "$home – $away")
                 .putExtra("text", words.say("Começa agora", "Starting now") + ": " + m.channels.joinToString(", ") { Channels.name(it) })
-                .putExtra("url", m.channels.filter(Channels::isFree).firstNotNullOfOrNull { Channels.url(it, m) })
+                .putExtra("url", m.channels.filter { Channels.isFree(it, m) }.firstNotNullOfOrNull { Channels.url(it, m) })
                 .putExtra("watch", words.say("Ver em direto", "Watch live"))
             val at = m.start.toEpochMilli()
             val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()

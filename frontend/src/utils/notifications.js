@@ -19,7 +19,7 @@ const webTimeouts = new Map();
  */
 export function getFreeStreamUrl(match) {
   const channels = match.channels || [];
-  const freeChannels = channels.filter(isChannelCanalAberto);
+  const freeChannels = channels.filter(ch => isChannelCanalAberto(ch, match));
   if (freeChannels.length === 0) return null;
 
   // Prioritize LivemodeTV (YouTube) first
@@ -32,7 +32,7 @@ export function getFreeStreamUrl(match) {
 
   // Choose the first available URL for other free channels
   for (const ch of freeChannels) {
-    const url = getChannelUrl(ch);
+    const url = (match.free_channels?.[ch] && match.broadcast_urls?.[ch]) || getChannelUrl(ch);
     if (url) return url;
   }
 

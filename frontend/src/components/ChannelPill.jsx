@@ -9,7 +9,7 @@ import Icon from './Icon';
 
 const AppLauncher = registerPlugin('AppLauncher');
 
-function ChannelPill({ channel, streamUrl, exactStreamUrl, lang = 'pt', variant = 'pill' }) {
+function ChannelPill({ channel, streamUrl, exactStreamUrl, offer, lang = 'pt', variant = 'pill' }) {
   const pt = lang === 'pt';
   const u = channel.toUpperCase().trim();
   const isDaznOnline = u === 'DAZN ONLINE';
@@ -19,16 +19,17 @@ function ChannelPill({ channel, streamUrl, exactStreamUrl, lang = 'pt', variant 
     (isDaznOnline && /dazn/i.test(streamUrl))
   );
   let url = exactStreamUrl || (streamMatchesChannel ? streamUrl : null) || getChannelUrl(channel);
-  if (u.startsWith('DAZN') && !isDaznOnline) url = null; // Linear pay channels have no public stream.
+  if (u.startsWith('DAZN') && !isDaznOnline && !offer) url = null; // Linear pay channels have no public stream.
 
-  const free = isChannelCanalAberto(channel);
+  const free = offer || isChannelCanalAberto(channel);
+  const cost = free ? (pt ? 'Grátis' : 'Free') : (pt ? 'Canal pago' : 'Pay channel');
   const name = channelName(channel);
-  const label = url ? (pt ? `Ver ${name} em direto` : `Watch ${name} live`) : name;
+  const label = !url ? name : offer ? (pt ? `Ver na ${name}` : `Watch on ${name}`) : (pt ? `Ver ${name} em direto` : `Watch ${name} live`);
   const className = `ch ch--${variant} ${url ? 'ch--link' : ''}`;
   const inner = variant === 'pill'
-    ? <>{url && <Icon name="play" size={12} />}{name}</>
+    ? <>{url && <Icon name="play" size={12} />}{name}{offer && ` (${cost.toLowerCase()})`}</>
     : <><span>{label}</span>
-        <span className="ch__cost">{free ? (pt ? 'Grátis' : 'Free') : (pt ? 'Canal pago' : 'Pay channel')}</span>
+        <span className="ch__cost">{offer?.account ? (pt ? 'Grátis com conta' : 'Free with account') : cost}</span>
         {url && <Icon name="play" size={16} />}</>;
 
   if (!url) return <span className={className}>{inner}</span>;

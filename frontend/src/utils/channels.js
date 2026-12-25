@@ -74,8 +74,9 @@ export function getChannelUrl(ch) {
   return null;
 }
 
-/** Whether a channel is free-to-air ("Canal Aberto"). */
-export function isChannelCanalAberto(ch) {
+/** Whether a channel is free-to-air ("Canal Aberto"), or shows this one game for free. */
+export function isChannelCanalAberto(ch, match) {
+  if (match?.free_channels?.[ch]) return true;
   const u = ch.toUpperCase().trim();
   if (u === 'SPORT TV+') return true;
   if (u.startsWith('SPORT TV')) return false;

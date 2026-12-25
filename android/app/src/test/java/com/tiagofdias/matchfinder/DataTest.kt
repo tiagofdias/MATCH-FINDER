@@ -86,6 +86,17 @@ class DataTest {
         assertEquals("https://youtu.be/x", Channels.url("LIVEMODETV", m.copy(streamUrl = "https://youtu.be/x")))
     }
 
+    @Test fun `a pay broadcaster can show one game for free`() {
+        val offer = ""","free_channels":{"DAZN App":{"account":true}}""".removePrefix("\"")
+        val json = guideJson(game(1, "Fulham", "Everton", at, extra = offer), game(2, "Leeds", "Hull", at, "DAZN 2"))
+            .replaceFirst("\"channels\":[\"DAZN 1\"]", "\"channels\":[\"DAZN 1\",\"DAZN App\"]")
+            .replaceFirst("\"broadcast_urls\":{}", "\"broadcast_urls\":{\"DAZN App\":\"https://www.dazn.com/x\"}")
+        val (free, paid) = parseGuide(json).matches
+        assertTrue(Channels.isFree("DAZN App", free)); assertFalse(Channels.isFree("DAZN 1", free)); assertFalse(Channels.isFree("DAZN 2", paid))
+        assertEquals("https://www.dazn.com/x", Channels.url("DAZN App", free)); assertNull(Channels.url("DAZN 1", free))
+        assertEquals(listOf(1), parseGuide(json).matches.filter { Filter(freeOnly = true).keeps(it, pt) }.map { it.id })
+    }
+
     @Test fun `front pages repair a doubled address and use the known country`() {
         val json = """{"2026-12-23":[{"name":"Marca","slug":"marca","image":"https://a.it/m.webp","country":"ES","category":"desporto"}],
             "2026-12-24":[{"name":"A Bola","slug":"a-bola","image":"https://a.it/t.webp","original_image":"https://www.frontpages.comhttps://a.it/g.webp","country":"XX","category":"geral"}]}"""
