@@ -24,6 +24,11 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import okio.Buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
@@ -34,6 +39,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.File
+import java.net.InetAddress
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -66,6 +72,40 @@ class PortugueseScreensTest : Screens() {
         rule.onAllNodes(hasText("A Bola") and hasClickAction()).onFirst().performClick(); shot("paper")
         rule.onNodeWithContentDescription("Voltar").performClick(); rule.waitForIdle()
         rule.onNodeWithContentDescription("Definições").performClick(); shot("settings")
+    }
+
+    @Test fun `a new version is downloaded and handed to Android`() {
+        val site = MockWebServer()
+        site.start(InetAddress.getByName("127.0.0.1"), 0)
+        val address = "http://127.0.0.1:${site.port}/"
+        var ready = false
+        site.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                val path = request.path.orEmpty()
+                return when {
+                    path.startsWith("/app-version.json") -> MockResponse().setBody("""{"versionCode":999,"apkUrl":"${address}new.apk"}""")
+                    path == "/new.apk" && ready -> MockResponse().setBody(Buffer().write(ByteArray(100_000)))
+                    else -> MockResponse().setResponseCode(404)
+                }
+            }
+        }
+        Files.source = address
+        try {
+            open {
+                val installer = app.packageManager.packageInstaller
+                fun shows(text: String) = rule.waitUntil(15000) { rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+                shows("Há uma nova versão"); shot("update")
+                rule.tap("Atualizar")
+                shows("Tente pelo browser"); shot("update-failed")
+                assertEquals(0, installer.mySessions.size)
+                rule.onNodeWithContentDescription("Mais tarde").performClick()
+                ready = true
+                rule.onNodeWithContentDescription("Definições").performClick(); shot("settings-update")
+                rule.onNodeWithText("Atualizar a app").performScrollTo().performClick()
+                rule.waitUntil(15000) { installer.mySessions.size == 1 }
+                assertEquals(app.packageName, installer.mySessions.single().appPackageName)
+            }
+        } finally { site.shutdown() }
     }
 
     @Test fun `choosing a team lists its games and sets a reminder`() = open {

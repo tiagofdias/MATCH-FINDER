@@ -103,7 +103,7 @@ fun App(model: AppModel) {
                         Text("Match Finder", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                         IconAction(R.drawable.ic_settings, words.say("Definições", "Settings"), { settings = true })
                     }
-                    model.update?.let { UpdateNotice(it, model::skipUpdate) }
+                    model.update?.let { UpdateNotice(it, model) }
                     if (model.offline && model.guide != null) Notice(words.say("Sem internet. Está a ver a última lista guardada.", "You are offline. This is the last saved list."))
                     kept.SaveableStateProvider(tab.name) {
                         when (tab) {
@@ -176,15 +176,27 @@ private fun Notice(text: String) = Text(
 )
 
 @Composable
-private fun UpdateNotice(update: Update, onSkip: () -> Unit) {
+private fun UpdateNotice(update: Update, model: AppModel) {
     val words = LocalWords.current
     val context = LocalContext.current
+    val step = Updates.step
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(RoundedCornerShape(20.dp)).background(Ink.surface).padding(start = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(words.say("Há uma nova versão da app.", "A new version of the app is available."), Modifier.weight(1f).padding(vertical = 10.dp), style = MaterialTheme.typography.bodySmall)
-        Action(words.say("Atualizar", "Update"), { Links.open(context, update.url, words) }, strong = true)
-        IconAction(R.drawable.ic_close, words.say("Mais tarde", "Later"), onSkip)
+        Text(
+            when (step) {
+                is Updates.Step.Downloading -> words.say("A descarregar a nova versão: ${step.percent}%", "Downloading the new version: ${step.percent}%")
+                Updates.Step.Failed -> words.say("Não foi possível atualizar aqui. Tente pelo browser.", "Could not update here. Try in the browser.")
+                Updates.Step.Ready -> words.say("Há uma nova versão da app.", "A new version of the app is available.")
+            },
+            Modifier.weight(1f).padding(vertical = 18.dp), style = MaterialTheme.typography.bodySmall,
+        )
+        when (step) {
+            is Updates.Step.Downloading -> return@Row
+            Updates.Step.Failed -> Action(words.say("Abrir", "Open"), { Links.open(context, update.url, words) }, strong = true)
+            Updates.Step.Ready -> Action(words.say("Atualizar", "Update"), model::installUpdate, strong = true)
+        }
+        IconAction(R.drawable.ic_close, words.say("Mais tarde", "Later"), { Updates.step = Updates.Step.Ready; model.skipUpdate() })
     }
 }

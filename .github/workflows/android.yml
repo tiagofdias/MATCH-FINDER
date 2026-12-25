@@ -67,9 +67,16 @@ jobs:
           cat emulator.log; df -h .; exit 1
       - name: Build the APK
         working-directory: android
-        run: ./gradlew assembleRelease -PtestSigning
+        run: |
+          ./gradlew assembleRelease -PtestSigning -PtestSource=http://10.0.2.2:8000/
+          cp app/build/outputs/apk/release/app-release.apk ../old.apk
+          ./gradlew assembleRelease -PtestSigning
       - name: Walk through the app
         run: PATH="$PATH:$ANDROID_HOME/platform-tools" python3 android/phone-check.py android/app/build/outputs/apk/release/app-release.apk shots
+      - name: Update the app from inside the app
+        run: |
+          CODE=$(grep -oP 'versionCode = \K[0-9]+' android/app/build.gradle.kts | head -1)
+          PATH="$PATH:$ANDROID_HOME/platform-tools" python3 android/update-check.py old.apk android/app/build/outputs/apk/release/app-release.apk "$CODE" shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -130,7 +137,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(grep -oP 'versionName = "\K[^"]+' android/app/build.gradle.kts)
-          CODE=$(grep -oP 'versionCode = \K[0-9]+' android/app/build.gradle.kts)
+          CODE=$(grep -oP 'versionCode = \K[0-9]+' android/app/build.gradle.kts | head -1)
           TAG="app-v${VERSION}-${CODE}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "::notice::$TAG is already published. Raise versionCode to publish a new version."

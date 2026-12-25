@@ -23,8 +23,13 @@ android {
         minSdk = 26
         targetSdk = 35
         // Raise both for every published APK, and versionCode in frontend/public/app-version.json too.
-        versionCode = 7
-        versionName = "2.3"
+        versionCode = 8
+        versionName = "2.4"
+        // -PtestSource builds an old version that looks for updates at another address, for android/update-check.py.
+        val testSource = project.findProperty("testSource") as String?
+        if (testSource != null) versionCode = 1
+        buildConfigField("String", "SOURCE", "\"${testSource ?: "https://tiagofdias.github.io/MATCH-FINDER/"}\"")
+        manifestPlaceholders["cleartext"] = testSource != null
     }
     // The signing key comes from environment variables and is never stored in the repository.
     val keystore = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -88,5 +93,6 @@ dependencies {
     testImplementation("androidx.test.ext:junit:1.2.1")
     testImplementation("androidx.compose.ui:ui-test-junit4")
     testImplementation("androidx.work:work-testing:2.10.0")
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

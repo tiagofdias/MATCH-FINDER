@@ -20,8 +20,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-data class Update(val versionCode: Int, val url: String)
-
 class AppModel(app: Application) : AndroidViewModel(app) {
     private val store = ChoiceStore(app)
     private val files = Files(app)
@@ -34,7 +32,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var refreshing by mutableStateOf(false); private set
     /** The last download failed, so what is on screen is the copy saved on the phone (or nothing). */
     var offline by mutableStateOf(false); private set
-    var update by mutableStateOf<Update?>(null); private set
+    /** A version newer than this one, also when the person chose to leave it for later. */
+    var newest by mutableStateOf<Update?>(null); private set
+    private var skipped by mutableStateOf(0)
+    val update by derivedStateOf { newest?.takeIf { it.versionCode > skipped } }
     var now by mutableStateOf(Instant.now())
     val zone: ZoneId get() = ZoneId.systemDefault()
     val words by derivedStateOf { Words(choices.portuguese, data, guide?.competitionNames.orEmpty()) }
@@ -44,6 +45,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private var job: Job? = null
 
     init {
+        skipped = store.skippedVersion
         Reminders.createChannel(app, words)
         viewModelScope.launch { readSaved(); refresh() }
         Reminders.keepFresh(app)
@@ -94,10 +96,15 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         val latest = runCatching { JSONObject(files.download("app-version.json")) }.getOrNull() ?: return
         val code = latest.optInt("versionCode")
         val url = latest.optString("apkUrl")
-        update = if (code > BuildConfig.VERSION_CODE && code > store.skippedVersion && url.startsWith("https://")) Update(code, url) else null
+        newest = if (code > BuildConfig.VERSION_CODE && (url.startsWith("https://") || url.startsWith(Files.source))) Update(code, url) else null
     }
 
-    fun skipUpdate() { update?.let { store.skippedVersion = it.versionCode }; update = null }
+    fun skipUpdate() { newest?.let { skipped = it.versionCode; store.skippedVersion = skipped } }
+    fun installUpdate() {
+        val wanted = newest ?: return
+        skipped = 0 // From the settings: shows the notice again, with how the download is going.
+        viewModelScope.launch { Updates.install(getApplication(), wanted) }
+    }
 
     fun toggle(team: String) = change(choices.toggle(team))
     fun change(next: Choices) {
