@@ -1,7 +1,7 @@
 """Stories in the published news about a pay broadcaster showing something for free.
 
-The refresh marks DAZN's own offers by itself (app/free_offers.py). Offers from other broadcasters
-have no page it can trust, so a person has to check them: this prints one line per story,
+The refresh marks DAZN offers whose games a story lists (app/free_offers.py). Anything else needs a
+person to check it: this prints one line per story,
 `link<TAB>title`, and the workflow opens a GitHub issue for each new one.
 
 Usage: python backend/free_news_alert.py news.json matches.json

@@ -50,8 +50,8 @@ export default function MatchSheet({ match, channels, open, onClose, lang, timez
         streamUrl={match.broadcast_urls?.[ch] || match.stream_url} exactStreamUrl={match.broadcast_urls?.[ch]} offer={match.free_channels?.[ch]} />)}</div>
       {channels.filter(ch => match.free_channels?.[ch]?.account).map(ch => {
         const brand = ch.replace(/ App$/, '');
-        return <p key={ch} className="muted">{pt ? `Este jogo é grátis só na app e no site da ${brand}. Basta criar uma conta gratuita, sem subscrição.`
-          : `This game is free only in the ${brand} app and website. All you need is a free account, no subscription.`}</p>;
+        return <p key={ch} className="muted">{pt ? `Na ${brand}, este jogo é grátis só na app e no site. Basta criar uma conta gratuita, sem subscrição.`
+          : `On ${brand}, this game is free only in the app and website. All you need is a free account, no subscription.`}</p>;
       })}
 
       <div className="sheet__actions">

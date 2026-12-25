@@ -358,7 +358,7 @@ fun MatchSheet(m: Match, model: AppModel, onToggle: (String) -> Unit, onClose: (
         }
         for (c in m.freeChannels.filter { it.endsWith(" App") }) {
             val brand = c.removeSuffix(" App")
-            Text(words.say("Este jogo é grátis só na app e no site da $brand. Basta criar uma conta gratuita, sem subscrição.", "This game is free only in the $brand app and website. All you need is a free account, no subscription."), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
+            Text(words.say("Na $brand, este jogo é grátis só na app e no site. Basta criar uma conta gratuita, sem subscrição.", "On $brand, this game is free only in the app and website. All you need is a free account, no subscription."), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
         }
         for (team in listOf(m.home, m.away)) {
             val on = model.choices.follows(team)

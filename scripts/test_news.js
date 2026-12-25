@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { classifySport } from './news/classify.js';
 import { mentionsBetting, neutralizeSponsors, isNoiseParagraph, isPaywalled } from './news/clean.js';
-import { firstImageIn, paragraphsFromHtml, looksTruncated, parseArticlePage, toIsoDate } from './news/extract.js';
+import { firstImageIn, paragraphsFromHtml, scheduleLines, looksTruncated, parseArticlePage, toIsoDate } from './news/extract.js';
 import { finalize } from './news/update.js';
 
 const sportOnly = { id: 'x', name: 'X', sportOnly: true };
@@ -82,4 +82,13 @@ test('emoji and logos are never a story picture', () => {
   assert.equal(firstImageIn(`<img src="${emoji}"><img src="https://x.pt/foto.jpg">`), 'https://x.pt/foto.jpg');
   assert.equal(firstImageIn(`<img src="${emoji}">`), '');
   assert.equal(finalize({ link: 'https://x.pt/a', title: 'Benfica vence o clássico', pubDate: recent, paragraphs: body, image: emoji }, sportOnly).image, null);
+});
+
+test('the games listed in a story about free games are kept, however the page lists them', () => {
+  const lines = ['Sábado, 26 de dezembro', '12h30: Aston Villa x Leeds United', '20h00: Newcastle x Manchester City'];
+  const intro = '<p>Basta ter uma conta gratuita, sem subscrição.</p>';
+  for (const html of [`<p>${lines.join('<br>')}</p>`, `<h3>${lines[0]}</h3><ul><li><b>12h30:</b> Aston Villa x Leeds United</li><li>${lines[2]}</li></ul>`, lines.map(l => `<p>${l}</p>`).join('')]) {
+    assert.deepEqual(scheduleLines(intro + html), lines);
+  }
+  assert.deepEqual(scheduleLines(`<p>${lines.join('<br>')}</p>`), []);
 });

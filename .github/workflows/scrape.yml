@@ -57,6 +57,9 @@ jobs:
           python -m unittest discover -s backend -p test_free_offers.py
           # If this run cannot refresh the guide, keep the list that is live, not the old committed one.
           curl -fsSL --max-time 60 "https://tiagofdias.github.io/MATCH-FINDER/matches.json?t=$(date +%s)" -o /tmp/matches.json || true
+          # Free game offers are read from the news published by the previous run.
+          curl -fsSL --max-time 60 "https://tiagofdias.github.io/MATCH-FINDER/news.json?t=$(date +%s)" -o /tmp/offers-news.json \
+            && python -m json.tool /tmp/offers-news.json /dev/null && cp /tmp/offers-news.json frontend/public/news.json || true
           python backend/use_published_schedule.py /tmp/matches.json frontend/public/matches.json
           python backend/scrape_and_export.py --pending-only
           # Export gate: the new schedule replaces matches.json only if its invariants hold.

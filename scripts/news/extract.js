@@ -82,6 +82,21 @@ export function paragraphsFromHtml(html, title = '') {
   return out;
 }
 
+const FREE = /gr[aá]tis|gratuit|sem (?:necessidade de |precisar de )?subscri|sinal aberto|canal aberto/i;
+const GAME_OR_DAY = /\b\d{1,2}\s+de\s+[a-zç]{4,9}\b|\b\d{1,2}[h:](?:\d{2})?\b.*\s(?:x|vs\.?)\s/i;
+
+/**
+ * The days and games listed in a story about free games, one per line, for backend/app/free_offers.py.
+ * They are kept apart because the text for reading drops lists and unfinished lines.
+ */
+export function scheduleLines(html) {
+  if (!FREE.test(html)) return [];
+  const doc = dom(`<body>${html.replace(/<br\s*\/?>|<\/(?:p|li|h\d|div|tr)>/gi, '\n$&')}</body>`, 'https://example.invalid/').window.document;
+  doc.querySelectorAll('script, style, aside, nav').forEach(el => el.remove());
+  const lines = doc.body.textContent.split('\n').map(line => line.replace(/\s+/g, ' ').trim());
+  return lines.filter(line => line.length < 120 && GAME_OR_DAY.test(line)).slice(0, 80);
+}
+
 /** True when a body looks cut short (feed excerpt or "read more" stub). */
 export function looksTruncated(paragraphs) {
   const last = paragraphs[paragraphs.length - 1] || '';
@@ -108,6 +123,7 @@ export function parseArticlePage(html, url) {
     title: (info.title || article?.title || '').replace(/\s+[-|–—]\s+[^-|–—]{2,40}$/, '').trim(),
     image: isUsableImage(info.image) ? info.image : '',
     paragraphs: paragraphsFromHtml(body, info.title || article?.title || ''),
+    schedule: scheduleLines(body),
     bettingParagraphs,
   };
 }

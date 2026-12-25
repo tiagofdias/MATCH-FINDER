@@ -1,10 +1,10 @@
 """Games a pay broadcaster shows for free, outside its usual rule.
 
 The TV guide never says so: a free DAZN game looks like any other DAZN game. Two sources do:
-`data/free_offers.json`, offers someone checked, and DAZN Portugal's own news page, read on every
-refresh. A page counts only when its address says "grátis", its text says no subscription is needed
-and it names the games. Each named game must then be one the guide has on DAZN, or be in an official
-fixture list.
+`data/free_offers.json`, offers someone checked, and the stories the site already collects in
+news.json. (DAZN's own news page refuses automatic readers.) A story counts only when it is about
+DAZN, says a free account or no subscription is enough, and names the games. Each named game must
+then be one the guide has on DAZN, or be in an official fixture list.
 
 A free game gets the extra channel "DAZN App", listed in the row's `free_channels`. The numbered
 DAZN channels stay pay channels: the offers are for the app and the website.
@@ -15,28 +15,22 @@ import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
-import httpx
-from bs4 import BeautifulSoup
-
 from app.normalizer import fixture_teams_fit
-from app.retry import get_with_retry
 from app.scrapers.base import RawEvent
 from app.tv_guide_fallback import make_row
 
 logger = logging.getLogger(__name__)
 
 CONFIRMED = Path(__file__).resolve().parent.parent / 'data' / 'free_offers.json'
+NEWS = CONFIRMED.parents[2] / 'frontend' / 'public' / 'news.json'
 APP_CHANNEL = 'DAZN App'
-DAZN_NEWS = 'https://www.dazn.com/pt-PT/news/sport/futebol/289u5typ3vp4ifwh5thalohmq'
 LISBON = ZoneInfo('Europe/Lisbon')
 SAME_GAME = timedelta(minutes=90)
 SOON = timedelta(days=7)
-MAX_PAGES = 10
 
-FREE_ADDRESS = re.compile(r'\b(?:gratis|gratuit\w*|borla)\b')
+FREE = re.compile(r'\b(?:gratis|gratuit\w*|borla|sem (?:necessidade de )?subscricao)\b')
 NO_SUBSCRIPTION = re.compile(r'\bconta gratuita\b|\bsem (?:necessidade de |precisar de |qualquer )?(?:uma )?(?:subscricao|subscrever)\b')
 MONTHS = {name: number for number, name in enumerate(
     'janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro'.split(), 1)}
@@ -62,36 +56,23 @@ def confirmed_offers():
             for offer in offers]
 
 
-def offer_links(html, base=DAZN_NEWS):
-    """The stories on the news page whose address says something is free."""
-    soup = BeautifulSoup(html, 'html.parser')
-    links = (urljoin(base, a['href']).split('#')[0].split('?')[0] for a in soup.find_all('a', href=True))
-    return list(dict.fromkeys(link for link in links if urlsplit(link).hostname == 'www.dazn.com'
-                              and '/news/' in link and FREE_ADDRESS.search(link.replace('-', ' '))))[:MAX_PAGES]
-
-
-def read_offer(html, url, now):
-    """The free games a DAZN story names, or None when it does not clearly offer any."""
-    soup = BeautifulSoup(html, 'html.parser')
-    heading = soup.find('h1')
-    title = heading.get_text(' ', strip=True) if heading else ''
-    body = soup.find('article') or soup.find('main') or soup
-    for extra in body.find_all(['script', 'style', 'nav', 'footer', 'aside']):
-        extra.decompose()
-    text = re.sub(r'[ \t\xa0]+', ' ', body.get_text('\n', strip=True))
-    if not NO_SUBSCRIPTION.search(re.sub(r'\s+', ' ', _plain(text))) or 'feminin' in _plain(f'{title} {url}'):
+def read_offer(article, now):
+    """The free games a news story names, or None when it does not clearly offer any."""
+    title, body = article['title'], ' '.join(article.get('paragraphs') or [])
+    text, lead = _plain(f'{title} {body}'), _plain(' '.join([title, *(article.get('paragraphs') or [])[:2]]))
+    if not ('dazn' in lead and FREE.search(lead) and NO_SUBSCRIPTION.search(text)) or 'feminin' in text:
         return None
-    offer = {'channel': APP_CHANNEL, 'account': True, 'source_url': url, 'sport': 'Futebol', 'gender': 'Masculino'}
+    offer = {'channel': APP_CHANNEL, 'account': True, 'source_url': article['link'], 'sport': 'Futebol', 'gender': 'Masculino'}
     one = ONE_GAME.search(title)
     if one:  # Such a story may list the rest of the round too, which is not free.
         return {**offer, 'games': [{'start': None, 'home': one['home'].strip(), 'away': one['away'].strip()}]}
     if not re.search(r'\bjogos\b|\bjornadas?\b', _plain(title)):
         return None
     games, day = [], None
-    for found in SCHEDULE.finditer(text):
+    for found in SCHEDULE.finditer('\n'.join(article.get('schedule') or [])):
         if found['day']:
             month = MONTHS[_plain(found['month'])]
-            try:  # The page gives no year: take the one nearest to today.
+            try:  # The story gives no year: take the one nearest to today.
                 day = min((datetime(year, month, int(found['day'])) for year in (now.year - 1, now.year, now.year + 1)),
                           key=lambda date: abs(_utc(date) - now))
             except ValueError:
@@ -171,58 +152,36 @@ def mark_free(rows, offers, now=None):
     return missing
 
 
-async def fetch_offers(previous=(), now=None):
-    """Offers on DAZN's news page now, and those behind `previous` rows whose page still says so."""
+def news_offers(articles, previous=(), now=None):
+    """Offers in the news now, and those already on `previous` rows: stories leave the news after
+    three days, often before the games. To end one early, add its address to free_offers.json
+    with an empty list of games."""
     now = now or datetime.now(timezone.utc)
+    checked = {offer['source_url'] for offer in confirmed_offers()}
+    offers = [offer for offer in (read_offer(a, now) for a in articles) if offer and offer['source_url'] not in checked]
+    for offer in offers:
+        logger.info('Offer in the news: %s: %s', offer['source_url'], '; '.join(f"{g['home']} x {g['away']}" for g in offer['games']))
     known = {}
     for row in previous:
-        for channel, free in (row.get('free_channels') or {}).items():
-            if channel == APP_CHANNEL and _when(row) >= now - timedelta(hours=3):
-                known.setdefault(free['source_url'], []).append(row)
-    checked = {offer['source_url'] for offer in confirmed_offers()}
-    offers = []
-    async with httpx.AsyncClient(timeout=25, follow_redirects=True, headers={
-            'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'pt-PT,pt;q=0.9'}) as client:
-        async def page(url):
-            response = await get_with_retry(client, url)
-            response.raise_for_status()
-            return response.text
-        try:
-            links = offer_links(await page(DAZN_NEWS))
-            logger.info('DAZN news: %d stories about something free', len(links))
-        except httpx.HTTPError as exc:
-            logger.warning('DAZN news unavailable: %s', exc)
-            links = []
-        for url in dict.fromkeys([*links, *known]):
-            if url in checked:
-                continue
-            try:
-                offer = read_offer(await page(url), url, now)
-            except httpx.HTTPError as exc:
-                logger.warning('DAZN story unavailable: %s: %s', url, exc)
-                # Not read is not the same as withdrawn: keep what it said last time.
-                offer = known.get(url) and {
-                    'channel': APP_CHANNEL, 'account': True, 'source_url': url, 'sport': 'Futebol', 'gender': 'Masculino',
-                    'games': [{'start': _when(r), 'home': r['home_team'], 'away': r['away_team']} for r in known[url]]}
-            if offer:
-                logger.info('DAZN offer: %s: %s', url, '; '.join(f"{g['home']} x {g['away']}" for g in offer['games']))
-                offers.append(offer)
-    return offers
+        url = ((row.get('free_channels') or {}).get(APP_CHANNEL) or {}).get('source_url')
+        if url and url not in checked and _when(row) >= now - timedelta(hours=3):
+            known.setdefault(url, []).append({'start': _when(row), 'home': row['home_team'], 'away': row['away_team']})
+    return offers + [{'channel': APP_CHANNEL, 'account': True, 'source_url': url, 'sport': 'Futebol', 'gender': 'Masculino',
+                      'games': games} for url, games in known.items()]
 
 
 async def with_free_offers(rows, previous=()):
     from app.official_kickoffs import with_official_kickoffs
+    try:
+        articles = json.loads(NEWS.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        logger.warning('No news to look for offers in: %s', exc)
+        articles = []
     rows = [without_offers(row) for row in rows]
-    missing = mark_free(rows, [*confirmed_offers(), *await fetch_offers(previous)])
+    missing = mark_free(rows, [*confirmed_offers(), *news_offers(articles, previous)])
     if missing:
         # An official fixture list must know the game and its time; nothing is added on the offer's word alone.
         rows += [row for row in await with_official_kickoffs(missing) if row.get('time_basis') == 'official']
     logger.info('Free outside the usual rule: %d games', sum(bool(row.get('free_channels')) for row in rows))
     return sorted(rows, key=_when)
 
-
-if __name__ == '__main__':  # python -m app.free_offers: show what DAZN offers now, without changing anything.
-    import asyncio
-    logging.basicConfig(level=logging.INFO, format='%(message)s')
-    for found in asyncio.run(fetch_offers()):
-        print(json.dumps(found, ensure_ascii=False, default=str, indent=1))
