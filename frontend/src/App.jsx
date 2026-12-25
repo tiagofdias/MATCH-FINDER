@@ -33,7 +33,7 @@ export default function App() {
   const [settings, updateSettings] = useSettings();
   const lang = settings.lang;
   const pt = lang === 'pt';
-  const { preferences: prefs, toggle } = useDevicePreferences();
+  const { preferences: prefs, toggle, setScope } = useDevicePreferences();
   const news = useNews();
   const { data, loading, error, refetch } = useMatches();
   const [section, setSection] = useState(sectionFromHash);
@@ -90,7 +90,7 @@ export default function App() {
     <p className="muted">{pt ? 'Verifique a ligação à internet.' : 'Check your internet connection.'}</p>
     <button type="button" className="btn btn--ink" onClick={refetch}>{pt ? 'Tentar outra vez' : 'Try again'}</button></div>;
   else if (section === 'favoritos') page = <FavouritesView matches={matches} news={news} lang={lang} timezone={timezone}
-    preferences={prefs} onToggleTeam={toggleTeam} />;
+    preferences={prefs} onToggleTeam={toggleTeam} onScope={setScope} />;
   else page = <MatchesView matches={matches} news={news} lang={lang} timezone={timezone} preferences={prefs}
     onToggleTeam={toggleTeam} lastUpdate={data?.last_update} onGo={go} />;
 

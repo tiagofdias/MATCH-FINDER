@@ -5,13 +5,16 @@ import { filterMatches } from '../utils/matchFilters';
 import NewsCard from '../components/NewsCard';
 import ArticleReader from '../components/ArticleReader';
 import TeamPicker from '../components/TeamPicker';
+import TeamScope, { scopeText } from '../components/TeamScope';
+import Dialog from '../components/Dialog';
 import Icon from '../components/Icon';
-import { articleMatchesTeams, isFollowedMatch } from '../utils/preferences';
+import { isFollowedArticle, isFollowedMatch, scopeOf } from '../utils/preferences';
 import { dayKey, dayLabel, orderSports } from '../utils/sports';
 
-export default function FavouritesView({ matches, news, lang, timezone, preferences, onToggleTeam }) {
+export default function FavouritesView({ matches, news, lang, timezone, preferences, onToggleTeam, onScope }) {
   const pt = lang === 'pt';
   const [picking, setPicking] = useState(false);
+  const [choosing, setChoosing] = useState(null);
   const [open, setOpen] = useState(null);
   const [sport, setSport] = useState('all');
   const [competition, setCompetition] = useState('');
@@ -31,11 +34,12 @@ export default function FavouritesView({ matches, news, lang, timezone, preferen
     for (const m of games) { const k = dayKey(m.kickoff_time, timezone); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); }
     return [...groups.entries()];
   }, [games, timezone]);
-  const stories = useMemo(() => (teams.length ? news.articles.filter(a => articleMatchesTeams(a, teams) && (sport === 'all' || a.sport === sport)).slice(0, 6) : []),
-    [news.articles, teams.join('|'), sport]); // eslint-disable-line react-hooks/exhaustive-deps
+  const stories = useMemo(() => (teams.length ? news.articles.filter(a => isFollowedArticle(a, preferences) && (sport === 'all' || a.sport === sport)).slice(0, 6) : []),
+    [news.articles, preferences, sport]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const chip = (key, name) => <span key={`${key}:${name}`} className="team-chip">{name}
-    <button type="button" aria-label={pt ? `Deixar de seguir ${name}` : `Unfollow ${name}`} onClick={() => onToggleTeam(key, name)}><Icon name="close" size={13} /></button></span>;
+  const chip = (key, name) => <span key={`${key}:${name}`} className="team-chip">
+    <button type="button" className="team-chip__name" aria-haspopup="dialog" onClick={() => setChoosing(name)}>{name}<small>{scopeText(scopeOf(name, preferences), lang)}</small></button>
+    <button type="button" className="team-chip__off" aria-label={pt ? `Deixar de seguir ${name}` : `Unfollow ${name}`} onClick={() => onToggleTeam(key, name)}><Icon name="close" size={13} /></button></span>;
 
   const title = <header className="heading"><h1>{pt ? 'Favoritos' : 'Favourites'}</h1><p>{games.length} {games.length === 1 ? (pt ? 'jogo' : 'game') : (pt ? 'jogos' : 'games')}</p></header>;
 
@@ -64,7 +68,11 @@ export default function FavouritesView({ matches, news, lang, timezone, preferen
         <div className="news-list">{stories.map(a => <NewsCard key={a.id} article={a} lang={lang} onOpen={setOpen} />)}</div>
       </section>}
 
-      <TeamPicker open={picking} onClose={() => setPicking(false)} matches={matches} preferences={preferences} onToggle={onToggleTeam} lang={lang} />
+      <TeamPicker open={picking} onClose={() => setPicking(false)} matches={matches} preferences={preferences} onToggle={onToggleTeam} onScope={onScope} lang={lang} />
+      <Dialog open={choosing !== null} onClose={() => setChoosing(null)} title={choosing} eyebrow={pt ? 'O que quer seguir' : 'What to follow'} closeLabel={pt ? 'Fechar' : 'Close'}>
+        {choosing && <TeamScope team={choosing} matches={matches} preferences={preferences} onScope={onScope} lang={lang} />}
+        <button type="button" className="btn btn--primary btn--block" onClick={() => setChoosing(null)}>{pt ? 'Pronto' : 'Done'}</button>
+      </Dialog>
       {open && <ArticleReader article={open} lang={lang} onClose={() => setOpen(null)} />}
     </>
   );

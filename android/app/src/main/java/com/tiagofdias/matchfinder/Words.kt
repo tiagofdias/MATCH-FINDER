@@ -51,6 +51,12 @@ class Words(val pt: Boolean, private val data: WordData, private val competition
         return Normalizer.normalize(out, Normalizer.Form.NFC).replace(Regex("\\s{2,}"), " ").trim()
     }
 
+    /** "Futebol, masculinas, seniores", or "Todas as equipas" when nothing was narrowed. */
+    fun scope(s: Scope): String = (s.sports.map(::sport) + listOfNotNull(
+        s.women?.let { if (it) say("Femininas", "Women's") else say("Masculinas", "Men's") },
+        s.youth?.let { if (it) say("Formação", "Youth") else say("Seniores", "Senior") },
+    )).joinToString(", ").lowercase(locale).cap().ifEmpty { say("Todas as equipas", "All teams") }
+
     fun squad(name: String) = if (pt) name else name.replace("Sub-", "U")
 
     // Dates and times
@@ -186,3 +192,12 @@ fun Article.isAbout(teams: Collection<String>): Boolean {
     }
 }
 private val ALIASES = mapOf("benfica" to listOf("slb"), "fc porto" to listOf("futebol clube do porto"), "portugal" to listOf("selecao nacional", "selecao portuguesa"))
+
+private val WOMEN = Regex("\\bfeminin[oa]s?\\b")
+private val YOUTH = Regex("\\b(?:sub|u) ?(?:1\\d|2[0-3])\\b|\\b(?:juniores|juvenis|iniciados|liga revelacao|youth league)\\b")
+
+/** The story is within the chosen sports. Men or women and age count by the words of the story. */
+fun Article.fits(scope: Scope): Boolean {
+    val text = fold("$title $snippet")
+    return scope.hasSport(sport) && (scope.women == null || scope.women == WOMEN.containsMatchIn(text)) && (scope.youth == null || scope.youth == YOUTH.containsMatchIn(text))
+}

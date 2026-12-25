@@ -101,10 +101,11 @@ fun NewsScreen(model: AppModel, onOpen: (Article) -> Unit) {
     var searching by rememberSaveable { mutableStateOf(false) }
     var filtering by rememberSaveable { mutableStateOf(false) }
     val all = model.news ?: return Loading(model.refreshing, words.say("Não foi possível carregar as notícias", "Could not load the news"), model::refresh)
-    val teams = model.choices.teams
-    val list = remember(all, sport, mine, query, teams) {
+    val choices = model.choices
+    val teams = choices.teams
+    val list = remember(all, sport, mine, query, choices) {
         val q = fold(query)
-        all.filter { (sport == null || it.sport == sport) && (!mine || it.isAbout(teams)) && (q.isEmpty() || fold("${it.title} ${it.snippet} ${it.source}").contains(q)) }
+        all.filter { (sport == null || it.sport == sport) && (!mine || choices.follows(it)) && (q.isEmpty() || fold("${it.title} ${it.snippet} ${it.source}").contains(q)) }
     }
     PullToRefreshBox(model.refreshing, model::refresh) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
@@ -255,10 +256,12 @@ fun PaperPage(p: Paper, onBack: () -> Unit) {
 fun FavouritesScreen(model: AppModel, onToggle: (String) -> Unit, onMatch: (Match) -> Unit, onArticle: (Article) -> Unit) {
     val words = LocalWords.current
     var picking by rememberSaveable { mutableStateOf(false) }
+    var choosing by rememberSaveable { mutableStateOf<String?>(null) }
+    val choices = model.choices
     val teams = model.choices.teams.sortedBy(::fold)
     val byDay = model.followed.groupBy { it.day(model.zone) }
     val today = model.now.atZone(model.zone).toLocalDate()
-    val stories = remember(model.news, teams) { if (teams.isEmpty()) emptyList() else model.news.orEmpty().filter { it.isAbout(teams) }.take(8) }
+    val stories = remember(model.news, choices) { if (teams.isEmpty()) emptyList() else model.news.orEmpty().filter(choices::follows).take(8) }
     PullToRefreshBox(model.refreshing, model::refresh) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
             item { PageTitle(words.say("Favoritos", "Favourites"), if (teams.isEmpty()) null else words.games(model.followed.size)) }
@@ -266,9 +269,15 @@ fun FavouritesScreen(model: AppModel, onToggle: (String) -> Unit, onMatch: (Matc
                 FlowRow(Modifier.padding(bottom = 6.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
                     teams.forEach { t ->
                         Row(
-                            Modifier.clip(RoundedCornerShape(50)).background(Ink.surface).clickable(role = Role.Button, onClickLabel = words.say("Deixar de seguir", "Unfollow")) { onToggle(t) }.heightIn(min = 48.dp).padding(start = 18.dp, end = 14.dp),
-                            Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
-                        ) { Text(words.team(t), color = Ink.mine, style = MaterialTheme.typography.labelLarge); Glyph(R.drawable.ic_close, 16, Ink.quiet) }
+                            Modifier.clip(RoundedCornerShape(26.dp)).background(Ink.surface).clickable(role = Role.Button, onClickLabel = words.say("Escolher o que seguir", "Choose what to follow")) { choosing = t }.heightIn(min = 52.dp).padding(start = 18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f, fill = false).padding(vertical = 6.dp)) {
+                                Text(words.team(t), color = Ink.mine, style = MaterialTheme.typography.labelLarge)
+                                Text(words.scope(choices.scope(t)), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
+                            }
+                            Box(Modifier.size(48.dp).clip(RoundedCornerShape(50)).clickable(role = Role.Button) { onToggle(t) }, Alignment.Center) { Glyph(R.drawable.ic_close, 16, Ink.quiet, words.say("Deixar de seguir ${words.team(t)}", "Unfollow ${words.team(t)}")) }
+                        }
                     }
                     if (teams.isNotEmpty()) Action(words.say("Mais equipas", "More teams"), { picking = true }, icon = R.drawable.ic_plus, strong = true)
                 }
@@ -290,6 +299,44 @@ fun FavouritesScreen(model: AppModel, onToggle: (String) -> Unit, onMatch: (Matc
         }
     }
     if (picking) TeamPicker(model, onToggle) { picking = false }
+    choosing?.let { t ->
+        Sheet({ choosing = null }) {
+            Text(words.team(t), style = MaterialTheme.typography.headlineSmall)
+            ScopeChoices(t, model)
+            Action(words.say("Pronto", "Done"), { choosing = null }, Modifier.fillMaxWidth().padding(top = 8.dp), strong = true)
+        }
+    }
+}
+
+/** Which parts of a followed team to show: sports, men or women, seniors or youth. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ScopeChoices(team: String, model: AppModel) {
+    val words = LocalWords.current
+    val scope = model.choices.scope(team)
+    val sports = Scope.sportsFor(team, model.guide?.matches.orEmpty(), scope)
+    fun set(next: Scope) = model.change(model.choices.withScope(team, next))
+    if (sports.isEmpty()) return Text(words.say("Esta equipa só tem uma modalidade.", "This team plays a single sport."), Modifier.padding(vertical = 8.dp), color = Ink.quiet, style = MaterialTheme.typography.bodyMedium)
+    @Composable fun row(title: String, options: @Composable () -> Unit) {
+        Text(title, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { options() }
+    }
+    Column(Modifier.padding(bottom = 14.dp), Arrangement.spacedBy(8.dp)) {
+        row(words.say("Modalidades", "Sports")) {
+            Choice(words.say("Todas", "All"), scope.sports.isEmpty(), { set(scope.copy(sports = emptySet())) })
+            sports.forEach { s -> Choice(words.sport(s), s in scope.sports, { set(scope.copy(sports = if (s in scope.sports) scope.sports - s else scope.sports + s)) }) }
+        }
+        row(words.say("Equipas", "Teams")) {
+            Choice(words.say("Todas", "All"), scope.women == null, { set(scope.copy(women = null)) })
+            Choice(words.say("Masculinas", "Men's"), scope.women == false, { set(scope.copy(women = false)) })
+            Choice(words.say("Femininas", "Women's"), scope.women == true, { set(scope.copy(women = true)) })
+        }
+        row(words.say("Escalões", "Age groups")) {
+            Choice(words.say("Todos", "All"), scope.youth == null, { set(scope.copy(youth = null)) })
+            Choice(words.say("Seniores", "Senior"), scope.youth == false, { set(scope.copy(youth = false)) })
+            Choice(words.say("Formação", "Youth"), scope.youth == true, { set(scope.copy(youth = true)) })
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -297,6 +344,7 @@ fun FavouritesScreen(model: AppModel, onToggle: (String) -> Unit, onMatch: (Matc
 private fun TeamPicker(model: AppModel, onToggle: (String) -> Unit, onClose: () -> Unit) {
     val words = LocalWords.current
     var nations by rememberSaveable { mutableStateOf(false) }
+    var added by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
     val playing = remember(model.guide) { model.guide?.matches.orEmpty().flatMap { listOf(it.home, it.away) }.distinct() }
     val names = remember(playing, nations, model.choices, words) {
@@ -315,14 +363,15 @@ private fun TeamPicker(model: AppModel, onToggle: (String) -> Unit, onClose: () 
             SearchField(query, false, if (nations) words.say("Procurar país", "Find a country") else words.say("Procurar clube", "Find a club")) { query = it }
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 12.dp)) {
                 if (!nations && q.isNotEmpty() && names.none { fold(it) == q }) item {
-                    Action(words.say("Seguir \"${query.trim()}\"", "Follow \"${query.trim()}\""), { onToggle(query.trim()); query = "" }, Modifier.fillMaxWidth(), R.drawable.ic_plus)
+                    Action(words.say("Seguir \"${query.trim()}\"", "Follow \"${query.trim()}\""), { onToggle(query.trim()); added = query.trim(); query = "" }, Modifier.fillMaxWidth(), R.drawable.ic_plus)
                 }
                 items(shown, key = { it }) { t ->
                     val on = model.choices.follows(t)
-                    Row(Modifier.fillMaxWidth().clickable(role = Role.Checkbox) { onToggle(t) }.heightIn(min = 56.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().clickable(role = Role.Checkbox) { onToggle(t); added = if (on) null else t }.heightIn(min = 56.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(words.team(t), Modifier.weight(1f), color = if (on) Ink.mine else Ink.text, style = MaterialTheme.typography.titleMedium)
                         Glyph(if (on) R.drawable.ic_check else R.drawable.ic_plus, 22, if (on) Ink.mine else Ink.quiet, if (on) words.say("A seguir", "Following") else words.say("Seguir", "Follow"))
                     }
+                    if (on && added == t) ScopeChoices(t, model)
                     HorizontalDivider(color = Ink.line)
                 }
             }

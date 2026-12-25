@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { loadDevicePreferences, PREFERENCES_KEY } from '../utils/devicePreferences';
-import { withDefaults } from '../utils/preferences';
+import { withDefaults, withScope, wholeClub } from '../utils/preferences';
 
 /** Favourites are stored only in this browser/device; no account or remote sync. */
 export default function useDevicePreferences() {
@@ -13,8 +13,11 @@ export default function useDevicePreferences() {
   const toggle = useCallback((key, value) => {
     setPreferences(current => {
       if (!Array.isArray(current[key])) return current;
-      return { ...current, [key]: current[key].includes(value) ? current[key].filter(item => item !== value) : [...current[key], value] };
+      if (!current[key].includes(value)) return { ...current, [key]: [...current[key], value] };
+      const next = { ...current, [key]: current[key].filter(item => item !== value) };
+      return key.startsWith('favorite') ? withScope(next, value, wholeClub) : next; // Following it again starts from everything.
     });
   }, []);
-  return { preferences, toggle };
+  const setScope = useCallback((team, scope) => setPreferences(current => withScope(current, team, scope)), []);
+  return { preferences, toggle, setScope };
 }

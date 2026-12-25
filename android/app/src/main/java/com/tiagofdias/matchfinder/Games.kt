@@ -163,7 +163,7 @@ fun GamesScreen(model: AppModel, onOpen: (Match) -> Unit) {
 @Composable
 private fun Footnote(guide: Guide, broadcast: Boolean, zone: ZoneId) {
     val words = LocalWords.current
-    val about = if (broadcast) words.say("A hora é a do início da transmissão; o jogo pode começar uns minutos depois. ", "Times are when the broadcast starts; the game may start a few minutes later. ") else ""
+    val about = if (broadcast) words.say("Nalguns jogos só há a hora do início da transmissão na TV; abra o jogo para ver quais. ", "For some games only the TV broadcast start is known; open a game to check. ") else ""
     val updated = guide.updated?.let { words.say("Atualizado a ", "Updated ") + words.dateTime(it, zone) + "." }.orEmpty()
     Text(about + updated, Modifier.padding(top = 18.dp), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
 }
@@ -210,7 +210,7 @@ private fun MatchRow(m: Match, model: AppModel, showSport: Boolean, onOpen: (Mat
     val channels = m.channels.sortedByDescending(Channels::isFree)
     val label = "$time, ${words.team(m.home)} ${words.say("contra", "versus")} ${words.team(m.away)}, ${words.competition(m.competition)}, ${channels.joinToString { Channels.name(it) }}"
     val teams = @Composable {
-        for (team in listOf(m.home, m.away)) Text(words.team(team), color = if (model.choices.follows(team)) Ink.mine else Ink.text, style = MaterialTheme.typography.titleMedium)
+        for (team in listOf(m.home, m.away)) Text(words.team(team), color = if (model.choices.follows(team, m)) Ink.mine else Ink.text, style = MaterialTheme.typography.titleMedium)
         val detail = listOfNotNull(if (showSport) words.sport(m.sport) else null, words.competition(m.competition).takeIf { it != m.sport }, m.squad?.let(words::squad), if (m.women) words.say("Feminino", "Women") else null)
         Text(detail.distinct().joinToString(", "), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
     }

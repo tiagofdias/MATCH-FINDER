@@ -23,8 +23,8 @@ android {
         minSdk = 26
         targetSdk = 35
         // Raise both for every published APK, and versionCode in frontend/public/app-version.json too.
-        versionCode = 6
-        versionName = "2.2"
+        versionCode = 7
+        versionName = "2.3"
     }
     // The signing key comes from environment variables and is never stored in the repository.
     val keystore = System.getenv("ANDROID_KEYSTORE_PATH")

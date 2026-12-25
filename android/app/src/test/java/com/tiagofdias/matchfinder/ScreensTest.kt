@@ -72,10 +72,18 @@ class PortugueseScreensTest : Screens() {
         rule.tap("Favoritos"); shot("favourites-empty")
         rule.tap("Escolher equipas"); shot("picker")
         rule.onAllNodes(hasText("Aston Villa") and hasClickAction()).onFirst().performScrollTo().performClick()
+        rule.waitForIdle(); shot("picker-scope")
         rule.tap("Pronto"); rule.waitForIdle(); shot("favourites")
         rule.onAllNodes(hasContentDescription("Aston Villa", substring = true) and hasClickAction()).onFirst().assertIsDisplayed()
         val alarms = shadowOf(app.getSystemService(AlarmManager::class.java))
         if (System.getProperty("site").isNullOrEmpty()) assertEquals(listOf(tomorrow.toEpochMilli()), alarms.scheduledAlarms.map { it.triggerAtMs })
+        // Only its futsal: the football game goes, and its reminder with it.
+        rule.onAllNodes(hasText("Todas as equipas") and hasClickAction()).onFirst().performClick()
+        rule.onAllNodes(hasText("Futsal") and hasClickAction()).onFirst().performScrollTo().performClick()
+        rule.onAllNodes(hasText("Seniores") and hasClickAction()).onFirst().performScrollTo().performClick(); shot("scope")
+        rule.onAllNodes(hasText("Pronto") and hasClickAction()).onFirst().performScrollTo().performClick(); rule.waitForIdle(); shot("favourites-scope")
+        rule.onAllNodes(hasText("Futsal, seniores") and hasClickAction()).onFirst().assertIsDisplayed()
+        if (System.getProperty("site").isNullOrEmpty()) assertEquals(emptyList<Long>(), alarms.scheduledAlarms.map { it.triggerAtMs })
     }
 }
 

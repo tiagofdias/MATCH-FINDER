@@ -5,7 +5,7 @@ import MatchSheet from './MatchSheet';
 import { translateCompetition, translateTeam, sportLabel } from '../utils/translate';
 import { isChannelCanalAberto } from '../utils/channels';
 import { getMatchStatus } from '../utils/matchUtils';
-import { isNationTeam } from '../utils/nations';
+import { followsInMatch } from '../utils/preferences';
 import { shortCompetition } from '../utils/sports';
 
 function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, showSport = false }) {
@@ -18,7 +18,7 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
   const squad = match.squad ? (pt ? match.squad : match.squad.replace(/^Sub-/, 'U')) : null;
   const competition = match.competition ? shortCompetition(translateCompetition(match.competition, lang)) : (pt ? 'Jogo particular' : 'Friendly');
   const channels = [...match.channels].sort((a, b) => Number(isChannelCanalAberto(b)) - Number(isChannelCanalAberto(a)));
-  const mine = name => preferences[isNationTeam(name) ? 'favoriteNations' : 'favoriteTeams'].includes(name);
+  const mine = name => followsInMatch(name, match, preferences);
 
   return (
     <li className={`game ${live ? 'game--live' : ''}`}>
