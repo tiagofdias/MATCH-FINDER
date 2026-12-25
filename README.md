@@ -139,7 +139,7 @@ can enrich only one unambiguous verified fixture. Men, women, and different spor
 remain separate even when the clubs and start times coincide.
 
 Free games outside the usual rule (a pay broadcaster opening some games) are marked by
-`app/free_offers.py`: the checked offers in `backend/data/free_offers.json`, and stories
+`app/free_offers.py`: DAZN's own guide, which lists the plans each game needs, the checked offers in `backend/data/free_offers.json`, and stories
 about DAZN in the news the site already collects. They appear as an extra free channel, `DAZN App`, in
 `free_channels`; the numbered DAZN channels stay paid. News about free games on other
 broadcasters only opens a GitHub issue, for a person to check.

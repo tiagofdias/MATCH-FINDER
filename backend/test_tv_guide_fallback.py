@@ -217,7 +217,7 @@ class ExportTests(unittest.TestCase):
             event.start_time = soon
             return guide.build_schedule([event], ())
 
-        async def no_offers(rows, previous=()):
+        async def no_offers(rows, previous=(), listings=()):
             return rows
         with tempfile.TemporaryDirectory() as folder:
             fake = Path(folder, 'backend', 'scrape_and_export.py')

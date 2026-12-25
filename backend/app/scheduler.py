@@ -23,6 +23,7 @@ _cycle_lock = threading.Lock()
 # Official streams found by the last cycle. The TV guide fallback reuses them, so YouTube's quota is spent once.
 STREAM_SOURCES = {'rtp', 'rtp_youtube', 'youtube'}
 LAST_STREAMS = []
+LAST_DAZN = []  # DAZN's own listings, which say what each game needs (app/free_offers.py).
 
 
 async def _run_scrape_cycle():
@@ -91,6 +92,7 @@ async def _collect_schedule():
     accepted_channels = {}
     claims = []
     LAST_STREAMS.clear()
+    LAST_DAZN.clear()
 
     for scraper in scrapers:
         try:
@@ -99,6 +101,8 @@ async def _collect_schedule():
             total_raw += len(raw_events)
             if scraper.name in STREAM_SOURCES:
                 LAST_STREAMS.extend(raw_events)
+            if scraper.name == 'dazn':
+                LAST_DAZN.extend(raw_events)
 
             for event in raw_events:
                 extra = event.extra or {}

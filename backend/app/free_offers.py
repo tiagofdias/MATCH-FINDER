@@ -1,8 +1,10 @@
 """Games a pay broadcaster shows for free, outside its usual rule.
 
-The TV guide never says so: a free DAZN game looks like any other DAZN game. Two sources do:
-`data/free_offers.json`, offers someone checked, and the stories the site already collects in
-news.json. (DAZN's own news page refuses automatic readers.) A story counts only when it is about
+The TV guide never says so: a free DAZN game looks like any other DAZN game. Three sources do:
+- DAZN's own programme guide, which lists the plans each game needs. In December 2026 the 20 games
+  announced as free had none, while the next Premier League round had them all.
+- `data/free_offers.json`, offers someone checked.
+- the stories the site already collects in news.json. (DAZN's own news page refuses automatic readers.) A story counts only when it is about
 DAZN, says a free account or no subscription is enough, and names the games. Each named game must
 then be one the guide has on DAZN, or be in an official fixture list.
 
@@ -27,6 +29,9 @@ CONFIRMED = Path(__file__).resolve().parent.parent / 'data' / 'free_offers.json'
 NEWS = CONFIRMED.parents[2] / 'frontend' / 'public' / 'news.json'
 APP_CHANNEL = 'DAZN App'
 LISBON = ZoneInfo('Europe/Lisbon')
+# Where DAZN explains how to open an account; its guide has no page per game to link to.
+DAZN_PAGE = 'https://www.dazn.com/pt-PT/welcome'
+ENOUGH_PAID = 3  # Paid games that prove the guide does state plans for a competition.
 SAME_GAME = timedelta(minutes=90)
 SOON = timedelta(days=7)
 
@@ -152,6 +157,28 @@ def mark_free(rows, offers, now=None):
     return missing
 
 
+def guide_offers(listings):
+    """Games DAZN's guide opens without any plan. In a competition where no game states a plan the
+    empty list proves nothing, so it needs paid games beside it."""
+    groups = {}
+    for event in listings:
+        plans = (event.extra or {}).get('plans')
+        if plans is not None:
+            women = re.search(r"femini|femenin|frauen|women", _plain(f'{event.competition} {event.title}'))
+            groups.setdefault((event.competition, event.extra['sport'], 'Feminino' if women else 'Masculino'), []).append((plans, event))
+    offers = []
+    for (competition, sport, gender), found in groups.items():
+        free = [event for plans, event in found if not plans]
+        if free and len(found) - len(free) >= ENOUGH_PAID:
+            logger.info('Free in the DAZN guide, %s: %s', competition, '; '.join(event.title for event in free))
+            games = []
+            for event in free:
+                home, away = event.title.removesuffix(' (Direto)').split(' x ', 1)
+                games.append({'start': event.start_time, 'home': home, 'away': away})
+            offers.append({'channel': APP_CHANNEL, 'account': True, 'source_url': DAZN_PAGE, 'sport': sport, 'gender': gender, 'games': games})
+    return offers
+
+
 def news_offers(articles, previous=(), now=None):
     """Offers in the news now, and those already on `previous` rows: stories leave the news after
     three days, often before the games. To end one early, add its address to free_offers.json
@@ -164,24 +191,34 @@ def news_offers(articles, previous=(), now=None):
     known = {}
     for row in previous:
         url = ((row.get('free_channels') or {}).get(APP_CHANNEL) or {}).get('source_url')
-        if url and url not in checked and _when(row) >= now - timedelta(hours=3):
-            known.setdefault(url, []).append({'start': _when(row), 'home': row['home_team'], 'away': row['away_team']})
-    return offers + [{'channel': APP_CHANNEL, 'account': True, 'source_url': url, 'sport': 'Futebol', 'gender': 'Masculino',
-                      'games': games} for url, games in known.items()]
+        if url and url not in checked | {DAZN_PAGE} and _when(row) >= now - timedelta(hours=3):
+            known.setdefault((url, row['sport'], row['gender']), []).append({'start': _when(row), 'home': row['home_team'], 'away': row['away_team']})
+    return offers + [{'channel': APP_CHANNEL, 'account': True, 'source_url': url, 'sport': sport, 'gender': gender,
+                      'games': games} for (url, sport, gender), games in known.items()]
 
 
-async def with_free_offers(rows, previous=()):
+async def with_free_offers(rows, previous=(), listings=()):
     from app.official_kickoffs import with_official_kickoffs
     try:
         articles = json.loads(NEWS.read_text(encoding='utf-8'))
     except (OSError, ValueError) as exc:
         logger.warning('No news to look for offers in: %s', exc)
         articles = []
-    rows = [without_offers(row) for row in rows]
-    missing = mark_free(rows, [*confirmed_offers(), *news_offers(articles, previous)])
+    # A game only the offer brought is dropped here and added again below while the offer lasts.
+    rows = [row for row in map(without_offers, rows) if row['channels']]
+    missing = mark_free(rows, [*confirmed_offers(), *news_offers(articles, previous), *guide_offers(listings)])
     if missing:
         # An official fixture list must know the game and its time; nothing is added on the offer's word alone.
-        rows += [row for row in await with_official_kickoffs(missing) if row.get('time_basis') == 'official']
+        by_url = {row['kickoff_source_url']: row for row in rows if row.get('kickoff_source_url')}
+        for row in await with_official_kickoffs(missing):
+            if row.get('time_basis') != 'official':
+                continue
+            known = by_url.get(row['kickoff_source_url'])
+            if known:  # In the guide after all, under another spelling of the clubs.
+                [free] = row['free_channels'].values()
+                _mark(known, {'channel': APP_CHANNEL, **free})
+            else:
+                rows.append(row)
     logger.info('Free outside the usual rule: %d games', sum(bool(row.get('free_channels')) for row in rows))
     return sorted(rows, key=_when)
 

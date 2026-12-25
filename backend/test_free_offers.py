@@ -4,7 +4,8 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 from app import free_offers
-from app.free_offers import APP_CHANNEL, confirmed_offers, mark_free, news_offers, read_offer, with_free_offers, without_offers
+from app.free_offers import APP_CHANNEL, confirmed_offers, guide_offers, mark_free, news_offers, read_offer, with_free_offers, without_offers
+from app.scrapers.dazn import parse_epg
 from free_news_alert import stories_to_check
 from test_official_kickoffs import event, football, row
 
@@ -52,7 +53,7 @@ class FreeOfferTests(unittest.TestCase):
         self.assertEqual([(m['home_team'], m['channels'], m['competition']) for m in missing], [('Newcastle', [APP_CHANNEL], 'Premier League')])
 
     def test_a_free_game_the_guide_lacks_needs_an_official_fixture(self):
-        def run(*events):
+        def run(*events, rows=()):
             async def kickoffs(rows):
                 return football(*events)
             offer = {**confirmed_offers()[0], 'games': [{'start': datetime(2026, 12, 30, 19, 30, tzinfo=timezone.utc),
@@ -60,8 +61,11 @@ class FreeOfferTests(unittest.TestCase):
             with patch('app.official_kickoffs.fetch_kickoffs', kickoffs), patch.object(free_offers, 'news_offers', lambda *_: []), \
                     patch.object(free_offers, 'confirmed_offers', lambda: [offer]), patch.object(free_offers, 'datetime', wraps=datetime) as clock:
                 clock.now.return_value = NOW
-                return asyncio.run(with_free_offers([]))
+                return asyncio.run(with_free_offers(rows))
         self.assertEqual(run(), [])
+        [known] = run(event('Coventry City', 'Brentford', '2026-12-30T19:30Z'), rows=[game(
+            'Sky Blues', 'The Bees', '2026-12-30T19:30:00+00:00', kickoff_source_url='https://www.espn.com/game/1')])
+        self.assertEqual((known['home_team'], known['channels']), ('Sky Blues', ['DAZN 1', APP_CHANNEL]))
         [added] = run(event('Coventry City', 'Brentford', '2026-12-30T19:30Z'))
         self.assertTrue(added['kickoff_verified'] and added['kickoff_source_url'] and added['channels'] == [APP_CHANNEL])
 
@@ -73,6 +77,22 @@ class FreeOfferTests(unittest.TestCase):
         self.assertEqual([g['home'] for o in news_offers([], [before], NOW) for g in o['games']], ['Aston Villa'])
         with patch.object(free_offers, 'confirmed_offers', lambda: [{'source_url': URL, 'games': []}]):
             self.assertEqual(news_offers([STORY], [before], NOW), [])
+
+    def test_the_dazn_guide_opens_only_games_without_a_plan(self):
+        def tile(home, away, plans, competition='Premier League', **extra):
+            return {'Type': 'UpComing', 'Title': f'{home} x {away}', 'Start': '2026-12-26T12:30:00Z', 'EntitlementIds': plans,
+                    'Competition': {'Title': competition}, 'Sport': {'Title': 'Futebol'},
+                    'Contestants': [{'Title': home}, {'Title': away}], **extra}
+        paid = [tile(f'Clube {n}', 'Visitante', ['e_pt_bronze']) for n in 'ABC']
+        tiles = [tile('Aston Villa', 'Leeds', []), *paid, tile('Ajax', 'PSV', [], 'Eredivisie')]
+        [offer] = guide_offers(parse_epg({'Tiles': tiles}, 'https://epg'))
+        self.assertEqual([(g['home'], g['away']) for g in offer['games']], [('Aston Villa', 'Leeds')])
+        rows = [game()]
+        mark_free(rows, [offer], NOW)
+        self.assertIn(APP_CHANNEL, rows[0]['channels'])
+        self.assertEqual(news_offers([], rows, NOW), [])  # The guide is read again on every refresh.
+        unknown = [{k: v for k, v in t.items() if k != 'EntitlementIds'} for t in tiles]
+        self.assertEqual(guide_offers(parse_epg({'Tiles': unknown}, 'https://epg')), [])
 
     def test_the_confirmed_christmas_offer_has_its_twenty_games(self):
         games = confirmed_offers()[0]['games']
