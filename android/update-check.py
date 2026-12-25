@@ -18,11 +18,17 @@ old, new, code, folder = sys.argv[1:5]
 sys.argv[1:] = [old, folder]
 from phone import APP, adb, nodes, shot, tap, find  # noqa: E402
 
+
+class Site(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
 site = tempfile.mkdtemp()
 shutil.copy(new, f'{site}/new.apk')
 with open(f'{site}/app-version.json', 'w') as f:
     json.dump({'versionCode': int(code), 'versionName': 'test', 'apkUrl': 'http://10.0.2.2:8000/new.apk'}, f)
-server = http.server.ThreadingHTTPServer(('', 8000), functools.partial(http.server.SimpleHTTPRequestHandler, directory=site))
+server = http.server.ThreadingHTTPServer(('', 8000), functools.partial(Site, directory=site))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 
 
@@ -38,18 +44,21 @@ shot('u1-notice')
 tap('Update', exact=True)
 # Android asks to allow this app to install, then to confirm. The words differ between versions.
 seen = 0
+allowed = False
 end = time.time() + 120
 while version() != code and time.time() < end:
     screen = [t for t, _, _ in nodes()]
     seen += 1
     shot(f'u2-step{seen}', app=False)
-    print(screen)
+    print([t for t in screen if t], flush=True)
     if 'Settings' in screen and 'Cancel' in screen:
         tap('Settings', exact=True)
     elif any('Allow from this source' in t for t in screen):
-        tap('Allow from this source')
+        if not allowed:  # A second tap would take the permission away again.
+            tap('Allow from this source')
+            allowed = True
         adb('shell', 'input', 'keyevent', 'BACK')
-        time.sleep(2)
+        time.sleep(3)
     elif 'Update' in screen:
         tap('Update', exact=True, last=True)
 if version() != code:
