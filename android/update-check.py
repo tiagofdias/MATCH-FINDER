@@ -60,7 +60,12 @@ while version() != code and time.time() < end:
         adb('shell', 'input', 'keyevent', 'BACK')
         time.sleep(3)
     elif 'Update' in screen:
-        tap('Update', exact=True, last=True)
+        # Android's question can come up just after the screen was read, and it hides the button. Look again before tapping.
+        button = [b for t, _, b in nodes() if t == 'Update']
+        if button:
+            x1, y1, x2, y2 = button[-1]
+            adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+            time.sleep(1.5)
 if version() != code:
     print(adb('logcat', '-d', '-t', '200'))
     raise SystemExit(f'The app stayed at version {version()}')
