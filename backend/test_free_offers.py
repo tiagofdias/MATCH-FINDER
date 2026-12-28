@@ -6,6 +6,7 @@ from unittest.mock import patch
 from app import free_offers
 from app.free_offers import APP_CHANNEL, confirmed_offers, guide_offers, mark_free, news_offers, read_offer, with_free_offers, without_offers
 from app.scrapers.dazn import parse_epg
+from find_dazn_offers import new_offers
 from free_news_alert import stories_to_check
 from test_official_kickoffs import event, football, row
 
@@ -91,6 +92,9 @@ class FreeOfferTests(unittest.TestCase):
         mark_free(rows, [offer], NOW)
         self.assertIn(APP_CHANNEL, rows[0]['channels'])
         self.assertEqual(news_offers([], rows, NOW), [])  # The guide is read again on every refresh.
+        found = new_offers(parse_epg({'Tiles': tiles}, 'https://epg'), [], NOW)
+        self.assertEqual([(g['start'], g['home']) for g in found[0]['games']], [('2026-12-26T12:30', 'Aston Villa')])
+        self.assertEqual(new_offers(parse_epg({'Tiles': tiles}, 'https://epg'), confirmed_offers(), NOW), [])
         unknown = [{k: v for k, v in t.items() if k != 'EntitlementIds'} for t in tiles]
         self.assertEqual(guide_offers(parse_epg({'Tiles': unknown}, 'https://epg')), [])
 

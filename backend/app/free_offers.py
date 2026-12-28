@@ -3,6 +3,7 @@
 The TV guide never says so: a free DAZN game looks like any other DAZN game. Three sources do:
 - DAZN's own programme guide, which lists the plans each game needs. In December 2026 the 20 games
   announced as free had none, while the next Premier League round had them all.
+  DAZN refuses GitHub's servers, so find_dazn_offers.py reads it from elsewhere, once a day.
 - `data/free_offers.json`, offers someone checked.
 - the stories the site already collects in news.json. (DAZN's own news page refuses automatic readers.) A story counts only when it is about
 DAZN, says a free account or no subscription is enough, and names the games. Each named game must
