@@ -188,7 +188,7 @@ def is_studio_coverage(title: str, competition: str | None = None, extra: dict |
     patterns = (
         r'\bV\s*\+\s*FUTEBOL\b', r'\bESTUDIO\b', r'\bSTUDIO\b',
         r'\bTEMPO\s+FINAL\b', r'\b(?:PRE|POS|POST)[\s-]+(?:MATCH|JOGO)\b',
-        r'\b(?:ANTEVISAO|RESCALDO|DEBATE|TERTULIA)\b',
+        r'\b(?:ANTEVISAO|AQUECIMENTO|RESCALDO|DEBATE|TERTULIA)\b',
     )
     if any(re.search(pattern, _normalize_text(field))
            for field in fields if field for pattern in patterns):
