@@ -62,6 +62,15 @@ class GuideTests(unittest.TestCase):
         self.assertEqual({(r['home_team'], r['sport'], r['gender']) for r in labelled},
                          {('Veneza', 'Basquetebol', 'Masculino'), ('Benfica', 'Futebol', 'Feminino')})
 
+    def test_the_warm_up_is_not_the_game(self):
+        # 2 Jan 2027: Sport TV+ (free) had only the warm-up, and the site said it had the game.
+        game = 'Sporting x Santa Clara - Primeira Liga'
+        warm_up = f'{game} O Aquecimento (Direto)'
+        rows, _ = build(listing(warm_up, 'SPORT TV1', (28, 20, 0), minutes=20), listing(warm_up, 'SPORT TV+', (28, 20, 0), minutes=20),
+                        listing(f'{game} (Direto)', 'SPORT TV1', (28, 20, 20)), listing(f'Jogo Grande: {game}', 'SPORT TV+', (28, 20, 20)))
+        self.assertEqual([(r['kickoff_time'], r['channels'], r['competition']) for r in rows],
+                         [('2026-12-28T20:20:00+00:00', ['SPORT TV 1'], 'Liga Portugal')])
+
     def test_repeat_marked_live_is_dropped_but_the_next_meeting_stays(self):
         title = 'Benfica x Sporting CP - Primeira Liga (Direto)'
         rows, _ = build(listing(title, when=(30, 2, 0)), listing(title, when=(29, 20, 25)), listing(title, when=(31, 20, 25)))
