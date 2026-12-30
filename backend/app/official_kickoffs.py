@@ -2,14 +2,17 @@
 
 The guide only says when a programme starts, usually minutes before the game. Public fixture lists
 give the kickoff itself: ESPN's schedule, and open-matchday for the Portuguese leagues ESPN lacks.
+Games in none of them can be confirmed by hand in data/confirmed_kickoffs.json, with a page to prove it.
 A game keeps its broadcast time, labelled as such, unless one fixture fits it: nothing is rounded
 or guessed.
 """
 import asyncio
 import csv
 import io
+import json
 import logging
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -38,6 +41,10 @@ MATCHDAY_FOLDERS = {
     'taça de portugal': 'data/POR_CUP_taca-de-portugal',
 }
 MATCHDAY_ZONE = timezone(timedelta(hours=1))  # Fixed UTC+1 all year, per its data dictionary.
+CONFIRMED = Path(__file__).resolve().parents[1] / 'data' / 'confirmed_kickoffs.json'
+LISBON = ZoneInfo('Europe/Lisbon')
+# ESPN's names for clubs the Portuguese guides translate.
+PORTUGUESE_NAMES = {'Marseille': 'Marselha', 'Strasbourg': 'Estrasburgo', 'Napoli': 'Nápoles', 'Bologna': 'Bolonha'}
 EARLIEST, LATEST = timedelta(minutes=-10), timedelta(minutes=90)  # Kickoff after the programme starts.
 SAME_SLOT = timedelta(minutes=15)
 
@@ -71,6 +78,7 @@ def read_espn(data, single_league=False):
                 continue
             names = {side['homeAway']: [n for n in (side['team'].get('displayName'), side['team'].get('shortDisplayName')) if n]
                      for side in game['competitors']}
+            names = {side: known + [PORTUGUESE_NAMES[n] for n in known if n in PORTUGUESE_NAMES] for side, known in names.items()}
             fixtures.append({'kickoff': datetime.fromisoformat(event['date'].replace('Z', '+00:00')),
                              'home': names['home'], 'away': names['away'], 'single_league': single_league,
                              'url': next(link['href'] for link in event['links'] if link['href'].startswith('https://'))})
@@ -90,6 +98,16 @@ def read_matchday(text, path):
         except (KeyError, TypeError, ValueError):
             continue  # No time set yet.
     return fixtures
+
+
+def confirmed_list(row):
+    return 'confirmed' if row['sport'] == 'Futebol' and row['gender'] == 'Masculino' and not row.get('squad') else None
+
+
+def read_confirmed(path=CONFIRMED):
+    return [{'kickoff': datetime.fromisoformat(game['kickoff_lisbon']).replace(tzinfo=LISBON).astimezone(timezone.utc),
+             'home': game['home'], 'away': game['away'], 'single_league': False, 'url': game['source_url']}
+            for game in json.loads(path.read_text(encoding='utf-8'))]
 
 
 def _fits(row, fixture):
@@ -114,7 +132,7 @@ def apply_kickoffs(rows, fixtures):
     result, by_url = list(rows), {}
     for row in rows:
         fits = {}
-        for source in (espn_list(row), matchday_file(row)):
+        for source in (espn_list(row), matchday_file(row), confirmed_list(row)):
             if not fits and source:
                 fits = {f['url']: f for f in fixtures.get(source, ()) if _fits(row, f)}
         if len(fits) != 1:
@@ -167,7 +185,7 @@ async def fetch_kickoffs(rows):
 
 
 async def with_official_kickoffs(rows):
-    rows = apply_kickoffs(rows, await fetch_kickoffs(rows))
+    rows = apply_kickoffs(rows, {**await fetch_kickoffs(rows), 'confirmed': read_confirmed()})
     late = [f"{r['home_team']} x {r['away_team']}" for r in rows if r.get('time_basis') == 'broadcast']
     logger.info('Official kickoff for %d of %d games; broadcast time kept for: %s',
                 len(rows) - len(late), len(rows), '; '.join(late) or 'none')

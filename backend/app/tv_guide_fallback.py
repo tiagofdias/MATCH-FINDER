@@ -79,6 +79,7 @@ MENS_OTHER = {
 # Guide names -> the names the site already uses, so filters and colours keep working.
 COMPETITION_ALIASES = {
     'primeira liga': 'Liga Portugal', 'liga portugal betclic': 'Liga Portugal', 'segunda liga': 'Liga Portugal 2',
+    'taca da liga allianz cup': 'Taça da Liga', 'allianz cup': 'Taça da Liga',
     'liga next gen sub23': 'Liga Next Gen', 'nfl domestic': 'NFL', 'euroliga': 'EuroLeague', 'eurocup': 'EuroCup',
 }
 

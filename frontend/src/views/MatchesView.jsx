@@ -10,7 +10,7 @@ import { channelName, isChannelCanalAberto } from '../utils/channels';
 import { guideDays } from '../utils/guideDays';
 import { getMatchStatus, isBroadcastTime } from '../utils/matchUtils';
 import { isFollowedMatch } from '../utils/preferences';
-import { orderSports, dayKey, dayLabel } from '../utils/sports';
+import { orderSports, dayKey, dayLabel, matchDetail } from '../utils/sports';
 
 export default function MatchesView({ matches, news, lang, timezone, preferences, onToggleTeam, lastUpdate, onGo }) {
   const pt = lang === 'pt';
@@ -141,8 +141,9 @@ export default function MatchesView({ matches, news, lang, timezone, preferences
           <section>
             <h2 className="subhead">{pt ? 'As suas equipas' : 'Your teams'}</h2>
             {mine.length ? <ul className="agenda">{mine.map(m => <li key={m.id}>
-              <span className="agenda__when">{dayLabel(dayKey(m.kickoff_time, timezone), lang, timezone).split(/[ ,]/)[0]} <b>{time(m.kickoff_time)}</b></span>
+              <span className="agenda__when">{dayLabel(dayKey(m.kickoff_time, timezone), lang, timezone).split(/[ ,]/)[0]} <b>{time(m.kickoff_time)}</b>{isBroadcastTime(m) && (pt ? ', início da transmissão' : ', broadcast start')}</span>
               <span className="agenda__what">{translateTeam(m.home_team, lang)} – {translateTeam(m.away_team, lang)}</span>
+              <span>{matchDetail(m, lang)}</span>
               <span className="muted">{m.channels.map(channelName).join(', ')}</span>
             </li>)}</ul>
               : <p className="muted">{pt ? 'Siga as suas equipas e os jogos delas aparecem aqui.' : 'Follow your teams and their games appear here.'}</p>}

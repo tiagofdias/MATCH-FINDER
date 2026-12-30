@@ -7,6 +7,7 @@
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { isChannelCanalAberto, getChannelUrl } from './channels';
+import { matchDetail } from './sports';
 
 const AppLauncher = registerPlugin('AppLauncher');
 
@@ -135,8 +136,8 @@ export async function scheduleMatchNotification(match, lang = 'pt') {
   const title = lang === 'pt' ? 'Jogo a começar!' : 'Match starting!';
   const channelsStr = match.channels ? match.channels.join(', ') : '';
   const body = lang === 'pt'
-    ? `${match.home_team} vs ${match.away_team} está prestes a começar em ${channelsStr}.`
-    : `${match.home_team} vs ${match.away_team} is about to start on ${channelsStr}.`;
+    ? `${match.home_team} vs ${match.away_team} (${matchDetail(match, lang)}) está prestes a começar em ${channelsStr}.`
+    : `${match.home_team} vs ${match.away_team} (${matchDetail(match, lang)}) is about to start on ${channelsStr}.`;
 
   const isNative = Capacitor.isNativePlatform();
 

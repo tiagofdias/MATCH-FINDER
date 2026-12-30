@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import httpx
 
-from app.official_kickoffs import apply_kickoffs, fetch_kickoffs, matchday_file, read_espn, read_matchday
+from app.official_kickoffs import apply_kickoffs, fetch_kickoffs, matchday_file, read_confirmed, read_espn, read_matchday
 from app.scrapers.xmltv import CHANNEL_MAPPING, XMLTVScraper
 from app.tv_guide_fallback import build_schedule
 from test_export_invariants import find_violations
@@ -49,6 +49,19 @@ class OfficialKickoffTests(unittest.TestCase):
                 [game] = apply_kickoffs([row()], football(*events))
                 self.assertEqual((game['time_basis'], game['kickoff_verified'], game['kickoff_time']),
                                  ('broadcast', False, '2026-12-29T20:25:00+00:00'))
+
+    def test_a_game_in_no_public_list_uses_the_time_confirmed_by_hand(self):
+        # 5 Jan 2027: the site said 20:05, when the programme starts; the game is at 20:15.
+        cup = row('FC Porto', 'Benfica', '2027-01-05T20:05:00+00:00', 'SPORT TV 1', competition='Taça da Liga')
+        women, final = {**cup, 'gender': 'Feminino'}, {**cup, 'home_team': 'Benfica', 'away_team': 'Sporting', 'kickoff_time': '2027-01-09T20:00:00+00:00'}
+        fixtures = {'soccer/all': [], 'confirmed': read_confirmed()}
+        self.assertEqual([apply_kickoffs([dict(r)], fixtures)[0]['kickoff_time'][:16] for r in (cup, women, final)],
+                         ['2027-01-05T20:15', '2027-01-05T20:05', '2027-01-09T20:15'])
+
+    def test_clubs_the_guide_translates_are_recognised(self):
+        [game] = apply_kickoffs([row('Brest', 'Marselha', '2027-01-02T15:54:00+00:00', competition='Liga Francesa')],
+                                football(event('Brest', 'Marseille', '2027-01-02T16:00Z')))
+        self.assertEqual((game['time_basis'], game['kickoff_time'][11:16]), ('official', '16:00'))
 
     def test_women_and_youth_never_take_a_mens_kickoff(self):
         for extra in ({'gender': 'Feminino'}, {'squad': 'Sub-19'}):
