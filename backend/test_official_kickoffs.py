@@ -5,7 +5,8 @@ from unittest.mock import patch
 
 import httpx
 
-from app.official_kickoffs import apply_kickoffs, fetch_kickoffs, matchday_file, read_confirmed, read_espn, read_matchday
+from app.official_kickoffs import (apply_kickoffs, fetch_kickoffs, indoor_list, matchday_file, read_confirmed, read_espn,
+                                   read_fpb, read_matchday)
 from app.scrapers.xmltv import CHANNEL_MAPPING, XMLTVScraper
 from app.tv_guide_fallback import build_schedule
 from test_export_invariants import find_violations
@@ -71,6 +72,53 @@ class OfficialKickoffTests(unittest.TestCase):
         [game] = apply_kickoffs([row('Lourosa FC', 'União de Leiria', '2026-12-30T20:04:00+00:00', 'SPORT TV 3',
                                      competition='Liga Portugal 2')], {PATH: fixtures})
         self.assertEqual(game['kickoff_time'][11:16], '20:15')
+
+    def test_basketball_federation_agenda_keeps_men_and_women_apart(self):
+        slide = '<h4 class="agenda-date">%s</h4><h2 class="x">%s</h2><h5>Liga Betclic %s</h5>\n<h3>%s  vs %s </h3>'
+        text = ''.join(slide % game for game in (('30 Dezembro', '15:30', 'Feminina', 'Sporting CP', 'GDRAR REMAX Évora'),
+                                                 ('30 Dezembro', '19:30', 'Masculina', 'Sporting CP', 'SL Benfica'),
+                                                 ('3 Janeiro', '16:00', 'Feminina', 'GDRAR REMAX Évora', 'CDE Francisco Franco CUF')))
+        fixtures = read_fpb(text, datetime(2026, 12, 30, tzinfo=timezone.utc))
+        ball = dict(sport='Basquetebol', competition='Basquetebol - Liga Portuguesa')
+        games = [row('Sporting', 'Gdrar', '2026-12-30T15:25:00+00:00', 'Sporting TV', gender='Feminino', **ball),
+                 row('Sporting', 'Benfica', '2026-12-30T19:20:00+00:00', 'DAZN 4', **ball),
+                 row('Gdrar', 'Francisco Franco', '2027-01-03T15:50:00+00:00', 'DAZN 4', gender='Feminino', **ball)]
+        self.assertEqual([g['kickoff_time'][:16] for g in apply_kickoffs(games, fixtures)],
+                         ['2026-12-30T15:30', '2026-12-30T19:30', '2027-01-03T16:00'])
+
+    def test_futsal_uses_the_stored_lisbon_time_not_the_one_shown_to_a_reader_abroad(self):
+        league = """<div title="FC Famalicão – Rio Ave FC, 12ª Jornada"
+            onclick="location.href='/pt/gamesheet/31837'">2 jan <b>03:00</b></div>
+            <div title="SC Braga – AD Fundão, 12ª Jornada"\n onclick="location.href='/pt/gamesheet/31839'"></div>"""
+        page = '<i>03:00 (hora US)</i> {&quot;updatemach&quot;:[{&quot;id&quot;:31837,&quot;date&quot;:&quot;2027-01-02 11:00:00&quot;}]}'
+        asked = []
+
+        async def get(client, url):
+            asked.append(url)
+            return httpx.Response(200, text=page if 'gamesheet' in url else league, request=httpx.Request('GET', url))
+
+        game = row('Famalicão', 'Rio Ave', '2027-01-02T10:55:00+00:00', 'Canal 11', sport='Futsal', competition='Futsal - Liga Placard')
+        with patch('httpx.AsyncClient.get', get):
+            fixtures = asyncio.run(fetch_kickoffs([game]))
+        self.assertEqual(asked, ['https://futsalportugal.com/pt/maincompetition/26', 'https://futsalportugal.com/pt/gamesheet/31837'])
+        self.assertEqual(apply_kickoffs([game], fixtures)[0]['kickoff_time'][11:16], '11:00')
+
+    def test_eurocup_game_is_found_when_the_guide_translates_a_club(self):
+        side = lambda name: {'club': {'name': name}}
+        data = {'data': [{'utcDate': f'2026-12-30T{at}:00Z', 'confirmedDate': True, 'confirmedHour': sure, 'identifier': f'U2026_{n}',
+                          'local': side('Cedevita Olimpija Ljubljana'), 'road': side('Aris Thessaloniki Betsson')}
+                         for n, at, sure in ((1, '17:30', True), (2, '17:45', False))]}
+
+        async def get(client, url):
+            return httpx.Response(200, json=data, request=httpx.Request('GET', url))
+
+        game = row('Olimpija Ljubjana', 'Aris Salónica', '2026-12-30T17:24:00+00:00', 'SPORT TV 3', sport='Basquetebol',
+                   competition='Basquetebol - EuroCup')
+        with patch('httpx.AsyncClient.get', get):
+            fixtures = asyncio.run(fetch_kickoffs([game]))
+        self.assertEqual(apply_kickoffs([game], fixtures)[0]['kickoff_time'][11:16], '17:30')
+        self.assertIsNone(indoor_list({**game, 'gender': 'Feminino'}))
+        self.assertIsNone(indoor_list({**game, 'squad': 'Sub-19'}))
 
     def test_clubs_the_guide_translates_are_recognised(self):
         [game] = apply_kickoffs([row('Brest', 'Marselha', '2027-01-02T15:54:00+00:00', competition='Liga Francesa')],

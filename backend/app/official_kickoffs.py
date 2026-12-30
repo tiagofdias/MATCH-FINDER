@@ -1,16 +1,19 @@
 """Official kickoff times for games found in the TV guide.
 
 The guide only says when a programme starts, usually minutes before the game. Public fixture lists
-give the kickoff itself: ESPN's schedule, and open-matchday for the Portuguese leagues ESPN lacks.
+give the kickoff itself: ESPN's schedule, open-matchday for the Portuguese leagues ESPN lacks, the
+Portuguese basketball federation, Futsal Portugal, and the EuroLeague and EuroCup.
 Games in none of them can be confirmed by hand in data/confirmed_kickoffs.json, with a page to prove it.
 A game keeps its broadcast time, labelled as such, unless one fixture fits it: nothing is rounded
 or guessed.
 """
 import asyncio
 import csv
+import html
 import io
 import json
 import logging
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -41,6 +44,17 @@ MATCHDAY_FOLDERS = {
     'taça de portugal': 'data/POR_CUP_taca-de-portugal',
 }
 MATCHDAY_ZONE = timezone(timedelta(hours=1))  # Fixed UTC+1 all year, per its data dictionary.
+FPB = 'https://www.fpb.pt/'
+FPB_GAME = re.compile(r'agenda-date">\s*(\d+) (\w+)\s*<.*?<h2[^>]*>\s*(\d+:\d+)\s*<.*?<h5>([^<]*)</h5>\s*<h3>([^<]*?)\s+vs\s+([^<]*)</h3>', re.S)
+MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+# Futsal Portugal shows each reader the time of their own country, so its pages are read for the stored Lisbon time.
+FUTSAL = 'https://futsalportugal.com/pt'
+FUTSAL_LEAGUES = {('Masculino', 'liga placard'): 26, ('Feminino', 'camp. nacional'): 27}
+FUTSAL_GAME = re.compile(r'title="([^"]+?) – ([^"]+?), [^",]*Jornada"\s+onclick="location\.href=\'/pt/gamesheet/(\d+)\'')
+INDOOR_NAMES = {'Queluz O Nosso Prego': 'Queluz', 'Cedevita Olimpija Ljubljana': 'Olimpija Ljubljana',
+                'Crvena Zvezda Meridianbet Belgrade': 'Estrela Vermelha', 'Armani Olimpia Milan': 'Olimpia Milão'}
+EUROLEAGUE = 'https://api-live.euroleague.net/v2/competitions'
+EUROLEAGUE_CODES = {'euroliga': ('E', 'euroleague'), 'euroleague': ('E', 'euroleague'), 'eurocup': ('U', 'eurocup')}
 CONFIRMED = Path(__file__).resolve().parents[1] / 'data' / 'confirmed_kickoffs.json'
 LISBON = ZoneInfo('Europe/Lisbon')
 # ESPN's names for clubs the Portuguese guides translate.
@@ -63,11 +77,35 @@ def espn_list(row):
     return entry[0] if entry[1] is None or entry[1] in (row.get('competition') or '').lower() else None
 
 
+def _season(row):
+    return (_when(row) - timedelta(days=181)).year  # Seasons turn at the end of June.
+
+
+def _named(row, names):
+    competition = (row.get('competition') or '').lower()
+    return next((value for name, value in names.items() if name in competition), None)
+
+
+def indoor_list(row):
+    """The page with this basketball or futsal game, or None."""
+    if row.get('squad'):
+        return None
+    if row['sport'] == 'Futsal':
+        league = _named(row, {name: number for (gender, name), number in FUTSAL_LEAGUES.items() if gender == row['gender']})
+        return league and f'{FUTSAL}/maincompetition/{league}'
+    if row['sport'] != 'Basquetebol':
+        return None
+    code = _named(row, EUROLEAGUE_CODES)
+    if code:
+        return f'{EUROLEAGUE}/{code[0]}/seasons/{code[0]}{_season(row)}/games' if row['gender'] == 'Masculino' else None
+    return f"{FPB}#{row['gender']}" if _named(row, dict.fromkeys(('liga portuguesa', 'camp. nacional', 'liga betclic'), True)) else None
+
+
 def matchday_file(row):
     if row['sport'] != 'Futebol' or row.get('squad') or row['gender'] != 'Masculino':
         return None
     folder = MATCHDAY_FOLDERS.get((row.get('competition') or '').lower())
-    year = (_when(row) - timedelta(days=181)).year % 100  # Seasons turn at the end of June.
+    year = _season(row) % 100
     return folder and f'{folder}/fixtures_{year:02}{(year + 1) % 100:02}.csv'
 
 
@@ -99,6 +137,55 @@ def read_matchday(text, path):
                              'url': f'https://github.com/{MATCHDAY}/blob/master/{path}?plain=1#L{number}'})
         except (KeyError, TypeError, ValueError):
             continue  # No time set yet.
+    return fixtures
+
+
+def _fixture(kickoff, home, away, url):
+    home, away = ([n for n in (club, INDOOR_NAMES.get(club)) if n] for club in (home, away))
+    return {'kickoff': kickoff.astimezone(timezone.utc), 'home': home, 'away': away, 'single_league': False, 'url': url}
+
+
+def read_fpb(text, now=None):
+    """The federation's agenda, by men and women. It gives no year: the one that puts the game nearest to today."""
+    now, lists = now or datetime.now(timezone.utc), {}
+    for day, month, time, league, home, away in FPB_GAME.findall(text):
+        gender = next((g for g in ('Masculino', 'Feminino') if g[:-1].lower() in league.lower()), None)
+        try:
+            hour, minute = map(int, time.split(':'))
+            kickoff = min((datetime(year, MONTHS.index(month.lower()) + 1, int(day), hour, minute, tzinfo=LISBON)
+                           for year in (now.year - 1, now.year, now.year + 1)), key=lambda at: abs(at - now))
+        except ValueError:
+            continue
+        if gender:
+            home, away = html.unescape(home).strip(), html.unescape(away).strip()
+            lists.setdefault(f'{FPB}#{gender}', []).append(_fixture(
+                kickoff, home, away, f"{FPB}#{kickoff:%Y%m%dT%H%M}-{'-'.join(f'{home} {away}'.split())}"))
+    return lists
+
+
+def read_futsal_league(text):
+    """Game number -> its clubs, without the sponsor after the slash."""
+    return {number: [html.unescape(name).split('/')[0].strip() for name in (home, away)]
+            for home, away, number in FUTSAL_GAME.findall(text)}
+
+
+def read_futsal_game(text, number, clubs):
+    stored = re.search(rf'"updatemach":\[\{{"id":{number},"date":"([\d-]+ [\d:]+)"', html.unescape(text))
+    return [_fixture(datetime.fromisoformat(stored[1]).replace(tzinfo=LISBON), *clubs, f'{FUTSAL}/gamesheet/{number}')] if stored else []
+
+
+def read_euroleague(data, site):
+    fixtures = []
+    for game in data.get('data') or []:
+        try:
+            if game['confirmedDate'] and game['confirmedHour']:
+                # The guide translates and misspells these clubs, so one recognised name settles it.
+                fixtures.append({**_fixture(datetime.fromisoformat(game['utcDate'].replace('Z', '+00:00')),
+                                            game['local']['club']['name'], game['road']['club']['name'],
+                                            f"https://www.euroleaguebasketball.net/en/{site}/#{game['identifier']}"),
+                                 'single_league': True})
+        except (KeyError, TypeError, ValueError):
+            continue
     return fixtures
 
 
@@ -140,7 +227,7 @@ def apply_kickoffs(rows, fixtures):
     result, by_url = list(rows), {}
     for row in rows:
         fits = {}
-        for source in (espn_list(row), matchday_file(row), confirmed_list(row)):
+        for source in (espn_list(row), matchday_file(row), indoor_list(row), confirmed_list(row)):
             if not fits and source:
                 fits = {f['url']: f for f in fixtures.get(source, ()) if _fits(row, f)}
         if len(fits) != 1:
@@ -174,18 +261,48 @@ async def fetch_kickoffs(rows):
         path = matchday_file(row)
         if path:
             wanted[f'https://raw.githubusercontent.com/{MATCHDAY}/master/{path}'] = (path, path)
+        page = indoor_list(row)
+        if page:
+            wanted[page.split('#')[0]] = (page, None)
     single = {name for name, _, one_league in ESPN_LISTS.values() if one_league}
     fixtures, limit = {}, asyncio.Semaphore(4)
 
-    async def load(client, url, name, path):
+    async def get(client, url):
         async with limit:
-            try:
-                response = await get_with_retry(client, url)
-                response.raise_for_status()
-                found = read_matchday(response.text, path) if path else read_espn(response.json(), name in single)
-                fixtures.setdefault(name, []).extend(found)
-            except (httpx.HTTPError, ValueError, AttributeError) as exc:
-                logger.warning('Official kickoffs unavailable from %s: %s', url, type(exc).__name__)
+            response = await get_with_retry(client, url)
+            response.raise_for_status()
+            return response
+
+    async def futsal_game(client, number, clubs):
+        try:
+            return read_futsal_game((await get(client, f'{FUTSAL}/gamesheet/{number}')).text, number, clubs)
+        except httpx.HTTPError as exc:
+            logger.warning('Official kickoff unavailable for futsal game %s: %s', number, type(exc).__name__)
+            return []
+
+    async def load(client, url, name, path):
+        try:
+            response = await get(client, url)
+            if path:
+                found = {name: read_matchday(response.text, path)}
+            elif url == FPB:
+                found = read_fpb(response.text)
+            elif url.startswith(FUTSAL):
+                rows_here = [row for row in rows if indoor_list(row) == url]
+                games = {number: clubs for number, clubs in read_futsal_league(response.text).items()
+                         if any(fixture_teams_fit(row['home_team'], row['away_team'], *clubs) for row in rows_here)}
+                found = {name: sum(await asyncio.gather(*(futsal_game(client, *game) for game in games.items())), [])}
+            elif url.startswith(EUROLEAGUE):
+                site = next(site for code, site in EUROLEAGUE_CODES.values() if url.startswith(f'{EUROLEAGUE}/{code}/'))
+                found = {name: read_euroleague(response.json(), site)}
+            else:
+                found = {name: read_espn(response.json(), name in single)}
+            if url.startswith((FPB, FUTSAL, EUROLEAGUE)) and not any(found.values()):
+                logger.warning('No official kickoffs read from %s: the page may have changed', url)
+            for key, games in found.items():
+                fixtures.setdefault(key, []).extend(games)
+        except (httpx.HTTPError, ValueError, AttributeError) as exc:
+            logger.warning('Official kickoffs unavailable from %s: %s', url, type(exc).__name__)
 
     async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
         await asyncio.gather(*(load(client, url, *source) for url, source in wanted.items()))
