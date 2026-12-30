@@ -1,4 +1,5 @@
 import asyncio
+import json
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
@@ -120,6 +121,38 @@ class OfficialKickoffTests(unittest.TestCase):
         self.assertIsNone(indoor_list({**game, 'gender': 'Feminino'}))
         self.assertIsNone(indoor_list({**game, 'squad': 'Sub-19'}))
 
+    def test_liga_portugal_game_uses_the_time_on_its_own_page(self):
+        # The calendar is rebuilt once a day; the page already has a change announced today.
+        event = 'BEGIN:VEVENT\r\nDTSTART:%s\r\nSUMMARY:%s\r\nURL:https://www.ligaportugal.pt/match/20262027/ligaportugalbetclic/%s\r\nEND:VEVENT\r\n'
+        calendar = 'BEGIN:VCALENDAR\r\n' + ''.join(event % game for game in (
+            ('20270124T000000Z', 'SL Benfica - Casa Pia AC', '19/\r\n 5'), ('20260810T193000Z', 'Casa Pia AC - SL Benfica', '2/5')))
+        data = [{'matchDate': 1, 'homeTeam': 2, 'awayTeam': 4}, '2027-01-25T20:15:00Z', {'name': 3}, 'SL Benfica', {'name': 5}, 'Casa Pia AC']
+        page = f'<script id="__NUXT_DATA__" type="application/json">{json.dumps(data)}</script>'
+        game = row('Benfica', 'Casa Pia', '2027-01-25T20:00:00+00:00')
+        for name, status, text, found in (('changed today', 200, page, ('official', '2027-01-25T20:15')),
+                                          ('page down, no time set yet', 404, '', ('broadcast', '2027-01-25T20:00')),
+                                          ('page redesigned', 200, '<html>', ('broadcast', '2027-01-25T20:00'))):
+            asked = []
+
+            async def get(client, url):
+                asked.append(url)
+                request = httpx.Request('GET', url)
+                if '/match/' in url:
+                    return httpx.Response(status, text=text, request=request)
+                return httpx.Response(200, request=request, **({'text': calendar} if url.endswith('.ics') else {'json': {}}))
+
+            with self.subTest(name), patch('httpx.AsyncClient.get', get):
+                [result] = apply_kickoffs([dict(game)], asyncio.run(fetch_kickoffs([game])))
+                self.assertEqual((result['time_basis'], result['kickoff_time'][:16]), found)
+                self.assertEqual([url[-4:] for url in asked if '/match/' in url], ['19/5'])
+
+    def test_one_game_found_in_two_lists_is_one_row(self):
+        kickoff = datetime(2026, 12, 29, 20, 45, tzinfo=timezone.utc)
+        liga = {'kickoff': kickoff, 'home': ['SL Benfica'], 'away': ['Sporting CP'], 'single_league': False, 'url': 'https://www.ligaportugal.pt/match/1'}
+        rows = apply_kickoffs([row(), row('SL Benfica', 'Sporting CP', '2026-12-29T20:30:00+00:00', 'SPORT TV 1', competition='Futebol')],
+                              {**football(event()), 'https://www.ligaportugal.pt/calendars-ics/ligaportugalbetclic.ics': [liga]})
+        self.assertEqual([r['channels'] for r in rows], [['Benfica TV', 'SPORT TV 1']])
+
     def test_clubs_the_guide_translates_are_recognised(self):
         [game] = apply_kickoffs([row('Brest', 'Marselha', '2027-01-02T15:54:00+00:00', competition='Liga Francesa')],
                                 football(event('Brest', 'Marseille', '2027-01-02T16:00Z')))
@@ -167,7 +200,7 @@ class OfficialKickoffTests(unittest.TestCase):
 
             async def get(client, url):
                 request = httpx.Request('GET', url)
-                if 'espn' in url:
+                if 'espn' in url or 'ligaportugal' in url:
                     return httpx.Response(200, json={}, request=request)
                 status = left.pop(0)
                 if status is None:

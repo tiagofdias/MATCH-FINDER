@@ -1,7 +1,7 @@
 """Official kickoff times for games found in the TV guide.
 
 The guide only says when a programme starts, usually minutes before the game. Public fixture lists
-give the kickoff itself: ESPN's schedule, open-matchday for the Portuguese leagues ESPN lacks, the
+give the kickoff itself: Liga Portugal's own site, ESPN's schedule, open-matchday for the Portuguese leagues ESPN lacks, the
 Portuguese basketball federation, Futsal Portugal, and the EuroLeague and EuroCup.
 Games in none of them can be confirmed by hand in data/confirmed_kickoffs.json, with a page to prove it.
 A game keeps its broadcast time, labelled as such, unless one fixture fits it: nothing is rounded
@@ -44,6 +44,12 @@ MATCHDAY_FOLDERS = {
     'taça de portugal': 'data/POR_CUP_taca-de-portugal',
 }
 MATCHDAY_ZONE = timezone(timedelta(hours=1))  # Fixed UTC+1 all year, per its data dictionary.
+# Liga Portugal's calendar names every game but is rebuilt once a day; the page of a game already has the times set
+# or changed in today's announcements ("Marcação de jogos", "Alteração de data e hora").
+LIGA = 'https://www.ligaportugal.pt/calendars-ics'
+LIGA_FILES = {'liga portugal': 'ligaportugalbetclic', 'liga portugal 2': 'ligaportugalmeusuper', 'taça da liga': 'allianzcup'}
+LIGA_NAMES = {'L. Lourosa FC': 'Lourosa FC', 'U. Leiria': 'União de Leiria', 'Académico': 'Académico de Viseu', 'AFS': 'AVS'}
+SAME_ROUND = timedelta(days=14)  # The two clubs meet again in the other half of the season.
 FPB = 'https://www.fpb.pt/'
 FPB_GAME = re.compile(r'agenda-date">\s*(\d+) (\w+)\s*<.*?<h2[^>]*>\s*(\d+:\d+)\s*<.*?<h5>([^<]*)</h5>\s*<h3>([^<]*?)\s+vs\s+([^<]*)</h3>', re.S)
 MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
@@ -75,6 +81,13 @@ def espn_list(row):
     if not entry or row.get('squad') or row['gender'] != 'Masculino':
         return None
     return entry[0] if entry[1] is None or entry[1] in (row.get('competition') or '').lower() else None
+
+
+def liga_calendar(row):
+    if row['sport'] != 'Futebol' or row.get('squad') or row['gender'] != 'Masculino':
+        return None
+    name = LIGA_FILES.get((row.get('competition') or '').lower())
+    return name and f'{LIGA}/{name}.ics'
 
 
 def _season(row):
@@ -141,8 +154,34 @@ def read_matchday(text, path):
 
 
 def _fixture(kickoff, home, away, url):
-    home, away = ([n for n in (club, INDOOR_NAMES.get(club)) if n] for club in (home, away))
+    home, away = ([n for n in (club, INDOOR_NAMES.get(club), LIGA_NAMES.get(club)) if n] for club in (home, away))
     return {'kickoff': kickoff.astimezone(timezone.utc), 'home': home, 'away': away, 'single_league': False, 'url': url}
+
+
+def read_liga_calendar(text):
+    games = []
+    for block in re.sub(r'\r?\n[ \t]', '', text).split('BEGIN:VEVENT')[1:]:
+        found = [re.search(rf'^{key}:(.*?)\s*$', block, re.M) for key in ('DTSTART', 'SUMMARY', 'URL')]
+        try:
+            start, clubs, url = (match[1] for match in found)
+            home, away = clubs.split(' - ')
+            games.append(_fixture(datetime.strptime(start, '%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc), home, away, url))
+        except (TypeError, ValueError):
+            continue
+    return games
+
+
+def read_liga_game(text, game):
+    """The game with the time on its own page, or the calendar's when the page has none. Midnight means no time set."""
+    page = re.search(r'id="__NUXT_DATA__"[^>]*>(.*?)</script>', text, re.S)
+    values = json.loads(page[1]) if page else []
+    for value in values:
+        if isinstance(value, dict) and {'matchDate', 'homeTeam', 'awayTeam'} <= value.keys():
+            clubs = [values[values[value[side]]['name']] for side in ('homeTeam', 'awayTeam')]
+            if clubs == [game['home'][0], game['away'][0]]:
+                game = {**game, 'kickoff': datetime.fromisoformat(values[value['matchDate']].replace('Z', '+00:00'))}
+                break
+    return [game] if game['kickoff'].time() != datetime.min.time() else []
 
 
 def read_fpb(text, now=None):
@@ -222,18 +261,24 @@ def _slot_taken(rows, row, kickoff):
                and any(c in other['channels'] for c in linear) for other in rows)
 
 
+def _same_game(game, row, fixture):
+    """One game found in two lists, because the operators named its competition differently."""
+    return (_when(game) == fixture['kickoff'] and all(game.get(key) == row.get(key) for key in ('sport', 'gender', 'squad'))
+            and fixture_teams_fit(game['home_team'], game['away_team'], row['home_team'], row['away_team']))
+
+
 def apply_kickoffs(rows, fixtures):
     """Rows with the official kickoff where exactly one fixture fits. `fixtures` maps a list to its games."""
     result, by_url = list(rows), {}
     for row in rows:
         fits = {}
-        for source in (espn_list(row), matchday_file(row), indoor_list(row), confirmed_list(row)):
+        for source in (liga_calendar(row), espn_list(row), matchday_file(row), indoor_list(row), confirmed_list(row)):
             if not fits and source:
                 fits = {f['url']: f for f in fixtures.get(source, ()) if _fits(row, f)}
         if len(fits) != 1:
             continue
         fixture = next(iter(fits.values()))
-        known = by_url.get(fixture['url'])
+        known = by_url.get(fixture['url']) or next((game for game in by_url.values() if _same_game(game, row, fixture)), None)
         if known:  # The operators spelt the clubs differently: one game, all its channels.
             known['channels'] = list(dict.fromkeys(known['channels'] + row['channels']))
             known['broadcast_evidence'] = known['broadcast_evidence'] + row['broadcast_evidence']
@@ -261,9 +306,9 @@ async def fetch_kickoffs(rows):
         path = matchday_file(row)
         if path:
             wanted[f'https://raw.githubusercontent.com/{MATCHDAY}/master/{path}'] = (path, path)
-        page = indoor_list(row)
-        if page:
-            wanted[page.split('#')[0]] = (page, None)
+        for page in (liga_calendar(row), indoor_list(row)):
+            if page:
+                wanted[page.split('#')[0]] = (page, None)
     single = {name for name, _, one_league in ESPN_LISTS.values() if one_league}
     fixtures, limit = {}, asyncio.Semaphore(4)
 
@@ -280,11 +325,24 @@ async def fetch_kickoffs(rows):
             logger.warning('Official kickoff unavailable for futsal game %s: %s', number, type(exc).__name__)
             return []
 
+    async def liga_game(client, game):
+        try:
+            return read_liga_game((await get(client, game['url'])).text, game)
+        except (httpx.HTTPError, ValueError, LookupError, TypeError, AttributeError) as exc:
+            logger.warning('Page not read for %s, using the calendar: %s', game['url'], type(exc).__name__)
+            return read_liga_game('', game)
+
     async def load(client, url, name, path):
         try:
             response = await get(client, url)
             if path:
                 found = {name: read_matchday(response.text, path)}
+            elif url.startswith(LIGA):
+                rows_here = [row for row in rows if liga_calendar(row) == url]
+                games = [game for game in read_liga_calendar(response.text) if any(
+                    abs(game['kickoff'] - _when(row)) < SAME_ROUND and fixture_teams_fit(row['home_team'], row['away_team'], h, a)
+                    for row in rows_here for h in game['home'] for a in game['away'])]
+                found = {name: sum(await asyncio.gather(*(liga_game(client, game) for game in games)), [])}
             elif url == FPB:
                 found = read_fpb(response.text)
             elif url.startswith(FUTSAL):
@@ -297,7 +355,7 @@ async def fetch_kickoffs(rows):
                 found = {name: read_euroleague(response.json(), site)}
             else:
                 found = {name: read_espn(response.json(), name in single)}
-            if url.startswith((FPB, FUTSAL, EUROLEAGUE)) and not any(found.values()):
+            if url.startswith((LIGA, FPB, FUTSAL, EUROLEAGUE)) and not any(found.values()):
                 logger.warning('No official kickoffs read from %s: the page may have changed', url)
             for key, games in found.items():
                 fixtures.setdefault(key, []).extend(games)
