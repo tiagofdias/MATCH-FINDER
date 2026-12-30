@@ -54,9 +54,23 @@ class OfficialKickoffTests(unittest.TestCase):
         # 5 Jan 2027: the site said 20:05, when the programme starts; the game is at 20:15.
         cup = row('FC Porto', 'Benfica', '2027-01-05T20:05:00+00:00', 'SPORT TV 1', competition='Taça da Liga')
         women, final = {**cup, 'gender': 'Feminino'}, {**cup, 'home_team': 'Benfica', 'away_team': 'Sporting', 'kickoff_time': '2027-01-09T20:00:00+00:00'}
-        fixtures = {'soccer/all': [], 'confirmed': read_confirmed()}
+        fixtures = {'soccer/all': [], **read_confirmed()}
         self.assertEqual([apply_kickoffs([dict(r)], fixtures)[0]['kickoff_time'][:16] for r in (cup, women, final)],
                          ['2027-01-05T20:15', '2027-01-05T20:05', '2027-01-09T20:15'])
+
+    def test_games_confirmed_from_one_page_stay_apart_in_every_sport(self):
+        # 30 Dec 2026: the men's game was confirmed, on the page that also lists the women's.
+        games = [row('Sporting', 'Gdrar', '2026-12-30T15:25:00+00:00', 'Sporting TV', sport='Basquetebol', gender='Feminino'),
+                 row('Sporting', 'Benfica', '2026-12-30T19:20:00+00:00', 'Sporting TV', sport='Basquetebol'),
+                 row('Venda Nova', 'Benfica', '2026-12-30T19:24:00+00:00', 'SPORT TV 2', sport='Futsal'),
+                 row('Sporting', 'Benfica', '2026-12-30T19:20:00+00:00', 'DAZN 1', sport='Futsal')]
+        self.assertEqual([g['kickoff_time'][11:16] for g in apply_kickoffs(games, read_confirmed())], ['15:30', '19:20', '19:30', '19:30'])
+
+    def test_lourosa_is_found_under_the_name_the_fixture_list_uses(self):
+        fixtures = read_matchday('gw,date,time,home,away\n16,2026-12-30,21:15,Lusitania FC,Leiria\n', PATH)
+        [game] = apply_kickoffs([row('Lourosa FC', 'União de Leiria', '2026-12-30T20:04:00+00:00', 'SPORT TV 3',
+                                     competition='Liga Portugal 2')], {PATH: fixtures})
+        self.assertEqual(game['kickoff_time'][11:16], '20:15')
 
     def test_clubs_the_guide_translates_are_recognised(self):
         [game] = apply_kickoffs([row('Brest', 'Marselha', '2027-01-02T15:54:00+00:00', competition='Liga Francesa')],

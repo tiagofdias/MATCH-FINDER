@@ -1,20 +1,19 @@
 [
-  {
-    "kickoff_lisbon": "2027-01-05T20:15",
-    "home": ["FC Porto"],
-    "away": ["Benfica"],
-    "source_url": "https://www.ligaportugal.pt/match/20262027/allianzcup/2/1"
-  },
-  {
-    "kickoff_lisbon": "2027-01-06T20:15",
-    "home": ["Sporting"],
-    "away": ["Famalicão"],
-    "source_url": "https://www.flashscore.pt/noticias/futebol-taca-da-liga-taca-da-liga-os-horarios-dos-jogos-da-final-four-em-leiria/6BUGHPDi/"
-  },
-  {
-    "kickoff_lisbon": "2027-01-09T20:15",
-    "home": ["FC Porto", "Benfica"],
-    "away": ["Sporting", "Famalicão"],
-    "source_url": "https://vsports.pt/noticia/allianz-cup-horarios-da-final-four"
-  }
+  {"kickoff_lisbon": "2026-12-30T15:30", "home": ["Sporting"], "away": ["GDRAR"], "sport": "Basquetebol", "gender": "Feminino", "source_url": "https://www.fpb.pt/"},
+  {"kickoff_lisbon": "2026-12-30T17:30", "home": ["Olimpija Ljubljana"], "away": ["Aris"], "sport": "Basquetebol", "gender": "Masculino", "source_url": "https://cedevita.olimpija.com/en/tekma/cedevita-olimpija-aris-thessaloniki-betsson-bkt-eurocup-round-12-december-30-2026/"},
+  {"kickoff_lisbon": "2026-12-30T19:30", "home": ["Sporting"], "away": ["Benfica"], "sport": "Basquetebol", "gender": "Masculino", "source_url": "https://www.fpb.pt/"},
+  {"kickoff_lisbon": "2026-12-30T19:30", "home": ["Venda Nova"], "away": ["Benfica"], "sport": "Futsal", "gender": "Masculino", "source_url": "https://quemjoga.pt/jogos-de-futsal-hoje"},
+  {"kickoff_lisbon": "2027-01-02T11:00", "home": ["Famalicão"], "away": ["Rio Ave"], "sport": "Futsal", "gender": "Masculino", "source_url": "https://quemjoga.pt/jogos-de-futsal-hoje"},
+  {"kickoff_lisbon": "2027-01-02T15:00", "home": ["Maia"], "away": ["Santa Luzia"], "sport": "Futsal", "gender": "Feminino", "source_url": "https://futsalportugal.com/pt/maincompetition/27"},
+  {"kickoff_lisbon": "2027-01-02T16:45", "home": ["Braga"], "away": ["Fundão"], "sport": "Futsal", "gender": "Masculino", "source_url": "https://quemjoga.pt/jogos-de-futsal-hoje"},
+  {"kickoff_lisbon": "2027-01-02T18:30", "home": ["Ferreira do Zêzere"], "away": ["Leões Porto Salvo"], "sport": "Futsal", "gender": "Masculino", "source_url": "https://quemjoga.pt/jogos-de-futsal-hoje"},
+  {"kickoff_lisbon": "2027-01-02T20:00", "home": ["Real Madrid"], "away": ["Tenerife"], "sport": "Basquetebol", "gender": "Masculino", "source_url": "https://www.movistararena.es/en/programacion/evento/real-madrid-vs-laguna-tenerife-jornada-16-liga-endesa-26-27/2-1-2027/21:00"},
+  {"kickoff_lisbon": "2027-01-02T20:15", "home": ["Novasemente"], "away": ["Torreense"], "sport": "Futsal", "gender": "Feminino", "source_url": "https://futsalportugal.com/pt/maincompetition/27"},
+  {"kickoff_lisbon": "2027-01-03T16:00", "home": ["GDRAR"], "away": ["Francisco Franco"], "sport": "Basquetebol", "gender": "Feminino", "source_url": "https://www.fpb.pt/"},
+  {"kickoff_lisbon": "2027-01-03T18:30", "home": ["Benfica"], "away": ["Vitória SC"], "sport": "Futebol", "gender": "Feminino", "source_url": "https://www.slbenfica.pt/en-us/agora/agenda"},
+  {"kickoff_lisbon": "2027-01-04T19:00", "home": ["Valencia"], "away": ["Real Madrid"], "sport": "Basquetebol", "gender": "Masculino", "source_url": "https://www.valenciabasket.com/en/male-calendar"},
+  {"kickoff_lisbon": "2027-01-04T20:00", "home": ["Portimonense"], "away": ["Sporting"], "sport": "Futsal", "gender": "Masculino", "source_url": "https://quemjoga.pt/jogos-de-futsal-hoje"},
+  {"kickoff_lisbon": "2027-01-05T20:15", "home": ["FC Porto"], "away": ["Benfica"], "sport": "Futebol", "gender": "Masculino", "source_url": "https://www.ligaportugal.pt/match/20262027/allianzcup/2/1"},
+  {"kickoff_lisbon": "2027-01-06T20:15", "home": ["Sporting"], "away": ["Famalicão"], "sport": "Futebol", "gender": "Masculino", "source_url": "https://www.flashscore.pt/noticias/futebol-taca-da-liga-taca-da-liga-os-horarios-dos-jogos-da-final-four-em-leiria/6BUGHPDi/"},
+  {"kickoff_lisbon": "2027-01-09T20:15", "home": ["FC Porto", "Benfica"], "away": ["Sporting", "Famalicão"], "sport": "Futebol", "gender": "Masculino", "source_url": "https://vsports.pt/noticia/allianz-cup-horarios-da-final-four"}
 ]

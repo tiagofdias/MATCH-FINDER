@@ -4,7 +4,7 @@ import ChannelPill from './ChannelPill';
 import MatchSheet from './MatchSheet';
 import { translateCompetition, translateTeam, sportLabel } from '../utils/translate';
 import { isChannelCanalAberto } from '../utils/channels';
-import { getMatchStatus } from '../utils/matchUtils';
+import { getMatchStatus, isBroadcastTime } from '../utils/matchUtils';
 import { followsInMatch } from '../utils/preferences';
 import { shortCompetition } from '../utils/sports';
 
@@ -13,6 +13,7 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
   const [open, setOpen] = useState(false);
   const time = new Date(match.kickoff_time).toLocaleTimeString(pt ? 'pt-PT' : 'en-GB', { timeZone: timezone, hour: '2-digit', minute: '2-digit', hour12: false });
   const live = getMatchStatus(match.kickoff_time, match.status) === 'live';
+  const tvStart = isBroadcastTime(match);
   const home = translateTeam(match.home_team, lang);
   const away = translateTeam(match.away_team, lang);
   const squad = match.squad ? (pt ? match.squad : match.squad.replace(/^Sub-/, 'U')) : null;
@@ -23,8 +24,9 @@ function MatchRow({ match, timezone, lang = 'pt', preferences, onToggleTeam, sho
   return (
     <li className={`game ${live ? 'game--live' : ''}`}>
       <button type="button" className="game__main" aria-haspopup="dialog" onClick={() => setOpen(true)}
-        aria-label={`${time}, ${home} ${pt ? 'contra' : 'versus'} ${away}, ${competition}, ${channels.map(ch => ch + (isChannelCanalAberto(ch, match) ? (pt ? ' (grátis)' : ' (free)') : '')).join(', ')}. ${pt ? 'Ver detalhes' : 'View details'}`}>
-        <span className="game__time">{time}{live && <small>{pt ? 'Direto' : 'Live'}</small>}</span>
+        aria-label={`${time}${tvStart ? (pt ? ', início da transmissão' : ', broadcast start') : ''}, ${home} ${pt ? 'contra' : 'versus'} ${away}, ${competition}, ${channels.map(ch => ch + (isChannelCanalAberto(ch, match) ? (pt ? ' (grátis)' : ' (free)') : '')).join(', ')}. ${pt ? 'Ver detalhes' : 'View details'}`}>
+        <span className="game__time">{time}{live && <small>{pt ? 'Direto' : 'Live'}</small>}
+          {tvStart && <small className="game__tv">{pt ? 'Início na\u00a0TV' : 'TV start'}</small>}</span>
         <span className="game__body">
           <span className={`game__team ${mine(match.home_team) ? 'is-mine' : ''}`}>{home}</span>
           <span className={`game__team ${mine(match.away_team) ? 'is-mine' : ''}`}>{away}</span>
