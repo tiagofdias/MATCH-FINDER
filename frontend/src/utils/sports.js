@@ -1,3 +1,5 @@
+import { sportLabel, translateCompetition } from './translate.js';
+
 /** One colour per sport, used everywhere a sport is shown, so it is recognised at a glance. */
 export const SPORT_COLORS = {
   Futebol: '#1a9a5b',
@@ -75,6 +77,15 @@ export function dayParts(key, lang, timezone) {
     top: rel ? WORDS[lang === 'pt' ? 'pt' : 'en'][rel] : date.toLocaleDateString(locale, { timeZone: 'UTC', weekday: 'short' }).replace('.', ''),
     bottom: date.toLocaleDateString(locale, { timeZone: 'UTC', day: 'numeric', month: 'short' }).replace('.', ''),
   };
+}
+
+/** "Futebol feminino, Sub-19, Liga BPI": which team of the club is playing, and in what. */
+export function matchDetail(match, lang) {
+  const pt = lang === 'pt';
+  const women = match.gender === 'Feminino';
+  const sport = pt ? `${match.sport} ${women ? 'feminino' : 'masculino'}` : `${women ? "Women's" : "Men's"} ${sportLabel(match.sport, lang).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())}`;
+  const squad = match.squad && (pt ? match.squad : match.squad.replace(/^Sub-/, 'U'));
+  return [sport, squad, match.competition && shortCompetition(translateCompetition(match.competition, lang))].filter(Boolean).join(', ');
 }
 
 /** "Andebol - Women´s EHF Euro 2026" → "Women´s EHF Euro 2026": the sport is already shown by colour. */

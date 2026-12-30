@@ -1,0 +1,20 @@
+[
+  {
+    "kickoff_lisbon": "2027-01-05T20:15",
+    "home": ["FC Porto"],
+    "away": ["Benfica"],
+    "source_url": "https://www.ligaportugal.pt/match/20262027/allianzcup/2/1"
+  },
+  {
+    "kickoff_lisbon": "2027-01-06T20:15",
+    "home": ["Sporting"],
+    "away": ["Famalicão"],
+    "source_url": "https://www.flashscore.pt/noticias/futebol-taca-da-liga-taca-da-liga-os-horarios-dos-jogos-da-final-four-em-leiria/6BUGHPDi/"
+  },
+  {
+    "kickoff_lisbon": "2027-01-09T20:15",
+    "home": ["FC Porto", "Benfica"],
+    "away": ["Sporting", "Famalicão"],
+    "source_url": "https://vsports.pt/noticia/allianz-cup-horarios-da-final-four"
+  }
+]

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { filterMatches } from '../frontend/src/utils/matchFilters.js';
 import { isFollowedMatch, withDefaults } from '../frontend/src/utils/preferences.js';
-import { competitionColor } from '../frontend/src/utils/sports.js';
+import { competitionColor, matchDetail } from '../frontend/src/utils/sports.js';
 import { guideDays } from '../frontend/src/utils/guideDays.js';
 import { deduplicateFrontendMatches } from '../frontend/src/utils/matchUtils.js';
 
@@ -52,4 +52,12 @@ test('a pay broadcaster showing one game for free counts as free for that game o
   const row = { ...games[0], kickoff_time: '2026-12-26T15:00:00Z' };
   const [group] = deduplicateFrontendMatches([{ date: '2026-12-26', matches: [{ ...row, free_channels: undefined, channels: ['DAZN 1'] }, row] }]);
   assert.deepEqual(group.matches[0].free_channels, offer.free_channels);
+});
+
+test('the short list says which team of the club plays', () => {
+  const game = { sport: 'Futebol', gender: 'Feminino', squad: null, competition: 'Camp. Nac.' };
+  assert.equal(matchDetail(game, 'pt'), 'Futebol feminino, Camp. Nac.');
+  assert.equal(matchDetail({ ...game, sport: 'Basquetebol', gender: 'Masculino', squad: 'Sub-19', competition: 'Basquetebol - Liga Betclic' }, 'pt'), 'Basquetebol masculino, Sub-19, Liga Betclic');
+  assert.match(matchDetail(game, 'en'), /^Women's football, /);
+  assert.equal(matchDetail({ ...game, gender: 'Masculino', competition: null }, 'en'), "Men's football");
 });
