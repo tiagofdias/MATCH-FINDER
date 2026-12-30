@@ -45,6 +45,8 @@ CONFIRMED = Path(__file__).resolve().parents[1] / 'data' / 'confirmed_kickoffs.j
 LISBON = ZoneInfo('Europe/Lisbon')
 # ESPN's names for clubs the Portuguese guides translate.
 PORTUGUESE_NAMES = {'Marseille': 'Marselha', 'Strasbourg': 'Estrasburgo', 'Napoli': 'Nápoles', 'Bologna': 'Bolonha'}
+# open-matchday's name for the club the guide calls Lourosa FC (Lusitânia de Lourosa).
+MATCHDAY_NAMES = {'Lusitania FC': 'Lourosa FC'}
 EARLIEST, LATEST = timedelta(minutes=-10), timedelta(minutes=90)  # Kickoff after the programme starts.
 SAME_SLOT = timedelta(minutes=15)
 
@@ -92,7 +94,7 @@ def read_matchday(text, path):
     for number, line in enumerate(csv.DictReader(io.StringIO(text)), start=2):
         try:
             kickoff = datetime.fromisoformat(f"{line['date']}T{line['time']}").replace(tzinfo=MATCHDAY_ZONE)
-            fixtures.append({'kickoff': kickoff.astimezone(timezone.utc), 'home': [line['home']], 'away': [line['away']],
+            fixtures.append({'kickoff': kickoff.astimezone(timezone.utc), **{side: [n for n in (line[side], MATCHDAY_NAMES.get(line[side])) if n] for side in ('home', 'away')},
                              'single_league': False,
                              'url': f'https://github.com/{MATCHDAY}/blob/master/{path}?plain=1#L{number}'})
         except (KeyError, TypeError, ValueError):
@@ -101,13 +103,19 @@ def read_matchday(text, path):
 
 
 def confirmed_list(row):
-    return 'confirmed' if row['sport'] == 'Futebol' and row['gender'] == 'Masculino' and not row.get('squad') else None
+    return None if row.get('squad') else f"confirmed {row['sport']} {row['gender']}"
 
 
 def read_confirmed(path=CONFIRMED):
-    return [{'kickoff': datetime.fromisoformat(game['kickoff_lisbon']).replace(tzinfo=LISBON).astimezone(timezone.utc),
-             'home': game['home'], 'away': game['away'], 'single_league': False, 'url': game['source_url']}
-            for game in json.loads(path.read_text(encoding='utf-8'))]
+    """The games confirmed by hand, listed by sport and men or women so that neither takes the other's time."""
+    lists = {}
+    for game in json.loads(path.read_text(encoding='utf-8')):
+        kickoff = datetime.fromisoformat(game['kickoff_lisbon']).replace(tzinfo=LISBON).astimezone(timezone.utc)
+        lists.setdefault(confirmed_list(game), []).append({
+            'kickoff': kickoff, 'home': game['home'], 'away': game['away'], 'single_league': False,
+            # One page can list many games, and each game needs a link of its own.
+            'url': f"{game['source_url']}#{kickoff:%Y%m%dT%H%M}-{'-'.join(game['home'] + game['away']).replace(' ', '')}"})
+    return lists
 
 
 def _fits(row, fixture):
@@ -185,7 +193,7 @@ async def fetch_kickoffs(rows):
 
 
 async def with_official_kickoffs(rows):
-    rows = apply_kickoffs(rows, {**await fetch_kickoffs(rows), 'confirmed': read_confirmed()})
+    rows = apply_kickoffs(rows, {**await fetch_kickoffs(rows), **read_confirmed()})
     late = [f"{r['home_team']} x {r['away_team']}" for r in rows if r.get('time_basis') == 'broadcast']
     logger.info('Official kickoff for %d of %d games; broadcast time kept for: %s',
                 len(rows) - len(late), len(rows), '; '.join(late) or 'none')
