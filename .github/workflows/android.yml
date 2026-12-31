@@ -145,4 +145,4 @@ jobs:
           fi
           gh release create "$TAG" "$RUNNER_TEMP/match-finder.apk" --latest --target "$GITHUB_SHA" \
             --title "Match Finder ${VERSION} (Android)" \
-            --notes "Instalar por cima da versão anterior. Os jogos, as notícias e as capas atualizam-se sozinhos."
+            --notes "Instalar por cima da versão anterior. Os jogos e as notícias atualizam-se sozinhos."

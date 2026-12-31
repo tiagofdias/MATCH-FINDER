@@ -54,7 +54,6 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private suspend fun readSaved() {
         read("matches.json") { files.saved(it) }
         read("news.json") { files.saved(it) }
-        read("newspapers.json") { files.saved(it) }
     }
 
     private suspend fun read(name: String, source: suspend (String) -> String?): Boolean = try {
@@ -73,7 +72,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         job = viewModelScope.launch {
             try {
                 val ok = coroutineScope {
-                    listOf("matches.json", "news.json", "newspapers.json").map { name ->
+                    listOf("matches.json", "news.json").map { name ->
                         async { var fresh = ""; read(name) { files.download(it).also { text -> fresh = text } }.also { if (it) files.save(name, fresh) } }
                     }.map { it.await() }
                 }

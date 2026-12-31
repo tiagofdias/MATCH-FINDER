@@ -90,9 +90,7 @@ class PortugueseScreensTest : Screens() {
         rule.tap("Notícias"); shot("news")
         rule.onAllNodes(hasText("O Jogo", substring = true) and hasClickAction()).onFirst().performClick(); shot("article")
         rule.onNodeWithContentDescription("Voltar").performClick(); rule.waitForIdle()
-        rule.tap("Jornais"); shot("papers")
-        rule.onAllNodes(hasText("A Bola") and hasClickAction()).onFirst().performClick(); shot("paper")
-        rule.onNodeWithContentDescription("Voltar").performClick(); rule.waitForIdle()
+        rule.onNodeWithText("Jornais").assertDoesNotExist()
         rule.onNodeWithContentDescription("Definições").performClick(); shot("settings")
     }
 

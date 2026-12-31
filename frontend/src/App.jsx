@@ -1,6 +1,6 @@
 /**
  * Match Finder — what is on, when, and on which channel.
- * Four sections: in the top bar on a computer, in a tab bar at the bottom on a phone.
+ * The sections are in the top bar on a computer, in a tab bar at the bottom on a phone.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useMatches } from './hooks/useMatches';
@@ -22,7 +22,8 @@ const SECTIONS = [
   { id: 'jogos', icon: 'tv', pt: 'Jogos', en: 'Games' },
   { id: 'favoritos', icon: 'star', pt: 'Favoritos', en: 'Favourites' },
   { id: 'noticias', icon: 'news', pt: 'Notícias', en: 'News' },
-  { id: 'jornais', icon: 'paper', pt: 'Jornais', en: 'Papers' },
+  // Hidden until giornalone.it allows its covers here (see docs/accounts-and-personalization.md).
+  // { id: 'jornais', icon: 'paper', pt: 'Jornais', en: 'Papers' },
 ];
 const sectionFromHash = () => {
   const id = window.location.hash.replace(/^#\/?/, '');

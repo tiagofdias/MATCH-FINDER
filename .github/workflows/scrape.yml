@@ -87,12 +87,12 @@ jobs:
           npm ci
           npm ci --prefix frontend
 
-      - name: Start from the published news and newspaper archives
-        # Each run builds on what is live, so covers and full articles accumulate across
+      - name: Start from the published news archive
+        # Each run builds on what is live, so full articles accumulate across
         # runs without committing data. A missing or broken live file keeps the committed copy.
         run: |
           SITE="https://tiagofdias.github.io/MATCH-FINDER"
-          for f in news.json newspapers.json; do
+          for f in news.json; do
             if curl -fsSL --max-time 60 "$SITE/$f?t=$(date +%s)" -o "/tmp/$f" \
                && node -e "const d=JSON.parse(require('fs').readFileSync('/tmp/$f','utf8')); process.exit(Object.keys(d).length ? 0 : 1)"; then
               cp "/tmp/$f" "frontend/public/$f"
@@ -102,10 +102,9 @@ jobs:
             fi
           done
 
-      - name: Update Newspaper Covers, Sports News & LiveModeTV Streams
+      - name: Update Sports News & LiveModeTV Streams
         run: |
           node --test scripts/test_data_integrity.js scripts/test_preferences.js scripts/test_news.js
-          node scripts/scrape_all_frontpages.js
           node scripts/news/update.js || echo "::warning::News update produced nothing; keeping the previous news.json"
           node scripts/fetch_livemode.js
 
