@@ -49,7 +49,9 @@ O texto completo pertence a cada publicação: o leitor indica sempre a fonte e 
 
 ## Jornais
 
-A secção mostra a capa mais recente de cada jornal, com a sua data: primeiro os desportivos, e os generalistas por país. Também se pode escolher um dia específico. Capas que não carregam ficam escondidas. O arquivo guarda 14 dias. Cada execução do GitHub Actions começa pelo arquivo publicado, por isso as capas acumulam-se sem ser preciso fazer commit dos dados.
+A secção mostra as notícias mais recentes de A Bola, Record e O Jogo, que já vêm em `news.json`, e abre as capas impressas no SAPO Jornais. As capas não aparecem no site nem na app: o giornalone.it e o frontpages.com, de onde vinham, proíbem publicá-las noutros sites e passaram a enviar uma imagem de substituição. O SAPO permite ligações para as suas páginas, mas não mostrar o conteúdo fora delas.
+
+`newspapers.json` fica vazio só para as versões da app até à 2.8, que ainda o leem.
 
 ## Verificação
 

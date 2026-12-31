@@ -17,7 +17,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.time.Duration
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 
 class AppModel(app: Application) : AndroidViewModel(app) {
@@ -28,7 +27,6 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var choices by mutableStateOf(store.load()); private set
     var guide by mutableStateOf<Guide?>(null); private set
     var news by mutableStateOf<List<Article>?>(null); private set
-    var papers by mutableStateOf<Map<LocalDate, List<Paper>>?>(null); private set
     var refreshing by mutableStateOf(false); private set
     /** The last download failed, so what is on screen is the copy saved on the phone (or nothing). */
     var offline by mutableStateOf(false); private set
@@ -54,15 +52,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private suspend fun readSaved() {
         read("matches.json") { files.saved(it) }
         read("news.json") { files.saved(it) }
-        read("newspapers.json") { files.saved(it) }
     }
 
     private suspend fun read(name: String, source: suspend (String) -> String?): Boolean = try {
         val text = source(name)
         if (text != null) when (name) {
             "matches.json" -> guide = withContext(Dispatchers.Default) { parseGuide(text) }
-            "news.json" -> news = withContext(Dispatchers.Default) { parseNews(text) }
-            else -> papers = withContext(Dispatchers.Default) { parsePapers(text, data.catalog) }
+            else -> news = withContext(Dispatchers.Default) { parseNews(text) }
         }
         text != null
     } catch (e: CancellationException) { throw e } catch (_: Exception) { false }
@@ -73,7 +69,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         job = viewModelScope.launch {
             try {
                 val ok = coroutineScope {
-                    listOf("matches.json", "news.json", "newspapers.json").map { name ->
+                    listOf("matches.json", "news.json").map { name ->
                         async { var fresh = ""; read(name) { files.download(it).also { text -> fresh = text } }.also { if (it) files.save(name, fresh) } }
                     }.map { it.await() }
                 }

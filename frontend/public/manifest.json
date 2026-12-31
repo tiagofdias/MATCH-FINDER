@@ -2,7 +2,7 @@
   "id": "/MATCH-FINDER/",
   "name": "Match Finder",
   "short_name": "Match Finder",
-  "description": "Em que canal dá o jogo, notícias de desporto e as capas dos jornais.",
+  "description": "Em que canal dá o jogo, notícias de desporto e os destaques dos jornais.",
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",

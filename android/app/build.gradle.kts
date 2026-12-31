@@ -23,8 +23,8 @@ android {
         minSdk = 26
         targetSdk = 35
         // Raise both for every published APK, and versionCode in frontend/public/app-version.json too.
-        versionCode = 12
-        versionName = "2.8"
+        versionCode = 13
+        versionName = "2.9"
         // -PtestSource builds an old version that looks for updates at another address, for android/update-check.py.
         val testSource = project.findProperty("testSource") as String?
         if (testSource != null) versionCode = 1
@@ -59,7 +59,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
-    // Newspaper names and countries are shared with the website.
+    // Country names and competition words are shared with the website.
     sourceSets["main"].assets.srcDir("../../frontend/src/data")
     testOptions.unitTests {
         isIncludeAndroidResources = true

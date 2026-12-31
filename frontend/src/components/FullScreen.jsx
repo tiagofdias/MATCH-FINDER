@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * A full-screen page on top of the current one (article reader, newspaper cover).
+ * A full-screen page on top of the current one (article reader).
  * The phone's or browser's Back button closes it, as people expect, and Esc does too.
  */
 export default function FullScreen({ onClose, className, label, children }) {

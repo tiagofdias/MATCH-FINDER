@@ -83,7 +83,7 @@ export default function App() {
 
   let page;
   if (section === 'noticias') page = <NewsView news={news} lang={lang} preferences={prefs} />;
-  else if (section === 'jornais') page = <NewspapersView lang={lang} timezone={timezone} />;
+  else if (section === 'jornais') page = <NewspapersView news={news} lang={lang} timezone={timezone} />;
   else if (loading && !data) page = <div className="loading" role="status"><span className="spinner" />{pt ? 'A carregar jogos…' : 'Loading games…'}</div>;
   else if (error && !data) page = <div className="empty">
     <p className="empty__title">{pt ? 'Não foi possível carregar os jogos' : 'Could not load the games'}</p>

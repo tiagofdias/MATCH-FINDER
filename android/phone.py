@@ -47,7 +47,7 @@ def tap(text, **kw):
 
 
 def shot(name, app=True):
-    time.sleep(3)  # Pictures from the newspapers need a moment.
+    time.sleep(3)  # Pictures need a moment.
     with open(f'{folder}/{name}.png', 'wb') as f:
         f.write(adb('exec-out', 'screencap', '-p', binary=True))
     if app and not adb('shell', 'pidof', APP).strip():

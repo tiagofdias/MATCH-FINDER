@@ -1,7 +1,6 @@
 package com.tiagofdias.matchfinder
 
 import android.content.Context
-import org.json.JSONArray
 import org.json.JSONObject
 import java.text.Normalizer
 import java.time.Duration
@@ -93,7 +92,6 @@ class Words(val pt: Boolean, private val data: WordData, private val competition
         }
     }
 
-    fun country(code: String) = data.papers[code]?.let { if (pt) it.first else it.second } ?: Locale("", if (code == "UK") "GB" else code).getDisplayCountry(locale)
 
     companion object {
         private val PLACEHOLDERS = setOf("a definir", "tbd", "confirmar", "a confirmar", "por definir", "a decidir")
@@ -108,14 +106,10 @@ class Words(val pt: Boolean, private val data: WordData, private val competition
 
 fun String.cap() = replaceFirstChar { it.uppercase() }
 
-/** Lists shared with the website: country names, competition words, newspapers. Read once. */
+/** Lists shared with the website: country names and competition words. Read once. */
 class WordData(context: Context) {
     val countries: Map<String, String>
     val competitions: List<Pair<Regex, String>>
-    /** Country code to its Portuguese and English names. */
-    val papers: Map<String, Pair<String, String>>
-    /** Newspaper to its country and category. */
-    val catalog: Map<String, Pair<String, String>>
 
     init {
         fun read(name: String) = context.assets.open(name).bufferedReader().use { it.readText() }
@@ -126,9 +120,6 @@ class WordData(context: Context) {
             val phrase = rule.getString(0).map { c -> if (c == ' ') "\\s+" else if (c in 'a'..'z') "$c\\p{Mn}*" else Regex.escape(c.toString()) }.joinToString("")
             Regex("(?i)(^|[^\\p{L}])(?:$phrase)(?=[^\\p{L}]|$)") to rule.getString(1)
         }
-        papers = JSONObject(read("country_meta.json")).let { o -> o.keys().asSequence().associateWith { k -> o.getJSONObject(k).let { it.getString("namePt") to it.getString("nameEn") } } }
-        catalog = JSONArray(read("newspaper_catalog.json")).let { a -> (0 until a.length()).map { a.getJSONObject(it) } }
-            .associate { it.getString("slug") to (it.getString("country") to it.getString("category")) }
     }
 }
 

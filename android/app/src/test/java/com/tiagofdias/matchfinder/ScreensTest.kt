@@ -91,7 +91,8 @@ class PortugueseScreensTest : Screens() {
         rule.onAllNodes(hasText("O Jogo", substring = true) and hasClickAction()).onFirst().performClick(); shot("article")
         rule.onNodeWithContentDescription("Voltar").performClick(); rule.waitForIdle()
         rule.tap("Jornais"); shot("papers")
-        rule.onAllNodes(hasText("A Bola") and hasClickAction()).onFirst().performClick(); shot("paper")
+        rule.onNodeWithText("Ver as capas no SAPO").assertIsDisplayed()
+        rule.onAllNodes(hasText("Futebol,", substring = true) and hasClickAction()).onFirst().performClick(); shot("paper")
         rule.onNodeWithContentDescription("Voltar").performClick(); rule.waitForIdle()
         rule.onNodeWithContentDescription("Definições").performClick(); shot("settings")
     }
@@ -197,14 +198,13 @@ abstract class Screens {
         androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(app)
         val site = File(app.filesDir, "site").apply { mkdirs() }
         val real = System.getProperty("site").orEmpty()
-        if (real.isNotEmpty()) File(real).listFiles()!!.filter { it.name in setOf("matches.json", "news.json", "newspapers.json") }.forEach { it.copyTo(File(site, it.name), true) }
+        if (real.isNotEmpty()) File(real).listFiles()!!.filter { it.name in setOf("matches.json", "news.json") }.forEach { it.copyTo(File(site, it.name), true) }
         else {
             File(site, "matches.json").writeText(guideJson(
                 game(1, "Aston Villa", "Leeds United", tomorrow), game(2, "Portugal", "Alemanha", tomorrow.plusSeconds(3600), "RTP 1", competition = "Taça de Portugal"),
                 game(3, "Brighton & Hove Albion", "Wolverhampton Wanderers", tomorrow.plusSeconds(3600), "SPORT TV 1"), game(4, "Lakers", "Celtics", tomorrow, sport = "Basquetebol"),
                 game(5, "Hull City", "Liverpool", tomorrow, "LivemodeTV"), game(6, "Kilmarnock", "Rangers", tomorrow, "RTP Desporto 2")))
             File(site, "news.json").writeText("""[{"id":"n1","title":"Aston Villa vence","link":"https://x.pt/1","snippet":"s","pubDate":"${Instant.now()}","source":"O Jogo","sport":"Futebol","image":null,"paragraphs":["Texto da notícia."]}]""")
-            File(site, "newspapers.json").writeText("""{"${LocalDate.now()}":[{"name":"A Bola","slug":"a-bola","image":"https://a.it/t.webp","country":"PT","category":"desporto"}]}""")
         }
     }
 

@@ -9,7 +9,6 @@
     "update:news": "node scripts/news/update.js",
     "build": "npm run build --prefix frontend",
     "preview": "npm run preview --prefix frontend",
-    "update:newspapers": "node scripts/scrape_all_frontpages.js",
     "app:data": "node scripts/export_app_data.js",
     "app:test": "cd android && ./gradlew testDebugUnitTest",
     "app:debug": "cd android && ./gradlew assembleDebug"

@@ -45,7 +45,7 @@ self.addEventListener('fetch', event => {
       if (response.ok && (url.pathname === new URL(root).pathname || url.pathname.endsWith('/index.html'))) event.waitUntil(saveShell(response.clone()).catch(() => {}));
       return response;
     }).catch(async () => (await caches.match(root)) || Response.error()));
-  } else if (/\/(matches|news|newspapers)\.json$/.test(url.pathname)) {
+  } else if (/\/(matches|news)\.json$/.test(url.pathname)) {
     const key = url.origin + url.pathname; // The site adds ?t=… to skip other caches.
     event.respondWith(fetch(request).then(response => {
       if (response.ok) {

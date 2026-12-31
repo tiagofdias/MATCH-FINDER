@@ -146,13 +146,10 @@ class DataTest {
         assertEquals(listOf(start + 45 * 60_000), sync(10, games.map { it.copy(start = at.plusSeconds(3600)) }))
     }
 
-    @Test fun `front pages repair a doubled address and use the known country`() {
-        val json = """{"2026-12-23":[{"name":"Marca","slug":"marca","image":"https://a.it/m.webp","country":"ES","category":"desporto"}],
-            "2026-12-24":[{"name":"A Bola","slug":"a-bola","image":"https://a.it/t.webp","original_image":"https://www.frontpages.comhttps://a.it/g.webp","country":"XX","category":"geral"}]}"""
-        val days = parsePapers(json, data.catalog)
-        assertEquals(listOf(LocalDate.of(2026, 12, 24), LocalDate.of(2026, 12, 23)), days.keys.toList())
-        val bola = latestCovers(days).first()
-        assertEquals("https://a.it/g.webp", bola.large); assertEquals("PT", bola.country); assertTrue(bola.sports)
+    @Test fun `each paper shows its own newest stories`() {
+        fun story(id: String, source: String, hours: Long) = Article(id, id, "", "https://x.pt", at.plusSeconds(hours * 3600), source, FOOTBALL, null, listOf("x"))
+        val papers = paperHighlights(listOf(story("1", "Record", 0), story("2", "A Bola", 1), story("3", "A Bola", 2), story("4", "Leonino", 3)), 1)
+        assertEquals(listOf("A Bola" to "3", "Record" to "1"), papers.map { (name, stories) -> name to stories.single().id })
     }
 
     @Test fun `Sporting news is not Sporting de Braga news`() {

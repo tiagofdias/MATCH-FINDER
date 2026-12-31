@@ -237,11 +237,11 @@ dialog.dialog::backdrop { background: rgb(29 37 80 / 45%); }
 .news-card--lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
 .news-card--lead .news-card__title { font-size: 2rem; font-weight: 750; line-height: 1.12; letter-spacing: -.02em; }
 
-.reader, .viewer { position: fixed; inset: 0; z-index: 60; background: var(--bg); outline: none; }
+.reader { position: fixed; inset: 0; z-index: 60; background: var(--bg); outline: none; }
 .reader { overflow-y: auto; overscroll-behavior: contain; }
-.reader__bar, .viewer__bar { display: flex; align-items: center; gap: .5rem; padding: calc(.4rem + env(safe-area-inset-top)) 1rem .4rem; background: var(--bg); }
+.reader__bar { display: flex; align-items: center; gap: .5rem; padding: calc(.4rem + env(safe-area-inset-top)) 1rem .4rem; background: var(--bg); }
 .reader__bar { position: sticky; top: 0; z-index: 1; }
-.reader__bar .btn, .viewer__bar .btn { padding-left: .6rem; border-color: transparent; }
+.reader__bar .btn { padding-left: .6rem; border-color: transparent; }
 .reader__body { max-width: 41rem; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; }
 .reader__img { width: 100%; border-radius: 12px; margin-bottom: 1.5rem; }
 .reader__title { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); font-weight: 750; line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -250,21 +250,16 @@ dialog.dialog::backdrop { background: rgb(29 37 80 / 45%); }
 .reader__source { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--text-2); }
 .reader__source a { text-underline-offset: .2em; }
 
-/* Front pages */
-.segments { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-.segment { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem; border: 0; background: var(--surface); border-radius: 99px; font-weight: 550; }
-.segment[aria-pressed="true"] { background: var(--on); border-color: var(--on); color: var(--on-ink); }
-.segment__n { font-weight: 400; }
-.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 2rem 1.25rem; }
-.cover { display: grid; align-content: start; min-width: 0; }
-.cover__img { width: 100%; aspect-ratio: 3 / 4.15; margin-bottom: .6rem; object-fit: cover; object-position: top; border-radius: 10px; background: var(--surface); }
-.cover:hover .cover__img { outline: 3px solid var(--on); }
-.cover__name { font-weight: 650; line-height: 1.3; }
-.cover__date { font-size: .875rem; color: var(--text-2); }
-.viewer { display: flex; flex-direction: column; }
-.viewer__title { flex: 1; min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.viewer__scroll { flex: 1; overflow: auto; padding: 1rem; }
-.viewer__img { max-width: none; margin: 0 auto; }
+/* Papers */
+.covers-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+.covers-links .btn { gap: .5rem; text-decoration: none; }
+.papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem 1.75rem; }
+.paper { min-width: 0; }
+.paper__name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 .75rem; font-size: 1.5rem; font-weight: 750; }
+.paper__name span { font-size: .875rem; font-weight: 500; color: var(--text-2); }
+.paper__more { margin: .75rem 0 0; padding: 0; list-style: none; }
+.paper__more button { width: 100%; min-height: 3rem; padding: .7rem 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font-weight: 550; line-height: 1.35; overflow-wrap: anywhere; }
+.paper__more button:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 64rem) {
   .columns { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -332,7 +327,6 @@ dialog.dialog::backdrop { background: rgb(29 37 80 / 45%); }
   .news-card--lead .news-card__pic { aspect-ratio: 16 / 10; font-size: 1.25rem; }
   .news-card--lead .news-card__title { font-size: 1.5rem; }
   .news-card--lead .news-card__snippet { display: none; }
-  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
 
   dialog.dialog { width: 100%; max-width: none; max-height: calc(100dvh - 3rem); margin: auto 0 0; border-radius: 28px 28px 0 0; }
   .dialog__body { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }

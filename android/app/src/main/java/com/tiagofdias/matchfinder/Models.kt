@@ -27,8 +27,6 @@ data class Article(
     val source: String, val sport: String, val image: String?, val paragraphs: List<String>,
 )
 
-data class Paper(val name: String, val slug: String, val image: String?, val large: String?, val date: LocalDate, val country: String, val sports: Boolean)
-
 data class Guide(val matches: List<Match>, val updated: Instant?, val competitionNames: Map<String, String>)
 
 private fun JSONObject.text(key: String): String? = if (isNull(key)) null else optString(key).trim().ifEmpty { null }
@@ -98,23 +96,7 @@ fun parseNews(json: String): List<Article> = JSONArray(json).objects().mapNotNul
     )
 }
 
-/** newspapers.json: each day's front pages, newest day first. [catalog] (slug to country and category) corrects the feed. */
-fun parsePapers(json: String, catalog: Map<String, Pair<String, String>>): Map<LocalDate, List<Paper>> {
-    val root = JSONObject(json)
-    return root.keys().asSequence().mapNotNull { key ->
-        val day = runCatching { LocalDate.parse(key) }.getOrNull() ?: return@mapNotNull null
-        day to root.optJSONArray(key).objects().mapNotNull { p ->
-            val slug = p.text("slug") ?: return@mapNotNull null
-            val known = catalog[slug]
-            val image = web(p.text("image"))
-            // Covers stored before 25 December 2026 have the site's address twice.
-            val large = web(p.text("original_image")?.replace(Regex("^https?://[^/]+(?=https?://)"), ""))
-            if (image == null && large == null) return@mapNotNull null
-            Paper(p.text("name") ?: slug, slug, image, large, p.text("date")?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: day,
-                known?.first ?: p.text("country")?.let { if (it == "GB") "UK" else it } ?: "", (known?.second ?: p.text("category")) == "desporto")
-        }.distinctBy { it.country + it.slug }
-    }.filter { it.second.isNotEmpty() }.sortedByDescending { it.first }.toMap(LinkedHashMap())
+/** Each sports paper with its newest stories, in this order. A paper without any is left out. */
+fun paperHighlights(news: List<Article>, count: Int = 4): List<Pair<String, List<Article>>> = listOf("A Bola", "Record", "O Jogo").mapNotNull { name ->
+    news.filter { it.source == name }.sortedByDescending { it.published }.take(count).ifEmpty { null }?.let { name to it }
 }
-
-/** Every paper's most recent cover, so a paper that skipped today is still there. */
-fun latestCovers(days: Map<LocalDate, List<Paper>>): List<Paper> = days.values.flatten().distinctBy { it.slug }
