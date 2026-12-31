@@ -194,6 +194,13 @@ class GuideTests(unittest.TestCase):
         row, = build(listing('Arsenal x Ipswich Town - Premier League (Direto)', 'DAZN 1', (22, 20, 50)), streams=[late])[0]
         self.assertEqual(row['channels'], ['DAZN 1'])
 
+    def test_every_skipped_stream_is_logged_with_its_start(self):
+        with self.assertLogs('app.tv_guide_fallback', 'INFO') as logs:
+            build(streams=[stream('Benfica x Lyon'), stream('Benfica x Porto', when=(1, 20, 0))])
+        text = '\n'.join(logs.output)
+        self.assertIn('Benfica x Lyon, starts 2026-12-22T20:15:00+00:00: no single game fits', text)
+        self.assertIn('Benfica x Porto, starts 2026-12-01T20:00:00+00:00: outside the dates shown', text)
+
     def test_calendar_game_never_shares_a_tv_channel_slot(self):
         rows, withheld = build(listing('Sporting x Estoril Praia - Primeira Liga (Direto)', 'RTP1'),
             streams=[stream('Benfica x Lyon', 'rtp', 'RTP 1', competition='UEFA Champions League Feminino', when=(22, 20, 35))])
