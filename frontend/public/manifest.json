@@ -2,7 +2,7 @@
   "id": "/MATCH-FINDER/",
   "name": "Match Finder",
   "short_name": "Match Finder",
-  "description": "Em que canal dá o jogo, notícias de desporto e os destaques dos jornais.",
+  "description": "Em que canal dá o jogo e notícias de desporto.",
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",
@@ -17,7 +17,6 @@
   ],
   "shortcuts": [
     { "name": "Favoritos", "url": "./#/favoritos", "icons": [{ "src": "icon-192x192.png", "sizes": "192x192" }] },
-    { "name": "Notícias", "url": "./#/noticias", "icons": [{ "src": "icon-192x192.png", "sizes": "192x192" }] },
-    { "name": "Jornais", "url": "./#/jornais", "icons": [{ "src": "icon-192x192.png", "sizes": "192x192" }] }
+    { "name": "Notícias", "url": "./#/noticias", "icons": [{ "src": "icon-192x192.png", "sizes": "192x192" }] }
   ]
 }

@@ -330,6 +330,7 @@ async def main():
 
     logger.info(f"Successfully exported {total} matches in {len(groups)} date groups to: {output_path}")
 
+    # Newspaper refresh is owned by scripts/scrape_all_frontpages.js.
     # Do not overwrite global country metadata with SAPO category-only records.
 
 

@@ -114,6 +114,8 @@ Data integrity checks:
 python -m unittest discover -s backend -p test_schedule_integrity.py
 node --test scripts/test_data_integrity.js
 ```
+Newspaper imports use country headings and the shared newspaper catalog. The global
+crawler owns the archive; category-only SAPO imports must not overwrite it.
 Duplicate listings require both opponents, sport, gender,
 and start times within 90 minutes. Return fixtures remain separate. Channels and
 per-channel stream links are merged without assuming broadcaster exclusivity.

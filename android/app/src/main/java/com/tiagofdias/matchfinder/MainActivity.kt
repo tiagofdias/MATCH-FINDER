@@ -89,7 +89,12 @@ enum class Tab(val icon: Int, val pt: String, val en: String) {
     Games(R.drawable.ic_tv, "Jogos", "Games"),
     Favourites(R.drawable.ic_star, "Favoritos", "Favourites"),
     News(R.drawable.ic_news, "Notícias", "News"),
-    Papers(R.drawable.ic_paper, "Jornais", "Papers"),
+    Papers(R.drawable.ic_paper, "Jornais", "Papers");
+
+    companion object {
+        /** Papers stays hidden until giornalone.it allows its covers here. */
+        val shown = entries - Papers
+    }
 }
 
 @Composable
@@ -100,6 +105,7 @@ fun App(model: AppModel) {
         val words = LocalWords.current
         var tab by rememberSaveable { mutableStateOf(Tab.Games) }
         var article by remember { mutableStateOf<Article?>(null) }
+        var paper by remember { mutableStateOf<Paper?>(null) }
         var match by remember { mutableStateOf<Match?>(null) }
         var settings by rememberSaveable { mutableStateOf(false) }
         val kept = rememberSaveableStateHolder()
@@ -134,12 +140,13 @@ fun App(model: AppModel) {
                             Tab.Games -> GamesScreen(model) { match = it }
                             Tab.Favourites -> FavouritesScreen(model, toggle, { match = it }, { article = it })
                             Tab.News -> NewsScreen(model) { article = it }
-                            Tab.Papers -> PapersScreen(model) { article = it }
+                            Tab.Papers -> PapersScreen(model) { paper = it }
                         }
                     }
                 }
             }
             Page(article, { article = null }) { ArticlePage(it, model.now, model.zone) { article = null } }
+            Page(paper, { paper = null }) { PaperPage(it) { paper = null } }
         }
         match?.let { m -> MatchSheet(m, model, toggle, { model.toggleAlert(m); if (model.choices.reminds(m)) ask() }) { match = null } }
         if (settings) SettingsSheet(model) { settings = false }
@@ -174,7 +181,7 @@ private fun TabBar(tab: Tab, followed: Int, onTab: (Tab) -> Unit) {
     Column {
         HorizontalDivider(color = Ink.line)
         NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
-            Tab.entries.forEach { t ->
+            Tab.shown.forEach { t ->
                 NavigationBarItem(
                     selected = t == tab, onClick = { onTab(t) },
                     icon = {

@@ -16,6 +16,8 @@ const paths = {
   plus: <path d="M12 5v14M5 12h14" />,
   check: <path d="m5 12 5 5 9-10" />,
   tv: <><rect x="3" y="6" width="18" height="12" rx="2" /><path d="m9 3 3 3 3-3" /></>,
+  zoomIn: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5M10.5 7.5v6m-3-3h6" /></>,
+  zoomOut: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5M7.5 10.5h6" /></>,
   external: <><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>,
 };
 

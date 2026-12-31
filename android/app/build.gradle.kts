@@ -59,7 +59,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
-    // Country names and competition words are shared with the website.
+    // Newspaper names and countries are shared with the website.
     sourceSets["main"].assets.srcDir("../../frontend/src/data")
     testOptions.unitTests {
         isIncludeAndroidResources = true

@@ -2,6 +2,9 @@ package com.tiagofdias.matchfinder
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +22,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -26,6 +32,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +42,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,15 +50,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 /** Pictures come from the newspapers. Until one arrives, or if it never does, [name] stands in its place. */
@@ -146,42 +162,91 @@ fun ArticlePage(a: Article, now: Instant, zone: ZoneId, onBack: () -> Unit) {
     }
 }
 
-/** SAPO shows the printed covers. Its rules allow links to its pages, not showing the covers elsewhere. */
-private const val SPORTS_COVERS = "https://sapo.pt/noticias/jornais/desporto"
-private const val ALL_COVERS = "https://sapo.pt/noticias/jornais"
+private val COUNTRY_ORDER = listOf("PT", "ES", "IT", "FR", "UK", "BR", "DE", "AR", "US")
 
-/** The newest stories of each sports paper, and the way to the printed covers. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun PapersScreen(model: AppModel, onOpen: (Article) -> Unit) {
+fun PapersScreen(model: AppModel, onOpen: (Paper) -> Unit) {
     val words = LocalWords.current
-    val context = LocalContext.current
-    val papers = remember(model.news) { paperHighlights(model.news.orEmpty()) }
+    var general by rememberSaveable { mutableStateOf(false) }
+    var country by rememberSaveable { mutableStateOf("PT") }
+    var day by rememberSaveable { mutableStateOf<String?>(null) }
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val days = model.papers ?: return Loading(model.refreshing, words.say("Não foi possível carregar as capas", "Could not load the covers"), model::refresh)
     val today = model.now.atZone(model.zone).toLocalDate()
+    val order = compareBy<Paper>({ p -> COUNTRY_ORDER.indexOf(p.country).let { if (it < 0) 99 else it } }, { words.country(it.country) }, { fold(it.name) })
+    val covers = remember(days, day, words) { (day?.let { days[LocalDate.parse(it)].orEmpty() } ?: latestCovers(days)).sortedWith(order) }
+    val sports = covers.filter { it.sports }
+    val others = covers.filterNot { it.sports }
+    val countries = others.map { it.country }.distinct()
+    val place = if (country in countries) country else countries.firstOrNull()
+    val shown = if (general) others.filter { it.country == place } else sports
     PullToRefreshBox(model.refreshing, model::refresh) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
-            item {
-                PageTitle(words.say("Jornais", "Papers"), words.say("As notícias mais recentes de cada jornal", "The latest stories from each paper"))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Action(words.say("Ver as capas no SAPO", "See the covers on SAPO"), { Links.open(context, SPORTS_COVERS, words) }, icon = R.drawable.ic_external, strong = true)
-                    Action(words.say("Todos os jornais", "All papers"), { Links.open(context, ALL_COVERS, words) }, icon = R.drawable.ic_external)
-                }
-            }
-            papers.forEach { (name, stories) ->
-                item(key = name) {
-                    Row(Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 10.dp), Arrangement.SpaceBetween, Alignment.Bottom) {
-                        Text(name, style = MaterialTheme.typography.headlineSmall)
-                        Text(words.weekday(stories[0].published.atZone(model.zone).toLocalDate(), today), color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
+        LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.fillMaxSize(), contentPadding = PagePadding, horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Column {
+                    PageTitle(words.say("Jornais", "Front pages"), day?.let { words.date(LocalDate.parse(it)) } ?: words.say("As capas mais recentes", "The latest covers")) {
+                        Row(
+                            Modifier.clip(RoundedCornerShape(50)).background(Ink.surface).clickable(role = Role.Button) { choosing = true }.heightIn(min = 46.dp).padding(horizontal = 16.dp),
+                            Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+                        ) { Glyph(R.drawable.ic_calendar, 18); Text(words.say("Dia", "Day"), style = MaterialTheme.typography.labelLarge) }
                     }
-                }
-                itemsIndexed(stories, key = { _, a -> name + a.id }) { i, a ->
-                    if (i == 0) StoryRow(a, model.now, true, onOpen)
-                    else {
-                        HorizontalDivider(color = Ink.line)
-                        Text(a.title, Modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(a) }.heightIn(min = 48.dp).padding(vertical = 13.dp), style = MaterialTheme.typography.titleMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Choice(words.say("Desportivos", "Sports"), !general, { general = false })
+                        Choice(words.say("Generalistas", "General"), general, { general = true })
                     }
                 }
             }
+            if (general) item(span = { GridItemSpan(maxLineSpan) }) {
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { items(countries) { c -> Choice(words.country(c), c == place, { country = c }) } }
+            }
+            if (shown.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { Nothing(words.say("Sem capas neste dia", "No covers for this day")) }
+            items(shown, key = { it.country + it.slug }) { p ->
+                Column(Modifier.clip(RoundedCornerShape(16.dp, 16.dp, 4.dp, 4.dp)).clickable(role = Role.Button) { onOpen(p) }) {
+                    Picture(p.image ?: p.large, p.name, Modifier.fillMaxWidth().aspectRatio(0.72f).clip(RoundedCornerShape(16.dp)))
+                    Text(p.name, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(words.country(p.country) + ", " + words.weekday(p.date, today).lowercase(words.locale).let { if (words.pt) it else it.cap() }, color = Ink.quiet, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+    if (choosing) Sheet({ choosing = false }) {
+        Text(words.say("Que capas mostrar", "Which covers to show"), style = MaterialTheme.typography.titleLarge)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Choice(words.say("Mais recentes", "Latest"), day == null, { day = null; choosing = false })
+            days.keys.forEach { d -> Choice(if (d >= today.minusDays(1)) words.weekday(d, today) else words.date(d), day == d.toString(), { day = d.toString(); choosing = false }) }
+        }
+    }
+}
+
+/** One front page, full screen. Pinch or double-tap to zoom, drag to move. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+fun PaperPage(p: Paper, onBack: () -> Unit) {
+    val words = LocalWords.current
+    var zoom by remember { mutableFloatStateOf(1f) }
+    var move by remember { mutableStateOf(Offset.Zero) }
+    var box by remember { mutableStateOf(IntSize.Zero) }
+    fun hold(o: Offset, z: Float) = Offset(o.x.coerceIn(-box.width * (z - 1) / 2, box.width * (z - 1) / 2), o.y.coerceIn(-box.height * (z - 1) / 2, box.height * (z - 1) / 2))
+    val gesture = rememberTransformableState { by, pan, _ -> zoom = (zoom * by).coerceIn(1f, 6f); move = hold(move + pan * zoom, zoom) }
+    Column(Modifier.fillMaxSize()) {
+        PageBar(p.name, onBack)
+        Box(
+            Modifier.fillMaxSize().clipToBounds().onSizeChanged { box = it }.pointerInput(Unit) { detectTapGestures(onDoubleTap = { if (zoom > 1f) { zoom = 1f; move = Offset.Zero } else zoom = 2.5f }) }
+                .transformable(gesture, canPan = { zoom > 1f }).navigationBarsPadding(),
+            Alignment.Center,
+        ) {
+            val picture = Modifier.fillMaxSize().graphicsLayer { scaleX = zoom; scaleY = zoom; translationX = move.x; translationY = move.y }
+            val label = words.say("Primeira página: ${p.name}", "Front page: ${p.name}")
+            // The large picture first; the small one if the large one does not open.
+            SubcomposeAsyncImage(
+                p.large ?: p.image, label, picture, contentScale = ContentScale.Fit,
+                loading = { Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = Ink.text, trackColor = Ink.sky) } },
+                error = {
+                    SubcomposeAsyncImage(p.image, label, Modifier.fillMaxSize(), contentScale = ContentScale.Fit,
+                        error = { Box(Modifier.fillMaxSize().padding(16.dp), Alignment.Center) { Nothing(words.say("Não foi possível abrir esta capa", "Could not open this cover")) } })
+                },
+            )
         }
     }
 }

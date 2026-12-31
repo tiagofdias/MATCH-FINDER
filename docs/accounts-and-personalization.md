@@ -14,7 +14,7 @@ Abrir `http://localhost:5173`. Para testar as contas localmente, ver a secção 
 
 ## Secções
 
-O site é um guia em lista: um jogo por linha (hora, equipas, competição, canal), com uma cor por desporto. No computador, a barra lateral tem as secções (**Jogos**, **Favoritos**, **Notícias**, **Jornais**) e, nos Jogos, os desportos e as competições. No telemóvel, as secções ficam numa barra em baixo e os filtros por cima da lista. Tocar num jogo abre as opções: seguir uma das equipas, guardar o jogo, calendário e fontes. Cada secção tem endereço próprio (`#/noticias`, …).
+O site é um guia em lista: um jogo por linha (hora, equipas, competição, canal), com uma cor por desporto. No computador, a barra lateral tem as secções (**Jogos**, **Favoritos**, **Notícias**) e, nos Jogos, os desportos e as competições. No telemóvel, as secções ficam numa barra em baixo e os filtros por cima da lista. Tocar num jogo abre as opções: seguir uma das equipas, guardar o jogo, calendário e fontes. Cada secção tem endereço próprio (`#/noticias`, …).
 
 **Definições** permite escolher o tamanho do texto e a língua.
 
@@ -49,9 +49,9 @@ O texto completo pertence a cada publicação: o leitor indica sempre a fonte e 
 
 ## Jornais
 
-A secção mostra as notícias mais recentes de A Bola, Record e O Jogo, que já vêm em `news.json`, e abre as capas impressas no SAPO Jornais. As capas não aparecem no site nem na app: o giornalone.it e o frontpages.com, de onde vinham, proíbem publicá-las noutros sites e passaram a enviar uma imagem de substituição. O SAPO permite ligações para as suas páginas, mas não mostrar o conteúdo fora delas.
+**Oculto desde 31 de dezembro de 2026.** O giornalone.it, de onde vinham as capas, passou a enviar uma imagem de substituição e as suas regras proíbem republicá-las sem autorização escrita. A recolha está parada, `newspapers.json` está vazio e o separador não aparece no site nem na app. Se houver autorização: repor a secção em `App.jsx` e no `manifest.json`, `Tab.shown` em `MainActivity.kt`, a leitura de `newspapers.json` em `AppModel.kt` e os passos em `scrape.yml`. O resto desta secção descreve como funcionava.
 
-`newspapers.json` fica vazio só para as versões da app até à 2.8, que ainda o leem.
+A secção mostra a capa mais recente de cada jornal, com a sua data: primeiro os desportivos, e os generalistas por país. Também se pode escolher um dia específico. Capas que não carregam ficam escondidas. O arquivo guarda 14 dias. Cada execução do GitHub Actions começa pelo arquivo publicado, por isso as capas acumulam-se sem ser preciso fazer commit dos dados.
 
 ## Verificação
 

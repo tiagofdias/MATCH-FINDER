@@ -1,6 +1,6 @@
 /**
  * Match Finder — what is on, when, and on which channel.
- * Four sections: in the top bar on a computer, in a tab bar at the bottom on a phone.
+ * The sections are in the top bar on a computer, in a tab bar at the bottom on a phone.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useMatches } from './hooks/useMatches';
@@ -22,7 +22,8 @@ const SECTIONS = [
   { id: 'jogos', icon: 'tv', pt: 'Jogos', en: 'Games' },
   { id: 'favoritos', icon: 'star', pt: 'Favoritos', en: 'Favourites' },
   { id: 'noticias', icon: 'news', pt: 'Notícias', en: 'News' },
-  { id: 'jornais', icon: 'paper', pt: 'Jornais', en: 'Papers' },
+  // Hidden until giornalone.it allows its covers here (see docs/accounts-and-personalization.md).
+  // { id: 'jornais', icon: 'paper', pt: 'Jornais', en: 'Papers' },
 ];
 const sectionFromHash = () => {
   const id = window.location.hash.replace(/^#\/?/, '');
@@ -83,7 +84,7 @@ export default function App() {
 
   let page;
   if (section === 'noticias') page = <NewsView news={news} lang={lang} preferences={prefs} />;
-  else if (section === 'jornais') page = <NewspapersView news={news} lang={lang} timezone={timezone} />;
+  else if (section === 'jornais') page = <NewspapersView lang={lang} timezone={timezone} />;
   else if (loading && !data) page = <div className="loading" role="status"><span className="spinner" />{pt ? 'A carregar jogos…' : 'Loading games…'}</div>;
   else if (error && !data) page = <div className="empty">
     <p className="empty__title">{pt ? 'Não foi possível carregar os jogos' : 'Could not load the games'}</p>

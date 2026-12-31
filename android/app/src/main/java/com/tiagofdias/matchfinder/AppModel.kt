@@ -17,6 +17,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 class AppModel(app: Application) : AndroidViewModel(app) {
@@ -27,6 +28,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var choices by mutableStateOf(store.load()); private set
     var guide by mutableStateOf<Guide?>(null); private set
     var news by mutableStateOf<List<Article>?>(null); private set
+    var papers by mutableStateOf<Map<LocalDate, List<Paper>>?>(null); private set
     var refreshing by mutableStateOf(false); private set
     /** The last download failed, so what is on screen is the copy saved on the phone (or nothing). */
     var offline by mutableStateOf(false); private set
@@ -58,7 +60,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         val text = source(name)
         if (text != null) when (name) {
             "matches.json" -> guide = withContext(Dispatchers.Default) { parseGuide(text) }
-            else -> news = withContext(Dispatchers.Default) { parseNews(text) }
+            "news.json" -> news = withContext(Dispatchers.Default) { parseNews(text) }
+            else -> papers = withContext(Dispatchers.Default) { parsePapers(text, data.catalog) }
         }
         text != null
     } catch (e: CancellationException) { throw e } catch (_: Exception) { false }

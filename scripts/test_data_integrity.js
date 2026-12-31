@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { extractCountryListings } from './newspaper_sections.js';
 import { extractScheduledStart } from './fetch_livemode.js';
-import { paperHighlights } from '../frontend/src/utils/papers.js';
 import { deduplicateFrontendMatches, isPublishable } from '../frontend/src/utils/matchUtils.js';
+
+test('all country headings and category boundaries are respected', () => {
+  const items = extractCountryListings(`<nav><a href="/us-newspapers/">US</a></nav>
+    <h2><i class="fi fi-pt"></i>Portugal</h2><a href="/publico/">Publico</a>
+    <h2>Sports</h2><a href="/marca/">Marca</a>
+    <h2><i class="fi fi-jp"></i>Japan</h2><a href="/asahi/">Asahi</a>
+    <h2><i class="fi fi-gb"></i>UK</h2><a href="/guardian/">Guardian</a>`);
+  assert.deepEqual(items, [{ slug: 'publico', country: 'PT' }, { slug: 'marca', country: null },
+    { slug: 'asahi', country: 'JP' }, { slug: 'guardian', country: 'UK' }]);
+});
 
 test('dedup merges broadcasters but preserves other opponents and return legs', () => {
   const match = { home_team: 'Benfica', away_team: 'Porto', sport: 'Futebol', gender: 'Masculino',
@@ -73,11 +83,4 @@ test('a Livemode stream enriches a TV guide row without making it unpublishable'
     assert.deepEqual([...merged.channels].sort(), ['LivemodeTV', 'SPORT TV 1']);
     assert.equal(isPublishable(merged), true);
   }
-});
-
-test('each paper shows its own newest stories, and a paper without stories is left out', () => {
-  const story = (id, source, pubDate) => ({ id, source, pubDate });
-  const papers = paperHighlights([story(1, 'Record', '2026-12-30T10:00:00Z'), story(2, 'A Bola', '2026-12-31T09:00:00Z'),
-    story(3, 'A Bola', '2026-12-31T11:00:00Z'), story(4, 'Leonino', '2026-12-31T12:00:00Z')], 1);
-  assert.deepEqual(papers.map(p => [p.name, p.stories.map(a => a.id)]), [['A Bola', [3]], ['Record', [1]]]);
 });
