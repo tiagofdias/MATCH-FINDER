@@ -222,10 +222,17 @@ def add_streams(rows, streams, upcoming):
     """Attach official streams to `rows`, in place. Returns the titles withheld because it is not
     known, or not certain, which game they show."""
     withheld = set()
+
+    def skipped(event, reason):
+        logger.info('Stream skipped: %s, starts %s: %s', event.title, _start(event).isoformat(), reason)
     # RTP's calendar names competitions and YouTube titles often do not, so it goes first.
     for event in sorted(streams, key=lambda e: (e.extra or {}).get('source') != 'rtp'):
         teams = read_teams(event)
-        if not teams or not upcoming({'kickoff_time': _start(event).isoformat()}):
+        if not teams:
+            skipped(event, 'not a game between two teams')
+            continue
+        if not upcoming({'kickoff_time': _start(event).isoformat()}):
+            skipped(event, 'outside the dates shown')
             continue
         sport, gender = categorise(f"{event.title} {event.competition or ''}")
         squad = detect_squad(event.title, event.competition)
@@ -243,6 +250,7 @@ def add_streams(rows, streams, upcoming):
             rows.append(row)
         else:
             withheld.add(event.title)
+            skipped(event, 'no single game fits')
     return withheld
 
 
