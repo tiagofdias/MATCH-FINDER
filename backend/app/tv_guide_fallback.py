@@ -211,6 +211,13 @@ def _add_channel(known, row):
         known['broadcast_urls'] = {**(known.get('broadcast_urls') or {}), **row['broadcast_urls']}
 
 
+def _stream_fits(row, event, teams, sport, gender, squad):
+    """A stream may open hours before the game with a pre-show, but starts at most SAME_GAME after it."""
+    return (sport in (None, row['sport']) and gender in (None, row['gender']) and row.get('squad') == squad
+            and -SAME_GAME <= _when(row) - _start(event) <= REPEAT_WINDOW
+            and fixture_teams_fit(row['home_team'], row['away_team'], *teams))
+
+
 def add_streams(rows, streams, upcoming):
     """Attach official streams to `rows`, in place. Returns the titles withheld because it is not
     known, or not certain, which game they show."""
@@ -227,11 +234,7 @@ def add_streams(rows, streams, upcoming):
             stated = next(iter(event.title.split(' | ')[1:]), None)
             row = make_row(event, teams, sport, gender, event.competition or stated or competition_name(event.title),
                            squad, event.extra['source'])
-            fits = [r for r in rows if _same_game(r, row)]
-        else:
-            fits = [r for r in rows if sport in (None, r['sport']) and gender in (None, r['gender'])
-                    and r.get('squad') == squad and abs(_when(r) - _start(event)) <= SAME_GAME
-                    and fixture_teams_fit(r['home_team'], r['away_team'], *teams)]
+        fits = [r for r in rows if _stream_fits(r, event, teams, sport, gender, squad)]
         if len(fits) == 1:
             _add_channel(fits[0], row or make_row(event, teams, fits[0]['sport'], fits[0]['gender'], None,
                                                   fits[0].get('squad'), event.extra['source']))
