@@ -181,6 +181,19 @@ class GuideTests(unittest.TestCase):
         self.assertEqual((row['home_team'], row['channels']), ('Hull City', ['DAZN 1', 'LivemodeTV']))
         self.assertEqual(build(streams=[event])[0], [])
 
+    def test_stream_that_opens_hours_early_with_a_pre_show_joins_its_game(self):
+        game = listing('Arsenal x Ipswich Town - Premier League (Direto)', 'DAZN 1', (22, 20, 50))
+        for source, channel in (('youtube', 'LivemodeTV'), ('rtp_youtube', 'RTP Desporto')):
+            early = stream('ARSENAL X IPSWICH TOWN | Premier League 2026/27', source, channel, (22, 17, 30))
+            rows, withheld = build(game, streams=[early])
+            self.assertEqual(([r['channels'] for r in rows], withheld), ([['DAZN 1', channel]], []))
+            self.assertEqual(rows[0]['kickoff_time'], '2026-12-22T20:50:00+00:00')
+
+    def test_stream_long_after_a_game_does_not_join_it(self):
+        late = stream('ARSENAL X IPSWICH TOWN | Premier League 2026/27', 'youtube', 'LivemodeTV', (22, 23, 30))
+        row, = build(listing('Arsenal x Ipswich Town - Premier League (Direto)', 'DAZN 1', (22, 20, 50)), streams=[late])[0]
+        self.assertEqual(row['channels'], ['DAZN 1'])
+
     def test_calendar_game_never_shares_a_tv_channel_slot(self):
         rows, withheld = build(listing('Sporting x Estoril Praia - Primeira Liga (Direto)', 'RTP1'),
             streams=[stream('Benfica x Lyon', 'rtp', 'RTP 1', competition='UEFA Champions League Feminino', when=(22, 20, 35))])
