@@ -38,5 +38,37 @@
     "games": [
       {"start": "2027-01-02T13:00", "home": "Rayo Vallecano", "away": "Atl. Madrid"}
     ]
+  },
+  {
+    "channel": "DAZN App",
+    "account": true,
+    "source_url": "https://www.dazn.com/pt-PT/welcome",
+    "sport": "Futebol",
+    "gender": "Masculino",
+    "games": [
+      {"start": "2027-01-03T14:00", "home": "Chelsea", "away": "Newcastle"},
+      {"start": "2027-01-06T19:30", "home": "Fulham", "away": "Tottenham"}
+    ]
+  },
+  {
+    "channel": "DAZN App",
+    "account": true,
+    "source_url": "https://www.dazn.com/pt-PT/welcome",
+    "sport": "Futebol",
+    "gender": "Masculino",
+    "games": [
+      {"start": "2027-01-04T20:00", "home": "Betis", "away": "Alavés"},
+      {"start": "2027-01-10T15:15", "home": "Espanyol", "away": "Betis"}
+    ]
+  },
+  {
+    "channel": "DAZN App",
+    "account": true,
+    "source_url": "https://www.dazn.com/pt-PT/welcome",
+    "sport": "Futebol",
+    "gender": "Masculino",
+    "games": [
+      {"start": "2027-01-08T19:30", "home": "Dortmund", "away": "Mainz"}
+    ]
   }
 ]
